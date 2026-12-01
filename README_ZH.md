@@ -102,7 +102,8 @@ upstream_modified: true # 超出格式转换范围的实质修改设为 true
 - 原创页面（博客、下载与发布页、SILO 专属内容）不声明上游来源；若所在目录通过 cascade 继承了上游字段，使用 `upstream_link: ""` 显式退出。
 - 历史版本文章保留原始版本与证据范围，以带日期的补充链接说明后续变化。优先引用固定提交，避免将源码合入、制品验收和生产部署混为一谈。
 - 首页 Docker Pulls 指标卡统一指向 [`pgsty/silo`](https://hub.docker.com/r/pgsty/silo)，其数值包含历史 `pgsty/minio` 与当前 `pgsty/silo` 两个仓库的累计拉取量。
-- 指标由 `python3 bin/metrics.py` 生成，不手工修改。发布站点前刷新指标并检查差异，再运行 `make check`。
+- 首页、案例页与文档入口按 `data/home/projects.yaml` 中的公开使用或引用记录统计项目数，`data/home/cases.yaml` 收录其中的精选案例。
+- GitHub Stars、Docker Pulls 与服务端正式发布数由 `python3 bin/metrics.py` 生成。发布站点前刷新这些指标并检查差异，再运行 `make check`。
 - Cloudflare Pages 发布 `main` 分支。新 URL 先随网站发布，再发布依赖这些路径的源码仓库改动；上线后核对精确提交和中英文页面。
 
 ## 署名与许可

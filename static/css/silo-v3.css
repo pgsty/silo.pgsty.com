@@ -379,16 +379,16 @@ html[data-theme="light"] .silo-chip { box-shadow: var(--shadow-md), inset 0 0 0 
 }
 .adoption-logos .logos-marquee-content {
   gap: 0;
-  /* Duration covers the whole strip, so it scales with the number of logos. */
-  animation-duration: 142s;
+  /* The original rows held 30 logos. Keep their pace as the catalog grows. */
+  animation-duration: calc(var(--row-duration, 142s) * var(--evidence-count, 30) / 30);
 }
-.adoption-logos .logos-marquee-row:nth-of-type(2) .logos-marquee-content { animation-duration: 158s; }
-.adoption-logos .logos-marquee-row:nth-of-type(3) .logos-marquee-content { animation-duration: 148s; }
-.adoption-logos .logos-marquee-row:nth-of-type(4) .logos-marquee-content { animation-duration: 166s; }
-.adoption-logos .logos-marquee-row:nth-of-type(5) .logos-marquee-content { animation-duration: 152s; }
-.adoption-logos .logos-marquee-row:nth-of-type(6) .logos-marquee-content { animation-duration: 162s; }
-.adoption-logos .logos-marquee-row:nth-of-type(7) .logos-marquee-content { animation-duration: 146s; }
-.adoption-logos .logos-marquee-row:nth-of-type(8) .logos-marquee-content { animation-duration: 156s; }
+.adoption-logos .logos-marquee-row:nth-of-type(2) { --row-duration: 158s; }
+.adoption-logos .logos-marquee-row:nth-of-type(3) { --row-duration: 148s; }
+.adoption-logos .logos-marquee-row:nth-of-type(4) { --row-duration: 166s; }
+.adoption-logos .logos-marquee-row:nth-of-type(5) { --row-duration: 152s; }
+.adoption-logos .logos-marquee-row:nth-of-type(6) { --row-duration: 162s; }
+.adoption-logos .logos-marquee-row:nth-of-type(7) { --row-duration: 146s; }
+.adoption-logos .logos-marquee-row:nth-of-type(8) { --row-duration: 156s; }
 .evidence-logo-set {
   display: flex;
   align-items: center;
@@ -425,11 +425,14 @@ html[data-theme="dark"] .adoption-logos a.evidence-logo-item:hover img {
 }
 .evidence-logo-copy { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
 .evidence-logo-copy strong {
+  width: max-content;
+  max-width: 28ch;
   font-family: var(--font-head);
   font-size: 1rem;
   line-height: 1.15;
   color: var(--ink);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .evidence-logo-copy small {
   font-family: var(--font-mono);

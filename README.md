@@ -49,6 +49,9 @@ cluster are separate steps.
 The homepage Docker Pulls card links to [`pgsty/silo`](https://hub.docker.com/r/pgsty/silo).
 Its counter combines the historical `pgsty/minio` and current `pgsty/silo` repositories.
 
+The homepage, case index and documentation count public project references from
+`data/home/projects.yaml`. The featured cases in `data/home/cases.yaml` are a subset of those projects.
+
 Before publishing, run `python3 bin/metrics.py`, review its generated metrics
 diff, then run `make check`. Cloudflare Pages deploys the `main` branch; verify
 its commit check and the live English/Chinese pages after publication.

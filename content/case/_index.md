@@ -1,7 +1,7 @@
 ---
 title: "SILO Case Studies & Adoption"
 linkTitle: Case
-description: "Open-source projects and infrastructure systems adopting SILO across Helm charts, Docker Compose stacks, CI test suites, and package distributions."
+description: "Explore projects that publicly use or reference SILO in deployment configurations, CI tests, package recipes, guides and migration discussions."
 url: "/case/"
 type: case
 layout: single

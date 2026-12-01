@@ -18,6 +18,8 @@ body_class: landing-page
 
 SILO 在保留 S3 API、配置与磁盘存储契约的同时，为现有 MinIO 部署提供开放的发行与安全维护路径。本站覆盖安装、迁移、管理、开发、版本发布与兼容边界。
 
+案例库收录了 [{{< adoption-count "projects" >}} 个公开使用或引用 SILO 的项目](/zh/case/#wall)。其中的 [{{< adoption-count "stories" >}} 个精选案例](/zh/case/#stories)展示了部署、测试和打包的具体做法。
+
 ## 快速开始 {#quickstart}
 
 {{< tabs group="quickstart" >}}

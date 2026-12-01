@@ -18,6 +18,8 @@ This site documents **[SILO 20261112](/release/silo-20261112/)** (with embedded 
 
 SILO gives existing MinIO deployments an open release and security-maintenance path while preserving the S3 API, configuration, and on-disk storage contracts that make migration practical. This site covers installation, migration, administration, development, releases, and compatibility boundaries.
 
+The case index lists [{{< adoption-count "projects" >}} projects that publicly use or reference SILO](/case/#wall). Explore [{{< adoption-count "stories" >}} featured cases](/case/#stories) for examples of deployment, testing and packaging.
+
 ## Quickstart {#quickstart}
 
 {{< tabs group="quickstart" >}}

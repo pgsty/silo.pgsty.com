@@ -9,6 +9,7 @@
 {{- $locale := default .Site.Language.Lang .Site.Language.Locale -}}
 {{- $metrics := hugo.Data.home.metrics -}}
 {{- $evidenceProjects := hugo.Data.home.projects -}}
+{{- $adoption := partial "adoption-counts.html" . -}}
 {{- $voices := hugo.Data.home.voices -}}
 {{- $contributors := hugo.Data.home.contributors -}}
 {{- $socialImage := "images/silo-social-card.webp" | absURL -}}
@@ -100,7 +101,7 @@
         <div class="section-head section-head--compact" data-reveal>
           <p class="section-eyebrow"><span class="silkscreen">KEY METRICS</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
           <h2 class="section-title section-title--sm" id="metrics-title">{{ if $zh }}持续维护，广泛采用{{ else }}Maintained in public, visible at a glance{{ end }}</h2>
-          <p class="section-subtitle">{{ if $zh }}下面每个数字都来自公开来源，<a class="metrics-proof-link" href="{{ relLangURL "case/" }}">自行核对</a>。{{ else }}Every number here comes from a public source. <a class="metrics-proof-link" href="{{ relLangURL "case/" }}">Check yourself</a>.{{ end }}</p>
+          <p class="section-subtitle">{{ if $zh }}案例库收录了 <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#wall">{{ $adoption.projects }} 个公开使用或引用 SILO 的项目</a>，其中 <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#stories">{{ $adoption.stories }} 个精选案例</a>介绍了具体用法。{{ else }}The index links to <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#wall">{{ $adoption.projects }} projects that publicly use or reference SILO</a>, with <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#stories">{{ $adoption.stories }} featured cases</a> drawn from those projects.{{ end }}</p>
         </div>
 
         <div class="stats-grid" data-reveal>
@@ -126,7 +127,7 @@
 
         <div class="logos-marquee adoption-logos" data-reveal aria-label="{{ if $zh }}公开使用或引用 PGSTY 对象存储的项目{{ else }}Projects with public PGSTY object storage usage or references{{ end }}">
           {{ range $i, $row := $evidenceProjects.rows }}
-          <div class="logos-marquee-row" data-direction="{{ cond (eq (mod $i 2) 0) "left" "right" }}">
+          <div class="logos-marquee-row" style="--evidence-count: {{ len $row }}" data-direction="{{ cond (eq (mod $i 2) 0) "left" "right" }}">
             <div class="logos-marquee-content">
               <div class="evidence-logo-set">
                 {{ range $row }}
@@ -337,7 +338,7 @@
         <div class="section-head" data-reveal>
           <p class="section-eyebrow"><span class="silkscreen">{{ if $zh }}用户之声{{ else }}THIRD-PARTY REPORTS{{ end }}</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
           <h2 class="section-title">{{ if $zh }}人们怎么说 SILO{{ else }}What people say about SILO{{ end }}</h2>
-          <p class="section-subtitle">{{ if $zh }}2026 年 1–11 月的公开发言，原文引用。{{ else }}Public posts from January to November 2026, quoted verbatim.{{ end }}</p>
+          <p class="section-subtitle">{{ $quoteCount := math.Sum (apply $voices.rows "len" ".") }}{{ if $zh }}{{ $quoteCount }} 条公开引文，来自项目讨论、配置文件、文档和博客。{{ else }}{{ $quoteCount }} excerpts from public project discussions, configuration files, documentation and blogs.{{ end }}</p>
         </div>
       </div>
 
@@ -442,7 +443,7 @@
 
           <details class="faq-item" name="silo-faq">
             <summary><span class="faq-num silkscreen">Q8</span><span class="faq-q">{{ if $zh }}可以用于生产环境吗？{{ else }}Can I run it in production?{{ end }}</span><span class="faq-toggle" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>{{ if $zh }}SILO 提供版本化制品与 Pigsty 部署集成，本页列出<a href="#voices">带公开出处的第三方采用记录</a>。生产使用应核对<a href="{{ relLangURL "compatibility/versions/" }}">当前发布和安全状态</a>，锁定版本，用实际负载验收并演练回滚。仓库合并、公开发布与具体生产环境部署是独立事项。{{ else }}SILO provides versioned artifacts and Pigsty deployment integration, with <a href="#voices">public third-party adoption records</a> on this page. Review <a href="{{ relLangURL "compatibility/versions/" }}">current release and security status</a>, pin a version, validate your workload and rehearse rollback. A repository merge, public release and deployment to a particular production environment are separate events.{{ end }}</p></div>
+            <div class="faq-a"><p>{{ if $zh }}SILO 提供版本化制品与 Pigsty 部署集成。<a href="{{ relLangURL "case/" }}#stories">精选案例</a>列出了各项目公开的配置、测试和使用指南。生产使用应核对<a href="{{ relLangURL "compatibility/versions/" }}">当前发布和安全状态</a>，锁定版本，用实际负载验收并演练回滚。仓库合并、公开发布与具体生产环境部署是独立事项。{{ else }}SILO provides versioned artifacts and Pigsty deployment integration. The <a href="{{ relLangURL "case/" }}#stories">featured cases</a> link to projects’ public configurations, tests and guides. Review <a href="{{ relLangURL "compatibility/versions/" }}">current release and security status</a>, pin a version, validate your workload and rehearse rollback. A repository merge, public release and deployment to a particular production environment are separate events.{{ end }}</p></div>
           </details>
 
           <details class="faq-item" name="silo-faq">

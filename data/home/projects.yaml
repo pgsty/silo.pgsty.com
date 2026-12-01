@@ -1,10 +1,10 @@
 # Public usage and reference evidence shown in the homepage logo wall.
 # Keep every entry tied to a source URL; inclusion does not imply endorsement.
-# Eight evidence groups, scrolled alternately across the homepage; the Case page
-# renders the same records as one static grid.
-# New entries verified against public project sources on 2026-11-10. Within each row
+# Rows set the homepage scroll order. The case page displays the same records in a static grid.
+# New entries verified against public project sources on 2026-12-01. Within each row
 # the first slot sits under the edge mask, so it holds a long-tail name and the
 # recognisable ones land in slots 2-5, where the first screenful lands.
+updated: "2026-12-01"
 rows:
   - - name: "Mockestra"
       kind: "TESTCONTAINERS MODULE"
@@ -16,6 +16,11 @@ rows:
       kindZh: "MinIO 模块支持 SILO"
       logo: "images/projects/testcontainers.webp"
       href: "https://github.com/testcontainers/testcontainers-java/blob/e16d3eae87d1029533a56fba052fd0d00443eb20/modules/minio/src/main/java/org/testcontainers/containers/MinIOContainer.java"
+    - name: "Code.org Developer Stack"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/code-org-developer-stack.webp" # https://avatars.githubusercontent.com/u/5124627?s=160
+      href: "https://github.com/code-dot-org/code-dot-org/blob/7f9291c44fcdaa400a1613d67228d8d4693b7b3f/docker/developers/docker-compose.silo.yml#L5-L22"
     - name: "Moby BuildKit"
       kind: "S3 INTEGRATION TESTS"
       kindZh: "S3 集成测试"
@@ -156,6 +161,331 @@ rows:
       kindZh: "K8s 端到端测试 · SILO"
       logo: "images/projects/kaniop.webp"
       href: "https://github.com/pando85/kaniop/blob/52f1d51d7ac9433029feaa3ccf00d401573dfb46/tests/e2e/test/kanidm/mod.rs"
+    - name: "52°North pygeoapi K8s Manager"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/52north-pygeoapi-k8s-manager.webp" # https://avatars.githubusercontent.com/u/3714494?s=160
+      href: "https://github.com/52North/pygeoapi_k8s-manager/blob/e211a2dbef43860eb69dc692772752d641f3b917/k8s-kind/storage.yaml#L28"
+    - name: "Azul Optimizer Hub"
+      kind: "DEVELOPMENT STORAGE"
+      kindZh: "开发环境存储"
+      logo: "images/projects/azul-optimizer-hub.webp" # https://avatars.githubusercontent.com/u/7771895?s=160
+      href: "https://github.com/AzulSystems/opthub-helm-charts/blob/c2d5d19a7889fd15c1234655630f92b7b6457afc/blobstorage-dev.yaml#L29"
+    - name: "CKAN File Keeper Cloud"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/ckan-file-keeper-cloud.webp" # https://avatars.githubusercontent.com/u/1630326?s=160
+      href: "https://github.com/ckan/ckanext-file-keeper-cloud/blob/2690f112661f0c336237e1be7fa543827190554d/.github/workflows/test.yml#L32"
+    - name: "Control Plane Templates"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/control-plane-templates.webp" # https://avatars.githubusercontent.com/u/56610160?s=160
+      href: "https://github.com/controlplane-com/templates/blob/16ec6f9a7aa9b374f8940e1bd0a5cbcfc421c58a/minio/versions/1.4.0/values.yaml#L1"
+    - name: "echo Webkom"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/echo-webkom.webp" # https://github.com/echo-webkom/echo-web-mono/blob/f0f46441ccbce1d74cc892013290c29a6f2e4cfe/apps/web/public/apple-touch-icon.png
+      href: "https://github.com/echo-webkom/echo-web-mono/blob/f0f46441ccbce1d74cc892013290c29a6f2e4cfe/docker-compose.yaml#L87"
+    - name: "fsspec opendalfs"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/fsspec-opendalfs.webp" # https://avatars.githubusercontent.com/u/92825505?s=160
+      href: "https://github.com/fsspec/opendalfs/blob/ba49f3b949a6fdc02fc56baee052a8c80fba98a6/docker-compose.yml#L3"
+    - name: "Hualapai Valley SkyMonitor"
+      kind: "DEPLOYMENT CLI · DIGEST PIN"
+      kindZh: "部署 CLI · 镜像摘要"
+      logo: "images/projects/hualapai-valley-skymonitor.webp" # https://avatars.githubusercontent.com/u/330983554?s=160
+      href: "https://github.com/HualapaiValley/HVO.SkyMonitor/blob/eb2857b8a39fbd6712b015439e53fcfe72b1662b/src/HVO.SkyMonitor.Deployment.Cli/SiloImagePin.cs#L22-L24"
+    - name: "Kite"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/kite.webp" # https://github.com/merlinfuchs/kite/blob/0fe5ebefca91034f841ce3c78332b2748ac38528/kite-web/public/logo.png
+      href: "https://github.com/merlinfuchs/kite/blob/0fe5ebefca91034f841ce3c78332b2748ac38528/docker-compose.yaml#L16"
+    - name: "Lithium TEA"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/lithium-tea.webp" # https://avatars.githubusercontent.com/u/204901768?s=160
+      href: "https://github.com/lithium-tech/tea/blob/267c6bc6f45b8cd22dc4c4823c8316a0467482ce/.github/workflows/ci.yml#L128"
+    - name: "Milvus Talon"
+      kind: "KUBERNETES E2E TESTS"
+      kindZh: "Kubernetes 端到端测试"
+      logo: "images/projects/milvus-talon.webp" # https://avatars.githubusercontent.com/u/51735404?s=160
+      href: "https://github.com/milvus-io/talon/blob/2eb825bd15aa1f950ae26ed49377ad9f8bab55ce/scripts/k8s_l1_l2_e2e.sh#L23"
+    - name: "OpenIVM Benchmarks"
+      kind: "BENCHMARK STORAGE"
+      kindZh: "基准测试对象存储"
+      logo: "images/projects/openivm-benchmarks.webp" # https://avatars.githubusercontent.com/u/343014947?s=160
+      href: "https://github.com/openivm/ivm-bench/blob/bf9f0c90eab0b9ca67bc0e8e3864d5937f31595e/docker/docker-compose.benchmark.risingwave.yml#L3"
+    - name: "PowerDNS SimpleBlob"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/powerdns-simpleblob.webp" # https://avatars.githubusercontent.com/u/1282630?s=160
+      href: "https://github.com/PowerDNS/simpleblob/blob/3512b2377002ee8ae6162b37c875af99d1ea78ae/backends/s3/s3_test.go#L22"
+    - name: "Runtipi App Store"
+      kind: "APP STORE · COMPOSE"
+      kindZh: "应用商店 · Compose"
+      logo: "images/projects/runtipi-app-store.webp" # https://avatars.githubusercontent.com/u/147710665?s=160
+      href: "https://github.com/runtipi/runtipi-appstore/blob/0c09d53f65eedccb08bc905f29210a8eb1e20640/apps/minio/docker-compose.yml#L4"
+    - name: "Temporal Order Management Demo"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/temporal-order-management-demo.webp" # https://avatars.githubusercontent.com/u/177961501?s=160
+      href: "https://github.com/temporal-sa/temporal-order-management-demo/blob/5740476d78255b8731d13206adcea098c71bc933/startminio.sh#L6"
+    - name: "WhisperX API Server"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/whisperx-api-server.webp" # https://avatars.githubusercontent.com/u/93216976?s=160
+      href: "https://github.com/Nyralei/whisperx-api-server/blob/fefedc911d128f51f11c9e58f4c0aff31bd01a26/compose-kafka.yaml#L166"
+    - name: "65suk/projects-"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/65suk.webp" # https://avatars.githubusercontent.com/u/217782839?s=160
+      href: "https://github.com/65suk/projects-/blob/88af0bbcfad609dd3d1c9c1b7146c01094b04cec/infra/docker-compose.yml#L37"
+    - name: "agabrielsto/covid-data-engineering"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/agabrielsto.webp" # https://avatars.githubusercontent.com/u/161539236?s=160
+      href: "https://github.com/agabrielsto/covid-data-engineering/blob/f93309258e053db3cd97560ffacc7921d2dbea7e/docker-compose.yml#L18"
+    - name: "alex1bondoc/BotFleet"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/alex1bondoc.webp" # https://avatars.githubusercontent.com/u/76647815?s=160
+      href: "https://github.com/alex1bondoc/BotFleet/blob/32b396106c2ae4b189fb3da1ffbcf38af9f71afc/docker-compose.yml#L29"
+    - name: "almaops/ansible-collection-common"
+      kind: "ANSIBLE DEPLOYMENT"
+      kindZh: "Ansible 部署配置"
+      logo: "images/projects/almaops.webp" # https://avatars.githubusercontent.com/u/88379781?s=160
+      href: "https://github.com/almaops/ansible-collection-common/blob/95e9b3b7ec99b8a01c6e0fb2c1f03ac787c01bc3/roles/ct_silo/defaults/main.yml#L16"
+    - name: "AndreaBozzo/convergence-rig"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/andreabozzo.webp" # https://avatars.githubusercontent.com/u/11338226?s=160
+      href: "https://github.com/AndreaBozzo/convergence-rig/blob/16af839f52c848cd4f76eea871d6ebc246a6fca5/compose/docker-compose.yml#L53"
+    - name: "arel10/hrms-app"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/arel10.webp" # https://avatars.githubusercontent.com/u/127276402?s=160
+      href: "https://github.com/arel10/hrms-app/blob/721e35422afdf3c06427407f75b3a89235efa464/deploy/compose.dev.yml#L74"
+    - name: "Badrejdkd/MeteoRoute_morocco"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/badrejdkd.webp" # https://avatars.githubusercontent.com/u/169678831?s=160
+      href: "https://github.com/Badrejdkd/MeteoRoute_morocco/blob/88b0870e39c73e27761a3a0bfafd5f5aa858159f/docker-compose.yml#L133"
+    - name: "bhagya-3/BrandGuard-AI"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bhagya-3.webp" # https://avatars.githubusercontent.com/u/215822131?s=160
+      href: "https://github.com/bhagya-3/BrandGuard-AI/blob/48be73dd60a07ca6f7e055083a651eab94a52c4d/docker-compose.yml#L25"
+    - name: "brianramseyau/helm-charts"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/brianramseyau.webp" # https://avatars.githubusercontent.com/u/16235510?s=160
+      href: "https://github.com/brianramseyau/helm-charts/blob/84c26a2dff6083c2df008af6ded4e852477264b7/charts/donetick/values.yaml#L235"
+    - name: "Claptzzz/APC-Judge"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/claptzzz.webp" # https://avatars.githubusercontent.com/u/179277425?s=160
+      href: "https://github.com/Claptzzz/APC-Judge/blob/79eab8c88bd5d3378f79d5f1f9df17a719349b09/infra/docker-compose.yml#L160"
+    - name: "derekCmorales/deploya"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/derekcmorales.webp" # https://avatars.githubusercontent.com/u/158528267?s=160
+      href: "https://github.com/derekCmorales/deploya/blob/55e5698c3b68e9f09f2b3515c0b333f934282761/apps/api/src/modules/datos/dominio/tipo-recurso-datos.ts#L137"
+    - name: "dimitriKhnaisser/Banking-Complaints-Data-Platform---Big-Data"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/dimitrikhnaisser.webp" # https://avatars.githubusercontent.com/u/208013758?s=160
+      href: "https://github.com/dimitriKhnaisser/Banking-Complaints-Data-Platform---Big-Data/blob/6d0c734be7dd7c4d786b7274f29a87e958ed3a5f/docker-compose.yml#L17"
+    - name: "dungnguyenv/pinwall"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/dungnguyenv.webp" # https://avatars.githubusercontent.com/u/73088670?s=160
+      href: "https://github.com/dungnguyenv/pinwall/blob/7d0ab8332fd9074f0c94bd34c797da9afdb789d1/deploy/compose/docker-compose.postgres-s3.yml#L65"
+    - name: "FallErdem/haber-arama-platformu"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/fallerdem.webp" # https://avatars.githubusercontent.com/u/114684947?s=160
+      href: "https://github.com/FallErdem/haber-arama-platformu/blob/4bfe9d5b9b87459b5c45c4efb89a550983fe7e1f/deploy/k8s/base/minio/statefulset.yaml#L26"
+    - name: "franciscoaraujo/meet-intelligence"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/franciscoaraujo.webp" # https://avatars.githubusercontent.com/u/15241069?s=160
+      href: "https://github.com/franciscoaraujo/meet-intelligence/blob/22fcec0880beda2aa89ae85181da0efb17fbddd5/docker-compose.yml#L70"
+    - name: "gofastadev/gofasta"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/gofastadev.webp" # https://avatars.githubusercontent.com/u/273986234?s=160
+      href: "https://github.com/gofastadev/gofasta/blob/6ad4f6de39d0aae95f0cfa35e5360bee66897ee4/pkg/storage/s3_test.go#L24"
+    - name: "hashcr/histovis-monorepo"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/hashcr.webp" # https://avatars.githubusercontent.com/u/81604231?s=160
+      href: "https://github.com/hashcr/histovis-monorepo/blob/36332fd53f866473c1491fe625f4aa81b19a37af/docker-compose.yml#L73"
+    - name: "Hiczownik/FileHolder"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/hiczownik.webp" # https://avatars.githubusercontent.com/u/96823138?s=160
+      href: "https://github.com/Hiczownik/FileHolder/blob/39d6ae4d6478f7eaf8e3787a47333d2bc52c75fe/docker-compose.yml#L33"
+    - name: "HUU7911/shop-meal"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/huu7911.webp" # https://avatars.githubusercontent.com/u/217174950?s=160
+      href: "https://github.com/HUU7911/shop-meal/blob/525e951c460d27fe5323ca570779c0fdd5477371/docker-compose.yaml#L120"
+    - name: "ImToster/foodgram-userver"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/imtoster.webp" # https://avatars.githubusercontent.com/u/112755766?s=160
+      href: "https://github.com/ImToster/foodgram-userver/blob/6cf66c22681364594305773cba0594e2a3d6db27/docker-compose.yml#L26"
+    - name: "jetrervp/soberi_pp"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jetrervp.webp" # https://avatars.githubusercontent.com/u/163538720?s=160
+      href: "https://github.com/jetrervp/soberi_pp/blob/1071168e1fc99df75a0e237df8585b8e7c7352c9/backend/docker-compose.yml#L14"
+    - name: "jonthanprez/afinamx-lakehouse"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jonthanprez.webp" # https://avatars.githubusercontent.com/u/224916026?s=160
+      href: "https://github.com/jonthanprez/afinamx-lakehouse/blob/de68509f2ce4325d70b4399d92d26ae782e14de0/docker-compose.yml#L36"
+    - name: "Kaiohz/composable-agents"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/kaiohz.webp" # https://avatars.githubusercontent.com/u/22130881?s=160
+      href: "https://github.com/Kaiohz/composable-agents/blob/f9992aed6731248d4594ee518c3776fe447e3f12/tests/behavioral/conftest.py#L119"
+    - name: "Krrish768/reqmind-ai"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/krrish768.webp" # https://avatars.githubusercontent.com/u/204740177?s=160
+      href: "https://github.com/Krrish768/reqmind-ai/blob/772e7d8eef5059a4661b9a64cc0c068fb140f801/docker-compose.yml#L47"
+    - name: "lestatis/geo-housing-reviews"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/lestatis.webp" # https://avatars.githubusercontent.com/u/215851381?s=160
+      href: "https://github.com/lestatis/geo-housing-reviews/blob/52698a4c0feadd9c7124c93570cc2cdbae426265/infra/docker/docker-compose.yml#L27"
+    - name: "LuckyCat8462/gin-micro-ihome"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/luckycat8462.webp" # https://avatars.githubusercontent.com/u/111211621?s=160
+      href: "https://github.com/LuckyCat8462/gin-micro-ihome/blob/692a86891eb528fb3722186b22fc38c7fa4c9b16/docker-compose.yml#L87"
+    - name: "m5production/pay-tracker"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/m5production.webp" # https://avatars.githubusercontent.com/u/99124628?s=160
+      href: "https://github.com/m5production/pay-tracker/blob/dcc302fa6469e97af004e80c2b3a5bda01bc2e39/deploy/docker-compose.dev.yml#L20"
+    - name: "mashrafdev/mahmoudashraf.dev"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/mashrafdev.webp" # https://avatars.githubusercontent.com/u/18097030?s=160
+      href: "https://github.com/mashrafdev/mahmoudashraf.dev/blob/6442b00f7906b04f6c8fa8a41698402850cfd782/compose.dev.yaml#L34"
+    - name: "metaneutrons/aidesk"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/metaneutrons.webp" # https://avatars.githubusercontent.com/u/436979?s=160
+      href: "https://github.com/metaneutrons/aidesk/blob/746e41924892097748ae3e505d45c32e0c0de341/compose.dev.yaml#L19"
+    - name: "mschreinerhaw/Langchain4j-Chatchat"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mschreinerhaw.webp" # https://avatars.githubusercontent.com/u/254626501?s=160
+      href: "https://github.com/mschreinerhaw/Langchain4j-Chatchat/blob/c1b058524a89a626ca13534850498aae87779d4c/deploy/docker/production/compose.yaml#L352"
+    - name: "mytrongcomvn789-lab/java_project"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mytrongcomvn789-lab.webp" # https://avatars.githubusercontent.com/u/230987170?s=160
+      href: "https://github.com/mytrongcomvn789-lab/java_project/blob/9268951706db6784240ffaa2d7e6281c4d2b3a2d/docker-compose.yml#L40"
+    - name: "Nemanja113/rag-practice-2"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nemanja113.webp" # https://avatars.githubusercontent.com/u/232751191?s=160
+      href: "https://github.com/Nemanja113/rag-practice-2/blob/a64e8da6379fcd52eee8364e74a6efa87302661a/docker-compose.yml#L9"
+    - name: "NielsPilgaard/Kupro"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/nielspilgaard.webp" # https://avatars.githubusercontent.com/u/21295394?s=160
+      href: "https://github.com/NielsPilgaard/Kupro/blob/b4bb4a502c3f24294218dc529109521d402ea6bf/tests/e2e/compose.yaml#L23"
+    - name: "ohmyhashmap/ksdas-monorepo"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ohmyhashmap.webp" # https://avatars.githubusercontent.com/u/121104134?s=160
+      href: "https://github.com/ohmyhashmap/ksdas-monorepo/blob/1df052bc1f2f23246325a1e20e7e89524f55cf65/docker-compose.yml#L23"
+    - name: "PauloHenriqueMagno/server_infra"
+      kind: "STORAGE IMAGE SETTING"
+      kindZh: "存储镜像配置"
+      logo: "images/projects/paulohenriquemagno.webp" # https://avatars.githubusercontent.com/u/79842305?s=160
+      href: "https://github.com/PauloHenriqueMagno/server_infra/blob/c92517c1ee9d5c8b93190132c0d75727fbe9c403/.env.example#L11"
+    - name: "Polina-Seregina/pet-project-laravel"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/polina-seregina.webp" # https://avatars.githubusercontent.com/u/203830229?s=160
+      href: "https://github.com/Polina-Seregina/pet-project-laravel/blob/8ec9f17bb7b735f6a2410e54c662c92748847c12/docker-compose.yaml#L65"
+    - name: "Remxin/file-temp-share"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/remxin.webp" # https://avatars.githubusercontent.com/u/88281845?s=160
+      href: "https://github.com/Remxin/file-temp-share/blob/bf7e76f2b8d5f930c9a3803c6492b9701f5d97be/docker-compose.yml#L76"
+    - name: "rooshikeshbhatt/banking-cdc-pipeline"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/rooshikeshbhatt.webp" # https://avatars.githubusercontent.com/u/201164989?s=160
+      href: "https://github.com/rooshikeshbhatt/banking-cdc-pipeline/blob/97dd212154a88eb5d97c38a651754fd96d41bb14/docker-compose.yml#L65"
+    - name: "SaltedEggBread/payload-4-essential"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/saltedeggbread.webp" # https://avatars.githubusercontent.com/u/361005087?s=160
+      href: "https://github.com/SaltedEggBread/payload-4-essential/blob/763ba7d6dc4e36a47d6e53e781a44e75de5eca2e/docker-compose.yml#L28"
+    - name: "seanpmaxwell/nas-server-setup-tutorial"
+      kind: "NAS GUIDE · NOTESNOOK"
+      kindZh: "NAS 部署指南 · Notesnook"
+      logo: "images/projects/seanpmaxwell.webp" # https://avatars.githubusercontent.com/u/10490175?s=160
+      href: "https://github.com/seanpmaxwell/nas-server-setup-tutorial/blob/2c0c238ec40f18fe7c2e1221709ff133fd5f39ac/tutorial/part-2-bonus/notesnook-files/docker-compose.yml#L87"
+    - name: "Siva-Vidhya/Sivavidhya-DermAI"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/siva-vidhya.webp" # https://avatars.githubusercontent.com/u/192062440?s=160
+      href: "https://github.com/Siva-Vidhya/Sivavidhya-DermAI/blob/34aa041f00d6716e5f30a1871e432e3140b37201/docker-compose.yml#L29"
+    - name: "space0032/RustyStore"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/space0032.webp" # https://avatars.githubusercontent.com/u/209602947?s=160
+      href: "https://github.com/space0032/RustyStore/blob/d377279fe668975b7bc9eb324ebc90568b9d6e9b/docker-compose.yml#L19"
+    - name: "SystemConsultantGroup/CSE-undergrad-gp-manage-v2"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/systemconsultantgroup.webp" # https://avatars.githubusercontent.com/u/39462049?s=160
+      href: "https://github.com/SystemConsultantGroup/CSE-undergrad-gp-manage-v2/blob/8e388d16c131f203d54fd2a70bd7a0873cac9c61/__tests__/integration/global-setup.js#L13"
+    - name: "tisomeke/senio"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/tisomeke.webp" # https://avatars.githubusercontent.com/u/228392671?s=160
+      href: "https://github.com/tisomeke/senio/blob/9742cc1e14a8ca200c43e43825d44637d8c0ccca/compose.yaml#L32"
+    - name: "TxRyeSayNo/AI-Assisted-BizFlow-Platform-.NET"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/txryesayno.webp" # https://avatars.githubusercontent.com/u/157547705?s=160
+      href: "https://github.com/TxRyeSayNo/AI-Assisted-BizFlow-Platform-.NET/blob/032e8d5f72c697576a7208e2a0c790b658f239eb/deploy/docker-compose.yml#L36"
+    - name: "vibress/vibress"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/vibress-vibress.webp" # https://github.com/vibress/vibress/blob/279b99d2db7d581ef6bda1f0e6e4eea772b9c4cf/apps/admin/src/assets/images/vibress-logo.png
+      href: "https://github.com/vibress/vibress/blob/279b99d2db7d581ef6bda1f0e6e4eea772b9c4cf/scripts/platform/resource-isolation/compose.yml#L24"
+    - name: "vitorpamplona/quartz"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/vitorpamplona.webp" # https://avatars.githubusercontent.com/u/532031?s=160
+      href: "https://github.com/vitorpamplona/quartz/blob/38ed51ad7530ba0266b3b8317827cb6bcbae14d0/quartz/tools/buzz-vector-gen/compose.yml#L33"
+    - name: "Whitecolt38/MCD"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/whitecolt38.webp" # https://avatars.githubusercontent.com/u/94622525?s=160
+      href: "https://github.com/Whitecolt38/MCD/blob/cb20383bb64924883d153e822152a9761e6fa358/docker-compose.yml#L12"
+    - name: "Y4SSERk/maintidoc"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/y4sserk.webp" # https://avatars.githubusercontent.com/u/125737377?s=160
+      href: "https://github.com/Y4SSERk/maintidoc/blob/2494deea6fde9211ec051a1e6341def72a3ce4dc/docker/docker-compose.yml#L67"
+    - name: "yusuf-kamal/crypto-platform"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/yusuf-kamal.webp" # https://avatars.githubusercontent.com/u/120062528?s=160
+      href: "https://github.com/yusuf-kamal/crypto-platform/blob/ea6ff0c139400dbbf0e256cd081dec40d13c52ef/docker-compose.yml#L90"
   - - name: "Ynfra"
       kind: "COMPOSE MODULE"
       kindZh: "Compose 模块"
@@ -166,6 +496,11 @@ rows:
       kindZh: "Helm · 可选对象存储"
       logo: "images/projects/grafana-loki.webp"
       href: "https://github.com/grafana/pyroscope/blob/4803c060253d62ecebac76d34188181534b18e18/operations/pyroscope/jsonnet/values.json"
+    - name: "GitLab Runner"
+      kind: "DISTRIBUTED CACHE GUIDE"
+      kindZh: "分布式缓存部署指南"
+      logo: "images/projects/gitlab-runner.webp" # https://avatars.githubusercontent.com/u/1086321?s=160
+      href: "https://docs.gitlab.com/runner/configuration/speed_up_job_execution/#use-minio"
     - name: "Hiero Mirror Node"
       kind: "STAGING · TESTKUBE"
       kindZh: "Staging · Testkube"
@@ -306,6 +641,331 @@ rows:
       kindZh: "GitOps Helm · Digest 固定"
       logo: "images/projects/kubeaid.webp"
       href: "https://github.com/Obmondo/KubeAid/blob/1ba0cef6a2400ddd1077679eb49fbdab41053c65/argocd-helm-charts/buzz/charts/buzz/values.yaml"
+    - name: "AgentVerse OS App Store"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/agentverse-os-app-store.webp" # https://github.com/agentverse-os/AgentVerse-OS/blob/9cf7afae6797ba0024f9730846f993fae5367f8b/assets/icon-512.png
+      href: "https://github.com/agentverse-os/AgentVerse-OS/blob/9cf7afae6797ba0024f9730846f993fae5367f8b/store/minio/compose.yaml#L14"
+    - name: "BackupTools MySQL Backup"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/backuptools-postgresql-backup.webp" # https://avatars.githubusercontent.com/u/73076398?s=160
+      href: "https://github.com/BackupTools/mysql-backup-s3/blob/a1b767b331a2c202c211320d368b30b5b94b9144/docker-compose.test.yml#L26"
+    - name: "CloudWebManage MinIO API"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/cloudwebmanage-minio-api.webp" # https://avatars.githubusercontent.com/u/63589085?s=160
+      href: "https://github.com/CloudWebManage/cwm-minio-api/blob/63cc7f35d26f1dce2e5f0593a35d167465822c3b/compose.yaml#L20"
+    - name: "Coopenomics MONO"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/coopenomics-mono.webp" # https://github.com/coopenomics/mono/blob/739908b1108e7cdef0b592edf002ef49de79f3d3/components/desktop/public/logo.svg
+      href: "https://github.com/coopenomics/mono/blob/739908b1108e7cdef0b592edf002ef49de79f3d3/docker-compose.yaml#L190"
+    - name: "ecoSecrets"
+      kind: "STORAGE IMAGE SETTING"
+      kindZh: "存储镜像配置"
+      logo: "images/projects/ecosecrets.webp" # https://github.com/naturalsolutions/ecoSecrets/blob/64c2ee9f8030eccc1d35c0c8fd2ddbfb82c77e76/frontend/public/assets/ecosecrets-logo-icon.svg
+      href: "https://github.com/naturalsolutions/ecoSecrets/blob/64c2ee9f8030eccc1d35c0c8fd2ddbfb82c77e76/docker/.env.sample#L30"
+    - name: "GeoKrety"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/geokrety.webp" # https://avatars.githubusercontent.com/u/19857440?s=160
+      href: "https://github.com/geokrety/geokrety-website/blob/058961463f005b81225291db90c0826eb466b62f/docker-compose.local.yml#L132"
+    - name: "Illinois Chat"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/illinois-chat.webp" # https://github.com/Center-for-AI-Innovation/Illinois-Chat/blob/32b47002b580a541c23e3cacbe9d9d5dda87cd53/docs/assets/favicon.ico
+      href: "https://github.com/Center-for-AI-Innovation/Illinois-Chat/blob/32b47002b580a541c23e3cacbe9d9d5dda87cd53/infra/docker/docker-compose.yaml#L41"
+    - name: "KnowAgenticRAG"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/knowagenticrag.webp" # https://github.com/Zhongye1/KnowAgenticRAG/blob/df86545ce654f454fa2e9605294683a49e0c4c39/web/public/favicon.svg
+      href: "https://github.com/Zhongye1/KnowAgenticRAG/blob/df86545ce654f454fa2e9605294683a49e0c4c39/docker-compose.yml#L322"
+    - name: "m8flow"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/m8flow.webp" # https://github.com/AOT-Technologies/m8flow/blob/3630a02ddd58b1416ea4101cdf55bcfa2260fd46/docs/images/m8flow-logo.png
+      href: "https://github.com/AOT-Technologies/m8flow/blob/3630a02ddd58b1416ea4101cdf55bcfa2260fd46/docker/minio.local-dev.docker-compose.yml#L4"
+    - name: "Molecular Dynamics Data Bank"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/molecular-dynamics-data-bank.webp" # https://github.com/mmb-irb/MDDB-docker/blob/7e53ca38d4bf4ed19cfb72c8b4f31ae279730fbe/readme/logo-MDDB.png
+      href: "https://github.com/mmb-irb/MDDB-docker/blob/7e53ca38d4bf4ed19cfb72c8b4f31ae279730fbe/docker-compose.yml#L242-L250"
+    - name: "OpenPRA"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/openpra.webp" # https://github.com/openpra-org/openpra-monorepo/blob/d1b9fc135081818b61176c87ff6a80610e4ba8ef/apps/site/public/apple-touch-icon.png
+      href: "https://github.com/openpra-org/openpra-monorepo/blob/d1b9fc135081818b61176c87ff6a80610e4ba8ef/deploy/microservices/praetor/cd-stack.yml#L154"
+    - name: "pydbzengine"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/pydbzengine.webp" # https://github.com/memiiso/pydbzengine/blob/c1d8d6972aba6bd4350f93145ef6b344d70aa1c5/docs/assets/favicon.svg
+      href: "https://github.com/memiiso/pydbzengine/blob/c1d8d6972aba6bd4350f93145ef6b344d70aa1c5/tests/support/containers/minio.py#L13"
+    - name: "Scoop Lemon"
+      kind: "DISTRIBUTION PACKAGE"
+      kindZh: "发行打包配方"
+      logo: "images/projects/scoop-lemon.webp" # https://avatars.githubusercontent.com/u/9067094?s=160
+      href: "https://github.com/hoilc/scoop-lemon/blob/5cbf75030bfaf30a7b228a8e829c79a661a46e06/bucket/silo.json#L8"
+    - name: "Terraso"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/terraso.webp" # https://avatars.githubusercontent.com/u/53062258?s=160
+      href: "https://github.com/techmatters/terraso-backend/blob/c6af0be5ae5fc5f568fd54d4e357aff3162aa918/docker-compose.s3.yml#L20"
+    - name: "Wodby SILO Service"
+      kind: "SERVICE TEMPLATE"
+      kindZh: "服务模板"
+      logo: "images/projects/wodby-silo-service.webp" # https://avatars.githubusercontent.com/u/8273783?s=160
+      href: "https://github.com/wodby/service-silo/blob/43046d58052cd10d9d80519950851a2850e649f8/service.yml#L146"
+    - name: "aashish-thapa/faultline"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/aashish-thapa.webp" # https://avatars.githubusercontent.com/u/158542252?s=160
+      href: "https://github.com/aashish-thapa/faultline/blob/e2dcc14ab8ed498b5405aa3ed7015138d41a5d6f/targets/automq/docker-compose.yml#L13"
+    - name: "Ahmedbannour/ai-casting-platform"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ahmedbannour.webp" # https://avatars.githubusercontent.com/u/35056619?s=160
+      href: "https://github.com/Ahmedbannour/ai-casting-platform/blob/49160beffabf7a9db351d5d779a9466866274c08/infra/docker-compose.yml#L32"
+    - name: "AlexeyShalaev/penaria"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/alexeyshalaev.webp" # https://avatars.githubusercontent.com/u/75322386?s=160
+      href: "https://github.com/AlexeyShalaev/penaria/blob/fa671482d43c6cb7a75c284afbf5229837500490/scripts/dev/compose.yaml#L25"
+    - name: "Alozar91/vibe-chat"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/alozar91.webp" # https://avatars.githubusercontent.com/u/33940718?s=160
+      href: "https://github.com/Alozar91/vibe-chat/blob/931437021bda3db5f920b872280504d39c679e29/deploy/docker-compose.yml#L30"
+    - name: "AndreXime/deploy-talent"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/andrexime.webp" # https://avatars.githubusercontent.com/u/119358777?s=160
+      href: "https://github.com/AndreXime/deploy-talent/blob/91e11ad6076ab35e979c0c0821bafac337b54751/docker-compose.yml#L22"
+    - name: "arenas-r/Tally"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/arenas-r.webp" # https://avatars.githubusercontent.com/u/142766288?s=160
+      href: "https://github.com/arenas-r/Tally/blob/f690fb93d364eb8b65c3a3e6b8bcebcea735eac3/ProjectSourceCode/compose.silo.yaml#L4"
+    - name: "bal16/nocap.ai-API"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bal16.webp" # https://avatars.githubusercontent.com/u/152131022?s=160
+      href: "https://github.com/bal16/nocap.ai-API/blob/76d3ea675937ead9e87f3a80d019552271ff93ef/docker-compose.yml#L33"
+    - name: "birdayz/mimir-rs"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/birdayz.webp" # https://avatars.githubusercontent.com/u/12021385?s=160
+      href: "https://github.com/birdayz/mimir-rs/blob/014d4dbbd85fd3da99d17c642acdea683d50efa3/crates/mimir-conformance/tests/w8_bucket_s3_minio_testcontainers.rs#L53"
+    - name: "Brmxj001/DevFlow-AI"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/brmxj001.webp" # https://avatars.githubusercontent.com/u/49378761?s=160
+      href: "https://github.com/Brmxj001/DevFlow-AI/blob/7181871bdf090160b0f2a99419bf37fbaecfde83/docker-compose.yml#L44"
+    - name: "CNPM-group/CNPM-group"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/cnpm-group.webp" # https://avatars.githubusercontent.com/u/346156363?s=160
+      href: "https://github.com/CNPM-group/CNPM-group/blob/bee6c53ac6cc4ac0b0caf856a20550a308ed72b0/docker-compose.yml#L19"
+    - name: "Des10Tiny/soya-hw-5"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/des10tiny.webp" # https://avatars.githubusercontent.com/u/140960158?s=160
+      href: "https://github.com/Des10Tiny/soya-hw-5/blob/e2bd03d887a7772352b4fe0075ce1481298776c0/docker-compose.yml#L140"
+    - name: "Diogokranzz/Civora"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/diogokranzz.webp" # https://avatars.githubusercontent.com/u/179010325?s=160
+      href: "https://github.com/Diogokranzz/Civora/blob/31e34bc8d45f4631de0ca9c9ad5af6bf662af928/docker-compose.yml#L34"
+    - name: "EGI-Federation/cloud-info-api"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/egi-federation.webp" # https://avatars.githubusercontent.com/u/24547948?s=160
+      href: "https://github.com/EGI-Federation/cloud-info-api/blob/91cd941acd2415ecfed7661ffd240abae8b30a84/docker-compose.yaml#L49"
+    - name: "FelipeSantosL/Equipment-management"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/felipesantosl.webp" # https://avatars.githubusercontent.com/u/320749879?s=160
+      href: "https://github.com/FelipeSantosL/Equipment-management/blob/d7730a1849359a1bfb7a345729c2de42a1a51a44/backend/docker-compose.yml#L4"
+    - name: "furged/mse2-mock"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/furged.webp" # https://avatars.githubusercontent.com/u/186265079?s=160
+      href: "https://github.com/furged/mse2-mock/blob/a6060637482feb1904d7175b1c0e591c8c45dd7c/docker-compose.yml#L138"
+    - name: "gopatchworks/selfhosted"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/gopatchworks.webp" # https://avatars.githubusercontent.com/u/57527506?s=160
+      href: "https://github.com/gopatchworks/selfhosted/blob/8c6b397c3958ecbeba665a81d58de165b3522273/charts/patchworks-infra/values.yaml#L1549"
+    - name: "hashiiiii/reknotes"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/hashiiiii.webp" # https://avatars.githubusercontent.com/u/43785594?s=160
+      href: "https://github.com/hashiiiii/reknotes/blob/ab904b91211a46db70899b9db97aab4d445dd414/compose.local.yaml#L18"
+    - name: "hmseeb/buzz-railway"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/hmseeb.webp" # https://avatars.githubusercontent.com/u/74695355?s=160
+      href: "https://github.com/hmseeb/buzz-railway/blob/dec5ec35e33e58db4265150091e7538f0f53a01c/Dockerfile.minio#L6"
+    - name: "huyzz512/Healthtrack-AI"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/huyzz512.webp" # https://avatars.githubusercontent.com/u/155832084?s=160
+      href: "https://github.com/huyzz512/Healthtrack-AI/blob/a171dbd47537ce6f91fd264833a3ef8eeffc67e6/docker-compose.yml#L25"
+    - name: "infimount/infimount"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/infimount.webp" # https://avatars.githubusercontent.com/u/259582504?s=160
+      href: "https://github.com/infimount/infimount/blob/8590613e22bb6b40413101c664d26d7d12392337/.github/workflows/hosted-data-plane.yml#L124"
+    - name: "jfkalilwa73/ERP_centre_impact_chr-tienne"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jfkalilwa73.webp" # https://avatars.githubusercontent.com/u/204358419?s=160
+      href: "https://github.com/jfkalilwa73/ERP_centre_impact_chr-tienne/blob/1a0a767c3b8967a444ec6d31007d8a66bdd7f883/docker-compose.yml#L49"
+    - name: "juliocesarcoutinhodev/trophix-platform"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/juliocesarcoutinhodev.webp" # https://avatars.githubusercontent.com/u/252360995?s=160
+      href: "https://github.com/juliocesarcoutinhodev/trophix-platform/blob/b0cb5fcbab5dc5d80220fb8df87241db93807354/docker-compose.yml#L62"
+    - name: "Kakudou/BlackIce-Lab"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/kakudou.webp" # https://avatars.githubusercontent.com/u/10927380?s=160
+      href: "https://github.com/Kakudou/BlackIce-Lab/blob/855554aa35ac074cc5c368b356b1de11dec06b1e/openaev/docker-compose.yml#L61"
+    - name: "kuju63/k8s-management"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/kuju63.webp" # https://avatars.githubusercontent.com/u/3716315?s=160
+      href: "https://github.com/kuju63/k8s-management/blob/e7ceb447fff7c9e2f32c548e1a185de6cbbadf7c/manifests/dev-env.k8s.yaml#L260"
+    - name: "lethinh26/AEF"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/lethinh26.webp" # https://avatars.githubusercontent.com/u/68421373?s=160
+      href: "https://github.com/lethinh26/AEF/blob/ac7da8e6ca2630f2ca117240db5679aa58af09bb/compose.yaml#L22"
+    - name: "luis-hm/Varal"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/luis-hm.webp" # https://avatars.githubusercontent.com/u/171854440?s=160
+      href: "https://github.com/luis-hm/Varal/blob/eb95990dd2ea084fadb6557b24967404a3157ef2/infra/docker-compose.yml#L34"
+    - name: "maevsi/stack"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/maevsi.webp" # https://avatars.githubusercontent.com/u/55952526?s=160
+      href: "https://github.com/maevsi/stack/blob/e707556097b6bb553919d9c5a806e81c3525feb4/src/development/minio/compose.yaml#L40"
+    - name: "Masum181/genAI-projects"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/masum181.webp" # https://avatars.githubusercontent.com/u/148842635?s=160
+      href: "https://github.com/Masum181/genAI-projects/blob/5f0a79d8efd6c5e4f81d1da39d93e83003f18a68/enterprise-rag/docker-compose.yml#L107"
+    - name: "MihaiM21/Aethera-Forge"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/mihaim21.webp" # https://avatars.githubusercontent.com/u/65979367?s=160
+      href: "https://github.com/MihaiM21/Aethera-Forge/blob/480d1ee55f05e41c904aa08bb5687cc5ba9879e1/src/agent/internal/backup/integration_test.go#L134"
+    - name: "MuhammadAinurR/mytech"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/muhammadainurr.webp" # https://avatars.githubusercontent.com/u/64575938?s=160
+      href: "https://github.com/MuhammadAinurR/mytech/blob/80b1af7fef8241112209073802a7f91c7aba0536/scripts/silo.sh#L43"
+    - name: "mzain-k/MLOps-Cloud-Computing-Project"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mzain-k.webp" # https://avatars.githubusercontent.com/u/223207046?s=160
+      href: "https://github.com/mzain-k/MLOps-Cloud-Computing-Project/blob/325a3675592b76795a210ce5cc15200252aa31c5/docker-compose.yml#L39"
+    - name: "neurofedr8/faire"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/neurofedr8.webp" # https://avatars.githubusercontent.com/u/234043439?s=160
+      href: "https://github.com/neurofedr8/faire/blob/9d06ce72ac5b3df6bf47f72bb566f6a5c18adf57/.github/workflows/ci.yml#L18"
+    - name: "Nihas1269/clipforge-ai"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nihas1269.webp" # https://avatars.githubusercontent.com/u/146624134?s=160
+      href: "https://github.com/Nihas1269/clipforge-ai/blob/a27ef70b5c09aa15ec94053992c3098e048d910a/docker-compose.yml#L53"
+    - name: "olup/porcupine"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/olup.webp" # https://avatars.githubusercontent.com/u/13785588?s=160
+      href: "https://github.com/olup/porcupine/blob/b3024444832bc5ab940008b6dd78c4b33100b14d/internal/cmd/ducklake-s3-integration/main.go#L31"
+    - name: "pavankumargp8/CloudBasedMTS"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/pavankumargp8.webp" # https://avatars.githubusercontent.com/u/180277050?s=160
+      href: "https://github.com/pavankumargp8/CloudBasedMTS/blob/e6e06b3d63f323176de3f48691ffc9accba6f144/infra/docker-compose.yml#L14"
+    - name: "pranjals2004/solvix"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/pranjals2004.webp" # https://avatars.githubusercontent.com/u/187892241?s=160
+      href: "https://github.com/pranjals2004/solvix/blob/33abe9193ba06632d6995cbe5bf2d12a23648e4d/docker-compose.yml#L34"
+    - name: "RenYongliang/glw-erp"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/renyongliang.webp" # https://avatars.githubusercontent.com/u/33147166?s=160
+      href: "https://github.com/RenYongliang/glw-erp/blob/2197e85bd4e2a7be99ff4d828cd8b70d6c0d7fb9/docker-compose.yml#L62"
+    - name: "root165/wjys"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/root165.webp" # https://avatars.githubusercontent.com/u/203641112?s=160
+      href: "https://github.com/root165/wjys/blob/4550e23d892efcc56c3166a93dbb6c3601065107/docker-compose.yml#L39"
+    - name: "samcuxx/Fnet-Water"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/samcuxx.webp" # https://avatars.githubusercontent.com/u/94200301?s=160
+      href: "https://github.com/samcuxx/Fnet-Water/blob/f0b30dd8d8edc6838745405c23184eefd79b733e/docker-compose.yml#L21"
+    - name: "SharukH-9s/multi-tenant-saas"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sharukh-9s.webp" # https://avatars.githubusercontent.com/u/141583433?s=160
+      href: "https://github.com/SharukH-9s/multi-tenant-saas/blob/b2dd4ab7e36ac95c1341c64115c733f52f3fd173/infra/docker-compose.yml#L35"
+    - name: "skagedal/skagedal-tools"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/skagedal.webp" # https://avatars.githubusercontent.com/u/1271422?s=160
+      href: "https://github.com/skagedal/skagedal-tools/blob/d18e7569b3448436cf5671df5679ee381361b6c3/comparison-aws-emulation/measure.sh#L52"
+    - name: "SpookyDooky/beluga"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/spookydooky.webp" # https://avatars.githubusercontent.com/u/33722438?s=160
+      href: "https://github.com/SpookyDooky/beluga/blob/5b53f4ee1e17442dbc21b08fdbf8ed4ace6f518b/compose/docker-compose.yml#L5"
+    - name: "thangismyname/the-next-gallery-wad"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/thangismyname.webp" # https://avatars.githubusercontent.com/u/132444792?s=160
+      href: "https://github.com/thangismyname/the-next-gallery-wad/blob/0cc2be457ba1c7dc6033c0ee1dc993f6b5f9ec1d/docker-compose.dev.yml#L31"
+    - name: "tkuipers/homelab"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/tkuipers.webp" # https://avatars.githubusercontent.com/u/7583036?s=160
+      href: "https://github.com/tkuipers/homelab/blob/2899823a596e08657297b8ead02ec7e0a412c37c/clusters/homelab/apps/stocks/minio-deployment.yaml#L37"
+    - name: "unal-sw-arch/swarch-2026ii"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/unal-sw-arch.webp" # https://avatars.githubusercontent.com/u/262638335?s=160
+      href: "https://github.com/unal-sw-arch/swarch-2026ii/blob/bc935d96b4b3a534add2936cff97da18ddbfc5ab/g3-E-serviya/docker-compose.yml#L293"
+    - name: "viethqb/data-platform-k8s-demo"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/viethqb.webp" # https://avatars.githubusercontent.com/u/11606416?s=160
+      href: "https://github.com/viethqb/data-platform-k8s-demo/blob/ffb5b04d286f4a1ee89b14cd587168d26e3e6a11/charts/silo/values.yaml#L2"
+    - name: "VivianOliveres/shelkyr"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/vivianoliveres.webp" # https://avatars.githubusercontent.com/u/2155923?s=160
+      href: "https://github.com/VivianOliveres/shelkyr/blob/705532656c300ef781e64189e430faba61e7e0c4/infra-local/docker-compose.yml#L79"
+    - name: "wilsonllucena/pronto-falei"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/wilsonllucena.webp" # https://avatars.githubusercontent.com/u/13472984?s=160
+      href: "https://github.com/wilsonllucena/pronto-falei/blob/7ead35c114291a081e2b0c6dfa3fa27a2a71a95f/docker-compose.yml#L87"
+    - name: "yanchick/Sputnik-Mart"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/yanchick.webp" # https://avatars.githubusercontent.com/u/4449383?s=160
+      href: "https://github.com/yanchick/Sputnik-Mart/blob/4ef80ff3923b4cb308ab4e77c5df7e1fd10d6eaf/docker-compose.yml#L175"
+    - name: "yvvlee/kirby"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/yvvlee.webp" # https://avatars.githubusercontent.com/u/78414266?s=160
+      href: "https://github.com/yvvlee/kirby/blob/6e6184f62a967a05164e89949f2f38814e86af81/deploy/docker-compose.yml#L78"
   - - name: "AcePanel"
       kind: "PANEL APP TEMPLATE"
       kindZh: "面板应用模板"
@@ -316,6 +976,11 @@ rows:
       kindZh: "自托管示例编排"
       logo: "images/projects/ente.webp"
       href: "https://github.com/ente/ente/blob/e3f2d954daf6db51940f0cab99e66d0356c5ddc4/server/compose.yaml"
+    - name: "TrueNAS Community Apps"
+      kind: "COMMUNITY APP CATALOG"
+      kindZh: "社区应用目录"
+      logo: "images/projects/truenas-community-apps.webp" # https://avatars.githubusercontent.com/u/53482242?s=160
+      href: "https://apps.truenas.com/catalog/silo-s3_community/"
     - name: "obstore"
       kind: "CI · S3 EXAMPLE"
       kindZh: "CI · S3 示例"
@@ -456,6 +1121,331 @@ rows:
       kindZh: "基础 Compose · PGSTY/MINIO"
       logo: "images/projects/pubplatform.webp"
       href: "https://github.com/knowledgefutures/pubplatform/blob/795c38b004aa9f6fc489db2653c49b98d34a64c3/docker-compose.base.yml"
+    - name: "Agri-Gaia"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/agri-gaia.webp" # https://avatars.githubusercontent.com/u/179484299?s=160
+      href: "https://github.com/hsos-ai-lab/agri-gaia-platform/blob/c7818b982c2498fcd63b627f3db2bcb7b208fcb5/services/minio/Dockerfile#L17"
+    - name: "BackupTools PostgreSQL Backup"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/backuptools-postgresql-backup.webp" # https://avatars.githubusercontent.com/u/73076398?s=160
+      href: "https://github.com/BackupTools/postgres-backup-s3/blob/f9b5d3ff3176e9d84e5fc1a926a1389314e5f943/docker-compose.test.yml#L25"
+    - name: "CloudWebManage MinIO Tierer"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/cloudwebmanage-minio-api.webp" # https://avatars.githubusercontent.com/u/63589085?s=160
+      href: "https://github.com/CloudWebManage/cwm-minio-tierer/blob/2845a4f8181f1552c14ccf6a4af25526c6d7ffa7/docker-compose.yml#L21"
+    - name: "DakeCert"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/dakecert.webp" # https://avatars.githubusercontent.com/u/292313635?s=160
+      href: "https://github.com/CCSU-HorizonLab/DakeCert/blob/7f76576554dcb9ddfc9b6fff5dd4b6a1a5a8cd47/docker-compose.yml#L134"
+    - name: "EHRI Portal"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ehri-portal.webp" # https://github.com/EHRI/ehri-frontend/blob/cbcc9ae3304c995aef850428c13740a68cfd38fa/modules/portal/public/img/logo.png
+      href: "https://github.com/EHRI/ehri-frontend/blob/cbcc9ae3304c995aef850428c13740a68cfd38fa/docker-compose.minio.yml#L12"
+    - name: "Grafana E2E"
+      kind: "INTEGRATION TEST IMAGE"
+      kindZh: "集成测试镜像"
+      logo: "images/projects/grafana-e2e.webp" # https://avatars.githubusercontent.com/u/7195757?s=160
+      href: "https://github.com/grafana/e2e/blob/3904e4a4b22a3805c56b1cf8e17a347f7ec099f7/images/images.go#L14"
+    - name: "imgproxy URL Builder"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/imgproxy-url-builder.webp" # https://avatars.githubusercontent.com/u/11077852?s=160
+      href: "https://github.com/BitPatty/imgproxy-url-builder/blob/81ef0013c045fdef438a29f5e7e3f710b02a89d2/.devcontainer/docker-compose.yml#L41"
+    - name: "kubriX"
+      kind: "HELM DEFAULTS"
+      kindZh: "Helm 默认配置"
+      logo: "images/projects/kubrix.webp" # https://avatars.githubusercontent.com/u/133130537?s=160
+      href: "https://github.com/suxess-it/kubriX/blob/e4b8f43d1060ea4a56d6a6e9cb43eda694b0f4b8/platform-apps/charts/minio/values-kubrix-default.yaml#L6"
+    - name: "MailFathom"
+      kind: "PODMAN QUADLET SERVICE"
+      kindZh: "Podman Quadlet 服务"
+      logo: "images/projects/mailfathom.webp" # https://github.com/fathomise/MailFathom/blob/e0538c0b7db47116cd278748c3d45f1d662b6eea/design/mailfathom-logo.png
+      href: "https://github.com/fathomise/MailFathom/blob/e0538c0b7db47116cd278748c3d45f1d662b6eea/deploy/quadlet/mailfathom-silo.container#L29"
+    - name: "NekoBox"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/nekobox.webp" # https://github.com/wuhan005/NekoBox/blob/66e839b6a7007b9d9d775367cf7bd3b50fe50b4d/web/public/favicon.ico
+      href: "https://github.com/wuhan005/NekoBox/blob/66e839b6a7007b9d9d775367cf7bd3b50fe50b4d/.github/workflows/e2e.yml#L132"
+    - name: "OpenVPM"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/openvpm.webp" # https://github.com/evangauer/openvpm/blob/7fd5cb42ee2afa38f6cee8d4a990b500d1338244/apps/web/public/logo.svg
+      href: "https://github.com/evangauer/openvpm/blob/7fd5cb42ee2afa38f6cee8d4a990b500d1338244/docker/docker-compose.yml#L25"
+    - name: "Quesma Shipper"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/quesma-shipper.webp" # https://github.com/QuesmaOrg/quesma-shipper/blob/8430c9f0bda9eff86702f32d0f319513d3a5b894/fleet-manager/src/admin-ui/favicon.svg
+      href: "https://github.com/QuesmaOrg/quesma-shipper/blob/8430c9f0bda9eff86702f32d0f319513d3a5b894/.github/workflows/quesma-shipper.yml#L57"
+    - name: "Sealos FastGPT Template"
+      kind: "FASTGPT DEPLOYMENT TEMPLATE"
+      kindZh: "FastGPT 部署模板"
+      logo: "images/projects/sealos-fastgpt-template.webp" # https://github.com/labring-actions/templates/blob/7277d8565b1c710645b2c915fa907ae63706bdff/template/cap/logo.svg
+      href: "https://github.com/labring-actions/templates/blob/7277d8565b1c710645b2c915fa907ae63706bdff/template/fastgpt/index.yaml#L2166"
+    - name: "Testcontainers Extensions"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/testcontainers-extensions.webp" # https://avatars.githubusercontent.com/u/9437175?s=160
+      href: "https://github.com/GoodforGod/testcontainers-extensions/blob/b4159cb130d7a7cf059985ebf6c1a63bad518229/minio/src/test/java/io/goodforgod/testcontainers/extensions/minio/MinioSiloCompatibilityTests.java#L14"
+    - name: "Yak Ops"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/yak-ops.webp" # https://github.com/weifuwan/yak-ops/blob/0940fe869d00f36fda832e2604960b647e51013f/yak-ops-ui/apps/web/public/logo.png
+      href: "https://github.com/weifuwan/yak-ops/blob/0940fe869d00f36fda832e2604960b647e51013f/yak-ops-storage-plugin/yak-ops-storage-s3/src/test/java/io/yak/ops/plugin/storage/s3/S3StorageOperatorTest.java#L54"
+    - name: "ab-pro-dev/Scholaris-Automated-Scholarship-Checking-and-Application-Filling"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ab-pro-dev.webp" # https://avatars.githubusercontent.com/u/236652287?s=160
+      href: "https://github.com/ab-pro-dev/Scholaris-Automated-Scholarship-Checking-and-Application-Filling/blob/d35932a99c4150388f3b8d8ac66dbf42d171fd41/docker-compose.yml#L51"
+    - name: "ajayrm04/LaddrAgentic"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ajayrm04.webp" # https://avatars.githubusercontent.com/u/172259565?s=160
+      href: "https://github.com/ajayrm04/LaddrAgentic/blob/8a37adfd17e7b75c651f94686a96b74912f2cf14/my_agent_system/docker-compose.yml#L33"
+    - name: "Alexsaphir/Talos-Flux"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/alexsaphir.webp" # https://avatars.githubusercontent.com/u/8057321?s=160
+      href: "https://github.com/Alexsaphir/Talos-Flux/blob/ebe3305f30b300979c0c10895b8acf8b429593e0/cluster/infra/minio-system/minio/helm-release.yaml#L24"
+    - name: "Alozar91/vibe-kb"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/alozar91.webp" # https://avatars.githubusercontent.com/u/33940718?s=160
+      href: "https://github.com/Alozar91/vibe-kb/blob/f1259b9a5d37faf8c5e36c9cb2abe4a47aed3b84/docker-compose.dev.yml#L36"
+    - name: "andyt777/PPC-Hackathon"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/andyt777.webp" # https://avatars.githubusercontent.com/u/197828606?s=160
+      href: "https://github.com/andyt777/PPC-Hackathon/blob/fe5523d96a18efce4658a067d924c45145d66e72/infra/docker-compose.yml#L27"
+    - name: "arinn-lab/UAS-BI"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/arinn-lab.webp" # https://avatars.githubusercontent.com/u/185607584?s=160
+      href: "https://github.com/arinn-lab/UAS-BI/blob/42c28e4dfb8f035642cf91568d6b3907aaacc609/docker-compose.yml#L40"
+    - name: "bal16/satpol"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bal16.webp" # https://avatars.githubusercontent.com/u/152131022?s=160
+      href: "https://github.com/bal16/satpol/blob/40c530d5289db824897267c5746640bf5ff5daf5/compose.yml#L30"
+    - name: "biznesemarket/partner-coder"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/biznesemarket.webp" # https://avatars.githubusercontent.com/u/116257298?s=160
+      href: "https://github.com/biznesemarket/partner-coder/blob/4b3a895b88c9af5585e398d388c4280e3672db26/deploy/compose/docker-compose.yml#L44"
+    - name: "buihin2007/uusima-rent-prices"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/buihin2007.webp" # https://avatars.githubusercontent.com/u/244031051?s=160
+      href: "https://github.com/buihin2007/uusima-rent-prices/blob/70d56fbccec7e392ec4ce7196a76a1cb7b8ef016/docker-compose.yaml#L70"
+    - name: "codelady-ship/jeparla"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/codelady-ship.webp" # https://avatars.githubusercontent.com/u/183832822?s=160
+      href: "https://github.com/codelady-ship/jeparla/blob/27ad656a79a8710e580a5eff232f2c7a623ae498/docker-compose.yml#L74"
+    - name: "dev-joaovb/QuestForge"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/dev-joaovb.webp" # https://avatars.githubusercontent.com/u/114323727?s=160
+      href: "https://github.com/dev-joaovb/QuestForge/blob/3af05f66f451aa028770454d5558b9247cb03c29/docker-compose.yml#L3"
+    - name: "donghee-kim775/binance-project"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/donghee-kim775.webp" # https://avatars.githubusercontent.com/u/54052704?s=160
+      href: "https://github.com/donghee-kim775/binance-project/blob/aedb7b53d40d8d9391b7309a3e19f7203c96ae61/Infra/MinIO/minio.yaml#L79"
+    - name: "EitaPreulaJhol/deeplook"
+      kind: "STORAGE IMAGE SETTING"
+      kindZh: "存储镜像配置"
+      logo: "images/projects/eitapreulajhol.webp" # https://avatars.githubusercontent.com/u/115957447?s=160
+      href: "https://github.com/EitaPreulaJhol/deeplook/blob/f2fea70808d6e00702a4ec684573b20391034973/.env.example#L322"
+    - name: "felix-homelab/rpmgr"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/felix-homelab.webp" # https://avatars.githubusercontent.com/u/75430338?s=160
+      href: "https://github.com/felix-homelab/rpmgr/blob/ee2daf2b7801772321ca61a6baa65bc71c75cacf/test/objstore/Dockerfile#L6"
+    - name: "fvaiiii/practice_2_kalina"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/fvaiiii.webp" # https://avatars.githubusercontent.com/u/180273023?s=160
+      href: "https://github.com/fvaiiii/practice_2_kalina/blob/fb27a310459ce9f1105f99da320faca33aba5ec9/rag-document-search/docker-compose.yml#L13"
+    - name: "grys-upm/NexTArc-AURA"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/grys-upm.webp" # https://avatars.githubusercontent.com/u/116192769?s=160
+      href: "https://github.com/grys-upm/NexTArc-AURA/blob/5aa62ca139401a3836c8bcf77dbfae0723c88138/docker-compose.yml#L54"
+    - name: "hchenxa/reading-notes"
+      kind: "INSTALLER · OBJECT STORAGE"
+      kindZh: "安装脚本 · 对象存储"
+      logo: "images/projects/hchenxa.webp" # https://avatars.githubusercontent.com/u/10266685?s=160
+      href: "https://github.com/hchenxa/reading-notes/blob/dc3b24b4aaaddeb572374dbc093a1a23420d9706/argo-proj/argo-workflow/labs/01-install/preload-images.sh#L21"
+    - name: "hmseeb/safebucket-railway"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/hmseeb.webp" # https://avatars.githubusercontent.com/u/74695355?s=160
+      href: "https://github.com/hmseeb/safebucket-railway/blob/ba8eebac6dc9f635b5b6d622dd42d0b104be7ca0/Dockerfile.minio#L5"
+    - name: "I000000/DocuMind"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/i000000.webp" # https://avatars.githubusercontent.com/u/145106880?s=160
+      href: "https://github.com/I000000/DocuMind/blob/cdf04517065fdabd617fb093123ed548f7b65663/infra/docker-compose.yml#L43"
+    - name: "infinityplatformhub/xdocs-infra"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/infinityplatformhub.webp" # https://avatars.githubusercontent.com/u/254854803?s=160
+      href: "https://github.com/infinityplatformhub/xdocs-infra/blob/c2d6a7e187f096c686da0e95a9d01bbfad0c96a0/Dockerfile#L3"
+    - name: "jimmarkunas/life-os-v7"
+      kind: "SELF-HOSTED COMPOSE"
+      kindZh: "自托管 Compose"
+      logo: "images/projects/jimmarkunas.webp" # https://avatars.githubusercontent.com/u/248513254?s=160
+      href: "https://github.com/jimmarkunas/life-os-v7/blob/00f2be837664a12fefe1209fe9743bf5d1c14e32/lifeos/edge/buzz/selfhost/compose.yml#L87"
+    - name: "junkerderprovinz/proxmox-apps"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/junkerderprovinz.webp" # https://avatars.githubusercontent.com/u/133605895?s=160
+      href: "https://github.com/junkerderprovinz/proxmox-apps/blob/dcea6693445ecf59f663d771e917858413d46dbd/image.sh#L143"
+    - name: "karkori/bidmaster-fullstack"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/karkori.webp" # https://avatars.githubusercontent.com/u/24509541?s=160
+      href: "https://github.com/karkori/bidmaster-fullstack/blob/55fc5f1e8bfad001400041e532cd46185e011ca5/docker-compose.yml#L21"
+    - name: "kuruash/rag-reliability-lab"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/kuruash.webp" # https://avatars.githubusercontent.com/u/132959672?s=160
+      href: "https://github.com/kuruash/rag-reliability-lab/blob/87d5a9a8b5eb76c85f528400fe7397ebe39002f6/compose.yaml#L51"
+    - name: "littleGex/fordDbs"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/littlegex.webp" # https://avatars.githubusercontent.com/u/67484931?s=160
+      href: "https://github.com/littleGex/fordDbs/blob/e510ed53d49cccf06a4f7e682aeb065c86ccc0d5/docker-compose.yaml#L128"
+    - name: "luke-h1/ledger"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/luke-h1.webp" # https://avatars.githubusercontent.com/u/55030296?s=160
+      href: "https://github.com/luke-h1/ledger/blob/a4898544e768b1c89cabf6cce5f367daddda165c/infrastructure/compose/docker-compose.yml#L169"
+    - name: "Mahdi-IvI/swen3"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mahdi-ivi.webp" # https://avatars.githubusercontent.com/u/52493640?s=160
+      href: "https://github.com/Mahdi-IvI/swen3/blob/762e6e617461ed4ff959d7de8b48bb772dc6b42f/docker-compose.yml#L61"
+    - name: "matifineschi/monorepo-template"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/matifineschi.webp" # https://avatars.githubusercontent.com/u/4573864?s=160
+      href: "https://github.com/matifineschi/monorepo-template/blob/d0d88b2bf52ef9ffeb435eccf116ad71eb69702d/docker-compose.yml#L53"
+    - name: "Mohamed-IKNIOUN/web-bot-attack-detection"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mohamed-iknioun.webp" # https://avatars.githubusercontent.com/u/119761726?s=160
+      href: "https://github.com/Mohamed-IKNIOUN/web-bot-attack-detection/blob/6065d752295635d6f00897d1d2f0eec02fef8df0/docker-compose.yml#L38"
+    - name: "munisp/nextgen-insr"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/munisp.webp" # https://avatars.githubusercontent.com/u/155237317?s=160
+      href: "https://github.com/munisp/nextgen-insr/blob/511e7995cf6f69dbafa56b93c449d5eff90514b5/actuary-engine/analytics/tests/test_registry.py#L99"
+    - name: "Nafixhutao/app-steath"
+      kind: "PRODUCTION COMPOSE FILE"
+      kindZh: "生产环境 Compose 配置"
+      logo: "images/projects/nafixhutao.webp" # https://avatars.githubusercontent.com/u/135522402?s=160
+      href: "https://github.com/Nafixhutao/app-steath/blob/7b1966648d1740797f8807029c31d65e2665bc3f/docker-compose.production.yml#L122"
+    - name: "nevalenti/TestCraft"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/nevalenti.webp" # https://avatars.githubusercontent.com/u/40862871?s=160
+      href: "https://github.com/nevalenti/TestCraft/blob/25e738116d220d5376447d7a66b1d5e6953617b1/infrastructure/helm/testcraft/values.yaml#L29"
+    - name: "nikhil-reds/News_Broadcast_Experience_Screen"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nikhil-reds.webp" # https://avatars.githubusercontent.com/u/297110255?s=160
+      href: "https://github.com/nikhil-reds/News_Broadcast_Experience_Screen/blob/46d2449680f8a6e789e1ece193dc4ba81d9d14e4/compose.yaml#L59"
+    - name: "openzync/openzync-core"
+      kind: "DEVELOPMENT STORAGE"
+      kindZh: "开发环境存储"
+      logo: "images/projects/openzync.webp" # https://avatars.githubusercontent.com/u/302574373?s=160
+      href: "https://github.com/openzync/openzync-core/blob/261e95c2be8c4be182676d3314451e633d08ddaa/scripts/dev_preflight.sh#L40"
+    - name: "PBSW-easv-ea-peter/mobilityticketing-ca1"
+      kind: "COURSE LAB · COMPOSE"
+      kindZh: "课程实验 · Compose"
+      logo: "images/projects/pbsw-easv-ea-peter.webp" # https://avatars.githubusercontent.com/u/323074876?s=160
+      href: "https://github.com/PBSW-easv-ea-peter/mobilityticketing-ca1/blob/65cfd5cd0e82dd27ad232cad9e97abc1b5ecbc92/compose.yaml#L117"
+    - name: "prodest/prodest-ml-stack"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/prodest.webp" # https://avatars.githubusercontent.com/u/12850787?s=160
+      href: "https://github.com/prodest/prodest-ml-stack/blob/5c782acf0455ef4493674dab4afaadd51450ab16/stack/docker-compose.yml#L84"
+    - name: "rezusnet/hassio-addons"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/rezusnet.webp" # https://avatars.githubusercontent.com/u/183275630?s=160
+      href: "https://github.com/rezusnet/hassio-addons/blob/5f4eca3668e2a1eebcb7d616eddda42fbc5a0d70/minio/build.json#L3"
+    - name: "rubel6610/Slimza-backend"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/rubel6610.webp" # https://avatars.githubusercontent.com/u/136834208?s=160
+      href: "https://github.com/rubel6610/Slimza-backend/blob/c5d772e52a4eadada5bda2a022fad9491a01873d/docker-compose.yml#L59"
+    - name: "Samir-Khadka/recovery-proof"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/samir-khadka.webp" # https://avatars.githubusercontent.com/u/170339447?s=160
+      href: "https://github.com/Samir-Khadka/recovery-proof/blob/e0395dab2d13a6e10c0a903889d1c1348adb7aa2/.github/workflows/ci.yml#L44"
+    - name: "shekharkhanduri/storageApp"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/shekharkhanduri.webp" # https://avatars.githubusercontent.com/u/176683048?s=160
+      href: "https://github.com/shekharkhanduri/storageApp/blob/4c027d920a887875e87105297b0ef1a1ff18a920/backend/docker-compose.yml#L24"
+    - name: "sloy225/lakehouse-iceberg-project"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sloy225.webp" # https://avatars.githubusercontent.com/u/101600225?s=160
+      href: "https://github.com/sloy225/lakehouse-iceberg-project/blob/fde4009de5e670c946c11338778cb8237bccc3b2/docker-compose.yml#L3"
+    - name: "Steficzko/homelab"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/steficzko.webp" # https://avatars.githubusercontent.com/u/283358276?s=160
+      href: "https://github.com/Steficzko/homelab/blob/e73b7741ca0b7d6709b512f97c197c67501798aa/kubernetes/bootstrap/apps/plane.yaml#L129"
+    - name: "TheIndicSentinel/Kavach"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/theindicsentinel.webp" # https://avatars.githubusercontent.com/u/111369461?s=160
+      href: "https://github.com/TheIndicSentinel/Kavach/blob/72080ab205d0211d5f264138a0b5328ce7752783/deploy/agent-stack/docker-compose.yml#L260"
+    - name: "ToddGBenson/mykronos"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/toddgbenson.webp" # https://avatars.githubusercontent.com/u/45951378?s=160
+      href: "https://github.com/ToddGBenson/mykronos/blob/833244684a4d352487919d94f25a4d19d8a2ab4c/deploy/images/silo/Dockerfile#L45"
+    - name: "UNICDA/proyecto-integrador-baches"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/unicda.webp" # https://avatars.githubusercontent.com/u/203585421?s=160
+      href: "https://github.com/UNICDA/proyecto-integrador-baches/blob/ac73d77f9be5fc9a5a8ac3326af41b3c6ef5bcd8/docker-compose.yml#L30"
+    - name: "VIHIBXAV054-00/mlops-course"
+      kind: "COURSE LAB · COMPOSE"
+      kindZh: "课程实验 · Compose"
+      logo: "images/projects/vihibxav054-00.webp" # https://avatars.githubusercontent.com/u/326410705?s=160
+      href: "https://github.com/VIHIBXAV054-00/mlops-course/blob/3a845983f946c0c7ba922647b2ef86904d4e69e7/solutions/week-09-serving/compose.yaml#L55"
+    - name: "volyyyk/chat"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/volyyyk.webp" # https://avatars.githubusercontent.com/u/36533100?s=160
+      href: "https://github.com/volyyyk/chat/blob/9bef147179517bfbde9465a820614901e5f46c0f/medchat-v2/docker/docker-compose.yml#L44"
+    - name: "Wolfskee/rockyca-v2"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/wolfskee.webp" # https://avatars.githubusercontent.com/u/63683607?s=160
+      href: "https://github.com/Wolfskee/rockyca-v2/blob/0ae0a8ee1cc5350bfd14cb35d959102d9539f503/docker-compose.yml#L23"
+    - name: "yarabyte/cardioconsult"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/yarabyte.webp" # https://avatars.githubusercontent.com/u/284018263?s=160
+      href: "https://github.com/yarabyte/cardioconsult/blob/b93895add0714b722c4ad32c87689c197da4075f/docker-compose.yml#L23"
+    - name: "yyf778/repoloom"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/yyf778.webp" # https://avatars.githubusercontent.com/u/220289280?s=160
+      href: "https://github.com/yyf778/repoloom/blob/92f9c63f7beb8c872540cbd093fadf9dec438669/docker-compose.yml#L49"
   - - name: "RudderStack"
       kind: "COMPOSE · STORAGE PROFILE"
       kindZh: "Compose · 存储配置"
@@ -466,6 +1456,11 @@ rows:
       kindZh: "S3 块存储测试"
       logo: "images/projects/lakefs.webp"
       href: "https://github.com/treeverse/lakeFS/blob/31663066ae2c49bf3e263b4b2b6db21f56efc108/pkg/block/s3/main_test.go"
+    - name: "Mojaloop Deployment Toolkit"
+      kind: "FLUX HELM DEPLOYMENT"
+      kindZh: "Flux Helm 部署"
+      logo: "images/projects/mojaloop-deployment-toolkit.webp" # https://avatars.githubusercontent.com/u/32749554?s=160
+      href: "https://github.com/mojaloop/ml-deployment-toolkit/blob/a7124ae6d0ad7a2aee9f7aa112b7f6ce00b16fac/gitops/tooling-config/values/minio/minio.yaml#L12-L22"
     - name: "Yontrack"
       kind: "HELM · DEV CLUSTER"
       kindZh: "Helm · 开发集群验证"
@@ -606,6 +1601,331 @@ rows:
       kindZh: "默认 Compose · PGSTY/MINIO"
       logo: "images/projects/pola.webp"
       href: "https://github.com/KlubJagiellonski/pola-backend/blob/68c1dbae115de845d619fb8f8c26bc82f996ee89/docker-compose.yaml"
+    - name: "Amethyst"
+      kind: "BUZZ RELAY CLI TESTS"
+      kindZh: "Buzz Relay 命令行测试"
+      logo: "images/projects/amethyst.webp" # https://github.com/vitorpamplona/amethyst/blob/226cb001203c43cb12320a93bae17f3b0183c560/docs/design/3rd%20Logo%20-%20Zitron/amethyst.jpg
+      href: "https://github.com/vitorpamplona/amethyst/blob/226cb001203c43cb12320a93bae17f3b0183c560/cli/tests/buzz/buzz-relay-compose.yml#L35"
+    - name: "bluetape4k"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/bluetape4k.webp" # https://avatars.githubusercontent.com/u/188570603?s=160
+      href: "https://github.com/bluetape4k/bluetape4k-projects/blob/48d5b2519e1a152b59bf96285bf601ba3f0f4007/testing/testcontainers/src/test/kotlin/io/bluetape4k/testcontainers/storage/MinIOServerTest.kt#L26"
+    - name: "CMS EASi"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/cms-easi.webp" # https://avatars.githubusercontent.com/u/105135525?s=160
+      href: "https://github.com/CMS-Enterprise/easi-app/blob/4a7ef0fefd641d0278a5dab4198c9dbcf2ac02ea/deploy/base/easi/minio_deployment.yaml#L27"
+    - name: "DeltaGlider Proxy"
+      kind: "COMPOSE EXAMPLE"
+      kindZh: "Compose 示例"
+      logo: "images/projects/deltaglider-proxy.webp" # https://github.com/beshu-tech/deltaglider_proxy/blob/a258f8b1b6e20602a6a8c956ac3ee441d85376c5/marketing/public/favicon.svg
+      href: "https://github.com/beshu-tech/deltaglider_proxy/blob/a258f8b1b6e20602a6a8c956ac3ee441d85376c5/demo/s3-browser/docker-compose.yml#L17"
+    - name: "ETH Library CHNOBLi"
+      kind: "VECTOR DATABASE STACK · COMPOSE"
+      kindZh: "向量数据库编排 · Compose"
+      logo: "images/projects/eth-library-chnobli.webp" # https://avatars.githubusercontent.com/u/101881644?s=160
+      href: "https://github.com/eth-library/CHNOBLi-vectordb/blob/7d89449931f5fef5141e4358a2b4c483d0f6b309/docker-compose.yml#L26"
+    - name: "Gratis GIS"
+      kind: "PRODUCTION COMPOSE FILE"
+      kindZh: "生产环境 Compose 配置"
+      logo: "images/projects/gratis-gis.webp" # https://github.com/palavido-dev/gratis-gis/blob/d253bc0cd037ad2f766f54acf9776d259aba53dc/apps/portal-web/public/apple-touch-icon.png
+      href: "https://github.com/palavido-dev/gratis-gis/blob/d253bc0cd037ad2f766f54acf9776d259aba53dc/infra/docker-compose.prod.yml#L332"
+    - name: "IndexLake"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/indexlake.webp" # https://avatars.githubusercontent.com/u/141623382?s=160
+      href: "https://github.com/systemxlabs/indexlake/blob/6fe5c37e9dfdb5d7bfc91cc5a0d71f6b963e16e4/integration-tests/testdata/minio/docker-compose.yaml#L9"
+    - name: "La Suite Conversations"
+      kind: "DEVELOPMENT HELM VALUES"
+      kindZh: "开发环境 Helm 配置"
+      logo: "images/projects/la-suite-conversations.webp" # https://github.com/suitenumerique/conversations/blob/2ab8580922991be174720ad16beba7c8bbecd904/src/frontend/apps/conversations/src/assets/logo/logo.svg
+      href: "https://github.com/suitenumerique/conversations/blob/2ab8580922991be174720ad16beba7c8bbecd904/src/helm/env.d/common/values.dev-backend.yaml.gotmpl#L18"
+    - name: "Manetu Platform Playbooks"
+      kind: "ANSIBLE DEPLOYMENT"
+      kindZh: "Ansible 部署配置"
+      logo: "images/projects/manetu-platform-playbooks.webp" # https://avatars.githubusercontent.com/u/56205586?s=160
+      href: "https://github.com/manetu/platform-playbooks/blob/2baf8eb8980940053d7c72ad94c69a40257a8c4e/ansible/roles/minio/defaults/main.yml#L3"
+    - name: "Nisshi Delta Lake Example"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nisshi-delta-lake-example.webp" # https://avatars.githubusercontent.com/u/280913433?s=160
+      href: "https://github.com/nisshi-io/example-delta-lake/blob/3e37aaf74cb077b45437c00b7c04c27e1da69008/compose.yaml#L7"
+    - name: "OSS MLOps Platform"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/oss-mlops-platform.webp" # https://avatars.githubusercontent.com/u/152473652?s=160
+      href: "https://github.com/OSS-MLOPS-PLATFORM/oss-mlops-platform/blob/9bc4826a20399e0fc6f1b3cba8c9e3115e84c2bf/deployment/mlflow/minio/minio-deployment.yaml#L25"
+    - name: "Red Hat Insights Compliance"
+      kind: "LOCAL COMPOSE"
+      kindZh: "本地开发 Compose"
+      logo: "images/projects/red-hat-insights-compliance.webp" # https://avatars.githubusercontent.com/u/24939818?s=160
+      href: "https://github.com/RedHatInsights/compliance-backend/blob/fe6a24100b94811d9e9ec95a75e2c2b20e8a7005/docker-compose.yml#L46"
+    - name: "Sequent Step"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sequent-step.webp" # https://github.com/sequentech/step/blob/8a885edc83e8ac042a01cd1eec251be81307b829/packages/admin-portal/public/Sequent_logo_small.png
+      href: "https://github.com/sequentech/step/blob/8a885edc83e8ac042a01cd1eec251be81307b829/scripts/airgap-files/docker-compose.yml#L74"
+    - name: "THM Feedbacksystem"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/thm-feedbacksystem.webp" # https://github.com/thm-mni-ii/feedbacksystem/blob/087ae809db44711a3fc15eef9287030389d7932a/docs/images/logo.png
+      href: "https://github.com/thm-mni-ii/feedbacksystem/blob/087ae809db44711a3fc15eef9287030389d7932a/docker-compose.yml#L249"
+    - name: "倍司科技 Beisi"
+      kind: "SELF-HOSTED S3 GUIDE"
+      kindZh: "自建 S3 部署指南"
+      logo: "images/projects/beisi.webp" # https://github.com/beisi-tech/docs/blob/23ab3852a980302effe5acc707c6e64c56eff21e/my-website/static/img/site/logo.svg
+      href: "https://beisi-tech.github.io/docs/blog/docker-self-hosted-s3/"
+    - name: "abdullahibbtwd/skladnik"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/abdullahibbtwd.webp" # https://avatars.githubusercontent.com/u/180184872?s=160
+      href: "https://github.com/abdullahibbtwd/skladnik/blob/fefa3e99a9f7c665b7f488c666af6ddbd1ea9993/docker-compose.yml#L32"
+    - name: "ajisdzalparo/satumoment"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ajisdzalparo.webp" # https://avatars.githubusercontent.com/u/42837003?s=160
+      href: "https://github.com/ajisdzalparo/satumoment/blob/9d0e8baf8e422cc64bb9882d5d917a2265b3a2a6/docker-compose.yml#L50"
+    - name: "alfa-yohannis/advanced-software-engineering"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/alfa-yohannis.webp" # https://avatars.githubusercontent.com/u/69461118?s=160
+      href: "https://github.com/alfa-yohannis/advanced-software-engineering/blob/a43c5a1b481d3907c9654fb37a237d7b96bebb49/projects/session-07/iac/kubernetes/base/statefulset-minio.yaml#L20"
+    - name: "AmanDev-Code/contentOS-B"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/amandev-code.webp" # https://avatars.githubusercontent.com/u/66567938?s=160
+      href: "https://github.com/AmanDev-Code/contentOS-B/blob/ce44001e230c7a4903941822884058eda64090a7/docker-compose.yml#L120"
+    - name: "anwarbanner/lt-expertise-platforme"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/anwarbanner.webp" # https://avatars.githubusercontent.com/u/128988488?s=160
+      href: "https://github.com/anwarbanner/lt-expertise-platforme/blob/db71c778dfe75679eb63b5bbbf874f15c2313110/docker-compose.yml#L39"
+    - name: "arthcf/ml-arena-backend-v2"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/arthcf.webp" # https://avatars.githubusercontent.com/u/145260871?s=160
+      href: "https://github.com/arthcf/ml-arena-backend-v2/blob/1df3bef595f21ec80ab28f714cddd8b123e51c0c/docker-compose.yaml#L67"
+    - name: "bao-linfeng/agent-template"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bao-linfeng.webp" # https://avatars.githubusercontent.com/u/15605972?s=160
+      href: "https://github.com/bao-linfeng/agent-template/blob/ec67c2660eff48e0d88c1ffe20d2d8394598a3cd/apps/server/docker-compose.yml#L16"
+    - name: "bobo522487/yunpu"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bobo522487.webp" # https://avatars.githubusercontent.com/u/13284886?s=160
+      href: "https://github.com/bobo522487/yunpu/blob/fa228a9393331ba36387fec467623f11287abd6f/compose.yaml#L28"
+    - name: "captainzonks/spoke-database"
+      kind: "STORAGE IMAGE SETTING"
+      kindZh: "存储镜像配置"
+      logo: "images/projects/captainzonks.webp" # https://avatars.githubusercontent.com/u/60071724?s=160
+      href: "https://github.com/captainzonks/spoke-database/blob/ba65fed4bd6b30ec24647580990a6ab799b699ea/.env.example#L27"
+    - name: "ConductionNL/frankendesk"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/conductionnl.webp" # https://avatars.githubusercontent.com/u/46676163?s=160
+      href: "https://github.com/ConductionNL/frankendesk/blob/91cfa69ef8f844519908d573eba28fc8958c1a5c/docker-compose.yml#L258"
+    - name: "Devin345458/traefik-dockerized"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/devin345458.webp" # https://avatars.githubusercontent.com/u/22183751?s=160
+      href: "https://github.com/Devin345458/traefik-dockerized/blob/27e44bf4f5d4c813ea7a204f33c5c5173d1072bf/docker-compose.yml#L179"
+    - name: "DouglasProenca/pokemon-data-pipeline"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/douglasproenca.webp" # https://avatars.githubusercontent.com/u/78769051?s=160
+      href: "https://github.com/DouglasProenca/pokemon-data-pipeline/blob/ece08c9279763b01cd58b1325f70b3d9ad6243d0/tests/integracao/test_gravador_raw.py#L21"
+    - name: "ekosachev/de-hw-2"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ekosachev.webp" # https://avatars.githubusercontent.com/u/107187680?s=160
+      href: "https://github.com/ekosachev/de-hw-2/blob/d1bbd7209fcf125218df4e030564114e076c2c01/docker-compose.yaml#L150"
+    - name: "fergtech/citinet"
+      kind: "IMAGE MIRROR WORKFLOW"
+      kindZh: "镜像转存工作流"
+      logo: "images/projects/fergtech.webp" # https://avatars.githubusercontent.com/u/110065639?s=160
+      href: "https://github.com/fergtech/citinet/blob/a24d9470407db176c37c5d5987ce235898d7c4d8/.github/workflows/mirror-storage.yml#L38"
+    - name: "gabe565/home-ops"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/gabe565.webp" # https://avatars.githubusercontent.com/u/7717888?s=160
+      href: "https://github.com/gabe565/home-ops/blob/c325a0aecfe74f776d3b674c847da4e8711f5def/kubernetes/gabernetes/apps/minio/app/helmrelease.yaml#L27"
+    - name: "gsb-b60/culinaryblog"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/gsb-b60.webp" # https://avatars.githubusercontent.com/u/146202943?s=160
+      href: "https://github.com/gsb-b60/culinaryblog/blob/2625b481bfb7b108ee418ef674822cd5f634586f/docker-compose.yml#L40"
+    - name: "HealthAI-Capstone-FA26/healthcare-ai-capstone"
+      kind: "COURSE LAB · COMPOSE"
+      kindZh: "课程实验 · Compose"
+      logo: "images/projects/healthai-capstone-fa26.webp" # https://avatars.githubusercontent.com/u/309004394?s=160
+      href: "https://github.com/HealthAI-Capstone-FA26/healthcare-ai-capstone/blob/939f652437aca136957bd972134a7042e8790a43/docker-compose.yml#L58"
+    - name: "hntt2510/app-video-tele"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/hntt2510.webp" # https://avatars.githubusercontent.com/u/214464628?s=160
+      href: "https://github.com/hntt2510/app-video-tele/blob/64c5b2bbecb453275f1da8e821e80040c8215d6c/docker-compose.yml#L39"
+    - name: "iamkartik0704/collab"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/iamkartik0704.webp" # https://avatars.githubusercontent.com/u/231759591?s=160
+      href: "https://github.com/iamkartik0704/collab/blob/0e72c19f7a2ca6223f5806d0fb32bf6714e8d541/docker-compose.yml#L60"
+    - name: "ivfrost/hydrolink-api"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ivfrost.webp" # https://avatars.githubusercontent.com/u/120138606?s=160
+      href: "https://github.com/ivfrost/hydrolink-api/blob/2cb8000e4f928743082d23d0d2b67787c02c55ca/docker-compose.yml#L44"
+    - name: "JockaMt/Euro-League-Datalake"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jockamt.webp" # https://avatars.githubusercontent.com/u/74666954?s=160
+      href: "https://github.com/JockaMt/Euro-League-Datalake/blob/ecb332f807099966c6ec5ddeda7c10db31400410/docker-compose.yml#L25"
+    - name: "jurczykpawel/stackpilot"
+      kind: "OBJECT STORE INSTALLER"
+      kindZh: "对象存储安装脚本"
+      logo: "images/projects/jurczykpawel.webp" # https://avatars.githubusercontent.com/u/25389342?s=160
+      href: "https://github.com/jurczykpawel/stackpilot/blob/3f589417312104be3ec52ed949a91ffc0cbbdfbb/apps/minio/install.sh#L69"
+    - name: "Kaushik-Kishor/github-ecosystem-lakehouse"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/kaushik-kishor.webp" # https://avatars.githubusercontent.com/u/188849143?s=160
+      href: "https://github.com/Kaushik-Kishor/github-ecosystem-lakehouse/blob/74f3c20dd34fcc08f857f1f1192f4578382dcb70/docker-compose.yml#L80"
+    - name: "laci-loczi/telco-churn-mlops"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/laci-loczi.webp" # https://avatars.githubusercontent.com/u/90616622?s=160
+      href: "https://github.com/laci-loczi/telco-churn-mlops/blob/0a7daf86ced015e99d4e46022ddb676d4599a394/compose.yaml#L30"
+    - name: "lizhanhui/lake-stream"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/lizhanhui.webp" # https://avatars.githubusercontent.com/u/641819?s=160
+      href: "https://github.com/lizhanhui/lake-stream/blob/14035aa7cfd3008893f0b949daa9778e6e60acab/.github/workflows/rust.yml#L38"
+    - name: "Lukinhasram/NLab-DL"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/lukinhasram.webp" # https://avatars.githubusercontent.com/u/137449735?s=160
+      href: "https://github.com/Lukinhasram/NLab-DL/blob/ddc2274abe02637fb6dcd13e39dcfb67ad855af2/docker-compose.yml#L59"
+    - name: "makeplane/prismoid"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/makeplane.webp" # https://avatars.githubusercontent.com/u/115727700?s=160
+      href: "https://github.com/makeplane/prismoid/blob/5e0cdec74b337f0801397e0c4b34b2e5cd873dee/backend/deploy/compose.yaml#L41"
+    - name: "matyas-toth/shipperkit"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/matyas-toth.webp" # https://avatars.githubusercontent.com/u/146715093?s=160
+      href: "https://github.com/matyas-toth/shipperkit/blob/cb9273dbff9c296b757344140ba78d7c6eea488a/cmd/cataloggen/curated.go#L264"
+    - name: "mojtaba-arvin/video-service"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/mojtaba-arvin.webp" # https://avatars.githubusercontent.com/u/6056661?s=160
+      href: "https://github.com/mojtaba-arvin/video-service/blob/9abb1ed10884cc9e5943baa2511859c8e7ddd7de/.github/workflows/ci.yml#L690"
+    - name: "munsinator/paperless"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/munsinator.webp" # https://avatars.githubusercontent.com/u/16667070?s=160
+      href: "https://github.com/munsinator/paperless/blob/9e2b38653bc3b17347891152aa658e53a6b2da6e/docker-compose.yml#L38"
+    - name: "nareinnprs-create/SQUAMED-2.0"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nareinnprs-create.webp" # https://avatars.githubusercontent.com/u/287936186?s=160
+      href: "https://github.com/nareinnprs-create/SQUAMED-2.0/blob/e704a5b7188f63f213626572b7589c51fa7fbecc/infrastructure/docker/docker-compose.yml#L142"
+    - name: "NguyenHai0420/car_rental_management_microservice"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nguyenhai0420.webp" # https://avatars.githubusercontent.com/u/214334106?s=160
+      href: "https://github.com/NguyenHai0420/car_rental_management_microservice/blob/d6f6b8910fbf1b4ce53b0fa22f4691d0ca549ece/car_rental_microservice_project_be/docker-compose.yml#L34"
+    - name: "nikitaOsipof/bigdata-magisters-course"
+      kind: "COURSE LAB · COMPOSE"
+      kindZh: "课程实验 · Compose"
+      logo: "images/projects/nikitaosipof.webp" # https://avatars.githubusercontent.com/u/67076230?s=160
+      href: "https://github.com/nikitaOsipof/bigdata-magisters-course/blob/be9c2c1e2287150d61d08aea5253535db10e09b2/infrastructure/docker-compose.yml#L3"
+    - name: "OstapTutyn/secure_ats_graph"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ostaptutyn.webp" # https://avatars.githubusercontent.com/u/231890699?s=160
+      href: "https://github.com/OstapTutyn/secure_ats_graph/blob/16f281d403a2fd408e560fda9a9baeb67e693e17/docker-compose.yml#L16"
+    - name: "pdiqui-17/Digital-Twin-for-Farmland"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/pdiqui-17.webp" # https://avatars.githubusercontent.com/u/205286730?s=160
+      href: "https://github.com/pdiqui-17/Digital-Twin-for-Farmland/blob/aaf9fb3456a6a6c746a1417df90b81986ed2228b/deploy/docker-compose.dev.yml#L71"
+    - name: "Productive-Build-Cycle/DocFlow"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/productive-build-cycle.webp" # https://avatars.githubusercontent.com/u/250388872?s=160
+      href: "https://github.com/Productive-Build-Cycle/DocFlow/blob/58efb744beb21ca38e46a302bcadf77c875d8f09/docker-compose.yml#L4"
+    - name: "RidwanRamdhani/ppkpt-backend"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ridwanramdhani.webp" # https://avatars.githubusercontent.com/u/157070572?s=160
+      href: "https://github.com/RidwanRamdhani/ppkpt-backend/blob/56a89811267558ef66c2c459b15a1932dc836ff1/deploy/docker-compose.yml#L20"
+    - name: "rudi-platform/rudi-portal"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/rudi-platform.webp" # https://avatars.githubusercontent.com/u/173689521?s=160
+      href: "https://github.com/rudi-platform/rudi-portal/blob/9d7ee974e8ea1eab05e494c263a776aa8a2ada10/ci/docker/minio/Dockerfile#L1"
+    - name: "sammyyOzz/enterprise-knowledge-app"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sammyyozz.webp" # https://avatars.githubusercontent.com/u/63635376?s=160
+      href: "https://github.com/sammyyOzz/enterprise-knowledge-app/blob/777ec916f6230b7ca43b4c4ad96e7f3cfc7b9189/docker-compose.yml#L110"
+    - name: "shepherdjerred/monorepo"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/shepherdjerred.webp" # https://avatars.githubusercontent.com/u/3904778?s=160
+      href: "https://github.com/shepherdjerred/monorepo/blob/de091a2a2bedb94d5e4f4fef5b524843993bd583/packages/llm-observability/test/e2e/compose.yaml#L22"
+    - name: "smk762/argus-halo"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/smk762.webp" # https://avatars.githubusercontent.com/u/35845239?s=160
+      href: "https://github.com/smk762/argus-halo/blob/6ee4364d3f47c599461962895038f12b3687c01e/stack/core/compose.yaml#L49"
+    - name: "stit-core/go-backend-template"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/stit-core.webp" # https://avatars.githubusercontent.com/u/348982939?s=160
+      href: "https://github.com/stit-core/go-backend-template/blob/be4f47b234f3c8b14182144be75448eb9fdfa95a/test/stack/compose.yml#L94"
+    - name: "thekaveh/atlas"
+      kind: "BACKUP INTEGRATION CI"
+      kindZh: "备份集成测试 CI"
+      logo: "images/projects/thekaveh-atlas.webp" # https://github.com/thekaveh/atlas/blob/9637beb3cb6bfbc5c591380b36e24fb615281b57/docs/assets/brand/atlas-logo.svg
+      href: "https://github.com/thekaveh/atlas/blob/9637beb3cb6bfbc5c591380b36e24fb615281b57/.github/workflows/services-lint.yml#L110"
+    - name: "tropicans/presse"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/tropicans.webp" # https://avatars.githubusercontent.com/u/4927573?s=160
+      href: "https://github.com/tropicans/presse/blob/7d1d107ac4408b22cafd29496e0cb62acae62c36/docker-compose.yml#L91"
+    - name: "uniguilanmasterforutanmohammad-ux/alooshomal.ir"
+      kind: "DEPLOYMENT IMAGE MIRROR"
+      kindZh: "部署镜像转存"
+      logo: "images/projects/uniguilanmasterforutanmohammad-ux.webp" # https://avatars.githubusercontent.com/u/331897037?s=160
+      href: "https://github.com/uniguilanmasterforutanmohammad-ux/alooshomal.ir/blob/fecb8bc38f6c7b8a0916360afb125c0abf2219f2/.github/workflows/deploy.yml#L91"
+    - name: "Vijay12345-hue/research_commons"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/vijay12345-hue.webp" # https://avatars.githubusercontent.com/u/203999599?s=160
+      href: "https://github.com/Vijay12345-hue/research_commons/blob/adda8e27f87a47a056c7109ca305114c8acf90fa/docker-compose.yml#L26"
+    - name: "vothuong1706/UniRequest-OS"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/vothuong1706.webp" # https://avatars.githubusercontent.com/u/229431952?s=160
+      href: "https://github.com/vothuong1706/UniRequest-OS/blob/917fd40ae91719bef3c6452d1db470deeaad7d3d/docker-compose.yml#L127"
+    - name: "xiaodye/ai-photo-workspace"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/xiaodye.webp" # https://avatars.githubusercontent.com/u/77763450?s=160
+      href: "https://github.com/xiaodye/ai-photo-workspace/blob/609eafacefb3ef7b3e4b101038467cb2948f1b71/docker-compose.yml#L35"
+    - name: "yashan223/PaaSbyDeep"
+      kind: "INSTALLER · OBJECT STORAGE"
+      kindZh: "安装脚本 · 对象存储"
+      logo: "images/projects/yashan223.webp" # https://avatars.githubusercontent.com/u/157570833?s=160
+      href: "https://github.com/yashan223/PaaSbyDeep/blob/68f7b1fdb60d465e11745b5564144b31413458a2/install.sh#L508"
+    - name: "zabws3/streamforge-iac"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/zabws3.webp" # https://avatars.githubusercontent.com/u/174636305?s=160
+      href: "https://github.com/zabws3/streamforge-iac/blob/ffb3c1803f49d30eeeb6f1d6343bf19c80123da0/terraform/modules/storage/Dockerfile#L1"
   - - name: "CapRover"
       kind: "ONE-CLICK APP TEMPLATE"
       kindZh: "一键应用模板"
@@ -616,6 +1936,11 @@ rows:
       kindZh: "社区脚本 · LXC 安装器"
       logo: "images/projects/community-scripts.webp"
       href: "https://github.com/community-scripts/ProxmoxVE/blob/7f57d0998c8e0134a7dfb395f79481d808a50c8a/install/silo-install.sh"
+    - name: "OpenEmbedded meta-oe"
+      kind: "BITBAKE SERVER RECIPE"
+      kindZh: "BitBake 服务端构建配方"
+      logo: "images/projects/openembedded-meta-oe.webp" # https://avatars.githubusercontent.com/u/596045?s=160
+      href: "https://github.com/openembedded/meta-openembedded/blob/68dc7cc37096b385941a6ead96212c5bb09aa367/meta-oe/recipes-extended/minio/minio_2026-11-12.bb#L12-L14"
     - name: "AutoMQ"
       kind: "DEVKIT · DOCKER COMPOSE"
       kindZh: "DevKit · Docker 编排"
@@ -756,6 +2081,331 @@ rows:
       kindZh: "流水线编排 · SILO"
       logo: "images/projects/pydiverse.webp"
       href: "https://github.com/pydiverse/pydiverse.pipedag/blob/53c0eb3bbea7311eaa14a7a9b2d02ea9dd4bb067/docker-compose.yaml"
+    - name: "Anchorpoint Self-Hosted Templates"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/anchorpoint-self-hosted-templates.webp" # https://avatars.githubusercontent.com/u/82474506?s=160
+      href: "https://github.com/Anchorpoint-Software/ap-self-hosted-templates/blob/580e43ea4e9b8ed49460b76ab7cdd746f2653587/docker_compose_template/compose_parts/minio_http_compose.yaml#L18"
+    - name: "Cassandra Medusa"
+      kind: "CASSANDRA BACKUP CI"
+      kindZh: "Cassandra 备份 CI"
+      logo: "images/projects/cassandra-medusa.webp" # https://avatars.githubusercontent.com/u/30403496?s=160
+      href: "https://github.com/thelastpickle/cassandra-medusa/blob/7d70b46ffa166870232814e70894d99320fd9251/.github/workflows/ci.yml#L135"
+    - name: "CMS MINT"
+      kind: "IMAGE MIRROR WORKFLOW"
+      kindZh: "镜像转存工作流"
+      logo: "images/projects/cms-easi.webp" # https://avatars.githubusercontent.com/u/105135525?s=160
+      href: "https://github.com/CMS-Enterprise/mint-app/blob/7795d4d45ee2907835dc1edf6cc0322d1cba6eb1/.github/workflows/manual_mirror_minio.yml#L17"
+    - name: "Digabi Exam Admin"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/digabi-exam-admin.webp" # https://avatars.githubusercontent.com/u/4486553?s=160
+      href: "https://github.com/digabi/exam-admin/blob/7e8f5b58109165172a07cde80bb8c0beafe85c90/packages/arpajs/docker-compose-test.yml#L17"
+    - name: "File Tunnel"
+      kind: "ANSIBLE DEPLOYMENT"
+      kindZh: "Ansible 部署配置"
+      logo: "images/projects/file-tunnel.webp" # https://avatars.githubusercontent.com/u/15338956?s=160
+      href: "https://github.com/fiddyschmitt/File-Tunnel/blob/8bc2563de9c6b76a81e2ee3e26042ae6cfbc27e8/provisioning/ansible/tasks/file_servers.yml#L224"
+    - name: "Grist"
+      kind: "SELF-HOSTED S3 STORAGE GUIDE"
+      kindZh: "自托管 S3 存储指南"
+      logo: "images/projects/grist.webp" # https://avatars.githubusercontent.com/u/19978005?s=160
+      href: "https://github.com/gristlabs/grist-help/blob/4b72e41e8e69315782d14a6bb40dc3cf86ec2883/help/en/docs/install/cloud-storage.md#L58-L63"
+    - name: "InNoHassle"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/innohassle.webp" # https://avatars.githubusercontent.com/u/113095766?s=160
+      href: "https://github.com/one-zero-eight/monorepo/blob/73a0ba7e96b7a3fbdc523b0f44a30ecd0864c986/docker-compose.yaml#L33"
+    - name: "Lace CMS"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/lace-cms.webp" # https://github.com/lacecms/lace/blob/1ef05923deb8a814fbd976a6767239f38e80eeda/logo-icon.png
+      href: "https://github.com/lacecms/lace/blob/1ef05923deb8a814fbd976a6767239f38e80eeda/docker-compose.yml#L3"
+    - name: "MaterialsMine"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/materialsmine.webp" # https://github.com/Duke-MatSci/materialsmine/blob/26992c6dd9d456fa0fb318a654bfc0cba005c1af/app/src/assets/img/materialsmine_logo_sm.png
+      href: "https://github.com/Duke-MatSci/materialsmine/blob/26992c6dd9d456fa0fb318a654bfc0cba005c1af/docker-compose.yml#L43"
+    - name: "NVIDIA Nsight Copilot"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nvidia-nsight-copilot.webp" # https://avatars.githubusercontent.com/u/178940881?s=160
+      href: "https://github.com/NVIDIA-AI-Blueprints/nsight-copilot/blob/7077b99ae035022dfae7dddf3556ff8f17f5eb05/deploy/compose/compose.yaml#L94"
+    - name: "Ozon Tech seq-db"
+      kind: "TEST COMPOSE"
+      kindZh: "测试用 Compose"
+      logo: "images/projects/ozon-tech-seq-db.webp" # https://avatars.githubusercontent.com/u/95622872?s=160
+      href: "https://github.com/ozontech/seq-db/blob/e9aa596e35f94ce2256c1c57ef8b5371122f7219/tests/docker-compose.yml#L3"
+    - name: "Red Hat Insights Floorist"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/red-hat-insights-compliance.webp" # https://avatars.githubusercontent.com/u/24939818?s=160
+      href: "https://github.com/RedHatInsights/floorist/blob/b4f0e9dbbda7d885fb63b6390769a960e0efa1d2/tests/docker-compose.yml#L25"
+    - name: "Sigma Books"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/sigma-books.webp" # https://avatars.githubusercontent.com/u/292725949?s=160
+      href: "https://github.com/Sigma-Books/sigma-books/blob/728592646e83d5c377017e1273b58e5ddf774ea9/.github/workflows/rust.yml#L80"
+    - name: "trip2g"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/trip2g.webp" # https://github.com/trip2g/trip2g/blob/57ed1a970cb20043cae7ff434d1140cddda2a9e5/docs/logo.svg
+      href: "https://github.com/trip2g/trip2g/blob/57ed1a970cb20043cae7ff434d1140cddda2a9e5/docker-compose.yaml#L3"
+    - name: "01chandana/AquaIntel-Industrial-Water-Management"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/01chandana.webp" # https://avatars.githubusercontent.com/u/164495027?s=160
+      href: "https://github.com/01chandana/AquaIntel-Industrial-Water-Management/blob/df66acb4307034d38fd7db5dbfa34d172d472dee/docker-compose.yml#L205"
+    - name: "Abhishek-Kumar-Maurya6387/campushub-docker"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/abhishek-kumar-maurya6387.webp" # https://avatars.githubusercontent.com/u/202746326?s=160
+      href: "https://github.com/Abhishek-Kumar-Maurya6387/campushub-docker/blob/ecf9997bb274b749120ab2040d442fd125107a9d/docker-stack.yml#L88"
+    - name: "AjoJosee/Homelab"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ajojosee.webp" # https://avatars.githubusercontent.com/u/182394405?s=160
+      href: "https://github.com/AjoJosee/Homelab/blob/cafef28b137802f76f0b43aab24afededaf35766/compose.yml#L75"
+    - name: "Ali0600/updraft"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/ali0600.webp" # https://avatars.githubusercontent.com/u/21276179?s=160
+      href: "https://github.com/Ali0600/updraft/blob/a2a8e68fb19a035596724dbe0f8593b7201c585c/scripts/e2e-s3.sh#L31"
+    - name: "amirmufiddev/nestjs-modular-monolith-better-auth-boilerplate"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/amirmufiddev.webp" # https://avatars.githubusercontent.com/u/181807696?s=160
+      href: "https://github.com/amirmufiddev/nestjs-modular-monolith-better-auth-boilerplate/blob/ec91cd860e04874f5ae8ba5efeb35675516dbd67/docker-compose.yml#L26"
+    - name: "AppSys-SAS/devtool"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/appsys-sas.webp" # https://avatars.githubusercontent.com/u/170054954?s=160
+      href: "https://github.com/AppSys-SAS/devtool/blob/8e6fb1fadd38b14e4a6a253a8efa4e9f23a48d6f/docs/examples/dev-tools/docker-compose.yml#L60"
+    - name: "Ashutosh0831/webbuilder"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ashutosh0831.webp" # https://avatars.githubusercontent.com/u/163403936?s=160
+      href: "https://github.com/Ashutosh0831/webbuilder/blob/630de5727f768a4161f54309a315a6ce914a2dd5/cms/docker-compose.yml#L35"
+    - name: "BCS430-Team4/CampusFix"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bcs430-team4.webp" # https://avatars.githubusercontent.com/u/327115786?s=160
+      href: "https://github.com/BCS430-Team4/CampusFix/blob/06b3e55decdc10d173183f48c20f794b4760fe3a/docker-compose.yml#L80"
+    - name: "BoJeppeSoftwareudvikling/mobility-ticketing"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bojeppesoftwareudvikling.webp" # https://avatars.githubusercontent.com/u/321679629?s=160
+      href: "https://github.com/BoJeppeSoftwareudvikling/mobility-ticketing/blob/a90ee7b8b7c4ce117ed82a326dfa8f7a3c758548/mobilityticketing-lecture-11-starter/compose.yaml#L5"
+    - name: "ccheitor/data-lake-api"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ccheitor.webp" # https://avatars.githubusercontent.com/u/29659791?s=160
+      href: "https://github.com/ccheitor/data-lake-api/blob/23792995d49b40f666399549d112fc0e14c29b0e/docker-compose.yml#L15"
+    - name: "conecta-nexus/infra"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/conecta-nexus.webp" # https://avatars.githubusercontent.com/u/325687651?s=160
+      href: "https://github.com/conecta-nexus/infra/blob/22f50a5b73411b7b3b0661d80f0fc09740abeb42/compose.yaml#L19"
+    - name: "Dfscashline21/sideline"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/dfscashline21.webp" # https://avatars.githubusercontent.com/u/99146978?s=160
+      href: "https://github.com/Dfscashline21/sideline/blob/6e4350498f3175a8c49ad653b152e2e6f51d13f7/compose.yaml#L15"
+    - name: "drgroot/kubespray"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/drgroot.webp" # https://avatars.githubusercontent.com/u/4849446?s=160
+      href: "https://github.com/drgroot/kubespray/blob/5b3645bc1d3f6a11b441c50ea93583496553c5f7/charts/platform/values.yaml#L1435"
+    - name: "embrapa-io/releaser"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/embrapa-io.webp" # https://avatars.githubusercontent.com/u/105015381?s=160
+      href: "https://github.com/embrapa-io/releaser/blob/219d91dbf1c7d16702a4f813f2cc2d1d48dfc616/tests/cloud-integration.sh#L23"
+    - name: "FlaggIgbo/budget-app"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/flaggigbo.webp" # https://avatars.githubusercontent.com/u/30090390?s=160
+      href: "https://github.com/FlaggIgbo/budget-app/blob/f1f02bebb66408d03a87bb5d2c8468f26892a287/docker-compose.yml#L55"
+    - name: "getmycareos-star/SolenOS_backend"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/getmycareos-star.webp" # https://avatars.githubusercontent.com/u/281276744?s=160
+      href: "https://github.com/getmycareos-star/SolenOS_backend/blob/b38afdf96c7d30916051fc22ca85754e1692a28e/.github/workflows/document-lifecycle-postgres.yml#L120"
+    - name: "guided-traffic/quader"
+      kind: "STORAGE IMAGE SETTING"
+      kindZh: "存储镜像配置"
+      logo: "images/projects/guided-traffic.webp" # https://avatars.githubusercontent.com/u/181064833?s=160
+      href: "https://github.com/guided-traffic/quader/blob/964399894ca749bb20f612fb4afd9940cc6ef5f6/tools/versions.env#L72"
+    - name: "heyhusen/playground"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/heyhusen.webp" # https://avatars.githubusercontent.com/u/28186672?s=160
+      href: "https://github.com/heyhusen/playground/blob/58fa5465338098233ab12386b34f166ee56c495e/k8s/services.yml#L179"
+    - name: "Houcineaberhache/LearnSight"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/houcineaberhache.webp" # https://avatars.githubusercontent.com/u/157841990?s=160
+      href: "https://github.com/Houcineaberhache/LearnSight/blob/d75b93cb319250878354c10832c831610bfe201e/docker-compose.yml#L163"
+    - name: "Iardo/srv-kube"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/iardo.webp" # https://avatars.githubusercontent.com/u/6209460?s=160
+      href: "https://github.com/Iardo/srv-kube/blob/402180bf5f42565f0c3c68d7c5f4c0e49a1b436d/serv/silo/docker-compose.yml#L21"
+    - name: "Jaiveer2004/EcoPulse"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jaiveer2004.webp" # https://avatars.githubusercontent.com/u/157090396?s=160
+      href: "https://github.com/Jaiveer2004/EcoPulse/blob/a750cda6c0db080f38a42a828c001e05951653a4/docker-compose.yml#L30"
+    - name: "john-mwenda/CIC_APIManager_GitOps"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/john-mwenda.webp" # https://avatars.githubusercontent.com/u/212665746?s=160
+      href: "https://github.com/john-mwenda/CIC_APIManager_GitOps/blob/6da47cb7b3cdb8862513d6c6247fb5dc96971d3b/shared/helm/minio/values-common.yaml#L17"
+    - name: "juxtapsy2/betaread"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/juxtapsy2.webp" # https://avatars.githubusercontent.com/u/119414617?s=160
+      href: "https://github.com/juxtapsy2/betaread/blob/9d85ab892026e3d0a5cca7e9b3ce61a9153ebe61/docker-compose.yml#L22"
+    - name: "kavindacena99/University-Course-Management-System"
+      kind: "STORAGE IMAGE SETTING"
+      kindZh: "存储镜像配置"
+      logo: "images/projects/kavindacena99.webp" # https://avatars.githubusercontent.com/u/102888367?s=160
+      href: "https://github.com/kavindacena99/University-Course-Management-System/blob/423cc12efa9297dc5bda7e5faee2d510aa891658/infrastructure/environments/qa/.env.example#L27"
+    - name: "LamSpace/iboot"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/lamspace.webp" # https://avatars.githubusercontent.com/u/31338950?s=160
+      href: "https://github.com/LamSpace/iboot/blob/557fdf1768b448a591d0a1a1931f2081491b4afa/docker/docker-compose.yml#L1005"
+    - name: "llianc62/NewsRadar"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/llianc62.webp" # https://avatars.githubusercontent.com/u/17687049?s=160
+      href: "https://github.com/llianc62/NewsRadar/blob/035efa96787b70f901c0dbb5a27874d7cda57550/docker-compose.yml#L29"
+    - name: "LyesBoumrah/UrbanHub"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/lyesboumrah.webp" # https://avatars.githubusercontent.com/u/147431526?s=160
+      href: "https://github.com/LyesBoumrah/UrbanHub/blob/65263dce67a5db8d38457e219d0fdbd020eb6557/docker-compose.yml#L51"
+    - name: "mamajanovhyzayfa-wq/-platform-it-adis"
+      kind: "PRODUCTION COMPOSE FILE"
+      kindZh: "生产环境 Compose 配置"
+      logo: "images/projects/mamajanovhyzayfa-wq.webp" # https://avatars.githubusercontent.com/u/286626551?s=160
+      href: "https://github.com/mamajanovhyzayfa-wq/-platform-it-adis/blob/81577be0eb0f537f8af666c2395916d4ca5f216b/docker-compose.prod.yml#L179"
+    - name: "MazenS0liman/SQRL"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mazens0liman.webp" # https://avatars.githubusercontent.com/u/108749601?s=160
+      href: "https://github.com/MazenS0liman/SQRL/blob/57405eb85d0b5cf1759af8f9f63a6d58d5ddf708/docker-compose.yml#L151"
+    - name: "mojtaba-arvin/voxpipe"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/mojtaba-arvin.webp" # https://avatars.githubusercontent.com/u/6056661?s=160
+      href: "https://github.com/mojtaba-arvin/voxpipe/blob/9a25b198d490ba58237cb42915ea0bf7fae1335d/compose.s3-e2e.yaml#L49"
+    - name: "murphyqwek/Repetitor-Platform"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/murphyqwek.webp" # https://avatars.githubusercontent.com/u/113290803?s=160
+      href: "https://github.com/murphyqwek/Repetitor-Platform/blob/a2e28dc3fd99f2c0122659d8f6de7a106bbd9b9b/Docker/local/compose.yml#L111"
+    - name: "nctdev-51/DO_AN_REACT_WWW_PHONE"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nctdev-51.webp" # https://avatars.githubusercontent.com/u/97745786?s=160
+      href: "https://github.com/nctdev-51/DO_AN_REACT_WWW_PHONE/blob/ee05ffabf6e241fc5fc3f8b7e488e30832c0a1e7/docker-compose.yml#L50"
+    - name: "nguyenhuy601/Atrium"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nguyenhuy601.webp" # https://avatars.githubusercontent.com/u/121663928?s=160
+      href: "https://github.com/nguyenhuy601/Atrium/blob/ca0dd2a19a06a536d3adc522080308b311cbe19a/docker-compose.infra.yml#L115"
+    - name: "niklas3852/AdventsMaerchenland"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/niklas3852.webp" # https://avatars.githubusercontent.com/u/72410538?s=160
+      href: "https://github.com/niklas3852/AdventsMaerchenland/blob/6f873f1c2b47db47414df1a177174b7d6bf4ea26/compose.yaml#L219"
+    - name: "pablomarcano-dev/portlog"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/pablomarcano-dev.webp" # https://avatars.githubusercontent.com/u/281803881?s=160
+      href: "https://github.com/pablomarcano-dev/portlog/blob/741407d53e965371e9158b787fd43e310bbf1e6a/docker-compose.yml#L85"
+    - name: "peghaz/homesight-video-consumer"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/peghaz.webp" # https://avatars.githubusercontent.com/u/49333780?s=160
+      href: "https://github.com/peghaz/homesight-video-consumer/blob/eb008141cd1e8b622cc2d1ef13bf5f42f67c9a32/docker-compose.yml#L4"
+    - name: "project-koku/koku-service-operator"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/project-koku.webp" # https://avatars.githubusercontent.com/u/37702693?s=160
+      href: "https://github.com/project-koku/koku-service-operator/blob/2258ce59d27bee9bc596097e91c1f2699da20458/scripts/demo-preprod_test.sh#L1069"
+    - name: "riipandi/rusttp"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/riipandi.webp" # https://avatars.githubusercontent.com/u/921834?s=160
+      href: "https://github.com/riipandi/rusttp/blob/cc975381b6c05d6c08d2d765856ae0d6ac1e2568/container/compose-dev.yaml#L56"
+    - name: "RuslanMarkin/CRM_Almaz"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ruslanmarkin.webp" # https://avatars.githubusercontent.com/u/95571463?s=160
+      href: "https://github.com/RuslanMarkin/CRM_Almaz/blob/4fa6717a9dcd13e56acf228d97487177cb6a1a91/docker-compose.yml#L26"
+    - name: "Saniya-Sayyad144/config-driven-data-ingestion"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/saniya-sayyad144.webp" # https://avatars.githubusercontent.com/u/188464242?s=160
+      href: "https://github.com/Saniya-Sayyad144/config-driven-data-ingestion/blob/ca8a3161a51b24b96bdde1461df25517d0d37fc9/docker/docker-compose.yml#L21"
+    - name: "Shivprasadpravindongapure/document-ai"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/shivprasadpravindongapure.webp" # https://avatars.githubusercontent.com/u/187841817?s=160
+      href: "https://github.com/Shivprasadpravindongapure/document-ai/blob/41e4850052748afc7ae1626c4cf6307b2ccbecad/docker-compose.yml#L26"
+    - name: "Social-Systems-Lab/circles"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/social-systems-lab.webp" # https://avatars.githubusercontent.com/u/169650315?s=160
+      href: "https://github.com/Social-Systems-Lab/circles/blob/5cda2450a763b2d3c4a53dc8371010c656ea6b63/.github/workflows/production-onboarding-rehearsal.yml#L30"
+    - name: "stovo-team/stovo"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/stovo-team.webp" # https://avatars.githubusercontent.com/u/328624158?s=160
+      href: "https://github.com/stovo-team/stovo/blob/6fc2c2c79062d8c18717c80303c528add590c987/deploy/gitops/compose.yaml#L39"
+    - name: "Thekorzeremi/UrbanHub"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/thekorzeremi.webp" # https://avatars.githubusercontent.com/u/118639782?s=160
+      href: "https://github.com/Thekorzeremi/UrbanHub/blob/1bd88cc5246f74a8b7c85bded6cccf61219079dc/docker-compose.yml#L4"
+    - name: "tsrman/AurumAI"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/tsrman.webp" # https://avatars.githubusercontent.com/u/7144703?s=160
+      href: "https://github.com/tsrman/AurumAI/blob/fbca9efaadbd410d8058b6c069a0c29688dfee32/docker-compose.yml#L708"
+    - name: "upc-pre-202610-1asi0657-grupo4-Rumi/rumi-backend"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/upc-pre-202610-1asi0657-grupo4-rumi.webp" # https://avatars.githubusercontent.com/u/338733613?s=160
+      href: "https://github.com/upc-pre-202610-1asi0657-grupo4-Rumi/rumi-backend/blob/10629745c0f3aa59f50ff9de39318f16a7d7396f/deploy/docker-compose.yml#L122"
+    - name: "Vilitix/homelab"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/vilitix.webp" # https://avatars.githubusercontent.com/u/67018416?s=160
+      href: "https://github.com/Vilitix/homelab/blob/2ad188f865b5fb560b75478786a8d798f93a4bb0/agent/docker-compose.yml#L189"
+    - name: "w1do/chat"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/w1do.webp" # https://avatars.githubusercontent.com/u/122446147?s=160
+      href: "https://github.com/w1do/chat/blob/8908b57b3102c8f581adc4c6023072d56a0dbaa2/docker-compose.yml#L278"
+    - name: "xiaolutech/s3-image-sidecar"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/xiaolutech.webp" # https://avatars.githubusercontent.com/u/124398446?s=160
+      href: "https://github.com/xiaolutech/s3-image-sidecar/blob/3825149470d705ca11d50b877a21a344eebb7d37/compose.yaml#L6"
+    - name: "yashlad1/Aedifex"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/yashlad1.webp" # https://avatars.githubusercontent.com/u/299967382?s=160
+      href: "https://github.com/yashlad1/Aedifex/blob/edd1adf777578b0777cc57d0861bfa3c3f991db9/docker-compose.yml#L46"
+    - name: "zakhar-guzii/kse-mlops-project"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/zakhar-guzii.webp" # https://avatars.githubusercontent.com/u/205215609?s=160
+      href: "https://github.com/zakhar-guzii/kse-mlops-project/blob/9537ae3387c6e3d4a71c0fa0e12628598b4030e9/docker-compose.yml#L17"
   - - name: "openBalena S3"
       kind: "CONTAINER BUILD · SILO"
       kindZh: "容器构建 · SILO"
@@ -766,6 +2416,11 @@ rows:
       kindZh: "HELMFILE 部署 · SILO"
       logo: "images/projects/wikibase.webp"
       href: "https://github.com/wmde/wbaas-deploy/blob/fb1a2f8abdbcb2ae6b8c9b70bee7de04c4ddb342/k8s/helmfile/helmfile.yaml.gotmpl"
+    - name: "Collab Digital Twins"
+      kind: "DIGITAL TWIN ASSET STORAGE"
+      kindZh: "数字孪生资产存储"
+      logo: "images/projects/collab-digital-twins.webp" # https://github.com/CollabDigitalTwins/docs/blob/b22bb88eb4c93789d7b98ac234bd947bfb42e7f2/static/img/cdt-logo.svg
+      href: "https://docs.collabdt.org/docs/deployment/services/#s3-compatible-object-storage"
     - name: "La Suite Accounts"
       kind: "COMPOSE · HELM · SILO"
       kindZh: "COMPOSE · HELM · SILO"
@@ -906,6 +2561,331 @@ rows:
       kindZh: "FreeBSD Ports · SILO 套件"
       logo: "images/projects/freebsd-ports.webp"
       href: "https://github.com/0mp/freebsd-ports-overlay-silo/blob/4167da043c2dff9127a4603356fe181bc4e9921d/www/silo-pgsty/Makefile"
+    - name: "AnyBlob"
+      kind: "INTEGRATION TESTS"
+      kindZh: "集成测试"
+      logo: "images/projects/anyblob.webp" # https://avatars.githubusercontent.com/u/9502042?s=160
+      href: "https://github.com/durner/AnyBlob/blob/98fa8813fade89d71eaeda6ed4adf50266f2eb36/.github/workflows/integration-tests.yml#L39"
+    - name: "catalogIT"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/catalogit.webp" # https://github.com/jonymaster/catalogIT/blob/ff92a2424def6554ae905fb52efc7b5434fc9377/frontend/src/assets/branding/logo-light.png
+      href: "https://github.com/jonymaster/catalogIT/blob/ff92a2424def6554ae905fb52efc7b5434fc9377/docker-compose.yml#L20"
+    - name: "Codemagic Patch"
+      kind: "SELF-HOSTED STORAGE PROFILE"
+      kindZh: "自托管存储配置"
+      logo: "images/projects/codemagic-patch.webp" # https://github.com/codemagic-ci-cd/codemagic-patch/blob/d3c9d21be607be29c3b39a579dd64bf053aaeced/stats-site/public/logo.svg
+      href: "https://github.com/codemagic-ci-cd/codemagic-patch/blob/d3c9d21be607be29c3b39a579dd64bf053aaeced/deploy/selfhost/compose.bundled-storage.yml#L38"
+    - name: "dNation Kubernetes Monitoring"
+      kind: "MONITORING HELM VALUES"
+      kindZh: "监控栈 Helm 配置"
+      logo: "images/projects/dnation-kubernetes-monitoring.webp" # https://avatars.githubusercontent.com/u/72065995?s=160
+      href: "https://github.com/dNationCloud/kubernetes-monitoring-stack/blob/745d05c5be25d837c2165e6bfc782de587fa31c7/chart/values.yaml#L456"
+    - name: "Filigran XTM Hub"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/filigran-xtm-hub.webp" # https://github.com/XTM-Hub/xtm-hub/blob/bc65e4de8253d709b66e1b6eb727ede1ebfa386a/apps/frontend/public/logo_xtm_hub_dark.svg
+      href: "https://github.com/XTM-Hub/xtm-hub/blob/bc65e4de8253d709b66e1b6eb727ede1ebfa386a/xtm-hub-dev/docker-compose.yml#L29"
+    - name: "Head Start TTA Hub"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/head-start-tta-hub.webp" # https://avatars.githubusercontent.com/u/1470878?s=160
+      href: "https://github.com/HHS/Head-Start-TTADP/blob/92c2da000e84c511e6557f189668ceb7b4ed9e27/docker/compose/docker-compose.yml#L189"
+    - name: "InteraOne"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/interaone.webp" # https://github.com/InteraOne/InteraOne/blob/7cc5469db5f61dd74ae70f426086154b6bd827e1/.github/assets/interaone-logo.svg
+      href: "https://github.com/InteraOne/InteraOne/blob/7cc5469db5f61dd74ae70f426086154b6bd827e1/docker/docker-compose.yml#L255"
+    - name: "Lance DuckDB Extension"
+      kind: "EXTENSION CI"
+      kindZh: "扩展 CI"
+      logo: "images/projects/lance-duckdb-extension.webp" # https://avatars.githubusercontent.com/u/243204601?s=160
+      href: "https://github.com/lance-format/lance-duckdb/blob/92366f93116dca03a3893d60a82fa845d862e1ab/.github/workflows/Build.yml#L156"
+    - name: "Matrix OS"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/matrix-os.webp" # https://github.com/HamedMP/matrix-os/blob/3cafd3a20ad556990d8222a72593eaeaff579036/shell/public/icon-512.png
+      href: "https://github.com/HamedMP/matrix-os/blob/3cafd3a20ad556990d8222a72593eaeaff579036/docker-compose.dev-vps.yml#L29"
+    - name: "OCI Automation Hub"
+      kind: "S3 STORAGE EXAMPLE"
+      kindZh: "S3 存储示例"
+      logo: "images/projects/oci-automation-hub.webp" # https://avatars.githubusercontent.com/u/83461399?s=160
+      href: "https://github.com/oracle-devrel/oci-automation-hub/blob/f3156d5806c728a484792eeb609e00db3ea945e6/iceberg-table-migration-sample/scripts/generate-simulated-aws-iceberg-table.sh#L29"
+    - name: "Podcast Server"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/podcast-server.webp" # https://github.com/davinkevin/Podcast-Server/blob/997a528b26afae708f5f1f801d7dd14a36350259/documentation/public/logo-dark.svg
+      href: "https://github.com/davinkevin/Podcast-Server/blob/997a528b26afae708f5f1f801d7dd14a36350259/storage/Dockerfile#L1"
+    - name: "Redbox"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/redbox.webp" # https://github.com/uktrade/redbox/blob/ca4cc580730b1f6b5bd1385ae84c2f9bc9cc7379/django_app/frontend/images/favicon.ico
+      href: "https://github.com/uktrade/redbox/blob/ca4cc580730b1f6b5bd1385ae84c2f9bc9cc7379/docker-compose.yml#L85"
+    - name: "SparkFabrik Storage Image"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/sparkfabrik-storage-image.webp" # https://avatars.githubusercontent.com/u/11347456?s=160
+      href: "https://github.com/sparkfabrik/Docker-MinIO/blob/8873500ac2bb69f17c0c97f598c17f9931fd59fb/Dockerfile#L4"
+    - name: "U of T Blueprint INGA"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/u-of-t-blueprint-inga.webp" # https://avatars.githubusercontent.com/u/64623565?s=160
+      href: "https://github.com/uoftblueprint/inga-native/blob/3db4af63f3783f81979e512d5ece248cc803d70d/docker-compose.yaml#L25"
+    - name: "0xc0-labs/gitops"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/0xc0-labs.webp" # https://avatars.githubusercontent.com/u/332258739?s=160
+      href: "https://github.com/0xc0-labs/gitops/blob/a934c62380597f6f797624440f80602b22689b2f/apps/plane/prod/kustomization.yaml#L55"
+    - name: "Accelerator-xm/ai-insurance"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/accelerator-xm.webp" # https://avatars.githubusercontent.com/u/151940575?s=160
+      href: "https://github.com/Accelerator-xm/ai-insurance/blob/0a00c373bda89f0e4b1e1f885697f34c6f1bbc99/deploy/docker-compose.silo.yml#L6"
+    - name: "AleksaMCode/pnls-data-collector"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/aleksamcode.webp" # https://avatars.githubusercontent.com/u/23129943?s=160
+      href: "https://github.com/AleksaMCode/pnls-data-collector/blob/4f7a2b3f9a4b60424e8bbd76bf4d00705349063d/util-go/testutil/containers/silo.go#L21"
+    - name: "aljasem-tech/multids"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/aljasem-tech.webp" # https://avatars.githubusercontent.com/u/13538140?s=160
+      href: "https://github.com/aljasem-tech/multids/blob/133c9aea7d25497b423a3e7e0647cd53623b6a94/.github/workflows/benchmarks.yml#L28"
+    - name: "amrshadid/nopacs"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/amrshadid.webp" # https://avatars.githubusercontent.com/u/32217515?s=160
+      href: "https://github.com/amrshadid/nopacs/blob/d8e0deaebb540bd5b5f3aeec4a7e769014e7fc23/Makefile#L1116"
+    - name: "AppTestify/INCUBICS-Launchpad"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/apptestify.webp" # https://avatars.githubusercontent.com/u/61882169?s=160
+      href: "https://github.com/AppTestify/INCUBICS-Launchpad/blob/437fc88ff339d2e5434de7ca60e0bd92139dfa48/launchpad/server/compose.yml#L69"
+    - name: "astrona-io/ATS060"
+      kind: "INSTALLER · OBJECT STORAGE"
+      kindZh: "安装脚本 · 对象存储"
+      logo: "images/projects/astrona-io.webp" # https://avatars.githubusercontent.com/u/248670575?s=160
+      href: "https://github.com/astrona-io/ATS060/blob/203ccac85f1beb74e4d803aee6461b8eacd50117/sections/section-020/module-01/playground/bootstrap/setup.sh#L50"
+    - name: "benilsonbenito7/industrial-data-platform"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/benilsonbenito7.webp" # https://avatars.githubusercontent.com/u/156314962?s=160
+      href: "https://github.com/benilsonbenito7/industrial-data-platform/blob/ea61b71aa986ca4fc79180d5a4fe978c77ecd819/docker-compose.silo.yml#L3"
+    - name: "boradesanket13/velocity"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/boradesanket13.webp" # https://avatars.githubusercontent.com/u/79108273?s=160
+      href: "https://github.com/boradesanket13/velocity/blob/a50a532f59e2047750a88206caac478cf8c70273/docker-compose.yml#L27"
+    - name: "chien261025/HKDN"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/chien261025.webp" # https://avatars.githubusercontent.com/u/147992893?s=160
+      href: "https://github.com/chien261025/HKDN/blob/f6b1381cbc34078e88966196bc1b7fb367692afd/docker-compose.yml#L52"
+    - name: "darthzen/lab-fleet"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/darthzen.webp" # https://avatars.githubusercontent.com/u/3750780?s=160
+      href: "https://github.com/darthzen/lab-fleet/blob/60e33aa600c87914a4ae7e866309a28b9b0119c9/17-buzz/minio/minio.yaml#L48"
+    - name: "DhanujaAnbalagan/wordwise-video-studio"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/dhanujaanbalagan.webp" # https://avatars.githubusercontent.com/u/145009528?s=160
+      href: "https://github.com/DhanujaAnbalagan/wordwise-video-studio/blob/1832c0606b88fa6b870951977e2496253ff35998/docker-compose.yml#L32"
+    - name: "dsimonov762/wallpaperhub-template"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/dsimonov762.webp" # https://avatars.githubusercontent.com/u/346797560?s=160
+      href: "https://github.com/dsimonov762/wallpaperhub-template/blob/a572e76d2e5e01688a6afa0f95da161df0ebead1/infra/docker-compose.yml#L391"
+    - name: "erhhung/homelab-k8s"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/erhhung.webp" # https://avatars.githubusercontent.com/u/5808864?s=160
+      href: "https://github.com/erhhung/homelab-k8s/blob/cbc875a662917ad74b14b2ac12e5b201f63d9cf2/vars/harbor.configure.yml#L90"
+    - name: "FlaggIgbo/trading-bot"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/flaggigbo.webp" # https://avatars.githubusercontent.com/u/30090390?s=160
+      href: "https://github.com/FlaggIgbo/trading-bot/blob/ac9d6c88a67a34eb5bae3d30da3cb9e363689e98/docker-compose.yml#L5"
+    - name: "GGabrielRodrigues/DocFlow"
+      kind: "TERRAFORM CONFIGURATION"
+      kindZh: "Terraform 配置"
+      logo: "images/projects/ggabrielrodrigues.webp" # https://avatars.githubusercontent.com/u/165805126?s=160
+      href: "https://github.com/GGabrielRodrigues/DocFlow/blob/b58dd92313608d2283142dde6f29b49e38a2b868/infra/databases/modules/silo/variables.tf#L9"
+    - name: "gustavogotardo/Gotardo-Financas"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/gustavogotardo.webp" # https://avatars.githubusercontent.com/u/28106350?s=160
+      href: "https://github.com/gustavogotardo/Gotardo-Financas/blob/af6da34bdbf2c0d23e2745483408fc64b34cf7f7/compose.dev.yaml#L41"
+    - name: "hh231-sts/Devcooper"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/hh231-sts.webp" # https://avatars.githubusercontent.com/u/189250817?s=160
+      href: "https://github.com/hh231-sts/Devcooper/blob/5e5bf781ee8088f4631b4b812f8ceca71e6c138b/docker-compose.yml#L44"
+    - name: "hqdubmt/oder-foot-media"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/hqdubmt.webp" # https://avatars.githubusercontent.com/u/265750095?s=160
+      href: "https://github.com/hqdubmt/oder-foot-media/blob/c21ac217125a622403fabd12dd8a766fd076b8f7/docker-compose.-minio.yaml#L4"
+    - name: "ILMDAS-dev-team/ILMDAS"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/ilmdas-dev-team.webp" # https://avatars.githubusercontent.com/u/357712781?s=160
+      href: "https://github.com/ILMDAS-dev-team/ILMDAS/blob/bc22034beb334b67e8907fcad81509e8addfc763/docker-compose.dev.yml#L80"
+    - name: "JasonKoopmans/home-ops-hiro"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/jasonkoopmans.webp" # https://avatars.githubusercontent.com/u/3793614?s=160
+      href: "https://github.com/JasonKoopmans/home-ops-hiro/blob/b3605f4995a3e2dfc0223bfa1a7cc2788717b189/kubernetes/apps/storage/minio/app/helmrelease.yaml#L63"
+    - name: "johvande/pict-routines-public"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/johvande.webp" # https://avatars.githubusercontent.com/u/13922363?s=160
+      href: "https://github.com/johvande/pict-routines-public/blob/590e7b9ce0a45c8ae6943cd0e81e599fb80aa53a/infra/docker/compose.staging.yml#L31"
+    - name: "jvribeiro98/zimaos-dokploy-store"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jvribeiro98.webp" # https://avatars.githubusercontent.com/u/103488539?s=160
+      href: "https://github.com/jvribeiro98/zimaos-dokploy-store/blob/98ba89cf16eba57ad255d3346f92e6844e91da95/Apps/silo/docker-compose.yml#L4"
+    - name: "KhademOHAli1/warpdrive"
+      kind: "DEPLOYMENT FIXTURE IMAGE PINS"
+      kindZh: "部署测试环境 · 镜像摘要"
+      logo: "images/projects/khademohali1.webp" # https://avatars.githubusercontent.com/u/118572997?s=160
+      href: "https://github.com/KhademOHAli1/warpdrive/blob/de56245c55b0c0c2b49572f1afa3b1675885a357/deploy/images/fresh-fixture-support.json#L4"
+    - name: "LangPhan/dat-commerce"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/langphan.webp" # https://avatars.githubusercontent.com/u/81663477?s=160
+      href: "https://github.com/LangPhan/dat-commerce/blob/1ed8c5f9a0c58b6a79dc15079da993cd7e845fdf/docker-compose.yml#L38"
+    - name: "louiskub/funch-backend"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/louiskub.webp" # https://avatars.githubusercontent.com/u/117996448?s=160
+      href: "https://github.com/louiskub/funch-backend/blob/01aa267b4327786130cb0a82dd3516ed0020ba7d/k8s/minio.yml#L50"
+    - name: "m1705161/laba4"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/m1705161.webp" # https://avatars.githubusercontent.com/u/68565791?s=160
+      href: "https://github.com/m1705161/laba4/blob/ebdcbb0a70997db3e8516b12c55dabfd84b70508/docker-compose.yml#L10"
+    - name: "mamazzei-edu/engenharia-dados-2026-2"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mamazzei-edu.webp" # https://avatars.githubusercontent.com/u/89044909?s=160
+      href: "https://github.com/mamazzei-edu/engenharia-dados-2026-2/blob/5e02c7c9932875a0625c3b09f39f1ff22a42d980/docker/compose.yml#L3"
+    - name: "meedan/suwali-open"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/meedan-5665b95a.webp" # https://avatars.githubusercontent.com/u/60577?s=160
+      href: "https://github.com/meedan/suwali-open/blob/4eb215147652a9fb3d55fd6ea4807830b050ea97/apps/cms-api/docker-compose-development.yml#L88"
+    - name: "Moltly/moltly"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/moltly.webp" # https://avatars.githubusercontent.com/u/241158824?s=160
+      href: "https://github.com/Moltly/moltly/blob/3a6a67851c6dbd14b1428884249b6b02d4ee7821/docker-compose.yml#L52"
+    - name: "myhfw003/university-student-exam-system"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/myhfw003.webp" # https://avatars.githubusercontent.com/u/4387308?s=160
+      href: "https://github.com/myhfw003/university-student-exam-system/blob/d63322dfac56a9024006a9551976240f126c47df/.github/workflows/ci.yml#L302"
+    - name: "Neerav02/EchoQuery"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/neerav02.webp" # https://avatars.githubusercontent.com/u/191837247?s=160
+      href: "https://github.com/Neerav02/EchoQuery/blob/065e5e0fa97298b2a69d7234adc666033423da9d/docker-compose.yml#L102"
+    - name: "NguyenPhuc-Du/Smart-split-bill"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nguyenphuc-du.webp" # https://avatars.githubusercontent.com/u/153586720?s=160
+      href: "https://github.com/NguyenPhuc-Du/Smart-split-bill/blob/c1ad88c225baff393e24574483a136443fa3616f/docker-compose.yml#L19"
+    - name: "Niranjan-Murugarasu024/AETHER"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/niranjan-murugarasu024.webp" # https://avatars.githubusercontent.com/u/148183898?s=160
+      href: "https://github.com/Niranjan-Murugarasu024/AETHER/blob/41302c0943faf90470f0c5696939f54e0f477f5e/docker-compose.yml#L56"
+    - name: "Pahari47/rewrote"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/pahari47.webp" # https://avatars.githubusercontent.com/u/134190318?s=160
+      href: "https://github.com/Pahari47/rewrote/blob/6fdfbab63dbcdb56b3f335cdaec79ad73bef30f3/docker-compose.yml#L23"
+    - name: "peter-peter-22/java-social-app"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/peter-peter-22.webp" # https://avatars.githubusercontent.com/u/81881238?s=160
+      href: "https://github.com/peter-peter-22/java-social-app/blob/5bd434663eeb42bccedc1ae0d579db9917109318/java/modules/media/deployment/compose.yaml#L144"
+    - name: "ProyectoArquiReal/Citamed"
+      kind: "PRODUCTION COMPOSE FILE"
+      kindZh: "生产环境 Compose 配置"
+      logo: "images/projects/proyectoarquireal.webp" # https://avatars.githubusercontent.com/u/360938503?s=160
+      href: "https://github.com/ProyectoArquiReal/Citamed/blob/cc933f55d2ae47540e62083d8ba03a51321780ea/infra/docker/docker-compose.prod.yml#L89"
+    - name: "rodgallert/Elysium"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/rodgallert.webp" # https://avatars.githubusercontent.com/u/20879745?s=160
+      href: "https://github.com/rodgallert/Elysium/blob/63a0cf61504a1d304b855155ec1fc6d5291d644a/Prince/docker-compose.yml#L131"
+    - name: "sacredwings/docker-database-platform"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sacredwings.webp" # https://avatars.githubusercontent.com/u/61650305?s=160
+      href: "https://github.com/sacredwings/docker-database-platform/blob/4729650fa7ae6a7c249ad835f39958d3f17a29d5/docker-compose.yml#L31"
+    - name: "Santhosh-p653/deepfake-agentic-ai"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/santhosh-p653.webp" # https://avatars.githubusercontent.com/u/182424590?s=160
+      href: "https://github.com/Santhosh-p653/deepfake-agentic-ai/blob/1a3b6dd470616789a39dd9e30d2db887cb06e480/.github/workflows/ci-network-audit.yml#L59"
+    - name: "shrutiiagarwall/Springer_Capital_Projects"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/shrutiiagarwall.webp" # https://avatars.githubusercontent.com/u/116897336?s=160
+      href: "https://github.com/shrutiiagarwall/Springer_Capital_Projects/blob/5fffb2501957ae9de0a49932033946993975d530/DHAP-42/docker-compose.yaml#L114"
+    - name: "soffy88/hevi"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/soffy88.webp" # https://avatars.githubusercontent.com/u/173669306?s=160
+      href: "https://github.com/soffy88/hevi/blob/6bf4a4181aed24676b58d3d218ef952226550c6a/.github/workflows/ci.yml#L52"
+    - name: "Studygaii/StudyGAI-BE"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/studygaii.webp" # https://avatars.githubusercontent.com/u/249630269?s=160
+      href: "https://github.com/Studygaii/StudyGAI-BE/blob/326147d7f21ebe92a0202a45460b1698c1bc231e/docker-compose.yml#L34"
+    - name: "ThisIsQasim/personal-infra"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/thisisqasim.webp" # https://avatars.githubusercontent.com/u/18313886?s=160
+      href: "https://github.com/ThisIsQasim/personal-infra/blob/28469b2a2b31ffca74a6002eb7c445d2a2d9d451/home/nas/minio.yaml#L40"
+    - name: "tsu-bugtracker/bugtracker-backend"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/tsu-bugtracker.webp" # https://avatars.githubusercontent.com/u/358000255?s=160
+      href: "https://github.com/tsu-bugtracker/bugtracker-backend/blob/76d3642f92853340c0d7c375a4870bb4d6ac77b0/compose.yaml#L19"
+    - name: "usamah25/DataTrust"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/usamah25.webp" # https://avatars.githubusercontent.com/u/55451537?s=160
+      href: "https://github.com/usamah25/DataTrust/blob/2330d9168dc1c9387d98a55d96b3a9cceaab8076/docker-compose.yml#L29"
+    - name: "vinsac/MyNodeOne"
+      kind: "STORAGE INSTALLER · DIGEST PIN"
+      kindZh: "存储安装脚本 · 镜像摘要"
+      logo: "images/projects/vinsac.webp" # https://avatars.githubusercontent.com/u/27367465?s=160
+      href: "https://github.com/vinsac/MyNodeOne/blob/bdde0310e5bfc8b3a8f9079a9c349eae05ee36d9/scripts/storage/minio/install-minio.sh#L78"
+    - name: "webship/workspace-plane"
+      kind: "PLANE WORKSPACE TEMPLATE"
+      kindZh: "Plane 工作区模板"
+      logo: "images/projects/webship.webp" # https://avatars.githubusercontent.com/u/24950247?s=160
+      href: "https://github.com/webship/workspace-plane/blob/ea04ff4c8ac2e90b973b52bbf92415f65b76f0e1/README.md#L90"
+    - name: "xiaoqingxu271/ruwei"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/xiaoqingxu271.webp" # https://avatars.githubusercontent.com/u/149662265?s=160
+      href: "https://github.com/xiaoqingxu271/ruwei/blob/f8d6434d3455e621f0741030ade0cffb2388019f/docker-compose.yml#L64"
+    - name: "yohn-jp/codexia"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/yohn-jp.webp" # https://avatars.githubusercontent.com/u/299811358?s=160
+      href: "https://github.com/yohn-jp/codexia/blob/8ae591b4a78060b1e4bc3507d937b13feb8365fe/deploy/backup/s3-fixture.sh#L8"
+    - name: "ZulFath1/BI-DW"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/zulfath1.webp" # https://avatars.githubusercontent.com/u/183812329?s=160
+      href: "https://github.com/ZulFath1/BI-DW/blob/a15edef9f323203ad0046742115bdd0bce48288b/docker-compose.yml#L114"
   - - name: "Cardano Foundation"
       kind: "HELM DEPLOYMENT · SILO + MCLI"
       kindZh: "HELM 部署 · SILO + MCLI"
@@ -916,6 +2896,11 @@ rows:
       kindZh: "生产 / 开发 COMPOSE · SILO"
       logo: "images/projects/spaceworks.webp"
       href: "https://github.com/tinkerhub/SpaceWorks/blob/40abf853c33d6ae128d6a9e2314bf5ce03a872d8/docker-compose.prod.yml"
+    - name: "Ohio Supercomputer Center"
+      kind: "HELM · REGISTRY MIRROR"
+      kindZh: "Helm · 镜像转存"
+      logo: "images/projects/ohio-supercomputer-center.webp" # https://avatars.githubusercontent.com/u/13629793?s=160
+      href: "https://github.com/OSC/osc-helm-charts/blob/1a2a5bd3dbbf617448b318f514196d8d16bb21f6/charts/osc-silo/values.yaml#L65-L75"
     - name: "OpenSDLC"
       kind: "HELM DEPLOYMENT · DIGEST PIN"
       kindZh: "HELM 部署 · DIGEST 固定"
@@ -1056,6 +3041,326 @@ rows:
       kindZh: "默认 Compose · PGSTY/MINIO"
       logo: "images/projects/d9.webp"
       href: "https://github.com/LaWebcapsule/d9/blob/8a9c8dca1c5c315468b1963b428d1ba923f8c438/docker-compose.yml"
+    - name: "ArangoDB Release QA"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/arangodb-release-qa.webp" # https://avatars.githubusercontent.com/u/5547849?s=160
+      href: "https://github.com/arangodb/release-test-automation/blob/14468d901a0d3a962694917fd5aff19a0f4fd504/jenkins/common/launch_silo.sh#L9"
+    - name: "CERT Polska MWDB"
+      kind: "OPTIONAL SILO COMPOSE"
+      kindZh: "可选 SILO 编排"
+      logo: "images/projects/cert-polska-mwdb.webp" # https://avatars.githubusercontent.com/u/1210616?s=160
+      href: "https://github.com/CERT-Polska/mwdb-core/blob/bb8169eeb3d93267bf1ab3238b51f5af1473be83/compose/compose.silo.yml#L5"
+    - name: "Conatus"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/conatus.webp" # https://github.com/nojusmorkunas/conatus/blob/42a14516b5eaa0fdb5f8cff03f0faf04e6a938bd/public/icon-512.png
+      href: "https://github.com/nojusmorkunas/conatus/blob/42a14516b5eaa0fdb5f8cff03f0faf04e6a938bd/docker-compose.yml#L23"
+    - name: "DollarDeploy Templates"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/dollardeploy-templates.webp" # https://avatars.githubusercontent.com/u/170038487?s=160
+      href: "https://github.com/dollardeploy/templates/blob/71f1f7dc2274ae66f52514d800739fccff8f0934/plane/.dollardeploy.yml#L26"
+    - name: "Filigran XTM One"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/filigran-xtm-one.webp" # https://github.com/XTM-One-Platform/xtm-one/blob/652341ab04e20dfb01de866d505babb86aa0748c/backend/app/agents/seed_data/brand_assets/xtm-one/xtm-one-mark.svg
+      href: "https://github.com/XTM-One-Platform/xtm-one/blob/652341ab04e20dfb01de866d505babb86aa0748c/docker-compose.yml#L164"
+    - name: "Helio"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/helio.webp" # https://github.com/romange/helio/blob/7ba48d2c7d2b484e0eae3c0ea4f7e7ef9aa09abe/util/http/logo.png
+      href: "https://github.com/romange/helio/blob/7ba48d2c7d2b484e0eae3c0ea4f7e7ef9aa09abe/.github/workflows/ci.yml#L155"
+    - name: "IsleDB"
+      kind: "COMPOSE EXAMPLE"
+      kindZh: "Compose 示例"
+      logo: "images/projects/isledb.webp" # https://github.com/ankur-anand/isledb/blob/5ece26a5138c108a14745a07b37ce9a51e4769d3/docs/app-icon.svg
+      href: "https://github.com/ankur-anand/isledb/blob/5ece26a5138c108a14745a07b37ce9a51e4769d3/examples/minio-services/compose.yaml#L6"
+    - name: "LEO Customer360"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/leo-customer360.webp" # https://avatars.githubusercontent.com/u/63065541?s=160
+      href: "https://github.com/LEO-CDP/leo-customer360/blob/0a87477b9a1cd9c240969610f6d92a645bd3078b/dev-no-sso-docker-compose.yml#L182"
+    - name: "Matrix Synapse S3 Provider"
+      kind: "STORAGE PROVIDER CI"
+      kindZh: "存储后端 CI"
+      logo: "images/projects/matrix-synapse-s3-provider.webp" # https://avatars.githubusercontent.com/u/8418310?s=160
+      href: "https://github.com/matrix-org/synapse-s3-storage-provider/blob/b6bb5dfc7638db229fb3b577ff42009424e1c6e2/.github/workflows/test.yml#L51"
+    - name: "Open Mosaic"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/open-mosaic.webp" # https://github.com/open-mosaic/mosaic/blob/5c97e89aa55105f30535c19e9597c2fbc16e2f83/docs/docs/images/logo-dark.png
+      href: "https://github.com/open-mosaic/mosaic/blob/5c97e89aa55105f30535c19e9597c2fbc16e2f83/deployments/k8s/tempo-values.yaml#L49"
+    - name: "PostHog HogLake"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/posthog-hoglake.webp" # https://avatars.githubusercontent.com/u/60330232?s=160
+      href: "https://github.com/PostHog/hoglake/blob/2f43179039e520430c2782026a73479e12588fbe/server/docker-compose.yml#L44"
+    - name: "Relic"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/relic.webp" # https://github.com/ovidiuvio/relic/blob/c0059e418046ca16658c460935433a4e3eb11647/assets/logo.svg
+      href: "https://github.com/ovidiuvio/relic/blob/c0059e418046ca16658c460935433a4e3eb11647/deploy/docker-compose.yml#L47"
+    - name: "syq"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/syq.webp" # https://avatars.githubusercontent.com/u/8763901?s=160
+      href: "https://github.com/greaber/syq/blob/9642d172023716befa9f3c958606c9ca12febfce/scripts/test-s3.py#L24"
+    - name: "VectorDB"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/vectordb.webp" # https://github.com/vectordb-io/vectordb/blob/2852ea0bdbb8b91350e0ca05c6c95f87e3ed14cb/website/favicon.svg
+      href: "https://github.com/vectordb-io/vectordb/blob/2852ea0bdbb8b91350e0ca05c6c95f87e3ed14cb/deployments/cluster/compose.yaml#L28"
+    - name: "14shagov/tzyoutube"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/14shagov.webp" # https://avatars.githubusercontent.com/u/125542784?s=160
+      href: "https://github.com/14shagov/tzyoutube/blob/689b4df4c405908cae08f076367a8c4487d71b2a/docker-compose.yml#L32"
+    - name: "Afifah3211/Kelompok4_TeleMed"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/afifah3211.webp" # https://avatars.githubusercontent.com/u/220673725?s=160
+      href: "https://github.com/Afifah3211/Kelompok4_TeleMed/blob/0cbd5497e6db6d98eabc8fb1ba261a985aede795/docker-compose.yml#L160"
+    - name: "AleksaMCode/spark-collider"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/aleksamcode.webp" # https://avatars.githubusercontent.com/u/23129943?s=160
+      href: "https://github.com/AleksaMCode/spark-collider/blob/0775c9ba8acb467d59f09ef5d0f902be96ffc161/compose.yaml#L26"
+    - name: "all-the-ponies/game-data"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/all-the-ponies.webp" # https://avatars.githubusercontent.com/u/220772442?s=160
+      href: "https://github.com/all-the-ponies/game-data/blob/6bcdb103022be6d22f7aa72499a66d3a35a0906c/compose.yaml#L3"
+    - name: "An071003/Nova-Studio"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/an071003.webp" # https://avatars.githubusercontent.com/u/147960523?s=160
+      href: "https://github.com/An071003/Nova-Studio/blob/eb1ef69d73438aeebb5dd2315ca5968fceb95092/infra/docker-compose.dev.yml#L33"
+    - name: "appwerkstatt/homelab-gitops"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/appwerkstatt.webp" # https://avatars.githubusercontent.com/u/210223692?s=160
+      href: "https://github.com/appwerkstatt/homelab-gitops/blob/3bd47570770d8588fa883c60e963722eff26f4d7/stacks/14-plane/compose.yaml#L91"
+    - name: "Awambeng/kamerbiz"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/awambeng.webp" # https://avatars.githubusercontent.com/u/114798938?s=160
+      href: "https://github.com/Awambeng/kamerbiz/blob/0a5babd41654b743e75b92e9aa45de5a3d527436/docker-compose.yml#L20"
+    - name: "bergsantana/encomendo"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bergsantana.webp" # https://avatars.githubusercontent.com/u/99621171?s=160
+      href: "https://github.com/bergsantana/encomendo/blob/d026bb5fcede43ad4f912a8d0dd03f147d630a94/deploy/docker-compose.yml#L156"
+    - name: "bravemaster3/GeoDeploy"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bravemaster3.webp" # https://avatars.githubusercontent.com/u/39010414?s=160
+      href: "https://github.com/bravemaster3/GeoDeploy/blob/0e25532afdf6b068d8c0269a8ee97184042c1f0d/docker-compose.yml#L159"
+    - name: "chuckvlix/SOS-Animal"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/chuckvlix.webp" # https://avatars.githubusercontent.com/u/152331254?s=160
+      href: "https://github.com/chuckvlix/SOS-Animal/blob/c0714f47c6da34a1148b6652fe476521d6cf2e53/docker-compose.yml#L25"
+    - name: "deevnet/deevnet-container-image-factory"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/deevnet.webp" # https://avatars.githubusercontent.com/u/204468870?s=160
+      href: "https://github.com/deevnet/deevnet-container-image-factory/blob/e59ac3ce66d23b78e06a2e8b59e2a41cb07bd38d/images/silo/Containerfile#L46"
+    - name: "Dierickb/mlops-assignment"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/dierickb.webp" # https://avatars.githubusercontent.com/u/71480347?s=160
+      href: "https://github.com/Dierickb/mlops-assignment/blob/e1e4c685d21ad5c8a139c024c3354f9f30bf5512/proyecto2/k8s/minio/statefulset.yaml#L39"
+    - name: "duanhap/LAVITREE"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/duanhap.webp" # https://avatars.githubusercontent.com/u/63134711?s=160
+      href: "https://github.com/duanhap/LAVITREE/blob/4faeeee57b0ba670ad131f1a2ec4b8a48b1e29cf/docker-compose.yml#L120"
+    - name: "Eschxr/space-git"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/eschxr.webp" # https://avatars.githubusercontent.com/u/46295107?s=160
+      href: "https://github.com/Eschxr/space-git/blob/1824266bf14fafe26f5278e3fc1c105c8aebd728/infra/compose.yaml#L31"
+    - name: "FLATANDRE/pipeline-ELT"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/flatandre.webp" # https://avatars.githubusercontent.com/u/9676363?s=160
+      href: "https://github.com/FLATANDRE/pipeline-ELT/blob/cd7ea4e7c0ecf875f5da4c8d90dffc8712a20c7a/docker-compose.yml#L21"
+    - name: "gidhin1/illamhelp"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/gidhin1.webp" # https://avatars.githubusercontent.com/u/33170788?s=160
+      href: "https://github.com/gidhin1/illamhelp/blob/595f29319cbc9eb2021cc3a24dfca80c597bb9ef/infra/docker-compose.yml#L38"
+    - name: "Hanan-3450/sabil"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/hanan-3450.webp" # https://avatars.githubusercontent.com/u/193813784?s=160
+      href: "https://github.com/Hanan-3450/sabil/blob/570235c5cf2d58cbd53586b442deae3e096eac74/docker-compose.yml#L16"
+    - name: "hhoshii/movie-analytics-homework-5"
+      kind: "COURSE LAB · COMPOSE"
+      kindZh: "课程实验 · Compose"
+      logo: "images/projects/hhoshii.webp" # https://avatars.githubusercontent.com/u/84403735?s=160
+      href: "https://github.com/hhoshii/movie-analytics-homework-5/blob/e2c16cf841d4f73eb24ed9f57dad662bf93a7fd5/compose.yaml#L121"
+    - name: "HSinghHira/IceStore"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/hsinghhira.webp" # https://avatars.githubusercontent.com/u/11346694?s=160
+      href: "https://github.com/HSinghHira/IceStore/blob/0dd191c14cc16680c86320f18c3d6c7901ea6209/docker/ente-minio/Dockerfile#L23"
+    - name: "Immortal-Protocols/software-factory"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/immortal-protocols.webp" # https://avatars.githubusercontent.com/u/223367958?s=160
+      href: "https://github.com/Immortal-Protocols/software-factory/blob/dfc2e3dcc4df2d32f0429f5ea1fa578065421846/experiments/buzz/local/compose.yml#L91"
+    - name: "jay24-wq/servitrack"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jay24-wq.webp" # https://avatars.githubusercontent.com/u/187021610?s=160
+      href: "https://github.com/jay24-wq/servitrack/blob/892df152ea6ce5f67778647cde33e43ff0be3827/docker-compose.yml#L36"
+    - name: "JonathanDornelas/spokke-webapp"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/jonathandornelas.webp" # https://avatars.githubusercontent.com/u/343720156?s=160
+      href: "https://github.com/JonathanDornelas/spokke-webapp/blob/d5ed2fdb42cc0d91127f0bff79444b884521d537/docker/minio.yml#L30"
+    - name: "Jxyden34/Engram"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jxyden34.webp" # https://avatars.githubusercontent.com/u/97315967?s=160
+      href: "https://github.com/Jxyden34/Engram/blob/8b2fa59816204c6b5263070302ae004cbadf93d5/docker-compose.yml#L52"
+    - name: "kkitaaa/Meloop"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/kkitaaa.webp" # https://avatars.githubusercontent.com/u/102261574?s=160
+      href: "https://github.com/kkitaaa/Meloop/blob/bef06d6ef4ffba710028e5d4ef950aef933670d1/k8s/minio.yaml#L49"
+    - name: "lelanddutcher/juicemount"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/lelanddutcher.webp" # https://avatars.githubusercontent.com/u/73373945?s=160
+      href: "https://github.com/lelanddutcher/juicemount/blob/0c4a5e3dfd45200dfaeaca1d63ac03d3662e48f5/test/link-lab/compose.yml#L121"
+    - name: "Luanxiao-Z/diabetic-retinopathy-screening"
+      kind: "STORAGE IMAGE SETTING"
+      kindZh: "存储镜像配置"
+      logo: "images/projects/luanxiao-z.webp" # https://avatars.githubusercontent.com/u/210384785?s=160
+      href: "https://github.com/Luanxiao-Z/diabetic-retinopathy-screening/blob/5ad9b24b454a140f6efc0c04d08ce6e88429491c/deploy/.env.example#L21"
+    - name: "m1705161/warp"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/m1705161.webp" # https://avatars.githubusercontent.com/u/68565791?s=160
+      href: "https://github.com/m1705161/warp/blob/04832be22791cfa455c5dca262ae79e28d3cf4db/silo-4-nodes.yaml#L62"
+    - name: "MAMUER/FitPulse"
+      kind: "KUBERNETES MANIFEST"
+      kindZh: "Kubernetes 部署清单"
+      logo: "images/projects/mamuer.webp" # https://avatars.githubusercontent.com/u/101267610?s=160
+      href: "https://github.com/MAMUER/FitPulse/blob/85be4c66119a40a9c5a02bbf9703030abf6aac95/configs/k8s/base/minio/deployment.yaml#L38"
+    - name: "MEMS17/MarketPlace_Sport"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mems17.webp" # https://avatars.githubusercontent.com/u/69900140?s=160
+      href: "https://github.com/MEMS17/MarketPlace_Sport/blob/25dc77b571d884adc3a7de908feaada422fa320e/docker-compose.yml#L84"
+    - name: "mrhaoxx/devpods"
+      kind: "BUNDLED HELM STORAGE"
+      kindZh: "Helm 内置对象存储"
+      logo: "images/projects/mrhaoxx.webp" # https://avatars.githubusercontent.com/u/22582237?s=160
+      href: "https://github.com/mrhaoxx/devpods/blob/dc33d1899a3353077b3cbe6f415da335f7fefeda/deploy/chart/values.yaml#L347"
+    - name: "myoung34/homelab"
+      kind: "NOMAD JOB"
+      kindZh: "Nomad 作业"
+      logo: "images/projects/myoung34.webp" # https://avatars.githubusercontent.com/u/879922?s=160
+      href: "https://github.com/myoung34/homelab/blob/d64935845b9364521d1e8a3e0108ccab6476ddc3/nomad/minio.hcl#L45"
+    - name: "negarbaharmand/Litter-Hero"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/negarbaharmand.webp" # https://avatars.githubusercontent.com/u/85067841?s=160
+      href: "https://github.com/negarbaharmand/Litter-Hero/blob/2764bb22525d49ef2105518e257184318893f235/docker-compose.local.yml#L47"
+    - name: "nhahub/NHA-5-308"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nhahub.webp" # https://avatars.githubusercontent.com/u/184850526?s=160
+      href: "https://github.com/nhahub/NHA-5-308/blob/af428e73a7dd4eef13fc7588c6459598f0991ff1/fleet-iot-monitor/docker-compose.yml#L33"
+    - name: "NISHANTH-KONCHADA/script-voiceover-broll-engine"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nishanth-konchada.webp" # https://avatars.githubusercontent.com/u/149008903?s=160
+      href: "https://github.com/NISHANTH-KONCHADA/script-voiceover-broll-engine/blob/4b7d1dc893e6f4946aa0f7ea9e20d51a7cdf22fc/docker-compose.yml#L41"
+    - name: "paingoat/steam-rec"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/paingoat.webp" # https://avatars.githubusercontent.com/u/84362612?s=160
+      href: "https://github.com/paingoat/steam-rec/blob/04bd99df209101abffa3d181917a5733210daa6c/infra/silo/docker-compose.yml#L5"
+    - name: "phongnd2802/trelis"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/phongnd2802.webp" # https://avatars.githubusercontent.com/u/125049920?s=160
+      href: "https://github.com/phongnd2802/trelis/blob/30b3b92e52d95ec1f4616dd5de7be0e792194972/compose.dev.yaml#L121"
+    - name: "rahulmjain24/hr-dash"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/rahulmjain24.webp" # https://avatars.githubusercontent.com/u/55445610?s=160
+      href: "https://github.com/rahulmjain24/hr-dash/blob/a8ad99a82159bdb725f1ec112a73577c021ac623/docker-compose.yml#L25"
+    - name: "ronaldocestrela/admetricspro"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ronaldocestrela-admetricspro.webp" # https://github.com/ronaldocestrela/admetricspro/blob/f84db45f9493b3bc3f06b73a84db7d8644537bfc/src/Frontend/WebApp/wwwroot/images/admetricspro-logo.svg
+      href: "https://github.com/ronaldocestrela/admetricspro/blob/f84db45f9493b3bc3f06b73a84db7d8644537bfc/docker-compose.yml#L59"
+    - name: "Sai-333/agentbench"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sai-333.webp" # https://avatars.githubusercontent.com/u/66914575?s=160
+      href: "https://github.com/Sai-333/agentbench/blob/7c4c69101a0383d128a148743f28aa35fba39013/docker-compose.yml#L319"
+    - name: "santicodevv/knorooms.com"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/santicodevv.webp" # https://avatars.githubusercontent.com/u/141283147?s=160
+      href: "https://github.com/santicodevv/knorooms.com/blob/715edce516315ba5a1e300abdfc257e6bd92e210/infrastructure/docker/docker-compose.yml#L38"
+    - name: "SilviuCristian45/nova4"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/silviucristian45.webp" # https://avatars.githubusercontent.com/u/40609786?s=160
+      href: "https://github.com/SilviuCristian45/nova4/blob/c39e2acad000aae9b5255fbd6ace67f65007d349/docker-compose.yml#L28"
+    - name: "sofiia-pohuliailo388/online_cinema"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sofiia-pohuliailo388.webp" # https://avatars.githubusercontent.com/u/250167651?s=160
+      href: "https://github.com/sofiia-pohuliailo388/online_cinema/blob/6fb7c800d838a9c7b3a1b79a65d5c01456720afc/docker-compose.yml#L42"
+    - name: "Sumit00735/verve-cap-backend"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sumit00735.webp" # https://avatars.githubusercontent.com/u/121884572?s=160
+      href: "https://github.com/Sumit00735/verve-cap-backend/blob/d147d701d70b350e96e1821e22ee64cba9e97a9d/docker-compose.yml#L19"
+    - name: "TimurNurzhau/go-microservice"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/timurnurzhau.webp" # https://avatars.githubusercontent.com/u/150165770?s=160
+      href: "https://github.com/TimurNurzhau/go-microservice/blob/414ef27b224d4753bd672e2b603decb7705eca32/docker-compose.yml#L3"
+    - name: "tuong149/YITZone"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/tuong149-yitzone.webp" # https://github.com/tuong149/YITZone/blob/c45921e1cbda8a5bb14e64846627b1ddbf961989/yitzone-client/public/brand/YITZoneLogo.png
+      href: "https://github.com/tuong149/YITZone/blob/c45921e1cbda8a5bb14e64846627b1ddbf961989/docker-compose.yml#L47"
+    - name: "uuip/docker-templates"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/uuip.webp" # https://avatars.githubusercontent.com/u/16631174?s=160
+      href: "https://github.com/uuip/docker-templates/blob/d6009323173d40d416790ec43f2dc9ca654c0e1d/minio/compose.yaml#L6"
+    - name: "ViraKrajevskiy/AI_Research_Notebook"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/virakrajevskiy.webp" # https://avatars.githubusercontent.com/u/156062320?s=160
+      href: "https://github.com/ViraKrajevskiy/AI_Research_Notebook/blob/ee9f3ac3b2ccb28e9ad8bf4e69acf2bdea4d2522/docker-compose.yml#L25"
+    - name: "wendraalqassam/asesmen-kompetensi"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/wendraalqassam.webp" # https://avatars.githubusercontent.com/u/25503150?s=160
+      href: "https://github.com/wendraalqassam/asesmen-kompetensi/blob/d55fbaf1084456c7a6160264324972e8bd10322d/docker-compose.yml#L128"
+    - name: "xtern0o/is-labs"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/xtern0o.webp" # https://avatars.githubusercontent.com/u/78041040?s=160
+      href: "https://github.com/xtern0o/is-labs/blob/43cdb33150eadfd1cfcff8fccdc28e11ae7a3525/is_labs/docker-compose.yml#L14"
+    - name: "Yug-Gabani/Smart_Healthcare_Appointment"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/yug-gabani.webp" # https://avatars.githubusercontent.com/u/182433359?s=160
+      href: "https://github.com/Yug-Gabani/Smart_Healthcare_Appointment/blob/84e2d1ca24ac4197843505a11c125377a5e358d0/docker/docker-compose.yml#L128"
   - - name: "silo-action"
       kind: "GITHUB ACTION · SILO SERVER"
       kindZh: "GitHub Action · SILO 服务"
@@ -1066,6 +3371,11 @@ rows:
       kindZh: "S3 快照测试 · SILO"
       logo: "images/projects/dragonfly.webp"
       href: "https://github.com/dragonflydb/dragonfly/blob/c93de547438e06a2442f34c5343e805a593d1cb1/tests/dragonfly/minio.py"
+    - name: "Maxun"
+      kind: "SELF-HOSTED COMPOSE"
+      kindZh: "自托管 Compose"
+      logo: "images/projects/maxun.webp" # https://avatars.githubusercontent.com/u/139582646?s=160
+      href: "https://github.com/getmaxun/maxun/blob/2cfd3942a21d69db594e4f8c8758e57ebc888e54/docker-compose.yml#L21-L30"
     - name: "DataHub"
       kind: "ICEBERG INGESTION · SILO"
       kindZh: "Iceberg 采集测试 · SILO"
@@ -1206,3 +3516,323 @@ rows:
       kindZh: "集成测试 · Digest 固定"
       logo: "images/projects/any-sync-bundle.webp"
       href: "https://github.com/grishy/any-sync-bundle/blob/8c73cad48f5d47ad4415462bd2d8e612d6960dbc/integration/containers.go"
+    - name: "Artefactual Enduro"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/artefactual-enduro.webp" # https://github.com/artefactual-labs/enduro/blob/202ccd40eecc360ee358c8d2c4009847872bc8ae/frontend/public/favicon.svg
+      href: "https://github.com/artefactual-labs/enduro/blob/202ccd40eecc360ee358c8d2c4009847872bc8ae/hack/dagger/main.go#L23"
+    - name: "chDB Node.js"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/chdb-node-js.webp" # https://avatars.githubusercontent.com/u/132536224?s=160
+      href: "https://github.com/chdb-io/chdb-node/blob/a12d276bf6099ba55c21d96cae4cc1632a65dd23/.github/workflows/chdb-node-test.yml#L80"
+    - name: "ContiNew Starter"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/continew-starter.webp" # https://avatars.githubusercontent.com/u/160378608?s=160
+      href: "https://github.com/continew-org/continew-starter/blob/bb7c4390f62b324556362b6287fead2f23b6c144/continew-starter-test-support/src/main/java/top/continew/starter/test/support/ContainerImages.java#L44"
+    - name: "DuckDB Workflow Trigger"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/duckdb-workflow-trigger.webp" # https://avatars.githubusercontent.com/u/82039556?s=160
+      href: "https://github.com/duckdb/duckdb-workflow-trigger/blob/9808e1f80a34bd169a8af30e11eca734bcca6294/compose.yml#L3"
+    - name: "FOSS Wiki"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/foss-wiki.webp" # https://avatars.githubusercontent.com/u/279780699?s=160
+      href: "https://github.com/FOSS-Wiki/wiki/blob/8a32e2f3dbdf0285f83b0e87709d8fc5865651b3/compose.local.yaml#L36"
+    - name: "Hiero Solo"
+      kind: "FALCON DEPLOYMENT EXAMPLE"
+      kindZh: "Falcon 部署示例"
+      logo: "images/projects/hiero-solo.webp" # https://github.com/hiero-ledger/solo/blob/cc2827f58c5460892ba90d4c6b7a99eda3b07f5e/docs/site/assets/icons/logo.svg
+      href: "https://github.com/hiero-ledger/solo/blob/cc2827f58c5460892ba90d4c6b7a99eda3b07f5e/examples/one-shot-falcon/silo-helm-values.yaml#L29"
+    - name: "K8ssandra Operator"
+      kind: "KUBERNETES TEST FIXTURE"
+      kindZh: "Kubernetes 测试环境"
+      logo: "images/projects/k8ssandra-operator.webp" # https://github.com/k8ssandra/k8ssandra-operator/blob/14b1b7c8f66d08183262be69f1092b3f2a31bd47/docs/assets/icons/logo.svg
+      href: "https://github.com/k8ssandra/k8ssandra-operator/blob/14b1b7c8f66d08183262be69f1092b3f2a31bd47/test/testdata/fixtures/silo.yaml#L26"
+    - name: "LinkSense"
+      kind: "CONTAINER BUILD · CLIENT TOOLS"
+      kindZh: "容器构建 · 提取客户端工具"
+      logo: "images/projects/linksense.webp" # https://github.com/LingX-AI/LinkSense/blob/70ca456ff3b85faadd84754a03ab34adfc8919dc/docs/brand/linksense-icon.svg
+      href: "https://github.com/LingX-AI/LinkSense/blob/70ca456ff3b85faadd84754a03ab34adfc8919dc/deploy/hardened/Dockerfile.minio-client#L2"
+    - name: "Maveniverse Mimir"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/maveniverse-mimir.webp" # https://avatars.githubusercontent.com/u/118349365?s=160
+      href: "https://github.com/maveniverse/mimir/blob/0f3feab09f95f622f81d2edb3979ab653681c079/node/minio/src/test/java/eu/maveniverse/maven/mimir/node/minio/MinioNodeTest.java#L48"
+    - name: "OpenCairn"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/opencairn.webp" # https://github.com/opencairn-org/cairn-core/blob/3b79241c60e9d47971d754e304a0c38486525895/web/static/apple-touch-icon.png
+      href: "https://github.com/opencairn-org/cairn-core/blob/3b79241c60e9d47971d754e304a0c38486525895/docker-compose.dev.yml#L86"
+    - name: "Potentiel"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/potentiel.webp" # https://avatars.githubusercontent.com/u/20193330?s=160
+      href: "https://github.com/MTES-MCT/potentiel/blob/24bae05e9538a6093159673d2d3d6f687c2b59ca/docker-compose.yml#L44"
+    - name: "reloop"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/reloop.webp" # https://avatars.githubusercontent.com/u/219089453?s=160
+      href: "https://github.com/reloop-labs/reloop/blob/54e8a9e9b4bf3b64961488901fd5210ee89775c2/local/docker-compose.yml#L165"
+    - name: "Tailor CMS"
+      kind: "LOCAL DEVELOPMENT · COMPOSE"
+      kindZh: "本地开发 · Compose"
+      logo: "images/projects/tailor-cms.webp" # https://github.com/tailor-cms/author/blob/634225c8f671dfb986f3b320a8d6ea1e29e98005/docs/public/logo.png
+      href: "https://github.com/tailor-cms/author/blob/634225c8f671dfb986f3b320a8d6ea1e29e98005/docker-compose.dev.yaml#L23"
+    - name: "WashU Scout"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/washu-scout.webp" # https://github.com/washu-tag/scout/blob/37014ba5a5e841cb39a9aebd058eb213ce7f061b/docs/diagrams/logos/scout.png
+      href: "https://github.com/washu-tag/scout/blob/37014ba5a5e841cb39a9aebd058eb213ce7f061b/deploy/base/minio/tenant/resources.yaml#L42"
+    - name: "17nekrotciv/cowme-server"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/17nekrotciv.webp" # https://avatars.githubusercontent.com/u/104165505?s=160
+      href: "https://github.com/17nekrotciv/cowme-server/blob/da9d0104c5e94ad362df2ff38b3bd5f56b414dcc/compose.override.yml#L9"
+    - name: "afmatul/Nimbo"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/afmatul-nimbo.webp" # https://github.com/afmatul/Nimbo/blob/8eb136a5308a815ed469f0d2a9c7d15707a1aaf8/docs/design/logos/nimbo-logo.png
+      href: "https://github.com/afmatul/Nimbo/blob/8eb136a5308a815ed469f0d2a9c7d15707a1aaf8/compose.yml#L42"
+    - name: "AlessandroCipolletti/Filevora"
+      kind: "S3 TESTS · COMPOSE"
+      kindZh: "S3 测试 · Compose"
+      logo: "images/projects/alessandrocipolletti.webp" # https://avatars.githubusercontent.com/u/5321652?s=160
+      href: "https://github.com/AlessandroCipolletti/Filevora/blob/bee71ff3196df1a1dfb1778b1fa794f4c0542823/docker-compose.test.yml#L25"
+    - name: "allhingeslost/little-moby"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/allhingeslost.webp" # https://avatars.githubusercontent.com/u/92285161?s=160
+      href: "https://github.com/allhingeslost/little-moby/blob/93907228550ab33d679117d8f301a367a68b6e59/silo/docker-compose.yaml#L4"
+    - name: "anansaleh/Docker-multi-site-setup"
+      kind: "CONTAINER IMAGE BUILD"
+      kindZh: "容器镜像构建"
+      logo: "images/projects/anansaleh.webp" # https://avatars.githubusercontent.com/u/30289168?s=160
+      href: "https://github.com/anansaleh/Docker-multi-site-setup/blob/ae6c7e3852c67bd4ed756a8e462b66d6a5c47216/docker-env/minio/Dockerfile#L6"
+    - name: "arch-anes/self-hosted-services"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/arch-anes.webp" # https://avatars.githubusercontent.com/u/59038886?s=160
+      href: "https://github.com/arch-anes/self-hosted-services/blob/7873818c2863f93400cfbdce63b16586e020a893/charts/services/templates/platform/minio.yaml#L65"
+    - name: "axiomasoft/agelto"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/axiomasoft.webp" # https://avatars.githubusercontent.com/u/62539793?s=160
+      href: "https://github.com/axiomasoft/agelto/blob/ef8eefcfcfd06a993d5c62691c966c0be7baf667/docker-compose.yml#L350"
+    - name: "Bernardo-MG/ucronia-app-backend"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/bernardo-mg.webp" # https://avatars.githubusercontent.com/u/7045900?s=160
+      href: "https://github.com/Bernardo-MG/ucronia-app-backend/blob/e4ba0d855c774d34f198395bc2d093874369e79f/docker/docker-compose.yml#L114"
+    - name: "brentlee-personal/psr"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/brentlee-personal.webp" # https://avatars.githubusercontent.com/u/230857356?s=160
+      href: "https://github.com/brentlee-personal/psr/blob/cf4d0cc450cf3f1fc15b3810774707706155a84f/docker/docker-compose-base.yml#L331"
+    - name: "clambin/expensify"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/clambin.webp" # https://avatars.githubusercontent.com/u/59534649?s=160
+      href: "https://github.com/clambin/expensify/blob/254bbb4031312c47f6a966e8bb8ba339806e0d61/internal/repo/repo_test.go#L23"
+    - name: "DeployCoop/vigilante"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/deploycoop.webp" # https://avatars.githubusercontent.com/u/197985342?s=160
+      href: "https://github.com/DeployCoop/vigilante/blob/6da853d13668f0d7077cedefc1452ac310d101dc/packages/vigilante_lib/src/modules/opencti/charts/opencti/values.yaml#L96"
+    - name: "Digooow/pokedex-frontend"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/digooow.webp" # https://avatars.githubusercontent.com/u/240640292?s=160
+      href: "https://github.com/Digooow/pokedex-frontend/blob/8dd62eae8ff89f7d57ddbfa14fdbd2e94c79a4b3/infra/docker/docker-compose.yml#L76"
+    - name: "ducanhMU/BigHouse"
+      kind: "STORAGE IMAGE SETTING"
+      kindZh: "存储镜像配置"
+      logo: "images/projects/ducanhmu.webp" # https://avatars.githubusercontent.com/u/202772743?s=160
+      href: "https://github.com/ducanhMU/BigHouse/blob/6d1a79970a3d3767a44737b3b2b1f6cbc44ca10c/.env.example#L16"
+    - name: "fahim0-3/TrustChain-AI"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/fahim0-3.webp" # https://avatars.githubusercontent.com/u/213571044?s=160
+      href: "https://github.com/fahim0-3/TrustChain-AI/blob/42d3914502ecbbfc2b4a10637ba0abc40007fb5a/docker-compose.yml#L41"
+    - name: "FLATANDRE/pipeline-ETL"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/flatandre.webp" # https://avatars.githubusercontent.com/u/9676363?s=160
+      href: "https://github.com/FLATANDRE/pipeline-ETL/blob/c764664ca1bcde30825e3107d633c227f469fdb6/compose.yaml#L48"
+    - name: "GNAOLinus/startkit"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/gnaolinus.webp" # https://avatars.githubusercontent.com/u/147832680?s=160
+      href: "https://github.com/GNAOLinus/startkit/blob/07bd6f7a6292dbd8b508e9f76f45e8a027728467/coolify/compose.flat.yml#L105"
+    - name: "HannaPanda/exocortex"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/hannapanda.webp" # https://avatars.githubusercontent.com/u/1152430?s=160
+      href: "https://github.com/HannaPanda/exocortex/blob/4051a9ac21e0df8ab98c4ec281e01b16220cdf53/docker-compose.yml#L55"
+    - name: "hhtuann/quizopia"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/hhtuann.webp" # https://avatars.githubusercontent.com/u/155867483?s=160
+      href: "https://github.com/hhtuann/quizopia/blob/70b3ae7c114877ece1f153bebd55a834a410848a/docker-compose.yml#L158"
+    - name: "hua0512/rship"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/hua0512.webp" # https://avatars.githubusercontent.com/u/61939061?s=160
+      href: "https://github.com/hua0512/rship/blob/45e2a7838e32d42806f052bb11dc4d12313906e6/.github/workflows/ci.yml#L203"
+    - name: "imran-binhasan/stride"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/imran-binhasan.webp" # https://avatars.githubusercontent.com/u/165103801?s=160
+      href: "https://github.com/imran-binhasan/stride/blob/c216ffc8322d73a753837d3db1855172c29c99c0/backend/docker-compose.yml#L53"
+    - name: "jeffrey82221/minio_deploy"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jeffrey82221.webp" # https://avatars.githubusercontent.com/u/6816755?s=160
+      href: "https://github.com/jeffrey82221/minio_deploy/blob/0a2b98411e27892588d027d87d301e6d468b5a2c/docker/docker-compose.yml#L3"
+    - name: "JonLatane/rellm"
+      kind: "CI · S3 SERVICE"
+      kindZh: "CI · S3 服务"
+      logo: "images/projects/jonlatane.webp" # https://avatars.githubusercontent.com/u/127916?s=160
+      href: "https://github.com/JonLatane/rellm/blob/7f71c0134fcb36bca3369bd03fe191288dad135e/.github/workflows/server_ci_cd.yml#L638"
+    - name: "jyothishree18/Intern-Learning-Files"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/jyothishree18.webp" # https://avatars.githubusercontent.com/u/205124485?s=160
+      href: "https://github.com/jyothishree18/Intern-Learning-Files/blob/e6352c4864c8277c3c59cdbeb8e76ce68146f79d/Week%206/HealSync/docker-compose.yml#L70"
+    - name: "Kotolanchik/ch-ap_ice-k8s"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/kotolanchik.webp" # https://avatars.githubusercontent.com/u/78811977?s=160
+      href: "https://github.com/Kotolanchik/ch-ap_ice-k8s/blob/63e59f0eec99c31d95eaabd279214835c2b00a88/compose/docker-compose.yml#L13"
+    - name: "lemuel-manske/castellani"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/lemuel-manske.webp" # https://avatars.githubusercontent.com/u/67970682?s=160
+      href: "https://github.com/lemuel-manske/castellani/blob/a3b61453ce938730b63fb27c4914103a12d43f32/services/search/compose.yaml#L17"
+    - name: "luchng31/soc_agent"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/luchng31.webp" # https://avatars.githubusercontent.com/u/204719959?s=160
+      href: "https://github.com/luchng31/soc_agent/blob/430af595314e2c9c040271cf3ad284b600ae70b9/compose.yaml#L106"
+    - name: "M21thony/capstrack"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/m21thony-capstrack.webp" # https://github.com/M21thony/capstrack/blob/e2735807d9dbf35fe081e00eeb4e49840bb4cbc9/public/images/brand/capstrack-logo.png
+      href: "https://github.com/M21thony/capstrack/blob/e2735807d9dbf35fe081e00eeb4e49840bb4cbc9/docker-compose.yml#L70"
+    - name: "mariot/liftoff"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mariot.webp" # https://avatars.githubusercontent.com/u/6302375?s=160
+      href: "https://github.com/mariot/liftoff/blob/9ed3cbba249e1c76417b38305838446375aff792/roles/xtm_deploy/files/docker-compose.yml#L87"
+    - name: "mennotech/drx-apiserver"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mennotech.webp" # https://avatars.githubusercontent.com/u/265906823?s=160
+      href: "https://github.com/mennotech/drx-apiserver/blob/98b7c635a0eeafe8af9dd4c33e5236ef13a0a14b/server/docker-compose.yml#L13"
+    - name: "MrMint/cellar-assistant"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/mrmint.webp" # https://avatars.githubusercontent.com/u/5704492?s=160
+      href: "https://github.com/MrMint/cellar-assistant/blob/a1ade11987e084956cbb1dc77b0a2d03df50083a/infra/docker-compose.yml#L197"
+    - name: "MyOwnDataCenter/app-store"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/myowndatacenter.webp" # https://avatars.githubusercontent.com/u/324715288?s=160
+      href: "https://github.com/MyOwnDataCenter/app-store/blob/f8991c1e46d67889b4e360f478b3f0139fcb029d/silo/docker-compose.yml#L3"
+    - name: "NeKonnnn/Astra-Studio"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nekonnnn.webp" # https://avatars.githubusercontent.com/u/91149797?s=160
+      href: "https://github.com/NeKonnnn/Astra-Studio/blob/df45685b3c268364cceef2ebd69c7faeb970b687/docker-compose.yml#L472"
+    - name: "Nickpap21/toft"
+      kind: "S3 TEST FIXTURE"
+      kindZh: "S3 测试环境"
+      logo: "images/projects/nickpap21.webp" # https://avatars.githubusercontent.com/u/23093846?s=160
+      href: "https://github.com/Nickpap21/toft/blob/eff5f433cd23a5a2de756028d366a0b71125ded1/backend/internal/service/admin_password_test.go#L227"
+    - name: "NooriUta/UnlimitedLORE"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/nooriuta.webp" # https://avatars.githubusercontent.com/u/104040116?s=160
+      href: "https://github.com/NooriUta/UnlimitedLORE/blob/10eced6d301784c35f706df7c02c3988a5a2927d/docker-compose.yml#L7"
+    - name: "pando85/homelab"
+      kind: "HELM CONFIGURATION"
+      kindZh: "Helm 部署配置"
+      logo: "images/projects/pando85.webp" # https://avatars.githubusercontent.com/u/4646670?s=160
+      href: "https://github.com/pando85/homelab/blob/0375503821b0a559762387fe3b9205f0eb92060b/apps/s3-public/values.yaml#L4"
+    - name: "PobresAlmas/FullHouse"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/pobresalmas.webp" # https://avatars.githubusercontent.com/u/319148698?s=160
+      href: "https://github.com/PobresAlmas/FullHouse/blob/c1cca32711e733ed48ab21c2b12639fb200ec41d/docker-compose.yml#L21"
+    - name: "Railway Community Templates"
+      kind: "COMMUNITY DEPLOY TEMPLATE"
+      kindZh: "社区部署模板"
+      logo: "images/projects/railway-community-templates.webp" # https://avatars.githubusercontent.com/u/66716858?s=160
+      href: "https://railway.com/deploy/silo"
+    - name: "ronhuafeng/kinmesh"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ronhuafeng.webp" # https://avatars.githubusercontent.com/u/490285?s=160
+      href: "https://github.com/ronhuafeng/kinmesh/blob/98fbc4fa72320d5d06be8c830dacf4ccb80ce2fc/compose.yaml#L27"
+    - name: "Sakhekile715/wide-world-importers-elt-pipeline"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/sakhekile715.webp" # https://avatars.githubusercontent.com/u/156951806?s=160
+      href: "https://github.com/Sakhekile715/wide-world-importers-elt-pipeline/blob/a2ed02d0b4831f5a46b52e7e8ac667b9ccac364f/docker-compose.yml#L26"
+    - name: "Satyanagapraveen/Voice-Synthesis-and-Cloning-Platform"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/satyanagapraveen.webp" # https://avatars.githubusercontent.com/u/153361064?s=160
+      href: "https://github.com/Satyanagapraveen/Voice-Synthesis-and-Cloning-Platform/blob/40e961d0d8a7dbba9e25b26fd2666fd10fdd3a0b/docker-compose.yml#L62"
+    - name: "simi/pres"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/simi.webp" # https://avatars.githubusercontent.com/u/193936?s=160
+      href: "https://github.com/simi/pres/blob/6c6a5c782f7236eb0f87c13aaefdfbc3ff60502f/2026-lakehouse/phase-two/compose.yaml#L31"
+    - name: "softarts/spark2026"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/softarts.webp" # https://avatars.githubusercontent.com/u/3594521?s=160
+      href: "https://github.com/softarts/spark2026/blob/25ed68588dcc9b3ddd94918404a928dc6c0f484b/jupyterhub/spark_lab_hook.py#L32"
+    - name: "SunilMaurya-18/LakeWire"
+      kind: "S3 STORAGE CONFIGURATION"
+      kindZh: "S3 存储配置"
+      logo: "images/projects/sunilmaurya-18-lakewire.webp" # https://github.com/SunilMaurya-18/LakeWire/blob/b171c7187cba7e8100bdf8b31ac5a30bcf630c19/web/public/brand/lakewire-icon.svg
+      href: "https://github.com/SunilMaurya-18/LakeWire/blob/b171c7187cba7e8100bdf8b31ac5a30bcf630c19/lakewire-testkit/src/main/java/lakewire/testkit/LakeWireContainers.java#L19"
+    - name: "Ting-YuChou/AI-Powered-Video-Commerce-Recommender"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/ting-yuchou.webp" # https://avatars.githubusercontent.com/u/71478757?s=160
+      href: "https://github.com/Ting-YuChou/AI-Powered-Video-Commerce-Recommender/blob/bdd51842a4f8a211f958d9a5db9f8abd94e9d59a/docker-compose.yml#L1565"
+    - name: "tvyyyy/ie212-microservices"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/tvyyyy.webp" # https://avatars.githubusercontent.com/u/183736792?s=160
+      href: "https://github.com/tvyyyy/ie212-microservices/blob/6d57ff2d7027c5f50dc30c0aac4c6f2656886323/docker-compose.yml#L3"
+    - name: "V7-AI-Vyapti/india-vision"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/v7-ai-vyapti.webp" # https://avatars.githubusercontent.com/u/291992582?s=160
+      href: "https://github.com/V7-AI-Vyapti/india-vision/blob/da3d4260503f3f9e587bb98d6be4d78798495123/docker-compose.yml#L102"
+    - name: "vishvjeet-ctr/Offer_Letter"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/vishvjeet-ctr.webp" # https://avatars.githubusercontent.com/u/189469053?s=160
+      href: "https://github.com/vishvjeet-ctr/Offer_Letter/blob/1bc56959f3c50ac793484c73c4e779ecf36b1b76/docker-compose.yml#L32"
+    - name: "whimsync/whimsync"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/whimsync.webp" # https://avatars.githubusercontent.com/u/358677634?s=160
+      href: "https://github.com/whimsync/whimsync/blob/3a635de74196b0141f56384c3fece468e0a77933/docker-compose.yml#L47"
+    - name: "xyzzyzzyx/articulorium"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/xyzzyzzyx.webp" # https://avatars.githubusercontent.com/u/258509839?s=160
+      href: "https://github.com/xyzzyzzyx/articulorium/blob/60d4e39d5fbd023068f2f858783ca1ea26355ca3/docker-compose.yml#L613"
+    - name: "yumenfff/go-user-service"
+      kind: "COMPOSE · OBJECT STORAGE"
+      kindZh: "Compose 对象存储"
+      logo: "images/projects/yumenfff.webp" # https://avatars.githubusercontent.com/u/89313734?s=160
+      href: "https://github.com/yumenfff/go-user-service/blob/f553ec2f6aaf806f84c1d7ecacefd220b31ea4b0/docker-compose.yml#L3"

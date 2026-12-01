@@ -1,0 +1,4 @@
+{{- return (dict
+  "projects" (math.Sum (apply hugo.Data.home.projects.rows "len" "."))
+  "stories" (len hugo.Data.home.cases.stories)
+) -}}

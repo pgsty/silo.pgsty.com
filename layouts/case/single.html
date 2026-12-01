@@ -4,11 +4,10 @@
 {{- $zh := eq .Site.Language.Lang "zh" -}}
 {{- $projects := hugo.Data.home.projects -}}
 {{- $stories := hugo.Data.home.cases.stories -}}
-{{- $projectCount := 0 -}}
+{{- $adoption := partial "adoption-counts.html" . -}}
+{{- $longestRow := slice -}}
 {{- range $projects.rows -}}
-  {{- range . -}}
-    {{- $projectCount = add $projectCount 1 -}}
-  {{- end -}}
+  {{- if gt (len .) (len $longestRow) }}{{ $longestRow = . }}{{ end -}}
 {{- end -}}
     <div class="case-main">
       <section class="case-hero" aria-labelledby="case-title">
@@ -22,15 +21,15 @@
           <div class="case-hero-layout">
             <div class="case-hero-copy" data-reveal>
               <h1 id="case-title">{{ if $zh }}开源生态与社区采用{{ else }}Adopted across the<br>open-source stack.{{ end }}</h1>
-              <p>{{ if $zh }}从生产级 Helm Chart、默认 Compose 编排到各大基础设施的 CI 测试套件，了解开源社区如何在真实系统中接入并验证 SILO。{{ else }}From production Helm charts and default Compose stacks to CI integration suites, see how open-source projects deploy and verify SILO in the wild.{{ end }}</p>
+              <p>{{ if $zh }}从部署配置、CI 测试和打包配方，到指南和迁移讨论，查看各项目公开使用或引用 SILO 的原始记录。{{ else }}Explore public SILO references in deployment configurations, CI tests, package recipes, guides and migration discussions.{{ end }}</p>
               <div class="case-hero-actions">
-                <a class="btn btn-primary" href="#wall"><i class="fas fa-border-all" aria-hidden="true"></i>{{ if $zh }}浏览采用项目{{ else }}Browse projects{{ end }}</a>
+                <a class="btn btn-primary" href="#wall"><i class="fas fa-border-all" aria-hidden="true"></i>{{ if $zh }}浏览项目索引{{ else }}Browse projects{{ end }}</a>
                 <a class="btn btn-ghost" href="#stories"><i class="fas fa-route" aria-hidden="true"></i>{{ if $zh }}查看接入案例{{ else }}Read integration stories{{ end }}</a>
               </div>
             </div>
 
             <div class="case-scan-board" data-reveal aria-label="{{ if $zh }}公开案例统计{{ else }}Public case index statistics{{ end }}">
-              <div class="case-scan-head"><span>ADOPTION SIGNAL</span><span>STATIC / VERIFIED</span></div>
+              <div class="case-scan-head"><span>ADOPTION SIGNAL</span><span>{{ if $zh }}更新于{{ else }}UPDATED{{ end }} <time datetime="{{ $projects.updated }}">{{ $projects.updated }}</time></span></div>
               <div class="case-scan-orbit" aria-hidden="true">
                 <span class="case-scan-orbit__ring case-scan-orbit__ring--outer"></span>
                 <span class="case-scan-orbit__ring case-scan-orbit__ring--inner"></span>
@@ -39,9 +38,8 @@
                 <span class="case-scan-orbit__core"><b>SILO</b><small>S3 / OBJECTS</small></span>
               </div>
               <div class="case-scan-stats">
-                <div><strong>{{ $projectCount }}</strong><span>{{ if $zh }}公开仓库引用{{ else }}PUBLIC REPOSITORIES{{ end }}</span></div>
-                <div><strong>{{ len $projects.rows }}</strong><span>{{ if $zh }}生态分组{{ else }}ECOSYSTEM GROUPS{{ end }}</span></div>
-                <div><strong>{{ len $stories }}</strong><span>{{ if $zh }}代表性案例{{ else }}FEATURED CASES{{ end }}</span></div>
+                <div><strong>{{ $adoption.projects }}</strong><span>{{ if $zh }}收录项目{{ else }}INDEXED PROJECTS{{ end }}</span></div>
+                <div><strong>{{ $adoption.stories }}</strong><span>{{ if $zh }}精选案例{{ else }}FEATURED CASES{{ end }}</span></div>
               </div>
               <div class="case-scan-foot"><i></i>{{ if $zh }}均附公开代码或文档链接{{ else }}DIRECT LINKS TO PUBLIC CODE &amp; DOCS{{ end }}</div>
             </div>
@@ -52,23 +50,28 @@
       <section class="landing-section case-wall-section" id="wall" aria-labelledby="wall-title">
         <div class="landing-container">
           <div class="section-head case-section-head" data-reveal>
-            <p class="section-eyebrow"><span class="silkscreen">THE WALL / {{ $projectCount }} SIGNALS</span><span class="eyebrow-trace"></span></p>
+            <p class="section-eyebrow"><span class="silkscreen">THE WALL / {{ $adoption.projects }} PROJECTS</span><span class="eyebrow-trace"></span></p>
             <h2 class="section-title" id="wall-title">{{ if $zh }}公开引用项目索引{{ else }}Public Adoption Index{{ end }}</h2>
-            <p class="section-subtitle">{{ if $zh }}点击任意卡片即可直接跳转到对应项目中的公开配置文件、源码提交或官方文档。{{ else }}Click any card to jump directly to the public configuration file, commit, or documentation in that repository.{{ end }}</p>
+            <p class="section-subtitle">{{ if $zh }}每张卡片都链接到项目的配置、测试、打包配方、指南或讨论。图标来自项目或其维护者的公开资料。{{ else }}Each card links to a project's configuration, tests, package recipe, guide or discussion. Icons come from the projects and their maintainers.{{ end }}</p>
           </div>
 
           <div class="case-wall-frame" data-reveal>
             <div class="case-wall-toolbar">
               <span><i class="fas fa-satellite-dish" aria-hidden="true"></i>{{ if $zh }}公开使用与引用{{ else }}PUBLIC USAGE &amp; REFERENCES{{ end }}</span>
-              <span class="case-wall-toolbar__count">{{ $projectCount }} / {{ if $zh }}全部记录{{ else }}ALL RECORDS{{ end }}</span>
+              <span class="case-wall-toolbar__count">{{ $adoption.projects }} / {{ if $zh }}全部记录{{ else }}ALL RECORDS{{ end }}</span>
             </div>
             <div class="case-wall-grid" role="list" aria-label="{{ if $zh }}公开使用与引用项目{{ else }}Public usage and reference projects{{ end }}">
-              {{- range $projects.rows -}}
-                {{- range $project := . -}}
-                <a class="case-wall-tile" href="{{ $project.href }}" target="_blank" rel="noopener" role="listitem" aria-label="{{ $project.name }} — {{ if $zh }}打开公开来源{{ else }}open public source{{ end }}">
-                  <span class="case-wall-tile__logo"><img src="{{ $project.logo | relURL }}" alt="" loading="lazy"></span>
-                  <strong>{{ $project.name }}</strong>
-                </a>
+              {{/* Read across the homepage rows so their featured projects appear together. */}}
+              {{- range $column, $_ := $longestRow -}}
+                {{- range $row := $projects.rows -}}
+                  {{- if lt $column (len $row) -}}
+                    {{- $project := index $row $column -}}
+                    {{- $usage := cond $zh $project.kindZh $project.kind -}}
+                    <a class="case-wall-tile" href="{{ $project.href }}" target="_blank" rel="noopener" role="listitem" title="{{ $usage }}" aria-label="{{ $project.name }} — {{ $usage }}">
+                      <span class="case-wall-tile__logo"><img src="{{ $project.logo | relURL }}" alt="" loading="lazy"></span>
+                      <strong>{{ $project.name }}</strong>
+                    </a>
+                  {{- end -}}
                 {{- end -}}
               {{- end -}}
             </div>
@@ -79,9 +82,9 @@
       <section class="landing-section case-stories-section" id="stories" aria-labelledby="stories-title">
         <div class="landing-container">
           <div class="section-head case-section-head" data-reveal>
-            <p class="section-eyebrow"><span class="silkscreen">TYPICAL PATHS / {{ printf "%02d" (len $stories) }}</span><span class="eyebrow-trace"></span></p>
-            <h2 class="section-title" id="stories-title">{{ if $zh }}代表性接入场景{{ else }}Representative Integration Patterns{{ end }}</h2>
-            <p class="section-subtitle">{{ if $zh }}从平台内置存储、Docker Compose 默认服务到大数据与数据库的自动化测试套件，涵盖四类最常见的接入方式。{{ else }}Covering the four most common adoption patterns: bundled platform storage, default Compose stacks, database/data-lake CI suites, and package distributions.{{ end }}</p>
+            <p class="section-eyebrow"><span class="silkscreen">FEATURED CASES / {{ $adoption.stories }}</span><span class="eyebrow-trace"></span></p>
+            <h2 class="section-title" id="stories-title">{{ if $zh }}精选接入案例{{ else }}Featured Integrations{{ end }}</h2>
+            <p class="section-subtitle">{{ if $zh }}看看如何用 SILO 配置 GitLab Runner 的共享缓存，以及 OpenEmbedded 如何打包 SILO、Code.org 如何为本地开发环境配置对象存储。{{ else }}See how to configure a shared GitLab Runner cache, how OpenEmbedded packages SILO and how Code.org sets up object storage for local development.{{ end }}</p>
           </div>
 
           <div class="case-story-grid">
