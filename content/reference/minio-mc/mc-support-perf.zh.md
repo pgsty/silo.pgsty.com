@@ -42,10 +42,22 @@ upstream_modified: true
    [`mc support perf net`](#mc.support.perf.net) 在测试期间会临时暂停 S3 API 调用。 命令运行期间，传入请求会保存在队列中。 命令完成或结束后，MinIO 会处理排队请求并恢复正常运行。
 4. [`client`](#mc.support.perf.client)
 
-   测量到客户端的网络吞吐量。
+   测量客户端向 SILO 上传数据的吞吐量。
 5. [`site-replication`](#mc.support.perf.site-replication)
 
    测量站点复制操作的速度。
+
+## 结果与退出码 {#results}
+
+`mcli support perf ALIAS` 依次运行 `net`、`drive`、`object` 和 `client`。在单节点 SILO 上，网络测速返回 HTTP 501 和错误码 `NotImplemented`。默认组合会跳过该项，显式运行 `mcli support perf net ALIAS` 则退出 1。站点复制测速需显式选择。
+
+- **退出 0** 表示所有适用的测试成功。
+- **退出 1** 表示至少一项测速或主报告保存失败。节点或磁盘报错也会使该项失败。已取得的测量仍会保留，后续测试会继续运行。
+- **交互取消**时，按 `q`、Esc 或 Ctrl+C 退出 130，停止后续请求和本次归档。进程收到 SIGTERM 时退出 143。
+
+`--json` 按执行顺序向标准输出写入每项的一个 JSON 文档。顶层 `error` 给出测试名和原因，`skipped` 给出默认网络测速的跳过原因。JSON 模式直接输出结果，不生成 ZIP。
+
+文本模式将测量保存在当前目录的 `ALIAS-perf_YYYYMMDDhhmmss.zip` 中。重定向输出时，每项打印最终表格。`--quiet` 省略常规表格。ZIP 包含测速 JSON，能获取集群信息时还包含 `cluster.info`。缺少这份附加信息时，标准错误会给出警告。若同秒内已有同名报告，命令退出 1，并给出本次完整临时 ZIP 的位置。
 
 <a id="id3" data-td-print-local></a>
 
@@ -122,14 +134,7 @@ mc support perf site-replication minio1
 测量集群中磁盘的读写速度。
 
 ```shell
-mc [GLOBAL FLAGS] support perf drive   \
-                [--concurrent]         \
-                [--verbose, -v]        \
-                [--filesize]           \
-                [--blocksize]          \
-                [--serial]             \
-                [--airgap]             \
-                ALIAS
+mc [GLOBAL FLAGS] support perf drive ALIAS [--filesize SIZE] [--blocksize SIZE] [--serial] [--airgap]
 ```
 
 #### `mc support perf object` {#mc.support.perf.object}
@@ -139,12 +144,7 @@ mc [GLOBAL FLAGS] support perf drive   \
 测量集群中对象读写的 S3 性能。
 
 ```shell
-mc [GLOBAL FLAGS] support perf object  \
-                [--size]               \
-                [--concurrent]         \
-                [--verbose, -v]        \
-                [--airgap]             \
-                ALIAS
+mc [GLOBAL FLAGS] support perf object ALIAS [--size SIZE] [--concurrent N] [--duration DURATION] [--verbose] [--airgap]
 ```
 
 #### `mc support perf net` {#mc.support.perf.net}
@@ -154,26 +154,17 @@ mc [GLOBAL FLAGS] support perf object  \
 测量集群中所有节点的网络吞吐量。
 
 ```shell
-mc [GLOBAL FLAGS] support perf net  \
-                [--concurrent]      \
-                [--verbose, -v]     \
-                [--serial]          \
-                [--airgap]          \
-                ALIAS
+mc [GLOBAL FLAGS] support perf net ALIAS [--duration DURATION] [--airgap]
 ```
 
 #### `mc support perf client` {#mc.support.perf.client}
 
 *mc-cmd*
 
-测量运行 MinIO Client 的本地设备到服务器的网络吞吐量。
+测量本地设备向 SILO 上传数据的吞吐量。客户端统计交给传输层的字节数，从开始上传一直计时到收到服务端确认，再扣除服务端报告的等待时间。两次请求共用会话 cookie。如果负载均衡切换后端，或有另一项测速并发运行，服务端记录的最近一次等待时间可能属于另一次测速。
 
 ```shell
-mc [GLOBAL FLAGS] support perf client  \
-                --duration             \
-                [--verbose, -v]        \
-                [--airgap]             \
-                ALIAS
+mc [GLOBAL FLAGS] support perf client ALIAS [--duration DURATION] [--airgap]
 ```
 
 #### `mc support perf site-replication` {#mc.support.perf.site-replication}
@@ -183,10 +174,7 @@ mc [GLOBAL FLAGS] support perf client  \
 测量从指定 `ALIAS` 到其他已配置对等站点的站点复制操作速度。
 
 ```shell
-mc [GLOBAL FLAGS] support perf site-replication \
-                  --duration                    \
-                  [--verbose, -v]               \
-                  ALIAS
+mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--airgap]
 ```
 
 <a id="id11" data-td-print-local></a>
@@ -223,7 +211,7 @@ mc [GLOBAL FLAGS] support perf site-replication \
 
 *Optional*
 
-适用于 [`drive`](#mc.support.perf.drive)、[`object`](#mc.support.perf.object) 和 [`net`](#mc.support.perf.net) 命令。
+适用于 [`object`](#mc.support.perf.object) 命令。
 
 指定每台服务器用于测试的并发请求数。
 
@@ -237,7 +225,7 @@ mc [GLOBAL FLAGS] support perf site-replication \
 
 *Optional*
 
-适用于 [`drive`](#mc.support.perf.drive)、[`object`](#mc.support.perf.object) 和 [`net`](#mc.support.perf.net) 命令。
+适用于 [`object`](#mc.support.perf.object) 命令。
 
 在输出中显示每台服务器的统计信息。
 
@@ -267,7 +255,7 @@ mc [GLOBAL FLAGS] support perf site-replication \
 
 未指定时，默认值为 `4MiB`。
 
-使用 `--filesize <value>`，其中 `<value>` 为数字和存储单位，使用标准存储单位缩写。
+使用 `--blocksize <value>`，例如 `--blocksize 64KiB`。
 
 ##### `--serial` {#mc.support.perf.-serial}
 
@@ -275,7 +263,7 @@ mc [GLOBAL FLAGS] support perf site-replication \
 
 *Optional*
 
-适用于 [`drive`](#mc.support.perf.drive) 和 [`net`](#mc.support.perf.net) 命令。
+适用于 [`drive`](#mc.support.perf.drive) 命令。
 
 逐个对磁盘执行性能测试。
 
@@ -285,7 +273,7 @@ mc [GLOBAL FLAGS] support perf site-replication \
 
 *Required*
 
-适用于 [`drive`](#mc.support.perf.drive)、[`object`](#mc.support.perf.object)、[`net`](#mc.support.perf.net) 和 [`client`](#mc.support.perf.client) 命令。
+默认组合及五个子测试均需指定 alias。
 
 MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)。
 
@@ -293,11 +281,9 @@ MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)。
 
 *mc-cmd*
 
-*Required*
+*Optional*
 
-适用于 [`client`](#mc.support.perf.client) 和 [`site-replication`](#mc.support.perf.site-replication) 命令（亦可用于 [`object`](#mc.support.perf.object)）。
-
-执行测试的持续时间。时长不能为 *0* 或负数。
+适用于 `net`、`object`、`client` 和 `site-replication`。默认值为 `10s`，指定值须为正。客户端上传窗口限定为 5–30 秒。对象测速显式指定 `--concurrent` 时，时长必须大于 1 秒。
 
 <a id="id12" data-td-print-local></a>
 

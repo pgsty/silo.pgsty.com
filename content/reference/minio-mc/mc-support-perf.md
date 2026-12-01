@@ -41,10 +41,22 @@ The resulting tests can provide general guidance of deployment performance under
    [`mc support perf net`](#mc.support.perf.net) temporarily suspends S3 API calls during the test. Incoming requests are held in a queue while the command runs. When the command completes or ends, MinIO processes the queued requests and resumes normal operations.
 4. [`client`](#mc.support.perf.client)
 
-   Measure the network throughput to a client.
+   Measure upload throughput from the client to SILO.
 5. [`site-replication`](#mc.support.perf.site-replication)
 
    Measure the speed of site replication operations.
+
+## Results and exit status {#results}
+
+`mcli support perf ALIAS` runs `net`, `drive`, `object` and `client` in that order. On standalone SILO, the network test returns HTTP 501 with the code `NotImplemented`. The default run skips that test. Explicit `mcli support perf net ALIAS` exits 1 for the same response. Select `site-replication` explicitly to test replication.
+
+- **Exit 0** means all applicable tests succeeded.
+- **Exit 1** means a benchmark or the primary report save failed. A node or disk error fails its test. Available measurements are retained and subsequent tests still run.
+- **Interactive cancellation** with `q`, Esc or Ctrl+C exits 130, stops further requests and skips the archive. SIGTERM exits 143.
+
+With `--json`, stdout contains one JSON document per test in execution order. The top-level `error` names the failed test and its cause. The optional `skipped` field explains a default network skip. JSON mode writes results directly to stdout and creates no ZIP.
+
+Text mode saves the results in `ALIAS-perf_YYYYMMDDhhmmss.zip` in the current directory. Redirected output prints a final table for each test. Use `--quiet` to suppress routine tables. The ZIP contains the benchmark JSON and includes `cluster.info` when the account can retrieve cluster information. Missing metadata produces a warning on stderr. If a report with the same name already exists, the command exits 1 and reports the path to the completed temporary ZIP for this run.
 
 ## Examples {#examples}
 
@@ -105,14 +117,7 @@ mc support perf site-replication minio1
 Measure the read/write speed of the drives in a cluster.
 
 ```shell
-mc [GLOBAL FLAGS] support perf drive   \
-                [--concurrent]         \
-                [--verbose, -v]        \
-                [--filesize]           \
-                [--blocksize]          \
-                [--serial]             \
-                [--airgap]             \
-                ALIAS
+mc [GLOBAL FLAGS] support perf drive ALIAS [--filesize SIZE] [--blocksize SIZE] [--serial] [--airgap]
 ```
 
 #### `mc support perf object` {#mc.support.perf.object}
@@ -122,12 +127,7 @@ mc [GLOBAL FLAGS] support perf drive   \
 Measure the S3 performance of reading and writing objects in a cluster.
 
 ```shell
-mc [GLOBAL FLAGS] support perf object  \
-                [--size]               \
-                [--concurrent]         \
-                [--verbose, -v]        \
-                [--airgap]             \
-                ALIAS
+mc [GLOBAL FLAGS] support perf object ALIAS [--size SIZE] [--concurrent N] [--duration DURATION] [--verbose] [--airgap]
 ```
 
 #### `mc support perf net` {#mc.support.perf.net}
@@ -137,26 +137,17 @@ mc [GLOBAL FLAGS] support perf object  \
 Measure the network throughput of all nodes in a cluster.
 
 ```shell
-mc [GLOBAL FLAGS] support perf net  \
-                [--concurrent]      \
-                [--verbose, -v]     \
-                [--serial]          \
-                [--airgap]          \
-                ALIAS
+mc [GLOBAL FLAGS] support perf net ALIAS [--duration DURATION] [--airgap]
 ```
 
 #### `mc support perf client` {#mc.support.perf.client}
 
 *mc-cmd*
 
-Measure the network throughput from the local device running the MinIO Client to the server.
+Measure upload throughput from the local device to SILO. The client counts bytes supplied to the transport and measures elapsed time through the server's acknowledgement, then subtracts the server's reported wait. Both requests share the session's cookies. If a load balancer switches backends or another benchmark runs concurrently, the server's most recent wait can belong to a different run.
 
 ```shell
-mc [GLOBAL FLAGS] support perf client  \
-                --duration             \
-                [--verbose, -v]        \
-                [--airgap]             \
-                ALIAS
+mc [GLOBAL FLAGS] support perf client ALIAS [--duration DURATION] [--airgap]
 ```
 
 #### `mc support perf site-replication` {#mc.support.perf.site-replication}
@@ -166,10 +157,7 @@ mc [GLOBAL FLAGS] support perf client  \
 Measure the speed of site replication operations from the specified `ALIAS` to other configured peers.
 
 ```shell
-mc [GLOBAL FLAGS] support perf site-replication \
-                  --duration                    \
-                  [--verbose, -v]               \
-                  ALIAS
+mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--airgap]
 ```
 
 ### Parameters {#parameters}
@@ -204,7 +192,7 @@ Use `--size <value>` where `<value>` is a number and the storage unit, `KiB`, `M
 
 *Optional*
 
-Applies to the [`drive`](#mc.support.perf.drive), [`object`](#mc.support.perf.object), and [`net`](#mc.support.perf.net) commands.
+Applies to the [`object`](#mc.support.perf.object) command.
 
 Specify the number of concurrent requests to test per server.
 
@@ -218,7 +206,7 @@ Use `--concurrent <value>` where `<value>` is a number.
 
 *Optional*
 
-Applies to the [`drive`](#mc.support.perf.drive), [`object`](#mc.support.perf.object), and [`net`](#mc.support.perf.net) commands.
+Applies to the [`object`](#mc.support.perf.object) command.
 
 Show per-server stats in the output.
 
@@ -248,7 +236,7 @@ Specify the read/write block size.
 
 If not specified, the default value is `4MiB`.
 
-Use `--filesize <value>` where `<value>` is a number and a storage unit, using standard storage unit abbreviations.
+Use `--blocksize <value>`, for example `--blocksize 64KiB`.
 
 ##### `--serial` {#mc.support.perf.-serial}
 
@@ -256,7 +244,7 @@ Use `--filesize <value>` where `<value>` is a number and a storage unit, using s
 
 *Optional*
 
-Applies to the [`drive`](#mc.support.perf.drive) and [`net`](#mc.support.perf.net) commands.
+Applies to the [`drive`](#mc.support.perf.drive) command.
 
 Run performance tests on drive(s) one by one.
 
@@ -266,7 +254,7 @@ Run performance tests on drive(s) one by one.
 
 *Required*
 
-Applies to the [`drive`](#mc.support.perf.drive), [`object`](#mc.support.perf.object), [`net`](#mc.support.perf.net), and [`client`](#mc.support.perf.client) commands.
+The default run and each of the five subcommands require an alias.
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) of the MinIO deployment.
 
@@ -274,11 +262,9 @@ The [alias](/reference/minio-mc/mc-alias-set/#alias) of the MinIO deployment.
 
 *mc-cmd*
 
-*Required*
+*Optional*
 
-Applies to the [`client`](#mc.support.perf.client) and [`site-replication`](#mc.support.perf.site-replication) commands (and optionally [`object`](#mc.support.perf.object)).
-
-Length of time to perform the test. Time cannot be *0* or negative.
+Applies to `net`, `object`, `client` and `site-replication`. The default is `10s`. Specify a positive duration. The client upload window is limited to 5–30 seconds. Object tests with explicit `--concurrent` require a duration greater than one second.
 
 ### Global Flags {#global-flags}
 
