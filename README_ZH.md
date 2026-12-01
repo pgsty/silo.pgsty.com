@@ -46,15 +46,25 @@ Makefile 禁用本地 Go/Hugo workspace 与主题替换，验证 `go.mod` 固定
 
 ### 贡献者记录
 
-`data/home/contributors.yaml` 中经核对的名单驱动首页展示，并生成中英文贡献者页面、五个软件仓库（Server、Console、mcli、silo-pkg 与 KES）的 `CONTRIBUTORS.md` 及其 README 章节。包含处于任意状态的所有人类 issue / PR 作者；保留公开致谢的安全披露者，并区分被后续修复采纳的方案与原 PR 的合并状态。
+`data/home/contributors.yaml` 中经核对的名单驱动首页展示，并生成中英文贡献者页面、五个软件仓库（Server、Console、mcli、silo-pkg 与 KES）的 `CONTRIBUTORS.md` 及其 README 章节。名册承认代码提交与共同署名、各种状态的 PR、issue、评审、讨论和获准署名的安全报告。通过 SILO 分支历史核对已纳入的工作，并保留原 PR 的实际状态。
 
-先拉取数据文件中所列仓库的完整分页 GitHub 记录（`gh api --paginate --slurp 'repos/pgsty/REPO/issues?state=all&per_page=100'`），统一核对描述、采纳证据、账号去重、机器人排除、状态列表、仓库总计、排序与核对日期，随后在存在同级软件仓库检出且安装了 PyYAML 的环境中执行：
+先拉取所列仓库的完整分页 GitHub 记录（`gh api --paginate --slurp 'repos/pgsty/REPO/issues?state=all&per_page=100'`）。私有协作仓库使用 pulls 接口，即使关闭了 issues 也能查询 PR。公开数据只在所属项目的 `privatePRs` 字段记录数量，私有证据保存在 Git 之外。同一人使用多个账号时，从原始贡献核实身份并沿用其署名。
+
+`cardNumber` 是永久保留的四位字符串。待确认公开署名者的卡号保存在维护者的私有记录中，获准后沿用预留卡号。新增贡献者按首次可核实的参与时间（UTC）、忽略大小写的 GitHub 用户名排序，从已分配和预留的最大卡号续编。报告日期缺失时使用 SILO 首次公开致谢日期，并标记 `dateBasis: acknowledgement`。Hugo 使用本地头像生成中英文可下载卡片。
+
+核对描述、自动化账号、PR 状态、仓库总计与核对日期后，在同级软件仓库均已检出且 Python 已安装 PyYAML 的环境中运行以下命令。
 
 ```bash
 python3 bin/contributors.py
 python3 bin/contributor_avatars.py
 python3 bin/contributors.py --check
 make check
+```
+
+在站点目录运行主仓库的工具，可用同一份名单重新生成 README 贡献者合影。输出目录选用已检出的 `codex/repository-cards` 资源分支。
+
+```bash
+python3 ../silo/buildscripts/repository-cards/update.py --reviewed-site . --output /path/to/repository-cards
 ```
 
 若同级仓库位于其他路径，可传入 `--workspace /path/to/checkouts`。涉及新公开页面或头像 URL 时，先发布文档站，再发布引用这些公开 URL 的源码仓库改动。

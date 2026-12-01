@@ -1,0 +1,64 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $format := lower (.Page.Store.Get "tdOutputFormat" | default "html") -}}
+{{- $label := cond $zh "认领贡献者卡片" "Claim your contributor card" -}}
+{{- if eq $format "markdown" -}}
+  {{- printf "[%s](%s#contributor-cards)" $label .Page.RelPermalink | safeHTML -}}
+{{- else if in (slice "print" "rss") $format -}}
+  <p><a href="{{ .Page.Permalink }}#contributor-cards">{{ $label }}</a></p>
+{{- else -}}
+{{- $roster := hugo.Data.home.contributors -}}
+{{- $people := sort (append $roster.reports (append $roster.proposed $roster.code)) "cardNumber" -}}
+{{- $emblem := printf "data:image/svg+xml;base64,%s" (readFile "static/img/silo.svg" | base64Encode) -}}
+{{- $cards := slice -}}
+{{- $issued := newScratch -}}
+{{- range $people -}}
+  {{- if or (not (findRE "^[0-9]{4}$" (.cardNumber | default ""))) (eq .cardNumber "0000") ($issued.Get (.cardNumber | default "")) -}}
+    {{- errorf "Invalid or duplicate contributor card number for @%s" .handle -}}
+  {{- end -}}
+  {{- $issued.Set .cardNumber true -}}
+  {{- $path := printf "cards/%s/%s.svg" $.Page.Language.Lang .cardNumber -}}
+  {{- $svg := partial "contributor-card.svg.html" (dict "person" . "zh" $zh "emblem" $emblem) -}}
+  {{- $asset := resources.FromString $path $svg -}}
+  {{- $who := printf "@%s" .handle -}}
+  {{- with .name }}{{ $who = printf "%s (%s)" . $who }}{{ end -}}
+  {{- $dateLabel := cond (eq .dateBasis "acknowledgement") (cond $zh "首次致谢" "first credited") (cond $zh "首次贡献" "first contribution") -}}
+  {{- $alt := printf "SILO · %s · #%s · %s %s" $who .cardNumber $dateLabel (substr .firstContribution 0 10) -}}
+  {{- $cards = $cards | append (dict "person" . "url" $asset.RelPermalink "alt" $alt) -}}
+{{- end -}}
+{{- $first := index $cards 0 -}}
+<section class="contributor-cards" id="contributor-cards" aria-labelledby="cc-title" data-lang="{{ .Page.Language.Lang }}">
+  <div class="cc-layout">
+    <div class="cc-controls">
+      <h2 id="cc-title">{{ $label }}</h2>
+      <p>{{ if $zh }}每位贡献者都有一个专属卡号。认领后，浏览器会记住你的卡片。{{ else }}Every contributor has a personal number. Claim your card to remember it in this browser.{{ end }}</p>
+      <form class="cc-lookup" hidden>
+        <label for="cc-search">{{ if $zh }}GitHub 用户名或卡号{{ else }}GitHub username or card number{{ end }}</label>
+        <div class="cc-search-row">
+          <input id="cc-search" type="search" list="cc-people" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@handle / 0001" required>
+          <button type="submit">{{ if $zh }}查找{{ else }}Find{{ end }}</button>
+        </div>
+        <datalist id="cc-people">
+          {{ range $cards -}}
+          <option value="@{{ .person.handle }}" data-number="{{ .person.cardNumber }}" data-src="{{ .url }}" data-alt="{{ .alt }}">#{{ .person.cardNumber }}{{ with .person.name }} · {{ . }}{{ end }}</option>
+          {{ end -}}
+        </datalist>
+      </form>
+      <div class="cc-browse" hidden>
+        <button type="button" data-action="draw"><span aria-hidden="true">⤮</span> {{ if $zh }}随机抽卡{{ else }}Draw a card{{ end }}</button>
+        <button type="button" data-action="mine" hidden>{{ if $zh }}我的卡片{{ else }}My card{{ end }}</button>
+      </div>
+      <noscript><p>{{ if $zh }}点击下方名册中的卡号，即可打开并保存对应的卡片。{{ else }}Choose a number in the roster below to open and save its card.{{ end }}</p></noscript>
+    </div>
+    <div class="cc-display">
+      <img class="cc-card" src="{{ $first.url }}" alt="{{ $first.alt }}" width="600" height="366">
+      <div class="cc-actions">
+        <button type="button" data-action="claim" hidden>{{ if $zh }}认领这张卡{{ else }}Claim this card{{ end }}</button>
+        <a data-action="download" href="{{ $first.url }}" download="SILO-{{ $first.person.cardNumber }}-{{ $first.person.handle }}.svg">{{ if $zh }}下载 SVG{{ else }}Download SVG{{ end }}</a>
+        <button type="button" data-action="share" hidden>{{ if $zh }}复制链接{{ else }}Copy link{{ end }}</button>
+      </div>
+    </div>
+  </div>
+  <p class="cc-status" role="status" aria-live="polite"></p>
+  <input class="cc-share-url" type="text" aria-label="{{ if $zh }}卡片分享链接{{ else }}Card link{{ end }}" readonly hidden>
+</section>
+{{- end -}}

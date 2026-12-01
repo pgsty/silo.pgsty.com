@@ -9,6 +9,7 @@ and update data/home/contributors.yaml before rendering. --check writes nothing.
 from __future__ import annotations
 
 import argparse
+from datetime import date, datetime, timedelta
 import html
 from pathlib import Path
 import re
@@ -23,9 +24,9 @@ from format_tables import format_markdown
 
 SITE = Path(__file__).resolve().parent.parent
 GROUPS = (
-    ("code", "Merged pull requests", "已合并 PR 的贡献者"),
+    ("code", "Code contributions", "代码贡献"),
     ("proposed", "Other pull-request authors", "其他 PR 贡献"),
-    ("reports", "Issue reports", "问题报告与安全披露"),
+    ("reports", "Reports and discussions", "问题报告与社区讨论"),
 )
 STATES = (
     ("merged", "Merged PRs", "已合并 PR", "pull"),
@@ -37,11 +38,31 @@ STATES = (
 )
 SOURCE = "https://github.com/pgsty/silo.pgsty.com/blob/main/data/home/contributors.yaml"
 ROLL = "https://github.com/pgsty/silo/blob/main/CONTRIBUTORS.md"
+CARDS = "https://silo.pgsty.com/about/contributors/"
 
 
 def people(data, repo=None):
     return [c for group, _, _ in GROUPS for c in data[group]
             if repo is None or any(a["repo"] == repo for a in c["activity"])]
+
+
+def validate_cards(entries):
+    numbers = set()
+    handles = set()
+    for person in entries:
+        handle = person["handle"].lower()
+        number = person.get("cardNumber", "")
+        if not isinstance(number, str) or not re.fullmatch(r"[0-9]{4}", number) or number == "0000":
+            raise ValueError(f"Invalid four-digit card number for @{handle}")
+        if handle in handles or number in numbers:
+            raise ValueError(f"Duplicate contributor or card number: @{handle} #{number}")
+        first = person["firstContribution"]
+        if len(first) == 10:
+            date.fromisoformat(first)
+        elif datetime.fromisoformat(first.replace("Z", "+00:00")).utcoffset() != timedelta(0):
+            raise ValueError(f"Expected a UTC contribution timestamp for @{handle}")
+        handles.add(handle)
+        numbers.add(number)
 
 
 def reviewed_date(data, repo=None):
@@ -74,11 +95,15 @@ def wall(entries, zh=False, repo=None, website=False):
     return "\n".join(lines + ['</div>' if website else '</p>'])
 
 
-def activity(c, zh=False, repo=None, compact=True):
+def activity(c, zh=False, repo=None, compact=True, grouped=False):
     lines = []
     for a in c["activity"]:
         if repo is not None and a["repo"] != repo:
             continue
+        if grouped:
+            lines.append(f'**{a["repo"]}**')
+            if "what" in a:
+                lines.append(localized(a, "what", zh))
         for state, en, cn, kind in STATES:
             numbers = a.get(state, [])
             if not numbers:
@@ -90,11 +115,54 @@ def activity(c, zh=False, repo=None, compact=True):
                 url = f'https://github.com/{a["repo"]}/issues?{urlencode({"q": query})}'
                 lines.append(f'[{a["repo"]}: {label} ({len(numbers)})]({url})')
             else:
-                links = ", ".join(f'[{a["repo"]}#{n}](https://github.com/{a["repo"]}/{kind}/{n})' for n in numbers)
+                prefix = "" if grouped else a["repo"]
+                links = ", ".join(f'[{prefix}#{n}](https://github.com/{a["repo"]}/{kind}/{n})' for n in numbers)
                 lines.append(f"{label}: {links}")
+        base = f'https://github.com/{a["repo"]}'
+        if sha := a.get("commit"):
+            label = "提交" if zh else "Commit"
+            lines.append(f'[{label} {sha[:9]}]({base}/commit/{sha})')
+        if n := a.get("review"):
+            label = "评审" if zh else "Review"
+            lines.append(f'[{label} {a["repo"]}#{n}]({base}/pull/{n})')
+        if comment := a.get("comment"):
+            n, identifier = comment
+            label = "讨论" if zh else "Discussion"
+            lines.append(f'[{label} {a["repo"]}#{n}]({base}/issues/{n}#issuecomment-{identifier})')
+        if count := a.get("privatePRs"):
+            lines.append(f'私有 PR × {count}' if zh else f'Private pull requests · {count}')
     if "note" in c:
         lines.append(localized(c, "note", zh))
-    return "<br>".join(lines)
+    return ("\n\n" if grouped else "<br>").join(lines)
+
+
+def website_table(entries, zh):
+    headers = ("卡号", "贡献者", "摘要") if zh else ("Card", "Contributor", "Summary")
+    record_label = "贡献记录" if zh else "Contribution record"
+    close_label = "关闭记录" if zh else "Close record"
+    lines = ['<table class="contributor-roster">',
+             '<colgroup><col class="roster-number"><col class="roster-handle"><col></colgroup>', '<thead><tr>' +
+             ''.join(f'<th scope="col">{label}</th>' for label in headers) + '</tr></thead>', '<tbody>']
+    for c in entries:
+        number, handle = c["cardNumber"], html.escape(c["handle"], quote=True)
+        summary = html.escape(description(c, zh))
+        title = f'@{handle} · {record_label}'
+        url = f'/cards/{"zh" if zh else "en"}/{number}.svg'
+        lines.extend([
+            '<tr>', f'<td><a href="{url}">{number}</a></td>',
+            f'<td><a href="https://github.com/{handle}">@{handle}</a></td>',
+            '<td><details class="roster-entry">',
+            f'<summary class="roster-summary"><span>{summary}</span></summary>',
+            f'<div class="roster-panel" id="record-{number}" role="region" aria-labelledby="record-title-{number}">',
+            '<div class="roster-panel-head">',
+            f'<strong id="record-title-{number}">{title}</strong>',
+            f'<button type="button" class="roster-close" aria-label="{close_label}" hidden>×</button>',
+            '</div>', '<div class="roster-panel-body">',
+            f'<p class="roster-full-summary">{summary}</p>', '',
+            activity(c, zh, compact=False, grouped=True), '',
+            '</div></div></details></td>', '</tr>',
+        ])
+    return '\n'.join([*lines, '</tbody></table>'])
 
 
 def tables(data, zh=False, repo=None, website=False):
@@ -106,15 +174,18 @@ def tables(data, zh=False, repo=None, website=False):
         if not entries:
             continue
         heading = f'## {cn if zh else en} {{#{anchors[group]}}}' if website else f'## {cn if zh else en}'
+        if website:
+            sections.append(heading + '\n\n' + website_table(entries, zh))
+            continue
         lines = [heading, '',
-                 '| 贡献者 | 贡献 | 记录 |' if zh else '| Contributor | Contribution | Record |',
-                 '| :-- | :-- | :-- |']
+                 '| 卡号 | 贡献者 | 贡献 | 记录 |' if zh else '| Card | Contributor | Contribution | Record |',
+                 '| :-- | :-- | :-- | :-- |']
         for c in entries:
             what = description(c, zh, repo).replace("|", "&#124;")
             record = activity(c, zh, repo).replace("|", "&#124;")
-            lines.append(f'| [@{c["handle"]}](https://github.com/{c["handle"]}) | {what} | {record} |')
-        if website:
-            lines.append("{.wide .expand}")
+            number = c["cardNumber"]
+            url = f'{CARDS}?card={number}'
+            lines.append(f'| [{number}]({url}) | [@{c["handle"]}](https://github.com/{c["handle"]}) | {what} | {record} |')
         sections.append("\n".join(lines))
     return "\n\n".join(sections)
 
@@ -135,26 +206,29 @@ def record(data, zh=False, repo=None, website=False):
     date = reviewed_date(data, repo)
     count = len(entries)
     if zh:
-        intro = f'截至 **{date}**，SILO 及相关项目共有 **{count} 位社区贡献者**，包括维护者、公开 issue / PR 作者，以及已公开致谢的安全披露者。'
-        policy = '只要提交过 issue 或 PR，无论开启、关闭、草稿或未合并，均予以认可。同一账号只计一次。排序先列已合并 PR 的作者，再列其他 PR 作者和问题报告者；每组优先展示重要修复、已采纳方案和推动修复的报告，其余按首次参与时间排列。金色圆环突出显著贡献。'
-        caveat = '原 PR 未直接合并但成果被后续修复采纳时，会单独列出采纳记录。自动化账号不计入人数。上游作者的署名继续保留在 Git 历史与版权声明中。'
+        intro = f'截至 **{date}**，SILO 及相关项目的公开名册共收录 **{count} 位贡献者**。代码与共同署名提交、各种状态的 PR（含私有 PR）、issue、评审、讨论和已获准署名的安全报告均计入名册。每人一个卡号。'
+        policy = '首批卡号按首次可核实的项目参与时间（UTC）分配，同一时刻按 GitHub 用户名排序。缺少报告日期时，卡片注明首次致谢日期。已发卡号永久保留。'
+        caveat = '下表保留原 PR 状态和后续采纳记录。金色头像环表示经过核对的重要贡献。'
     else:
         subject = 'SILO and related projects' if repo is None else f'`{repo}`'
         noun = 'contributor' if count == 1 else 'contributors'
         verb = 'is' if count == 1 else 'are'
-        intro = f'As of **{date}**, **{count} community {noun}** {verb} credited in {subject}. The roll includes maintainers and every human issue / PR author' + (', along with acknowledged security reporters.' if repo is None else '.')
-        policy = 'Opening an issue or PR counts, whether open, closed, draft, or unmerged. Each account appears once. Merged PR authors come first, followed by other PR authors and reporters. Within each group, significant fixes, adopted proposals, and reports that led to fixes take priority, followed by first participation. Gold rings highlight significant contributions.'
-        caveat = 'When a proposal was incorporated through a later repair, its adoption is credited alongside the original PR status. Automated accounts are excluded. Upstream authorship remains in Git history and copyright notices.'
-    sections = [intro, policy, caveat, wall(entries, zh, repo, website), tables(data, zh, repo, website)]
+        intro = f'As of **{date}**, **{count} community {noun}** {verb} publicly credited in {subject}. The roll recognizes commits and co-authorship, pull requests in every state (including private PRs), issues, reviews, discussions, and security reports acknowledged with permission. Each person has one card number.'
+        policy = 'The first cards were numbered by earliest documented participation in the project (UTC), with GitHub handles breaking ties. Cards show the first acknowledgement date when the report date is unknown. Issued numbers are permanent.'
+        caveat = 'The tables retain original PR states and credit work adopted later. Gold avatar rings mark significant contributions.'
+    if website:
+        caveat = ('悬停或点按表格中的摘要，可查看完整贡献记录和原始链接。金色头像环表示经过核对的重要贡献。'
+                  if zh else 'Hover over or select a summary to see the full contribution record and its sources. Gold avatar rings mark significant contributions.')
+    sections = (['{{< contributor-cards >}}'] if website else []) + [intro, policy, caveat, wall(entries, zh, repo, website), tables(data, zh, repo, website)]
     audit_title = '统计范围' if zh else 'Audit scope'
     audit_heading = f'## {audit_title} {{#audit-scope}}' if website else f'## {audit_title}'
-    note = ('以下统计来自全部分页的 GitHub issue / PR 记录，包含所有状态和自动化账号。' if zh else 'Counts below come from every page of the GitHub issue / PR records, across all states, including automated accounts.')
-    note += (' 各仓库的核对日期分别列出；未重新核对的记录保留原日期与状态。' if zh else ' Review dates are listed per repository; records not rechecked retain their earlier dates and states.')
+    note = ('下表统计公开仓库各状态的全部 issue 和 PR，含自动化账号。' if zh else 'The table counts all public issues and pull requests across every state, including those opened by automated accounts.')
     if repo is None:
-        public = sum(bool(c['activity']) for c in entries)
-        supplemental = count - public
-        security_noun = 'reporter' if supplemental == 1 else 'reporters'
-        note += (f' 去重后有 {public} 位公开 issue / PR 作者，另保留 {supplemental} 位安全披露者。排除的自动化账号：' if zh else f' There are {public} distinct human public issue / PR authors, plus {supplemental} credited security {security_noun}. Excluded automated accounts: ') + ', '.join(f'`{b}`' for b in data['bots']) + ('。' if zh else '.')
+        authors = sum(any(a.get(k) for a in c['activity'] for k, *_ in STATES) for c in entries)
+        private = sum(a.get('privatePRs', 0) for c in entries for a in c['activity'])
+        private_label = 'private pull request' if private == 1 else 'private pull requests'
+        note += (f' 其中有 {authors} 位公开 issue 或 PR 作者。名册另计私有 PR {private} 个，并保留官网、历史文档和安全报告的既有致谢。'
+                 if zh else f' There are {authors} distinct human public issue or PR authors. The roll also credits {private} {private_label} and retains acknowledgements from the website, historical documentation, and security reports.')
     sections.extend([audit_heading, note, scope_table(data, zh, repo, website)])
     maintainers = [c for c in entries if any(sum(len(a.get(k, [])) for k, *_ in STATES) > 12 for a in c['activity'] if repo is None or a['repo'] == repo)]
     if maintainers:
@@ -183,7 +257,7 @@ def silo_readme_section(zh=False):
 
 <!-- Generated by silo.pgsty.com/bin/contributors.py. -->
 
-每位 issue 或 PR 的作者，以及同意公开署名的安全报告者，都是 SILO 社区的一员，包括尚未合并的工作。已合并的修复、被采纳的方案和有效报告优先展示，其余参考首次参与时间；金色圆环突出经过审核的显著贡献。
+感谢为 SILO 提交代码和 PR、报告问题、参与评审与讨论的贡献者。私有 PR 和获准公开署名的安全报告也计入名册。每位贡献者都有一张带永久编号的卡片。
 
 <a href="CONTRIBUTORS.md">
 <picture>
@@ -192,14 +266,14 @@ def silo_readme_section(zh=False):
 </picture>
 </a>
 
-[查看贡献记录与实际 PR 状态](CONTRIBUTORS.md)。
+[认领贡献者卡片](https://silo.pgsty.com/zh/about/contributors/) · [查看贡献记录](CONTRIBUTORS.md)
 
 """
     return """## Contributors
 
 <!-- Generated by silo.pgsty.com/bin/contributors.py. -->
 
-Every human issue or pull-request author is part of the SILO community, including open and unmerged work. We also recognize security reports, including reports sent by email, with the reporter's permission. Merged fixes, adopted proposals, and actionable reports receive priority, with first participation guiding the remaining order. Gold rings highlight reviewed significant contributions.
+Thank you to everyone who has contributed code, opened a pull request, reported an issue, reviewed a change, or helped others in a discussion. The roll includes private PRs and security reports credited with permission. Each contributor has a permanently numbered card.
 
 <a href="CONTRIBUTORS.md">
 <picture>
@@ -208,7 +282,7 @@ Every human issue or pull-request author is part of the SILO community, includin
 </picture>
 </a>
 
-[View contribution notes and actual PR status](CONTRIBUTORS.md).
+[Claim a contributor card](https://silo.pgsty.com/about/contributors/) · [View the contribution record](CONTRIBUTORS.md)
 
 """
 
@@ -220,13 +294,13 @@ def readme_section(data, repo=None, zh=False):
     count, date = len(entries), reviewed_date(data, repo)
     if zh:
         intro = f'截至 **{date}**，' + (f'SILO 及相关项目共有 **{count} 位社区贡献者**。' if repo is None else f'本仓库记录了 **{count} 位贡献者**。')
-        intro += '提交 issue 或 PR 即认可为贡献，不以合并为前提；已合并的修复、被采纳的方案和有效报告优先展示，其余参考首次参与时间。金色圆环突出显著贡献。'
-        tail = '[查看完整贡献记录](CONTRIBUTORS.md)，包括实际 PR 状态与后续采纳情况。'
+        intro += '代码、PR、问题报告、评审和讨论均计入名册。金色头像环表示重要贡献。'
+        tail = '[认领贡献者卡片](https://silo.pgsty.com/zh/about/contributors/) · [查看完整贡献记录](CONTRIBUTORS.md)'
     else:
         local_credit = f'**{count} contributor** is credited' if count == 1 else f'**{count} contributors** are credited'
         intro = f'As of **{date}**, ' + (f'**{count} community contributors** have helped build SILO and related projects.' if repo is None else f'{local_credit} in this repository.')
-        intro += ' Every human issue or PR author counts, regardless of merge status. Merged fixes, adopted proposals, and actionable reports receive priority, with first participation guiding the remaining order. Gold rings highlight significant contributions.'
-        tail = '[View the contribution record](CONTRIBUTORS.md), including actual PR status and work incorporated through later fixes.'
+        intro += ' The roll recognizes code, pull requests, reports, reviews, and discussions. Gold avatar rings mark significant contributions.'
+        tail = '[Claim a contributor card](https://silo.pgsty.com/about/contributors/) · [View the contribution record](CONTRIBUTORS.md)'
     return ('## 贡献者' if zh else '## Contributors') + '\n\n<!-- Generated by silo.pgsty.com/bin/contributors.py. -->\n\n' + intro + '\n\n' + wall(entries, zh, repo) + '\n\n' + tail + '\n\n'
 
 
@@ -239,9 +313,7 @@ def main():
     args = parser.parse_args()
     data = yaml.safe_load((SITE / 'data/home/contributors.yaml').read_text())
     entries = people(data)
-    handles = [c['handle'].lower() for c in entries]
-    if len(handles) != len(set(handles)):
-        raise SystemExit('Duplicate contributor handles')
+    validate_cards(entries)
     outputs = {}
     for repo, files, before in (
         ('silo', ('README.md', 'README_ZH.md'), '## Background'),

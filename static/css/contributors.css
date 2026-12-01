@@ -8,3 +8,182 @@
 }
 .community-avatars a { display: block; flex: none; line-height: 0; }
 .community-avatars img { display: block; margin: 0; }
+
+.contributor-cards {
+  container-type: inline-size;
+  scroll-margin-top: 5.5rem;
+  margin: .5rem 0 2rem;
+  padding: clamp(1rem, 3%, 1.75rem);
+  border: 1px solid var(--bs-border-color, #c8d6d2);
+  border-radius: 1.15rem;
+  background: linear-gradient(130deg, rgba(74, 147, 136, .10), rgba(185, 145, 88, .045));
+}
+.cc-layout { display: grid; align-items: center; gap: 1.25rem; }
+.contributor-cards [hidden] { display: none; }
+.cc-controls h2 { margin: 0 0 .55rem; padding: 0; border: 0; font-size: clamp(1.35rem, 4.2cqw, 1.9rem); line-height: 1.14; }
+.cc-controls p { margin: .5rem 0 1rem; line-height: 1.55; }
+.cc-lookup label { display: block; margin-bottom: .35rem; font-size: .88rem; font-weight: 650; }
+.cc-search-row { display: flex; gap: .45rem; }
+.cc-search-row input, .cc-share-url {
+  min-width: 0; width: 100%; border: 1px solid var(--bs-border-color, #99aaa7);
+  border-radius: .45rem; background: var(--bs-body-bg, white); color: inherit; padding: .5rem .65rem;
+  font: inherit;
+}
+.cc-search-row input { flex: 1; }
+.contributor-cards button, .cc-actions a {
+  font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--bs-border-color, #b5c6c2); border-radius: .45rem;
+  padding: .42rem .72rem; color: inherit; background: var(--bs-body-bg, white);
+  line-height: 1.45; text-decoration: none;
+}
+.cc-search-row button, .cc-actions button[data-action="claim"] {
+  background: #195956; color: white; border-color: #195956;
+}
+.cc-browse, .cc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .55rem; margin-top: .75rem; }
+.cc-browse button, .cc-actions button[data-action="share"] { border-color: transparent; background: none; }
+.cc-browse button:first-child { padding-left: 0; }
+.cc-browse button span { font-size: 1.1em; }
+.cc-display { min-width: 0; }
+.cc-card { display: block; width: 100%; height: auto; border-radius: 4% / 6.5%; box-shadow: 0 .65rem 1.45rem -.7rem #07252b70; }
+.cc-actions { justify-content: center; }
+.cc-actions button:disabled { opacity: .72; cursor: default; }
+.contributor-cards :is(button, a):hover:not(:disabled) { text-decoration: underline; text-underline-offset: .18em; }
+.contributor-cards :is(input, button, a):focus-visible { outline: 3px solid #268d92; outline-offset: 2px; }
+.contributor-cards .cc-status { margin: .7rem 0 0; font-size: .88rem; overflow-wrap: anywhere; }
+.cc-status:empty { display: none; }
+@container (min-width: 39rem) {
+  .cc-layout { grid-template-columns: minmax(12rem, .75fr) minmax(0, 1.25fr); gap: 1.5rem; }
+}
+@media print {
+  .contributor-cards { display: none; }
+}
+
+.td-content table.contributor-roster {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  overflow: visible;
+}
+.contributor-roster th { text-align: start; }
+.contributor-roster .roster-number { width: 4.2rem; }
+.contributor-roster .roster-handle { width: 26%; }
+.td-content table.contributor-roster > :is(thead, tbody) > tr > :is(td, th) {
+  padding: .42rem .65rem;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.contributor-roster td:first-child {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .88em;
+  white-space: nowrap;
+}
+.roster-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  padding: .15rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.45;
+  text-align: start;
+  cursor: pointer;
+}
+.roster-summary::-webkit-details-marker { display: none; }
+.roster-summary span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.roster-summary::after {
+  content: '';
+  flex: none;
+  width: .44rem;
+  height: .44rem;
+  margin: -.2rem .25rem 0 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  opacity: .65;
+  transform: rotate(45deg);
+}
+.roster-summary:hover, .roster-summary:focus-visible, .roster-summary[aria-expanded="true"] { color: var(--bs-link-color); }
+.roster-summary[aria-expanded="true"]::after, .roster-entry[open] > summary::after { transform: rotate(225deg); }
+.roster-summary:focus-visible, .roster-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.roster-panel {
+  box-sizing: border-box;
+  border: 1px solid var(--bs-border-color, #b8c8c2);
+  border-radius: .75rem;
+  background: var(--bs-body-bg, white);
+  color: var(--bs-body-color, #273831);
+  font-size: .94rem;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.roster-panel[popover] {
+  position: fixed;
+  inset: auto;
+  width: var(--roster-width);
+  max-height: var(--roster-room);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 .75rem 2rem -.65rem #0f262c55;
+}
+.roster-panel-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .55rem .9rem;
+  background: inherit;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.roster-close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.roster-close:hover { background: var(--bs-tertiary-bg); }
+.roster-panel-body { padding: .75rem .9rem 1rem; }
+.roster-panel-body p { margin: 0 0 .45rem; }
+.roster-panel-body p:last-child { margin-bottom: 0; }
+.roster-panel-body p:has(> strong:only-child) { margin-top: .85rem; }
+.roster-full-summary[hidden] + p { margin-top: 0; }
+.roster-panel-body a { text-underline-offset: .15em; }
+@media (max-width: 575px) {
+  .contributor-roster .roster-number { width: 3.5rem; }
+  .contributor-roster .roster-handle { width: 30%; }
+  .td-content table.contributor-roster > :is(thead, tbody) > tr > :is(td, th) {
+    padding-inline: .4rem;
+  }
+}
+@media print {
+  .contributor-roster .roster-panel[popover] {
+    display: block;
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+  .contributor-roster .roster-summary, .roster-close { display: none; }
+  .roster-full-summary[hidden] { display: block; }
+  .roster-panel-head { position: static; }
+}

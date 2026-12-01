@@ -1,0 +1,53 @@
+{{- $c := .person -}}
+{{- $zh := .zh -}}
+{{- $number := $c.cardNumber -}}
+{{- $date := substr $c.firstContribution 0 10 -}}
+{{- $credited := eq $c.dateBasis "acknowledgement" -}}
+{{- $dateLabel := cond $credited (cond $zh "首次致谢" "FIRST CREDITED") (cond $zh "首次贡献" "FIRST CONTRIBUTION") -}}
+{{- $identity := default (printf "@%s" $c.handle) $c.name -}}
+{{- $long := gt (strings.RuneCount $identity) 22 -}}
+{{- $portrait := printf "data:image/webp;base64,%s" (readFile (printf "static/images/contributors/%s.webp" $c.handle) | base64Encode) -}}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="366" viewBox="0 0 600 366" role="img" aria-labelledby="title desc">
+  <title id="title">SILO · {{ $c.handle }} · No. {{ $number }}</title>
+  <desc id="desc">{{ $dateLabel }} · {{ $date }}</desc>
+  <defs>
+    <linearGradient id="stock" x2=".94" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0a202c"/><stop offset=".62" stop-color="#103a43"/><stop offset="1" stop-color="#071e2b"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#c39055"/><stop offset=".38" stop-color="#ffe3ab"/><stop offset=".74" stop-color="#d3a26b"/><stop offset="1" stop-color="#ffdb9b"/>
+    </linearGradient>
+    <pattern id="grain" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#c5e7df" opacity=".19"/></pattern>
+    <clipPath id="cut"><rect x="1" y="1" width="598" height="364" rx="23"/></clipPath>
+    <clipPath id="face"><circle cx="91" cy="148" r="47"/></clipPath>
+    <mask id="seal" style="mask-type:alpha"><image x="327" y="72" width="217" height="217" xlink:href="{{ .emblem | safeURL }}"/></mask>
+  </defs>
+  <g clip-path="url(#cut)">
+    <rect width="600" height="366" fill="url(#stock)"/>
+    <rect width="600" height="366" fill="url(#grain)"/>
+    <g fill="none" stroke="#68b4a9" stroke-width=".8" opacity=".34">
+      {{- range seq 0 13 }}
+      <path d="M{{ add 155 (mul . 9) }} 307 Q354 {{ sub 272 (mul . 5) }} 390 166 T{{ add 560 (mul . 8) }} -37"/>
+      {{- end }}
+    </g>
+    <circle cx="435" cy="180" r="124" fill="none" stroke="#9abcb5" opacity=".29" stroke-dasharray="1 6"/>
+    <rect x="327" y="72" width="217" height="217" fill="#82c6ba" opacity=".28" mask="url(#seal)"/>
+    <rect x="15" y="15" width="570" height="336" rx="12" fill="none" stroke="#9bb6a8" stroke-opacity=".35"/>
+    <path d="M31 57V31h26 M543 31h26v26 M31 309v26h26 M543 335h26v-26" fill="none" stroke="#e8c18a" stroke-width="1.3"/>
+    <g fill="#f2f3df" font-family="'Arial',sans-serif">
+      <text x="43" y="65" font-size="32" font-weight="700" letter-spacing="2">SILO</text>
+      <text x="556" y="58" text-anchor="end" font-size="15" font-weight="600" letter-spacing="2" fill="#eacf9f">{{ if $zh }}贡献者{{ else }}CONTRIBUTOR{{ end }}</text>
+      <circle cx="91" cy="148" r="52" fill="none" stroke="url(#foil)" stroke-width="2"/>
+      <image x="44" y="101" width="94" height="94" clip-path="url(#face)" xlink:href="{{ $portrait | safeURL }}"/>
+      <text x="42" y="245" font-size="{{ cond $long 26 34 }}" font-weight="700"{{ if gt (strings.RuneCount $identity) 29 }} textLength="472" lengthAdjust="spacingAndGlyphs"{{ end }}>{{ $identity }}</text>
+      {{ with $c.name }}<text x="44" y="273" font-size="18" fill="#b9d9d4">@{{ $c.handle }}</text>{{ end }}
+    </g>
+    <path d="M43 294H557" stroke="#a0b9ae" stroke-opacity=".55"/>
+    <g font-family="Menlo,Consolas,monospace">
+      <text x="44" y="323" font-size="12" letter-spacing="1" fill="#bbd4cc">{{ $dateLabel }}</text>
+      <text x="{{ cond $zh 124 (cond $credited 177 210) }}" y="325" font-size="18" fill="#e3ece6">{{ $date }}</text>
+      <text x="556" y="328" text-anchor="end" fill="url(#foil)" font-size="30" font-weight="700" letter-spacing="2"><tspan font-size="13" letter-spacing="1">No. </tspan>{{ $number }}</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="598" height="364" rx="23" fill="none" stroke="#81968b" stroke-width="2"/>
+</svg>

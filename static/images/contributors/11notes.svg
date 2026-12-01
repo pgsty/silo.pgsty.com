@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+<defs><clipPath id="face"><circle cx="54" cy="54" r="48"/></clipPath><filter id="muted"><feColorMatrix type="saturate" values=".55"/></filter></defs>
+<image x="6" y="6" width="96" height="96" clip-path="url(#face)" filter="url(#muted)" opacity=".86" href="data:image/webp;base64,UklGRvQBAABXRUJQVlA4IOgBAADQDQCdASpgAGAAPmEqkUWkIqGXGQVkQAYEoswAITM8r3gKG4hi+k4gC7Yt5YyI2xdvCTm3CC8STNcbcuGciD+5Smco5Cas+2KRPSIKmKXgy20YM/qsz8w392PrTZ/Jt86JKkp+OutI78wzWYNTlC0i1qDEdBkSgAD+/W5MJ/Q5/5RE1/5cn/6sOCTRxjPSkDx4QWKJ4WvFVxPjy7FGR8qgf0D/cdbv8TH/6n/qEv4pE38Th+JIHj9cw2FgQ9ybPht49LYvJoKz9YEgtVPuEIs3fuCv5a9MVOwC75D8cbt7K+nK8Ju8G9s//DUll3CciTn+1nLxm4vfOZwGFHNsgiDQAOzrRHlydX0dciouj/ZLdV/3b6lHD8wu217L29FIu4m6UqdgPWOPj/SaeMW/tkUkOiVqDLo/FhpNd//j3HnClIQG5//3BhnETQy90dVGBIKabMkqfySGztfyS4bDj4JSXj1bwCT7Mueg89bx++Whj91u4Hoz9gfBd9egEDs6N0gFoM3wArMM3vlBe6uBc02k/zuZ/JACgdorSh/+aqb21gzUjhv7lqX6/rhz/6a4oYg9molGMdC9eBIbtTbG89RkawfqDiq5uicTxNfOD2XnHcbbrTP+M+Uk/UiYkrsz9G3TVt7vcAAAAA=="/>
+<circle cx="54" cy="54" r="47.5" fill="none" stroke="#94b0d2" stroke-opacity=".32"/>
+</svg>

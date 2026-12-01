@@ -92,14 +92,26 @@ The appearance menu offers Paper (default), Slate, GitHub, Ink, News, and Termin
 
 The reviewed roster in `data/home/contributors.yaml` drives the homepage and
 generates both contributor pages, the five software repositories' `CONTRIBUTORS.md`
-files (Server, Console, mcli, silo-pkg and KES), and their README sections. Include every human issue / PR author, in any
-state; retain acknowledged security disclosures and distinguish incorporated
-work from the original PR's merge status. Preserve historical release credits.
+files (Server, Console, mcli, silo-pkg and KES), and their README sections.
+Credit commits and co-authorship, issues, PRs in every state, reviews, discussions,
+and security reports acknowledged with permission. Check the SILO branch history
+for integrated work and retain the original status of each PR.
 
 Refresh the complete paginated GitHub records for every repository listed in
 the data file (`gh api --paginate --slurp 'repos/pgsty/REPO/issues?state=all&per_page=100'`).
-Review descriptions, adoption evidence, account deduplication, bot exclusions,
-status lists, repository totals, ordering, and the audit date together. Then,
+Use the pulls endpoint for private collaboration forks, including forks with issues
+disabled. Record only the aggregate `privatePRs` on the public parent project.
+Keep private evidence outside Git. For a contributor with several accounts, use
+their credited handle and confirm identity against the original work.
+
+Each `cardNumber` is a permanent four-digit string. Keep reservations for
+pending attribution in the private maintainer register. When credit is accepted,
+publish the reserved number. Assign new numbers after the highest issued or
+reserved number, sorting new contributors by their earliest verified
+activity (UTC), then case-insensitive handle. Use the first documented SILO
+acknowledgement and `dateBasis: acknowledgement` when a report date is unknown.
+Hugo generates downloadable cards for both languages from the local avatars.
+Review descriptions, bot exclusions, status lists, repository totals and dates. Then,
 with sibling software checkouts present and Python's PyYAML package available:
 
 ```bash
@@ -107,6 +119,13 @@ python3 bin/contributors.py
 python3 bin/contributor_avatars.py
 python3 bin/contributors.py --check
 make check
+```
+
+To regenerate the README contributor images in a checkout of the server’s
+`codex/repository-cards` branch, run the server tool from the site directory:
+
+```bash
+python3 ../silo/buildscripts/repository-cards/update.py --reviewed-site . --output /path/to/repository-cards
 ```
 
 Use `--workspace /path/to/checkouts` for a different sibling-checkout location.

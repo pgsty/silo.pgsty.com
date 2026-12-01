@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+<defs><clipPath id="face"><circle cx="54" cy="54" r="48"/></clipPath><filter id="muted"><feColorMatrix type="saturate" values=".55"/></filter></defs>
+<image x="6" y="6" width="96" height="96" clip-path="url(#face)" filter="url(#muted)" opacity=".86" href="data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAAAQDgCdASpgAGAAPlkijUU/oiEbH1wB+AWEsQBpGNX/APxj2szjf48cMH3NzP07I9APwA+jRLuO5GFnUfjPS1t1dmWfa3tYJ5QpqH2ujLsSj8cZVDmVOAlK0eM/svAhwPy4kePb+9MoBvJvFQQdRDCFTef8ed4uEF4AAP78bzS9Bf/Dn7Cv/80gb7MXrlYuIDj03/w5+wr//NIG+ysTzykQM3btzvx1152EFVa+f5fdBoNMk8bQKEMMq9Cg1oWGcZ619kfLqmAM2CWxhfbFrmoA3pvnNeuciimB39qVCDN/H3cmh4j1wji2heaDyolQrYorgEb3sTXoKZueHJogBXG/TD0p6ly7AAA="/>
+<circle cx="54" cy="54" r="47.5" fill="none" stroke="#94b0d2" stroke-opacity=".32"/>
+</svg>

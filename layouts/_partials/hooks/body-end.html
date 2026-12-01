@@ -7,3 +7,7 @@
 <script src="{{ "js/download.js" | relURL }}?v={{ substr (md5 (readFile "static/js/download.js")) 0 8 }}"></script>
 {{- end }}
 {{- end }}
+{{- if .Params.contributor_page }}
+<script defer src="{{ "js/contributor-cards.js" | relURL }}?v={{ substr (md5 (readFile "static/js/contributor-cards.js")) 0 8 }}"></script>
+<script defer src="{{ "js/contributor-records.js" | relURL }}?v={{ substr (md5 (readFile "static/js/contributor-records.js")) 0 8 }}"></script>
+{{- end }}
