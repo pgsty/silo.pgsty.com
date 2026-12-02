@@ -565,7 +565,7 @@ The `net`, `drive` and `object` tests below make incoming S3 requests wait while
 
 4. Object test
 
-   Measure the performance of S3 read/write of an object on the alias `minio1`. MinIO autotunes concurrency to obtain maximum throughput and IOPS (Input/Output Per Second).
+   Measure S3 PUT and GET throughput and operations per second on `minio1`. By default, mcli asks SILO to tune concurrency.
 
    ```shell
    mc support perf object minio1

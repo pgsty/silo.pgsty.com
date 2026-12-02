@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-The benchmark sends requests to the SILO deployment selected by `ALIAS`. Results stay on the machine running mcli. No SUBNET account is required. [mcli compatibility](/compatibility/mcli/#subnet)
+The benchmark sends traffic to the SILO deployment selected by `ALIAS`. Read the results from stdout with `--json` or save a local ZIP in text mode. Diagnostics require no SUBNET account. [mcli compatibility](/compatibility/mcli/#subnet)
 
 
 <a id="mc-support-perf"></a>
@@ -40,20 +40,22 @@ Choose a test by what you want to measure.
 For builds containing `pgsty/mc` commit `1c5b7cbc`, `mcli support perf ALIAS` runs `net`, `drive`, `object` and `client` in that order. Select `site-replication` explicitly.
 
 - **Exit 0** means all applicable tests succeeded and any requested archive was saved. The default suite skips `net` only for HTTP 501 with a complete error response carrying the code `NotImplemented`. Standalone SILO returns this after authorization. Explicit `mcli support perf net ALIAS` exits 1 for that response.
-- **Exit 1** means a test or the report save failed. A failed request, a node or disk error, a missing measurement or an unreadable result stream can fail a test. mcli keeps the available measurements and continues with the remaining tests.
+- **Exit 1** covers invalid arguments, a failed test or a failed report save. Invalid arguments stop the command before testing. During a run, a failed request, a node or disk error, a missing measurement or an unreadable stream fails that test. mcli keeps available measurements and continues with the remaining tests.
 - **Cancellation during a test** stops the run before later tests, cluster information and archiving. In an interactive terminal, `q`, Esc and Ctrl+C exit 130. On Unix, SIGINT exits 130 and SIGTERM exits 143.
 
 `--json` writes one document to stdout per completed or skipped test, in order. When piped, each document occupies one line. A partial result can contain both measurements and a top-level `error`. The optional `skipped` field gives the reason for the default network skip. JSON mode omits the cluster information request and the ZIP.
 
+SILO streams `drive` and `object` results without an end marker. A partial frame or a read error fails the test. After a complete usable frame, a clean end of stream can look identical to normal completion.
+
 Redirected text output shows each test’s final status and any available rows. `--quiet` suppresses the tables and sends skip reasons and failures to stderr. Both text modes print the saved path on stdout, including when a benchmark failed and its results were saved.
 
-The archive in the current directory is named `ALIAS-perf_YYYYMMDDhhmmss.zip` (UTC, mode `0600` on Unix). It contains the benchmark JSON and includes `cluster.info` when the account can retrieve cluster information with `admin:ServerInfo`. If cluster information is unavailable, mcli warns on stderr and omits `cluster.info` without changing the benchmark exit status. If the completed ZIP cannot be moved into place, including when the name already exists, mcli exits 1 and reports the path to its temporary copy. An existing report keeps its contents.
+The archive in the current directory is named `ALIAS-perf_YYYYMMDDhhmmss.zip` (UTC, mode `0600` on Unix). Its benchmark JSON combines the results. It can contain both a network `skipped` reason and an `error` from a different test. The ZIP includes `cluster.info` when the account can retrieve cluster information with `admin:ServerInfo`. If cluster information is unavailable, mcli warns on stderr and omits `cluster.info` without changing the benchmark exit status. If the completed ZIP cannot be moved into place, including when the name already exists, mcli exits 1 and reports the path to its temporary copy. An existing report keeps its contents.
 
 ## Examples {#examples}
 
 ### Measure Speed of an Object {#measure-speed-of-an-object}
 
-Measure the performance of S3 read/write of an object on the alias `minio1`. MinIO autotunes concurrency to obtain maximum throughput and IOPS (Input/Output Per Second).
+Measure S3 PUT and GET throughput and operations per second on `minio1`. With the default options, mcli asks SILO to tune concurrency automatically.
 
 ```shell
 mc support perf object minio1
@@ -115,7 +117,7 @@ mc [GLOBAL FLAGS] support perf drive ALIAS [--filesize SIZE] [--blocksize SIZE] 
 
 *mc-cmd*
 
-Measure the S3 performance of reading and writing objects in a cluster.
+Measure S3 PUT and GET performance. When SILO tunes concurrency over several rounds, mcli reports the latest round that contains member results. An error from an earlier round still fails the test, even if the last round looks healthy.
 
 ```shell
 mc [GLOBAL FLAGS] support perf object ALIAS [--size SIZE] [--concurrent N] [--duration DURATION] [--verbose] [--airgap]
@@ -255,7 +257,7 @@ Specify a positive duration. The default is `10s`.
 
 - `net` and `site-replication` include the fractional seconds in the request. SILO applies a 10-second minimum and rounds to the nearest second at the node receiving the mcli request. With `--duration 10.6s`, the initiating site uses 11 seconds. Peers can report different intervals.
 - `object` uses the duration for each PUT and GET phase. Fixed `--concurrent` requires a duration greater than one second.
-- `client` clamps the upload window to 5–30 seconds. Waiting for the upload acknowledgement and retrieving the server’s timing can extend the command beyond that window.
+- `client` clamps the upload window to 5–30 seconds. Credential retrieval, upload and acknowledgement share a deadline of that window plus 10 seconds. After a successful upload, the timing request has its own 10-second deadline. Upload and download rate-limit waits observe the active request’s cancellation and deadline.
 
 ### Global Flags {#global-flags}
 

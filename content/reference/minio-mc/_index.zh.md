@@ -75,7 +75,9 @@ make build
 > [!WARNING]
 > Pigsty 分支刻意禁用了 [`mc update`](/zh/reference/minio-mc/mc-update/#command-mc.update)。请通过 [Silo 下载页](/zh/download/#client)、[Pigsty 软件仓库](https://pigsty.cc/docs/repo/infra/list/#object-storage)或 [GitHub Releases](https://github.com/pgsty/mc/releases)升级。
 
-当前 `pgsty/mc` 为脚本兼容保留 `mc license` 与 `mc support` 命令树，但所有在线 MinIO SUBNET、许可、上传、call-home 与遥测路径均已禁用。尝试连接外部在线服务的命令会返回稳定错误消息并以状态码 `1` 退出；`support diag`、`perf`、`profile`、`inspect` 与 `top` 等本地诊断命令无需注册即可直接对 SILO 运行，并将产物写入私有权限的本地文件。参见 [MCLI 客户端兼容性注记](/zh/compatibility/mcli/#subnet)。
+当前 `pgsty/mc` 为脚本兼容保留 `mc license` 与 `mc support` 命令树。访问 MinIO 在线 SUBNET、许可、上传、call-home 和遥测服务的操作均已禁用。调用禁用操作时，命令给出稳定的错误消息并退出 `1`。[mcli 客户端兼容性注记](/zh/compatibility/mcli/#subnet)
+
+`support diag`、`perf`、`profile`、`inspect` 和 `top` 等诊断命令直接对目标 SILO 部署运行，无需注册。`support perf` 的文本模式保存私有 ZIP，使用 `--json` 时从标准输出读取结果。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
 
 <a id="s3" data-td-print-local></a>
 

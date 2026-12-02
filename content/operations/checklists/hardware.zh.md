@@ -593,7 +593,7 @@ iozone -s 1g -r 4m -i 0 -i 1 -i 2 -I -t 160 -F /mnt/sdb1/tmpfile.{1..16} /mnt/sd
 
 4. 对象测试
 
-   对 alias 为 `minio1` 的对象执行 S3 读写性能测量。 MinIO 会自动调优并发度，以获得最大吞吐量和 IOPS（Input/Output Per Second）。
+   在 `minio1` 上测量 S3 PUT 和 GET 的吞吐量及每秒操作数。默认由 mcli 请求 SILO 自动调节并发数。
 
    ```shell
    mc support perf object minio1

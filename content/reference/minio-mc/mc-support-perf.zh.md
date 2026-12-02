@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-测速请求发往 `ALIAS` 指定的 SILO 部署，结果保存在运行 mcli 的机器上，无需 SUBNET 账号。[mcli 兼容性](/zh/compatibility/mcli/#subnet)
+测速数据发往 `ALIAS` 指定的 SILO 部署。用 `--json` 从标准输出读取结果，或用文本模式将 ZIP 保存在本地。诊断无需 SUBNET 账号。[mcli 兼容性](/zh/compatibility/mcli/#subnet)
 
 <a id="mc-support-perf"></a>
 
@@ -41,14 +41,16 @@ upstream_modified: true
 在包含 `pgsty/mc` 提交 `1c5b7cbc` 的版本中，`mcli support perf ALIAS` 依次运行 `net`、`drive`、`object` 和 `client`。站点间测速需显式选择 `site-replication`。
 
 - **退出 0** 表示所有适用的测试成功，且需要保存的归档已写入。只有 `net` 收到 HTTP 501 且完整错误响应中的错误码为 `NotImplemented` 时，默认组合才跳过该项。单节点 SILO 在鉴权通过后返回这个响应。显式运行 `mcli support perf net ALIAS` 收到同样响应时退出 1。
-- **退出 1** 表示测速或保存报告失败。请求失败、节点或磁盘报错、缺少测量值、结果流损坏都会使该项失败。mcli 保留已取得的测量，继续运行后续测试。
+- **退出 1** 表示参数有误、测速失败或保存报告失败。参数有误时，命令在测速前结束。测速期间，请求失败、节点或磁盘报错、缺少测量值或结果流读取失败都会使该项失败。mcli 保留已取得的测量，继续运行后续测试。
 - **测速期间取消**会停止本次运行，跳过后续测速、集群信息请求和归档。在交互终端按 `q`、Esc 或 Ctrl+C 退出 130。在 Unix 上，SIGINT 对应 130，SIGTERM 对应 143。
 
 `--json` 按执行顺序向标准输出写入结果，每项已结束或已跳过的测试各一个 JSON 文档。通过管道读取时，每行一个文档。部分失败时，测量值和顶层 `error` 可同时出现。可选字段 `skipped` 说明默认网络测速的跳过原因。JSON 模式省略集群信息请求和 ZIP 归档。
 
+SILO 以流的形式返回 `drive` 和 `object` 测量，没有结束标记。半截数据帧或读取错误会使该项失败。若在收到完整有效帧后恰好读到正常的流结束，客户端只能按已收到的数据判定。
+
 重定向文本输出时，每项都会显示最终状态，有数据行时一并显示。`--quiet` 省略表格，将跳过原因和测速错误写入标准错误。两种文本模式都会在保存成功后将路径写入标准输出，包括测速失败但结果已保存的情况。
 
-归档保存在当前目录，文件名为 `ALIAS-perf_YYYYMMDDhhmmss.zip`，使用 UTC 时间，Unix 权限为 `0600`。ZIP 包含测速 JSON。账号有 `admin:ServerInfo` 权限并能取得集群信息时，还包含 `cluster.info`。若无法取得集群信息，mcli 在标准错误中给出警告，省略 `cluster.info`，测速退出码不受影响。若完整的 ZIP 无法移到目标位置（包括遇到同名文件），mcli 退出 1 并给出临时副本的路径。已有报告会保留。
+归档保存在当前目录，文件名为 `ALIAS-perf_YYYYMMDDhhmmss.zip`，使用 UTC 时间，Unix 权限为 `0600`。ZIP 中的测速 JSON 汇总各项结果，可同时含有网络测速的 `skipped` 原因与另一项的 `error`。账号有 `admin:ServerInfo` 权限并能取得集群信息时，还包含 `cluster.info`。若无法取得集群信息，mcli 在标准错误中给出警告，省略 `cluster.info`，测速退出码不受影响。若完整的 ZIP 无法移到目标位置（包括遇到同名文件），mcli 退出 1 并给出临时副本的路径。已有报告会保留。
 
 <a id="id3" data-td-print-local></a>
 
@@ -58,7 +60,7 @@ upstream_modified: true
 
 ### 测量对象速度 {#measure-speed-of-an-object}
 
-在别名 `minio1` 上，测量某个对象的 S3 读写性能。 MinIO 会自动调优并发度，以获得最大吞吐量和 IOPS（Input/Output Per Second）。
+在 `minio1` 上测量 S3 PUT 和 GET 的吞吐量及每秒操作数。使用默认选项时，mcli 请求 SILO 自动调节并发数。
 
 ```shell
 mc support perf object minio1
@@ -132,7 +134,7 @@ mc [GLOBAL FLAGS] support perf drive ALIAS [--filesize SIZE] [--blocksize SIZE] 
 
 *mc-cmd*
 
-测量集群中对象读写的 S3 性能。
+测量 S3 PUT 和 GET 性能。SILO 自动调节并发数、运行多轮时，mcli 展示最近一个含成员结果的轮次。即使最后一轮看起来正常，先前轮次报告的错误仍会使本项失败。
 
 ```shell
 mc [GLOBAL FLAGS] support perf object ALIAS [--size SIZE] [--concurrent N] [--duration DURATION] [--verbose] [--airgap]
@@ -274,7 +276,7 @@ mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--a
 
 - `net` 和 `site-replication` 的请求保留小数秒。接收 mcli 请求的 SILO 节点先将时长提高到至少 10 秒，再四舍五入到整秒。指定 `--duration 10.6s` 时，发起站使用 11 秒，对端可能报告不同的时长。
 - `object` 的时长分别作用于 PUT 和 GET 阶段。用 `--concurrent` 固定并发数时，时长须大于 1 秒。
-- `client` 将上传窗口限制在 5–30 秒。等待上传确认和读取服务端计时可能使整个命令耗时更久。
+- `client` 将上传窗口限制在 5–30 秒。获取凭据、上传和等待确认共用“上传窗口加 10 秒”的期限。上传成功后的计时查询另有 10 秒期限。上传和下载等待限速令牌时，仍受当前请求的取消和截止时间约束。
 
 <a id="id12" data-td-print-local></a>
 
