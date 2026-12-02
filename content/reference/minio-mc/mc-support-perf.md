@@ -254,7 +254,7 @@ Run performance tests on drive(s) one by one.
 
 *Required*
 
-The default run and each of the five subcommands require an alias.
+The default run and each of the five subcommands require an alias. If the alias has the same name as a subcommand, append `/` to run the default suite, for example `mcli support perf client/`. To run only the upload test on that alias, use `mcli support perf client client`.
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) of the MinIO deployment.
 

@@ -273,7 +273,7 @@ mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--a
 
 *Required*
 
-默认组合及五个子测试均需指定 alias。
+默认组合及五个子测试均需指定 alias。如果 alias 与子命令同名，运行默认组合时在 alias 后加 `/`，例如 `mcli support perf client/`。要在这个 alias 上只测上传，可运行 `mcli support perf client client`。
 
 MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)。
 
