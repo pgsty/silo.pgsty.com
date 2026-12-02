@@ -534,7 +534,9 @@ iozone -s 1g -r 4m -i 0 -i 1 -i 2 -I -t 160 -F /mnt/sdb1/tmpfile.{1..16} /mnt/sd
 
 ## Local SILO diagnostic tools {#recommended-tools-for-minio-subscriptions}
 
-> SILO local diagnostics do not require a MinIO subscription or upload automatically. Administrators inspect and share their results deliberately.
+> SILO diagnostics require no MinIO subscription. Reports stay local for you to review and share.
+
+The `net`, `drive` and `object` tests below make incoming S3 requests wait while measurements run. Schedule these tests for a maintenance window if the workload cannot tolerate a pause. [Performance tests and exit status](/reference/minio-mc/mc-support-perf/#results)
 
 1. Health diagnostic tool
 
@@ -547,7 +549,7 @@ iozone -s 1g -r 4m -i 0 -i 1 -i 2 -I -t 160 -F /mnt/sdb1/tmpfile.{1..16} /mnt/sd
    Replace ALIAS with the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) defined for the deployment.
 2. Network test
 
-   Run a network throughput test on a cluster with alias `minio1`.
+   Measure network throughput between nodes of the distributed deployment `minio1`.
 
    ```shell
    mc support perf net minio1

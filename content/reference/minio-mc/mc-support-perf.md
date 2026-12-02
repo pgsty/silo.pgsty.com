@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**SILO behavior:** `mc support` diagnostics run locally against SILO without SUBNET registration or automatic uploads. `mc license info` and `unregister` operate on local state, while `license update` retains the explicit-file path; online registration, renewal, and uploads are disabled. Retained upstream syntax below does not enable those online services. See [mcli compatibility](/compatibility/mcli/#subnet).
+The benchmark sends requests to the SILO deployment selected by `ALIAS`. Results stay on the machine running mcli. No SUBNET account is required. [mcli compatibility](/compatibility/mcli/#subnet)
 
 
 <a id="mc-support-perf"></a>
@@ -24,39 +24,30 @@ Use the [`mc support perf`](#command-mc.support.perf) command to review the perf
 
 The resulting tests can provide general guidance of deployment performance under S3 `GET` and `PUT` requests and identify any potential bottlenecks. For more complete performance testing, consider using a combination of load-testing using your staging application environments and the MinIO [WARP](https://github.com/minio/warp)<a id="warp"></a> S3 benchmarking tool.
 
-[`mc support perf`](#command-mc.support.perf) has the following subcommands
+Choose a test by what you want to measure.
 
-1. [`drive`](#mc.support.perf.drive)
+- [`drive`](#mc.support.perf.drive) measures disk reads and writes on each node.
+- [`object`](#mc.support.perf.object) measures S3 PUT and GET throughput.
+- [`net`](#mc.support.perf.net) measures network throughput between nodes in a distributed deployment.
+- [`client`](#mc.support.perf.client) measures upload throughput from mcli to SILO.
+- [`site-replication`](#mc.support.perf.site-replication) measures network throughput between sites configured for replication.
 
-   Measure the speed of drives in a MinIO deployment.
-
-   [`mc support perf drive`](#mc.support.perf.drive) temporarily suspends S3 API calls during the test. Incoming requests are held in a queue while the command runs. When the command completes or ends, MinIO processes the queued requests and resumes normal operations.
-2. [`object`](#mc.support.perf.object)
-
-   Measure the speed of reading and writing objects in a cluster.
-3. [`net`](#mc.support.perf.net)
-
-   Measure the network throughput of all nodes.
-
-   [`mc support perf net`](#mc.support.perf.net) temporarily suspends S3 API calls during the test. Incoming requests are held in a queue while the command runs. When the command completes or ends, MinIO processes the queued requests and resumes normal operations.
-4. [`client`](#mc.support.perf.client)
-
-   Measure upload throughput from the client to SILO.
-5. [`site-replication`](#mc.support.perf.site-replication)
-
-   Measure the speed of site replication operations.
+> [!IMPORTANT]
+> SILO makes incoming S3 requests wait while `drive`, `object` or distributed `net` is measuring. These tests also run in the default suite. Choose a time when the workload can tolerate the pause.
 
 ## Results and exit status {#results}
 
-`mcli support perf ALIAS` runs `net`, `drive`, `object` and `client` in that order. On standalone SILO, the network test returns HTTP 501 with the code `NotImplemented`. The default run skips that test. Explicit `mcli support perf net ALIAS` exits 1 for the same response. Select `site-replication` explicitly to test replication.
+For builds containing `pgsty/mc` commit `1c5b7cbc`, `mcli support perf ALIAS` runs `net`, `drive`, `object` and `client` in that order. Select `site-replication` explicitly.
 
-- **Exit 0** means all applicable tests succeeded.
-- **Exit 1** means a benchmark or the primary report save failed. A node or disk error fails its test. Available measurements are retained and subsequent tests still run.
-- **Interactive cancellation** with `q`, Esc or Ctrl+C exits 130, stops further requests and skips the archive. SIGTERM exits 143.
+- **Exit 0** means all applicable tests succeeded and any requested archive was saved. The default suite skips `net` only for HTTP 501 with a complete error response carrying the code `NotImplemented`. Standalone SILO returns this after authorization. Explicit `mcli support perf net ALIAS` exits 1 for that response.
+- **Exit 1** means a test or the report save failed. A failed request, a node or disk error, a missing measurement or an unreadable result stream can fail a test. mcli keeps the available measurements and continues with the remaining tests.
+- **Cancellation during a test** stops the run before later tests, cluster information and archiving. In an interactive terminal, `q`, Esc and Ctrl+C exit 130. On Unix, SIGINT exits 130 and SIGTERM exits 143.
 
-With `--json`, stdout contains one JSON document per test in execution order. The top-level `error` names the failed test and its cause. The optional `skipped` field explains a default network skip. JSON mode writes results directly to stdout and creates no ZIP.
+`--json` writes one document to stdout per completed or skipped test, in order. When piped, each document occupies one line. A partial result can contain both measurements and a top-level `error`. The optional `skipped` field gives the reason for the default network skip. JSON mode omits the cluster information request and the ZIP.
 
-Text mode saves the results in `ALIAS-perf_YYYYMMDDhhmmss.zip` in the current directory. Redirected output prints a final table for each test. Use `--quiet` to suppress routine tables. The ZIP contains the benchmark JSON and includes `cluster.info` when the account can retrieve cluster information. Missing metadata produces a warning on stderr. If a report with the same name already exists, the command exits 1 and reports the path to the completed temporary ZIP for this run.
+Redirected text output shows each test’s final status and any available rows. `--quiet` suppresses the tables and sends skip reasons and failures to stderr. Both text modes print the saved path on stdout, including when a benchmark failed and its results were saved.
+
+The archive in the current directory is named `ALIAS-perf_YYYYMMDDhhmmss.zip` (UTC, mode `0600` on Unix). It contains the benchmark JSON and includes `cluster.info` when the account can retrieve cluster information with `admin:ServerInfo`. If cluster information is unavailable, mcli warns on stderr and omits `cluster.info` without changing the benchmark exit status. If the completed ZIP cannot be moved into place, including when the name already exists, mcli exits 1 and reports the path to its temporary copy. An existing report keeps its contents.
 
 ## Examples {#examples}
 
@@ -70,7 +61,7 @@ mc support perf object minio1
 
 ### Measure Speed of an Object of a Specific Size for a Specific Duration {#measure-speed-of-an-object-of-a-specific-size-for-a-specific-duration}
 
-Run object the S3 read/write performance of an object for 20 seconds with object size of 128MiB on alias `minio1`. MinIO autotunes concurrency to obtain maximum throughput.
+Measure S3 PUT and GET on `minio1` with 128 MiB objects and a 20-second interval per phase. Automatic concurrency tuning can run more than one round.
 
 ```shell
 mc support perf object minio1 --duration 20s --size 128MiB
@@ -94,7 +85,7 @@ mc support perf drive minio1 --blocksize 64KiB --filesize 2GiB
 
 ### Test Network Throughput {#test-network-throughput}
 
-Run a network throughput test on a cluster with alias `minio1`.
+Measure throughput between the nodes of the distributed deployment `minio1`.
 
 ```shell
 mc support perf net minio1
@@ -102,7 +93,7 @@ mc support perf net minio1
 
 ### Test Site Replication Speed {#test-site-replication-speed}
 
-Run a test on the speed of site replication operations from the `minio1` site to other configured peers.
+Measure the transmit and receive throughput of `minio1` and its configured replication peers.
 
 ```shell
 mc support perf site-replication minio1
@@ -144,7 +135,7 @@ mc [GLOBAL FLAGS] support perf net ALIAS [--duration DURATION] [--airgap]
 
 *mc-cmd*
 
-Measure upload throughput from the local device to SILO. The client counts bytes supplied to the transport and measures elapsed time through the server's acknowledgement, then subtracts the server's reported wait. Both requests share the session's cookies. If a load balancer switches backends or another benchmark runs concurrently, the server's most recent wait can belong to a different run.
+Measure upload throughput from the local device to SILO. After a successful upload, mcli makes a second request for the server’s wait time. SILO requires `admin:BandwidthMonitor` for both requests. It divides the bytes supplied to the transport by the time through the upload acknowledgement, less that wait. Both requests share the session’s cookies. If a load balancer switches backends or benchmarks run concurrently, the server’s latest wait can belong to another run.
 
 ```shell
 mc [GLOBAL FLAGS] support perf client ALIAS [--duration DURATION] [--airgap]
@@ -154,7 +145,7 @@ mc [GLOBAL FLAGS] support perf client ALIAS [--duration DURATION] [--airgap]
 
 *mc-cmd*
 
-Measure the speed of site replication operations from the specified `ALIAS` to other configured peers.
+Measure network throughput between the replication sites configured for `ALIAS`. Each site reports bytes and elapsed time (nanoseconds) for TX and RX separately. A one-direction failure can leave a usable rate in the other direction.
 
 ```shell
 mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--airgap]
@@ -168,9 +159,7 @@ mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--a
 
 *Optional*
 
-Diagnostic output stays local; SUBNET online services are disabled. Compatibility flags do not enable uploads.
-
-If the deployment is airgapped, but the local device where you are using the [minio client](/reference/minio-mc/#minio-client) has network access, you do not need to use the `--airgap` flag.
+Compatibility flag for air-gapped deployments. With or without this flag, benchmarks contact the target deployment and reports stay local.
 
 ##### `--size` {#mc.support.perf.-size}
 
@@ -196,7 +185,7 @@ Applies to the [`object`](#mc.support.perf.object) command.
 
 Specify the number of concurrent requests to test per server.
 
-If not specified, the default value is `32`.
+By default, object tests start with 32 concurrent requests per server and request automatic tuning. Setting `--concurrent` fixes the concurrency for the test.
 
 Use `--concurrent <value>` where `<value>` is a number.
 
@@ -208,7 +197,7 @@ Use `--concurrent <value>` where `<value>` is a number.
 
 Applies to the [`object`](#mc.support.perf.object) command.
 
-Show per-server stats in the output.
+Show per-server PUT and GET details in text output. JSON and ZIP results already include per-server data.
 
 ##### `--filesize` {#mc.support.perf.-filesize}
 
@@ -254,9 +243,7 @@ Run performance tests on drive(s) one by one.
 
 *Required*
 
-The default run and each of the five subcommands require an alias. If the alias has the same name as a subcommand, append `/` to run the default suite, for example `mcli support perf client/`. To run only the upload test on that alias, use `mcli support perf client client`.
-
-The [alias](/reference/minio-mc/mc-alias-set/#alias) of the MinIO deployment.
+Supply the [alias](/reference/minio-mc/mc-alias-set/#alias) of the target deployment for both the default suite and individual tests. A subcommand without an alias exits 1 before any request. Text mode shows usage and `--json` emits one usage error. If the alias has the same name as a subcommand, append `/` to select the default suite. For an alias named `client`, use `mcli support perf client/` for the suite or `mcli support perf client client` for just the upload test.
 
 ##### `--duration` {#mc.support.perf.-duration}
 
@@ -264,7 +251,11 @@ The [alias](/reference/minio-mc/mc-alias-set/#alias) of the MinIO deployment.
 
 *Optional*
 
-Applies to `net`, `object`, `client` and `site-replication`. The default is `10s`. Specify a positive duration. The client upload window is limited to 5–30 seconds. Object tests with explicit `--concurrent` require a duration greater than one second.
+Specify a positive duration. The default is `10s`.
+
+- `net` and `site-replication` include the fractional seconds in the request. SILO applies a 10-second minimum and rounds to the nearest second at the node receiving the mcli request. With `--duration 10.6s`, the initiating site uses 11 seconds. Peers can report different intervals.
+- `object` uses the duration for each PUT and GET phase. Fixed `--concurrent` requires a duration greater than one second.
+- `client` clamps the upload window to 5–30 seconds. Waiting for the upload acknowledgement and retrieving the server’s timing can extend the command beyond that window.
 
 ### Global Flags {#global-flags}
 
@@ -272,4 +263,4 @@ This command supports any of the [global flags](/reference/minio-mc/#minio-mc-gl
 
 ## Behavior {#behavior}
 
-In [mcli 20261109](/release/mcli-20261109/) (`RELEASE.2026-11-09T00-00-00Z`), `mc support perf` retains fractional site-replication and network speed-test durations instead of truncating sub-second or fractional durations.
+The 20261109 release fixed how the terminal displays `site-replication` throughput. mcli divides bytes by the actual measured duration of each direction, including fractions of a second. Sending 1 MiB in 0.5 seconds yields 2 MiB/s. [mcli 20261109 release notes](/release/mcli-20261109/)

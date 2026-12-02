@@ -80,7 +80,7 @@ net 和 site 成功时各返回一个 JSON 对象。取得该对象后继续确�
 
 ## 交互终态与取消 {#pipeline}
 
-复用 `cmd/runtime-info.go` 的 `isInteractiveUI()`。只有 stdin、stdout、stderr 都是终端且未开启 JSON 或 quiet 时才启动 Bubble Tea。其余情况同步调用同一采集器。JSON 按项写文档。纯文本按项打印最终表格和状态，不带动画或控制序列。显式 `--quiet` 省略常规表格，保留失败诊断、元数据警告和保存路径。两种模式都在正常结束后保存 ZIP。重定向、定时任务和 CI 中的纯文本路径无需打开 `/dev/tty`。
+复用 `cmd/runtime-info.go` 的 `isInteractiveUI()`。只有 stdin、stdout、stderr 都是终端且未开启 JSON 或 quiet 时才启动 Bubble Tea。其余情况同步调用同一采集器。JSON 为每项已结束或已跳过的测试输出一个文档。纯文本显示最终状态和已有数据行，不带动画或控制序列。`--quiet` 将跳过原因、测速错误和元数据警告写入 stderr。文本模式（包括 quiet）在最后一项测试结束后归档，保存成功才向 stdout 打印路径。重定向、定时任务和 CI 中的纯文本路径无需打开 `/dev/tty`。
 
 固定版 Bubble Tea 单独接收 SIGTERM 时，`Run()` 正常返回，接收 SIGINT 时返回 `ErrInterrupted`。在真实 CLI 中阻塞首项再发信号，本轮观测到 SIGTERM 退出 143、SIGINT 退出 130，均未派发下一项。为消除两个信号处理器竞争，交互模式沿用 `batch status` 的 `tea.WithContext(cmdCtx)` 和 `tea.WithoutSignalHandler()`。界面在可能阻塞的凭据或网络调用前即可接收按键。worker 通过容量为 1 的通道交付一次最终结果，进度快照单独传递且在交付后保持稳定。测试完成以 worker 交付为准。`p.Run()` 的意外错误由调度层收回 worker 并报告，工作 goroutine 内的 `os.Exit(1)` 随之移除。[Bubble Tea 生命周期与信号处理](https://github.com/charmbracelet/bubbletea/blob/v1.3.10/tea.go)
 
