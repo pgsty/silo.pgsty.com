@@ -209,3 +209,19 @@ Verify the upgraded service while application traffic is still paused:
 {.steps}
 
 If any historical metadata or object read fails verification, preserve the error logs and object identifiers for investigation on an isolated copy, and avoid introducing optional new state during the migration window so [rollback](#rollback) remains straightforward.
+
+### Listing repeatedly fails at the same key {#listing-read-quorum}
+
+If a listing returns `503 SlowDownRead` at the same key on every retry, record the bucket and key from the server log. An interrupted overwrite can leave the drives split between two timestamps. SILO stops at the disputed key because skipping it would give the client an incomplete inventory. A `HEAD` can return 404 or 200 on that key. Keep sync jobs that propagate deletions paused. [Migration report #361](https://github.com/pgsty/silo/issues/361)
+
+Work on an isolated copy of a consistent snapshot. With `copy` configured as its mcli alias, run the following commands one at a time. For discovery across a prefix, use `mcli --json admin heal --recursive --dry-run copy/bucket/prefix/`.
+
+```sh
+mcli --json admin heal --dry-run copy/bucket/prefix/key
+mcli --json admin heal copy/bucket/prefix/key
+mcli --json admin heal --scan deep --dry-run copy/bucket/prefix/key
+```
+
+Inspect the object's `detail` and per-drive counts at each step. A dry-run writes nothing. On the November 12, 2026 release, a targeted heal can recover an inline object, while a dry-run can succeed on external parts that the actual heal fails to read. Builds containing the #361 fix use each drive's own directory. When combining writes with different timestamps, they verify all available shards, the complete content and the object attributes for a plain, single-part PUT. The recovered `Last-Modified` is the latest matching timestamp observed on disk. If the worker reports a conflict, preserve the snapshot and recover from a known-good copy.
+
+A zero mcli exit code or an object row marked `success` can accompany a quorum error. Before resuming synchronization, confirm the fresh drive audit, compare a full GET with the original file or its independently recorded checksum, and consume every listing page through `IsTruncated=false`. Compare the returned keys with a trusted inventory, including the repaired key. The June 6, 2024 MinIO release could silently omit that key from its own listing.
