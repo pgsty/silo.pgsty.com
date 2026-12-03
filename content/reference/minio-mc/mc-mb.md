@@ -74,6 +74,12 @@ mc mb ~/mydata/mydir
 
 Directs [`mc mb`](#command-mc.mb) to do nothing if the bucket or directory already exists.
 
+On SILO servers that include commit `bea761ce5` (after release `20261112`), a retry of `mcli mb --with-lock --ignore-existing` against an existing local bucket checks the stored protection settings.
+
+- `409 BucketAlreadyOwnedByYou` means Object Lock and full-bucket versioning are enabled. `mcli` exits successfully.
+- `409 InvalidBucketState` indicates missing or inconsistent protection settings. `mcli` exits with an error. Before using the bucket for backups, [verify its settings](/administration/object-management/object-retention/#verify-bucket-protection).
+- `503 SlowDownRead` means the server could not obtain a read quorum for the metadata. Retry after storage recovers.
+
 ##### `--region` {#mc.mb.-region}
 
 *mc-cmd*

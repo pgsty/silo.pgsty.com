@@ -134,6 +134,17 @@ mc mb --with-lock ALIAS/BUCKET
 - Replace `ALIAS` with the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of a configured MinIO deployment.
 - Replace `BUCKET` with the [`name`](/reference/minio-mc/mc-mb/#mc.mb.ALIAS) of the bucket to create.
 
+### Verify a backup bucket after a creation failure {#verify-bucket-protection}
+
+After a full-cluster restart, `CreateBucket` can create the bucket volumes and then fail to save the requested protection settings. On SILO `20261112`, the first request can return `503 SlowDownWrite` and the retry `409 BucketAlreadyOwnedByYou` even for an unprotected bucket. Before sending backups to such a bucket, verify both settings with signed S3 requests. [SILO issue #355](https://github.com/pgsty/silo/issues/355)
+
+- `GetObjectLockConfiguration` (`GET /BUCKET?object-lock`) should return `ObjectLockEnabled=Enabled`. On an existing bucket, `ObjectLockConfigurationNotFoundError` means Object Lock is unconfigured.
+- `GetBucketVersioning` (`GET /BUCKET?versioning`) should return `Status=Enabled` with no prefix or folder exclusions. An absent status, `Suspended`, or any exclusion means the bucket lacks full versioning coverage.
+
+For `403 AccessDenied`, repeat the checks with credentials that allow `s3:GetBucketObjectLockConfiguration` and `s3:GetBucketVersioning`. For a timeout or transient `5xx`, retry after recovery. These reads show the effective settings. If a patched server reports `InvalidBucketState` even though both reads show `Enabled`, the stored configuration needs investigation. Preserve the original bucket and send new backups only to a verified bucket.
+
+The bucket-level Object Lock setting allows retention on individual object versions. A version gets a retention deadline from a per-version setting or from the bucket default in effect when the version was written. If backups rely on that default, also check `Rule.DefaultRetention` in the lock response.
+
 ### Configure Bucket-Default Object Retention {#configure-bucket-default-object-retention}
 
 You can configure object locking rules (“object retention”) using the MinIO [`mc`](/reference/minio-mc/#command-mc) CLI, or using an S3-compatible SDK.

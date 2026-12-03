@@ -134,6 +134,17 @@ mc mb --with-lock ALIAS/BUCKET
 - 将 `ALIAS` 替换为已配置 MinIO 部署的 [`alias`](/zh/reference/minio-mc/mc-alias/#command-mc.alias)。
 - 将 `BUCKET` 替换为要创建的存储桶 [`名称`](/zh/reference/minio-mc/mc-mb/#mc.mb.ALIAS)。
 
+### 建桶失败后核查备份桶 {#verify-bucket-protection}
+
+集群整体重启后，`CreateBucket` 可能已创建桶卷，却在保存所请求的保护配置时失败。在 SILO `20261112` 上，首次请求可能返回 `503 SlowDownWrite`，即使桶缺少保护，重试也可能返回 `409 BucketAlreadyOwnedByYou`。向这类桶写入备份前，先对同一个桶发起以下两项签名 S3 读取。[SILO issue #355](https://github.com/pgsty/silo/issues/355)
+
+- `GetObjectLockConfiguration`（`GET /BUCKET?object-lock`）应返回 `ObjectLockEnabled=Enabled`。对于已存在的桶，`ObjectLockConfigurationNotFoundError` 表示未配置对象锁定。
+- `GetBucketVersioning`（`GET /BUCKET?versioning`）应返回 `Status=Enabled`，且未排除任何前缀或目录。状态缺失、为 `Suspended` 或存在排除项，都表示版本控制未覆盖全桶。
+
+遇到 `403 AccessDenied`，请用具备 `s3:GetBucketObjectLockConfiguration` 和 `s3:GetBucketVersioning` 权限的凭据重新核查。遇到超时或临时 `5xx`，待服务恢复后重试。两项读取反映当前生效的配置。如果两项均为 `Enabled`，而带补丁的服务端在重试建桶时返回 `InvalidBucketState`，仍需排查已保存的配置。保留原桶及其数据，只向已核实配置的桶写入新备份。
+
+桶级 Object Lock 开关允许为单个对象版本设置保留期。每个版本的保留截止时间取决于单独为该版本设置的保留期，或写入该版本时生效的桶默认规则。如果备份依赖默认保留期，还需核对对象锁定响应中的 `Rule.DefaultRetention`。
+
 ### 配置存储桶默认对象保留 {#configure-bucket-default-object-retention}
 
 你可以使用 MinIO [`mc`](/zh/reference/minio-mc/#command-mc) CLI 或 S3 兼容 SDK 配置对象锁定规则（“对象保留”）。

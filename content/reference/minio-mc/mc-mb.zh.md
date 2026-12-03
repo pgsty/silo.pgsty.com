@@ -3,7 +3,7 @@ title: "mc mb"
 url: "/zh/reference/minio-mc/mc-mb/"
 weight: 230
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-mb.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-mb"></a>
@@ -21,7 +21,7 @@ upstream_modified: false
 以下命令会在 `myminio` MinIO 部署上创建一个新的存储桶 `mydata`。 该命令创建的存储桶将 [启用对象锁定](/zh/administration/object-management/object-retention/#minio-object-locking)。
 
 ```shell
-mc mb --with-locks myminio/mydata
+mc mb --with-lock myminio/mydata
 ```
 {{< /tab >}}
 {{< tab label="语法" value="tab2" >}}
@@ -73,6 +73,12 @@ mc mb ~/mydata/mydir
 *Optional*
 
 指示 [`mc mb`](#command-mc.mb) 在存储桶或目录已存在时不执行任何操作。
+
+包含 `bea761ce5` 的 SILO 服务端（`20261112` 之后的改动）会在带锁重试时核对本部署已有桶的持久化配置。`mcli mb --with-lock --ignore-existing` 据此处理响应。
+
+- `409 BucketAlreadyOwnedByYou` 表示桶已启用 Object Lock 和全桶版本控制，`mcli` 成功退出。
+- `409 InvalidBucketState` 表示保护配置缺失或不一致，`mcli` 以非零状态退出。用该桶存放备份前，请先[核查桶配置](/zh/administration/object-management/object-retention/#verify-bucket-protection)。
+- `503 SlowDownRead` 表示元数据读取未达到仲裁要求。待存储恢复后重试。
 
 ##### `--region` {#mc.mb.-region}
 
