@@ -136,7 +136,9 @@ docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.m
 | `mcli support callhome enable`          | 提示后退出码 `1` | `disable` / `status` 照常工作                           |
 {.wide .expand}
 
-诊断能力本身全部保留：`mcli support diag` / `perf` / `profile` / `inspect` 恒定以本地（airgap）模式运行 —— 结果写入本地文件，不上传任何数据，SUBNET 注册也不再是前置条件。两项相关加固：`inspect` 不再回退到用内置的 MinIO 公钥加密输出（你的归档始终由你自己解密）；自 20260804 起 `--debug` 输出对 SUBNET 凭证脱敏 —— 如果你分享过旧版本的调试日志，请轮换其中的密钥。`mcli license info` 与 `unregister` 在本地照常工作。
+`mcli support diag`、`perf`、`profile` 和 `inspect` 直接对目标部署运行，无需 SUBNET 账号。`perf client` 将测速数据上传到该部署。`support perf` 的文本模式保存本地 ZIP，`--json` 将结果写到标准输出。已发布的 mcli 20261112 在测速失败后仍可能退出 0。尚未发布的候选版本会保留部分测量，任一项测速失败时退出 1。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
+
+`inspect` 不再回退到用内置的 MinIO 公钥加密输出（你的归档始终由你自己解密）；自 20260804 起 `--debug` 输出对 SUBNET 凭证脱敏 —— 如果你分享过旧版本的调试日志，请轮换其中的密钥。`mcli license info` 与 `unregister` 在本地照常工作。
 
 ### 4. `play` 演示别名不再预置 {#aliases}
 
@@ -161,7 +163,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.m
 3. **清理自动化脚本**：
    - 移除 `mc update` 调用 —— 现在恒定退出码 `1`；
    - 移除 `license register`、`support upload`、`support callhome enable`、`support proxy set` —— 同样是稳定失败；
-   - `support diag` / `perf` / `profile` / `inspect` 照常工作并写本地文件；删除任何期待「上传到 SUBNET」的后续步骤；
+   - 删除依赖 `support diag`、`perf`、`profile` 或 `inspect` 向 SUBNET 上传报告的步骤。在 mcli 20261112 上无人值守运行 `support perf` 时，使用 `--json`，并检查标准输出是否含有所需的测量值。该版本的文本模式磁盘测速需要控制终端。维护候选版本还支持在输出重定向或使用 `--quiet` 时保存 ZIP。
    - 检查所有解析 `--version` 首行之外内容的逻辑。
 4. **复查 `play` 依赖**（见 [§4](#aliases)）。
 5. **验证**：`mcli --version`、`mcli alias ls`，然后对你的服务器执行 `mcli ls <alias>` 与 `mcli ping <alias>`。

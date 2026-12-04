@@ -146,7 +146,9 @@ Everything that reached MinIO SUBNET is disabled at build time. Affected command
 | `mcli support callhome enable`               | notice, exit `1` | `disable` / `status` still work                                |
 {.wide .expand}
 
-The diagnostics themselves stay: `mcli support diag` / `perf` / `profile` / `inspect` always run in local (airgap) mode — results are written to local files, nothing is uploaded, and SUBNET registration is no longer a prerequisite. Two related hardening changes: `inspect` no longer falls back to encrypting output with an embedded MinIO public key (your archives stay decryptable by you), and since 20260804 `--debug` output redacts SUBNET credentials — if you ever shared debug logs from older builds, rotate the keys in them. `mcli license info` and `unregister` work locally.
+`mcli support diag`, `perf`, `profile` and `inspect` run against the target deployment without a SUBNET account. The `perf client` upload sends benchmark data to that deployment. `support perf` saves a local ZIP in text mode and writes results to stdout with `--json`. The published mcli 20261112 can exit 0 after a failed benchmark. The unreleased candidate retains partial measurements and exits 1 when a test fails. [Performance results and exit status](/reference/minio-mc/mc-support-perf/#results)
+
+`inspect` no longer falls back to encrypting output with an embedded MinIO public key (your archives stay decryptable by you), and since 20260804 `--debug` output redacts SUBNET credentials — if you ever shared debug logs from older builds, rotate the keys in them. `mcli license info` and `unregister` work locally.
 
 ### 4. The `play` demo alias is no longer pre-seeded {#aliases}
 
@@ -171,7 +173,7 @@ Moving from an official `mc` binary to `mcli`:
 3. **Clean up automation**:
    - remove `mc update` calls — they now always exit `1`;
    - remove `license register`, `support upload`, `support callhome enable`, and `support proxy set` — same stable failure;
-   - `support diag` / `perf` / `profile` / `inspect` keep working and write local files; drop any step that expected a SUBNET upload;
+   - Remove steps that expect a SUBNET upload from `support diag`, `perf`, `profile` or `inspect`. For unattended `support perf` jobs on mcli 20261112, use `--json` and check that stdout contains the expected measurements. Text-mode drive tests on that release require a controlling terminal. The maintenance candidate can also save a ZIP with redirected output or `--quiet`.
    - review anything that greps `--version` output beyond the first line.
 4. **Re-check `play` usage** in tutorials and smoke scripts ([§4](#aliases)).
 5. **Verify**: `mcli --version`, `mcli alias ls`, then `mcli ls <alias>` and `mcli ping <alias>` against your servers.

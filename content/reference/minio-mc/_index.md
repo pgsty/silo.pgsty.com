@@ -67,7 +67,9 @@ make build
 > [!WARNING]
 > [`mc update`](/reference/minio-mc/mc-update/#command-mc.update) is intentionally disabled in the Pigsty fork. Upgrade through the [Silo download page](/download/#client), the [Pigsty package repository](https://pigsty.io/docs/repo/infra/list/#object-storage), or [GitHub Releases](https://github.com/pgsty/mc/releases).
 
-The current `pgsty/mc` source retains the `mc license` and `mc support` command trees for script compatibility, while disabling all online MinIO SUBNET, licensing, upload, call-home, and telemetry endpoints. Commands that contact external online services fail with a stable message and exit `1`. Local diagnostics such as `support diag`, `perf`, `profile`, `inspect`, and `top` run directly against SILO without registration and write private local files. See [MCLI Client Compatibility Notes](/compatibility/mcli/#subnet).
+The current `pgsty/mc` source retains the `mc license` and `mc support` command trees for script compatibility. Commands for MinIO’s online SUBNET, licensing, upload, call-home and telemetry services are disabled. Invoking a disabled operation reports a stable error and exits `1`. [MCLI client compatibility notes](/compatibility/mcli/#subnet)
+
+Local diagnostics such as `support diag`, `perf`, `profile`, `inspect` and `top` run directly against the target SILO deployment without registration. `support perf` saves a private ZIP in text mode. With `--json`, read the results from stdout. [Performance results and exit status](/reference/minio-mc/mc-support-perf/#results)
 
 ### 2) Create an Alias for the S3-Compatible Service {#create-an-alias-for-the-s3-compatible-service}
 

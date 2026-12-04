@@ -562,7 +562,9 @@ iozone -s 1g -r 4m -i 0 -i 1 -i 2 -I -t 160 -F /mnt/sdb1/tmpfile.{1..16} /mnt/sd
 
 ## SILO 本地诊断工具 {#recommended-tools-for-minio-subscriptions}
 
-> SILO 的本地诊断工具不要求 MinIO 订阅，也不会自动上传。管理员自行检查和分享结果。
+> SILO 诊断无需 MinIO 订阅。报告保存在本地，管理员可在检查后自行分享。
+
+下列 `net`、`drive` 和 `object` 测速会让新到达的 S3 请求等待。如果业务不能容忍暂停，请安排在维护窗口执行。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
 
 1. 健康诊断工具
 
@@ -575,7 +577,7 @@ iozone -s 1g -r 4m -i 0 -i 1 -i 2 -I -t 160 -F /mnt/sdb1/tmpfile.{1..16} /mnt/sd
    请将 ALIAS 替换为该部署中定义的 [`alias`](/zh/reference/minio-mc/mc-alias/#command-mc.alias)。
 2. 网络测试
 
-   对 alias 为 `minio1` 的集群运行网络吞吐测试。
+   测量分布式部署 `minio1` 中各节点之间的网络吞吐量。
 
    ```shell
    mc support perf net minio1
@@ -591,7 +593,7 @@ iozone -s 1g -r 4m -i 0 -i 1 -i 2 -I -t 160 -F /mnt/sdb1/tmpfile.{1..16} /mnt/sd
 
 4. 对象测试
 
-   对 alias 为 `minio1` 的对象执行 S3 读写性能测量。 MinIO 会自动调优并发度，以获得最大吞吐量和 IOPS（Input/Output Per Second）。
+   在 `minio1` 上测量 S3 PUT 和 GET 的吞吐量及每秒操作数。默认由 mcli 请求 SILO 自动调节并发数。
 
    ```shell
    mc support perf object minio1
