@@ -3,7 +3,7 @@ title: "mc rb"
 url: "/zh/reference/minio-mc/mc-rb/"
 weight: 300
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-rb.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-rb"></a>
@@ -19,9 +19,9 @@ upstream_modified: false
 > [!WARNING]
 > **重要**
 >
-> [`mc rb`](#command-mc.rb) 会在目标部署上 *永久删除存储桶*， 包括所有 [对象版本](/zh/administration/object-management/object-versioning/#minio-bucket-versioning) 以及存储桶配置，例如 [生命周期管理](/zh/administration/object-management/object-lifecycle-management/#minio-lifecycle-management) 或 [复制](/zh/administration/bucket-replication/#minio-bucket-replication-serverside)。
+> 删除存储桶会永久删除其配置。使用 `--force` 时，mcli 还会尝试删除桶内数据，包括所有[对象版本](/zh/administration/object-management/object-versioning/#minio-bucket-versioning)。桶配置包括 [生命周期管理](/zh/administration/object-management/object-lifecycle-management/#minio-lifecycle-management) 或 [复制](/zh/administration/bucket-replication/#minio-bucket-replication-serverside)。
 
-你也可以对本地文件系统使用 [`mc rb`](#command-mc.rb)，其效果与 `rm --rf` 命令行工具类似。
+在 20261112 之后的维护分支中，普通 `mcli rb` 请求 SILO 删除空桶，或请求文件系统删除空目录。后端在实际删除时检查目标是否为空。已有的对象版本、删除标记或并发写入均可能使命令失败并保留数据。已发布的 20261112 客户端会先列举目标内容。[mcli 维护变更](https://github.com/pgsty/mc/pull/87)
 
 {{< tabs group="example-syntax" >}}
 {{< tab label="EXAMPLE" value="example" >}}
@@ -36,7 +36,7 @@ mc rb --force myminio/mydata
 
 ```shell
 mc [GLOBALFLAGS] rb             \
-                 --force        \
+                 [--force]      \
                  [--dangerous]  \
                  ALIAS [ALIAS...]
 ```
@@ -61,13 +61,13 @@ mc [GLOBALFLAGS] rb             \
 mc rb --force myminio/mydata
 ```
 
-省略存储桶路径可对 MinIO 部署执行站点范围的存储桶删除操作。 此操作 *必须* 指定 [`--dangerous`](#mc.rb.-dangerous)，以明确确认会永久删除该部署上的 *全部* 数据。例如：
+省略桶路径时，目标是部署上的所有存储桶。此操作需要同时指定 [`--force`](#mc.rb.-force) 和 [`--dangerous`](#mc.rb.-dangerous)。例如：
 
 ```text
 mc rb --force --dangerous myminio
 ```
 
-若要删除本地文件系统上的目录及其内容，请指定该目录的完整路径。 如果指定了 [`--force`](#mc.rb.-force) 标志，也会被忽略。例如：
+删除空的本地目录时，指定它的完整路径。要递归删除目录内容，加上 [`--force`](#mc.rb.-force)。
 
 ```text
 mc rb ~/data/myolddata
@@ -83,15 +83,13 @@ mc rb --force myminio/mydata ~/data/myolddata
 
 *mc-cmd*
 
-*必需* 用于确认删除存储桶内容的安全标志。
+*可选*。允许命令先删除桶或本地目录中的内容，再删除目标。
 
 ##### `--dangerous` {#mc.rb.-dangerous}
 
 *mc-cmd*
 
 *可选* 指示 [`mc rb`](#command-mc.rb) 在每个指定的 [`ALIAS`](#mc.rb.ALIAS)（例如 `myminio/`）上执行站点范围的全部存储桶删除。
-
-如果任一 `ALIAS` 指定的是文件系统目录，此选项会删除该目录路径下的所有子目录和文件，效果类似 `rm --rf`。
 
 > [!CAUTION]
 > **警告**

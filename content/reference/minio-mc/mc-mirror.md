@@ -450,6 +450,8 @@ Defaults to `"us-east-1"`.
 
 Removes object(s) on the Target that do not exist on the Source.
 
+For a one-shot sync of object contents, the maintenance candidate waits for the source and target listings for that pass to finish before applying its removal plan. A listing failure stops the pending removals for that pass. When an entire orphan bucket is eligible for removal, Object Lock can stop the purge after eligible versions have already been removed. Check the exit status and inspect the remaining versions before retrying. [mcli mirror changes](https://github.com/pgsty/mc/pull/88)
+
 Use the `--remove` flag to have the same list of objects on both Source and Target.
 
 For example, objects A, B, and C exist on Source. Objects C, D, and E exist on Target.

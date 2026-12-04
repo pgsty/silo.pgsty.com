@@ -454,6 +454,8 @@ mc mirror --active-active siteB siteA
 
 删除 Target 上 Source 中不存在的对象。
 
+单次同步对象内容时，维护候选版本会先完成本轮源端和目标端的列举，再执行删除计划。列举失败会阻止本轮待处理的删除。若整个目标桶均符合清理条件，对象锁定可能在部分可删除版本已被清理后阻止操作完成。重试前请检查退出码和剩余版本。[mcli mirror 变更](https://github.com/pgsty/mc/pull/88)
+
 使用 `--remove` 标志可使 Source 和 Target 拥有相同的对象列表。
 
 例如，Source 上存在对象 A、B、C。 Target 上存在对象 C、D、E。

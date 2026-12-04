@@ -15,6 +15,12 @@ icon: fa-solid fa-terminal
 > [!TIP]
 > **当前正式版：** [mcli 20261112](/zh/release/mcli-20261112/)，标签 `RELEASE.2026-11-12T00-00-00Z`，包版本 `20261112000000.0.0`，源码 `a37a9f054fba`，Docker Hub `pgsty/mc:RELEASE.2026-11-12T00-00-00Z` 与 `latest`（`sha256:b532278b7a3747dbab6fe45eebb40a653efa704e6758e24e9d9ec54fc96c1800`）。Windows 使用 ZIP；Linux/macOS 使用 tar.gz，提供 Linux RPM/DEB/APK。
 
+## 20261112 之后的脚本行为 {#unreleased-cli}
+
+在 mcli 维护分支中，将全局 `--json` 写在嵌套子命令之前并重定向标准输出时，命令按行输出 JSON。脚本应逐行读取，并检查进程退出码。例如，`ls --sort=size` 列举失败时可能输出已经取得的数据行，然后退出 1。命令提供了失败目标时，致命错误的 JSON 记录也会带上该目标。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
+
+脚本可以省略共用的 `--api-key` 和 `_MC_SUBNET_API_KEY`。维护分支继续接受这两种写法，本地诊断使用所选部署的凭据。[mcli 维护变更](https://github.com/pgsty/mc/pull/87)
+
 <a id="candidate-policy-edit" data-td-print-local></a><span id="next-release"></span><span id="current-release"></span>
 
 ## 当前版本变化（20261112） {#release-20261112}
