@@ -173,7 +173,7 @@ Moving from an official `mc` binary to `mcli`:
 3. **Clean up automation**:
    - remove `mc update` calls — they now always exit `1`;
    - remove `license register`, `support upload`, `support callhome enable`, and `support proxy set` — same stable failure;
-   - Remove steps that expect a SUBNET upload from `support diag`, `perf`, `profile` or `inspect`. For `support perf`, collect the text-mode archive or consume JSON from stdout.
+   - Remove steps that expect a SUBNET upload from `support diag`, `perf`, `profile` or `inspect`. For unattended `support perf` jobs on mcli 20261112, use `--json` and check that stdout contains the expected measurements. Text-mode drive tests on that release require a controlling terminal. The maintenance candidate can also save a ZIP with redirected output or `--quiet`.
    - review anything that greps `--version` output beyond the first line.
 4. **Re-check `play` usage** in tutorials and smoke scripts ([§4](#aliases)).
 5. **Verify**: `mcli --version`, `mcli alias ls`, then `mcli ls <alias>` and `mcli ping <alias>` against your servers.

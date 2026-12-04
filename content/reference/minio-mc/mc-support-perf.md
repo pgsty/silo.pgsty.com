@@ -142,7 +142,7 @@ mc [GLOBAL FLAGS] support perf net ALIAS [--duration DURATION] [--airgap]
 
 *mc-cmd*
 
-Measure upload throughput from the local device to SILO. After a successful upload, mcli makes a second request for the server’s wait time. SILO requires `admin:BandwidthMonitor` for both requests. It divides the bytes supplied to the transport by the time through the upload acknowledgement, less that wait. Both requests share the session’s cookies. If a load balancer switches backends or benchmarks run concurrently, the server’s latest wait can belong to another run.
+Measure upload throughput from the local device to SILO. After a successful upload, mcli makes a second request for the server’s wait time. SILO requires `admin:BandwidthMonitor` for both requests. mcli calculates throughput by dividing the bytes supplied to the transport by the elapsed time from upload start to acknowledgement, after subtracting the server’s wait time. Both requests share the session’s cookies. If a load balancer switches backends or benchmarks run concurrently, the server’s latest wait can belong to another run.
 
 ```shell
 mc [GLOBAL FLAGS] support perf client ALIAS [--duration DURATION] [--airgap]
@@ -250,7 +250,7 @@ Run performance tests on drive(s) one by one.
 
 *Required*
 
-Supply the [alias](/reference/minio-mc/mc-alias-set/#alias) of the target deployment for both the default suite and individual tests. A subcommand without an alias exits 1 before any request. Text mode shows usage and `--json` emits one usage error. If the alias has the same name as a subcommand, append `/` to select the default suite. For an alias named `client`, use `mcli support perf client/` for the suite or `mcli support perf client client` for just the upload test.
+Supply the [alias](/reference/minio-mc/mc-alias-set/#alias) of the target deployment for both the default suite and individual tests. On mcli 20261112, a bare `client` can run the default suite if an alias named `client` is configured. In the maintenance candidate, a subcommand without an alias exits 1 before any request. Text mode shows usage and `--json` emits one usage error. If the alias has the same name as a subcommand, append `/` to select the default suite. For an alias named `client`, use `mcli support perf client/` for the suite or `mcli support perf client client` for just the upload test.
 
 ##### `--duration` {#mc.support.perf.-duration}
 

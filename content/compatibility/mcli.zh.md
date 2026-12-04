@@ -163,7 +163,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.m
 3. **清理自动化脚本**：
    - 移除 `mc update` 调用 —— 现在恒定退出码 `1`；
    - 移除 `license register`、`support upload`、`support callhome enable`、`support proxy set` —— 同样是稳定失败；
-   - 删除依赖 `support diag`、`perf`、`profile` 或 `inspect` 向 SUBNET 上传报告的步骤。对 `support perf`，可收集文本模式生成的归档，或从标准输出读取 JSON。
+   - 删除依赖 `support diag`、`perf`、`profile` 或 `inspect` 向 SUBNET 上传报告的步骤。在 mcli 20261112 上无人值守运行 `support perf` 时，使用 `--json`，并检查标准输出是否含有所需的测量值。该版本的文本模式磁盘测速需要控制终端。维护候选版本还支持在输出重定向或使用 `--quiet` 时保存 ZIP。
    - 检查所有解析 `--version` 首行之外内容的逻辑。
 4. **复查 `play` 依赖**（见 [§4](#aliases)）。
 5. **验证**：`mcli --version`、`mcli alias ls`，然后对你的服务器执行 `mcli ls <alias>` 与 `mcli ping <alias>`。
