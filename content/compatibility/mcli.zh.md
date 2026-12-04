@@ -136,7 +136,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.m
 | `mcli support callhome enable`          | 提示后退出码 `1` | `disable` / `status` 照常工作                           |
 {.wide .expand}
 
-`mcli support diag`、`perf`、`profile` 和 `inspect` 直接对目标部署运行，无需 SUBNET 账号。`perf client` 将测速数据上传到该部署。`support perf` 的文本模式保存本地 ZIP，`--json` 将结果写到标准输出。包含 `pgsty/mc` 提交 `1c5b7cbc` 的版本会保留部分测量，任一项测速失败时退出 1。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
+`mcli support diag`、`perf`、`profile` 和 `inspect` 直接对目标部署运行，无需 SUBNET 账号。`perf client` 将测速数据上传到该部署。`support perf` 的文本模式保存本地 ZIP，`--json` 将结果写到标准输出。已发布的 mcli 20261112 在测速失败后仍可能退出 0。尚未发布的候选版本会保留部分测量，任一项测速失败时退出 1。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
 
 `inspect` 不再回退到用内置的 MinIO 公钥加密输出（你的归档始终由你自己解密）；自 20260804 起 `--debug` 输出对 SUBNET 凭证脱敏 —— 如果你分享过旧版本的调试日志，请轮换其中的密钥。`mcli license info` 与 `unregister` 在本地照常工作。
 

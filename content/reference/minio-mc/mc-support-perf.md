@@ -37,19 +37,24 @@ Choose a test by what you want to measure.
 
 ## Results and exit status {#results}
 
-For builds containing `pgsty/mc` commit `1c5b7cbc`, `mcli support perf ALIAS` runs `net`, `drive`, `object` and `client` in that order. Select `site-replication` explicitly.
+`mcli support perf ALIAS` runs `net`, `drive`, `object` and `client` in that order. Select `site-replication` explicitly.
 
-- **Exit 0** means all applicable tests succeeded and any requested archive was saved. The default suite skips `net` only for HTTP 501 with a complete error response carrying the code `NotImplemented`. Standalone SILO returns this after authorization. Explicit `mcli support perf net ALIAS` exits 1 for that response.
-- **Exit 1** covers invalid arguments, a failed test or a failed report save. Invalid arguments stop the command before testing. During a run, a failed request, a node or disk error, a missing measurement or an unreadable stream fails that test. mcli keeps available measurements and continues with the remaining tests.
+In the published mcli 20261112, an explicit `mcli --json support perf net ALIAS` can print `{}` and exit 0 when standalone SILO returns HTTP 501. The results, exit codes, argument checks and client-upload timing described below apply to the unreleased mcli candidate. [mcli 20261112 release notes](/release/mcli-20261112/)
+
+- **Exit 0** means all applicable tests succeeded and any requested archive was saved. The default suite can skip an unavailable network or drive test.
+
+  - `net` is skipped for HTTP 501 with a complete error response carrying the code `NotImplemented`. Standalone SILO returns this after authorization. Explicit `mcli support perf net ALIAS` exits 1 for that response.
+  - `drive` is skipped after a clean stream with at least one disk, if each reporting node has disk rows and no node error, and every disk reports a path, the exact error `not implemented` and zero read and write throughput. Explicit `mcli support perf drive ALIAS` exits 1 and reports the disk errors.
+- **Exit 1** covers invalid arguments, a failed test or a failed report save. Invalid arguments stop the command before testing. A failed request, a node or disk I/O error, a missing measurement or an unreadable stream fails that test. A mix of measured and unsupported disks also fails `drive`. mcli keeps available measurements and continues with the remaining tests.
 - **Cancellation during a test** stops the run before later tests, cluster information and archiving. In an interactive terminal, `q`, Esc and Ctrl+C exit 130. On Unix, SIGINT exits 130 and SIGTERM exits 143.
 
-`--json` writes one document to stdout per completed or skipped test, in order. When piped, each document occupies one line. A partial result can contain both measurements and a top-level `error`. The optional `skipped` field gives the reason for the default network skip. JSON mode omits the cluster information request and the ZIP.
+`--json` writes one document to stdout per completed or skipped test, in order. When piped, each document occupies one line. A partial result can contain both measurements and a top-level `error`. The optional `skipped` field gives the reason for a skipped test. A skipped `drive` result retains the individual disk rows. JSON mode omits the cluster information request and the ZIP.
 
 SILO streams `drive` and `object` results without an end marker. A partial frame or a read error fails the test. After a complete usable frame, a clean end of stream can look identical to normal completion.
 
-Redirected text output shows each test’s final status and any available rows. `--quiet` suppresses the tables and sends skip reasons and failures to stderr. Both text modes print the saved path on stdout, including when a benchmark failed and its results were saved.
+Redirected text output shows each test’s final status. Skipped tests show the reason. Successful and failed tests show the available rows. `--quiet` suppresses the tables and sends skip reasons and failures to stderr. Both text modes print the saved path on stdout, including when a benchmark failed and its results were saved.
 
-The archive in the current directory is named `ALIAS-perf_YYYYMMDDhhmmss.zip` (UTC, mode `0600` on Unix). Its benchmark JSON combines the results. It can contain both a network `skipped` reason and an `error` from a different test. The ZIP includes `cluster.info` when the account can retrieve cluster information with `admin:ServerInfo`. If cluster information is unavailable, mcli warns on stderr and omits `cluster.info` without changing the benchmark exit status. If the completed ZIP cannot be moved into place, including when the name already exists, mcli exits 1 and reports the path to its temporary copy. An existing report keeps its contents.
+The archive in the current directory is named `ALIAS-perf_YYYYMMDDhhmmss.zip` (UTC, mode `0600` on Unix). Its benchmark JSON combines the results. Its `skipped` field lists all skip reasons in execution order and can appear alongside an `error` from another test. The ZIP includes `cluster.info` when the account can retrieve cluster information with `admin:ServerInfo`. If cluster information is unavailable, mcli warns on stderr and omits `cluster.info` without changing the benchmark exit status. If the completed ZIP cannot be moved into place, including when the name already exists, mcli exits 1 and reports the path to its temporary copy. An existing report keeps its contents.
 
 ## Examples {#examples}
 
