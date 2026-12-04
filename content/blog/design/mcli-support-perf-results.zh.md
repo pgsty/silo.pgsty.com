@@ -2,7 +2,7 @@
 title: "mcli support perf 的失败判定与报告保存"
 linkTitle: "mcli 测速结果"
 date: 2026-12-01
-lastmod: 2026-12-02
+lastmod: 2026-12-04
 description: "记录 mcli 测速的实现与验收结果，说明退出码、部分测量、上传计时、取消与本地归档。"
 tags: [Design, mcli]
 weight: 10
@@ -12,15 +12,15 @@ url: "/zh/blog/design/mcli-support-perf-results/"
 
 ## 实现与原始故障 {#evidence}
 
-`mcli support perf` 已在 `pgsty/mc` 提交 `1c5b7cbc` 上通过验收，使用 `madmin-go/v3 v3.0.110`。服务端处理逻辑核对到 `pgsty/silo` 的 `f179aa524`，集成测试使用 SILO 20261112 正式版。[命令行为与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
+本文记录尚未发布的 mcli 候选版本。最初验收的客户端使用 `madmin-go/v3 v3.0.110`，集成测试使用 SILO 20261112 正式版。当时核对的服务端测速处理程序与公开提交 `cbe1603b2` 中的代码一致。[SILO 测速处理程序](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [命令行为与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
 
-基线 `827d708a` 在单节点上显式运行 `perf net` 时输出 `{}` 并退出 0。早期补丁修正了这一例，但在全部请求都被拒绝时，测试只检查 network、drive 和 object 三项错误，漏掉了客户端上传。
+修复前，在单节点 SILO 上以 JSON 模式显式运行 `perf net` 会输出 `{}` 并退出 0。已发布的 mcli 20261112 收到 501 和错误码 `NotImplemented` 时也有这一行为。早期补丁修正了这一例，但在全部请求都被拒绝时，测试只检查 network、drive 和 object 三项错误，漏掉了客户端上传。
 
 通过最初工作区补丁的 CLI 入口输入受控响应，复现了三种退出 0 的误报。磁盘返回一块健康盘和一个无版本的离线节点，报告只剩健康盘。对象测速先返回有效帧，再返回半截 JSON，仍报成功。客户端上传收到 413，随后查询等待时间收到 200，仍打印吞吐。伪终端中在首项按 `q`，随后仍观察到 drive、object、client 和集群信息请求，并生成了 ZIP。
 
 这份补丁在两种输出环境下还出现过以下行为。在没有控制终端的子进程中，健康的 drive 请求已返回，纯文本命令却退出 1，目录中没有 ZIP。站点测速收到 HTTP 403 和 `{"error":"forbidden"}` 时，JSON 模式输出 `{}` 并退出 1，同一请求在交互模式下把 `{}` 写进主报告并退出 0。固定版 madmin 的错误值存在，但 `Error()` 只返回可以为空的 `Message`。[madmin 错误解析](https://github.com/minio/madmin-go/blob/v3.0.110/api-error-response.go#L55)
 
-早期排查还复现过 macOS 上的盘级错误、流仅含保活帧、账号能测速却无权读取 `ServerInfo` 三种情况，分别涉及成员错误、缺少测量和可选元数据。
+早期排查还复现过 macOS 上的盘级错误、流仅含保活帧、账号能测速却无权读取 `ServerInfo` 三种情况。后来在 macOS 单节点上复测，最初的候选版本跳过了 net，取得了 object 与 client 的测量值，但每块盘都返回 `not implemented`，最终退出 1。
 
 隔离的单节点 SILO `RELEASE.2026-11-12T00-00-00Z` 对 net 返回 HTTP 501 和管理错误码 `NotImplemented`。另一次直连协议验证使用静态凭据，在五秒内发送 3,276,800 字节。签名上传自然结束后取得 200，计时请求复用同一连接并取得 200，扣除等待后的耗时为正。[SILO 测速处理程序](https://github.com/pgsty/silo/blob/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b/cmd/admin-handlers.go)
 
@@ -31,15 +31,18 @@ url: "/zh/blog/design/mcli-support-perf-results/"
 | 所有适用的测试成功                                                   | 0          | 沿用现有测量字段、类型、单位和精度。有效的零吞吐也能成功。                                                                                  |
 | 任一请求、解码、成员或必要测量失败                                   | 1          | 对应子测试的顶层 `error` 写明测试名和原因。保留健康成员和已取得的有效数据，普通失败后继续其余测试。                                         |
 | 默认组合的 net 请求同时返回 HTTP 501 和结构化错误码 `NotImplemented` | 该项跳过   | 输出一个带 `skipped` 字符串的文档，例如 `{"skipped":"network: NotImplemented"}`。其余三项决定退出码。显式 `perf net` 遇到同一响应仍退出 1。 |
+| 默认组合收到完整的 drive 结果，每块盘都报告 `not implemented`        | 该项跳过   | JSON 和 ZIP 保留各盘记录，`skipped` 为 `drive: not implemented`。显式 `perf drive` 会报告盘级错误并退出 1。                                 |
 | 测试期间按 `q`、Esc 或 Ctrl+C                                        | 130        | 取消正在运行的请求，停止后续测试。已输出的结果保留，此次运行不请求集群信息，也不生成 ZIP。                                                  |
 | 仅附加的集群信息缺失，主报告保存成功                                 | 由测速决定 | stderr 给出脱敏警告，ZIP 含测速 JSON。主报告写入或关闭失败时返回 1。                                                                        |
 {.wide .expand}
 
 `mcli support perf ALIAS` 按 `net → drive → object → client` 顺序执行。站点间测速需显式选择 `site-replication`。五个子命令都需要目标别名。只给子命令名时，mcli 在发起请求前退出 1，文本模式显示用法，`--json` 输出一个用法错误。若别名为 `client`，`perf client/` 运行默认组合，`perf client client` 只测上传。其他与子命令同名的别名也可用末尾的 `/` 选择默认组合。
 
-JSON 模式每个已结束或已跳过的子测试向 stdout 写一个文档，终端使用缩进，通过管道时每行一个。整个组合返回一次进程状态。JSON 模式省略元数据请求和归档。测量字段沿用 `network`、`drive`、`object`、`client` 和 `siteReplication`。可选字符串 `skipped` 给出默认网络测速的跳过原因。单项的 `skipped` 与 `error` 互斥，组合归档可以同时记录被跳过的 net 和另一项的失败。
+JSON 模式每个已结束或已跳过的子测试向 stdout 写一个文档，终端使用缩进，通过管道时每行一个。整个组合返回一次进程状态。JSON 模式省略元数据请求和归档。测量字段沿用 `network`、`drive`、`object`、`client` 和 `siteReplication`。可选字符串 `skipped` 给出默认组合跳过 net 或 drive 的原因。单项的 `skipped` 与 `error` 互斥，组合归档按执行顺序记录所有跳过原因，另一项失败时也会保留错误。
 
-调度层把是否运行默认组合传给 net 采集器。采集器核对原始 HTTP 状态，只有共享解析器成功解码完整的 JSON 或 XML 错误体，才采用其中的 `Code`。403、错误码不匹配或错误体不完整的 501，以及成员行中的报错，都按失败处理。旧版解析器在 XML 根元素截断时仍可能留下 `NotImplemented`，修复后会丢弃这次解码的值。判定跳过无需查询集群拓扑。
+调度层把是否运行默认组合传给 net 和 drive 采集器。net 采集器核对原始 HTTP 状态，只有共享解析器成功解码完整的 JSON 或 XML 错误体，才采用其中的 `Code`。403、错误码不匹配或错误体不完整的 501，以及成员行中的报错，都按失败处理。旧版解析器在 XML 根元素截断时仍可能留下 `NotImplemented`，修复后会丢弃这次解码的值。判定跳过无需查询集群拓扑。
+
+drive 采集器读取完整结果流，忽略保活帧和空的磁盘占位记录。每个返回结果的节点都必须有磁盘记录且无节点错误，每块盘都必须给出路径、错误原文 `not implemented`，读写吞吐量也均为零。满足这些条件时，默认组合才会跳过 drive。若只有部分磁盘不支持测速、某块盘报告其他错误、没有测量结果，或结果流读取或解码失败，该项仍按失败处理。
 
 ## 采集与样本判定 {#samples}
 
@@ -47,7 +50,7 @@ JSON 模式每个已结束或已跳过的子测试向 stdout 写一个文档，�
 
 | 子测试             | 采集规则                                                                                                                                                                                                                                                                                                                            |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `drive`            | 依据端点、节点错误（线上键名为 `"string"`）或非空 `DrivePerf` 盘行识别样本，版本字段可为空。保留节点和每块盘的错误，只有错误描述的离线节点也进入成员明细。忽略空占位。具名节点既无盘样本也无错误说明时，记录该节点缺少测量。                                                                                                        |
+| `drive`            | 依据版本、端点、节点错误（线上键名为 `"string"`）或非空 `DrivePerf` 盘行识别样本，版本字段可为空。保留节点和每块盘的错误，只有错误描述的离线节点也进入成员明细。忽略空占位。节点帧既无盘样本也无错误说明时，记录该节点缺少测量。                                                                                                    |
 | `object`           | 检查每个有内容的快照中 PUT 和 GET 的所有 `Servers[].Err`，先记具体错误再判断样本。保留最近一个含测量或错误行的有版本快照，同一轮的两阶段数据一起展示。正常完成需要两个阶段的服务器测量行，有身份的成员可以测得零速率。只有 PUT 的失败帧也要保留。后续心跳、重发或成功轮次都要保留已观察到的错误及对应的阶段或成员。各轮指标不相加。 |
 | `net`              | 检查 `NodeResults[].Error`。可识别节点的零速率是有效测量，全空占位行不贡献样本。缺少端点的具体错误仍保留。`nodeResults` 为空或全为占位行时本项失败。这里通过 madmin 的 `ExecuteMethod` 取得原始 HTTP 状态，复用 mcli 的错误体解析，并在成功路径关闭响应体。                                                                         |
 | `site-replication` | 与 net 共用管理请求的状态检查和错误体解析。经 `executeAdminRequest` 发送 `POST /v3/speedtest/site`，保留 `duration` 参数，成功后解码为 `madmin.SiteNetPerfResult` 并关闭响应体。空列表或任一成员错误均使本项失败。每个方向独立判定有效性。                                                                                          |
@@ -84,7 +87,7 @@ SILO 在 drive、object 以及分布式 net 测量期间会暂停新到达的 S3
 
 ## 交互终态与取消 {#pipeline}
 
-复用 `cmd/runtime-info.go` 的 `isInteractiveUI()`。只有 stdin、stdout、stderr 都是终端且未开启 JSON 或 quiet 时才启动 Bubble Tea。其余情况同步调用同一采集器。JSON 为每项已结束或已跳过的测试输出一个文档。纯文本显示最终状态和已有数据行，不带动画或控制序列。`--quiet` 将跳过原因、测速错误和元数据警告写入 stderr。文本模式（包括 quiet）在最后一项测试结束后归档，保存成功才向 stdout 打印路径。重定向、定时任务和 CI 中的纯文本路径无需打开 `/dev/tty`。
+复用 `cmd/runtime-info.go` 的 `isInteractiveUI()`。只有 stdin、stdout、stderr 都是终端且未开启 JSON 或 quiet 时才启动 Bubble Tea。其余情况同步调用同一采集器。JSON 为每项已结束或已跳过的测试输出一个文档。纯文本显示跳过原因，以及成功或失败测试的已有数据行，不带动画或控制序列。`--quiet` 将跳过原因、测速错误和元数据警告写入 stderr。文本模式（包括 quiet）在最后一项测试结束后归档，保存成功才向 stdout 打印路径。重定向、定时任务和 CI 中的纯文本路径无需打开 `/dev/tty`。
 
 Bubble Tea 自带的信号处理器收到 SIGTERM 会让事件循环正常结束，收到 SIGINT 则返回 `ErrInterrupted`。mcli 使用 `tea.WithContext(cmdCtx)` 和 `tea.WithoutSignalHandler()` 启动交互界面，由 mcli 统一处理进程信号。界面在可能阻塞的凭据查询或网络请求之前就能接收按键。worker 通过容量为 1 的通道交付最终结果，已经交付的进度快照保持稳定。`p.Run()` 意外失败时，调度层会停止并收回 worker，报告错误。[Bubble Tea 生命周期与信号处理](https://github.com/charmbracelet/bubbletea/blob/v1.3.10/tea.go)
 
@@ -102,10 +105,10 @@ Bubble Tea 自带的信号处理器收到 SIGTERM 会让事件循环正常结束
 
 最终文件名的时间戳精确到秒。修复前，同一目录内的两次 CLI 运行曾同时报告保存成功，实际只剩一份 ZIP。perf 写最终路径时，用 `O_CREATE|O_EXCL` 在同一次打开操作中创建并取得写入句柄。遇到同名文件返回 1，保留已有报告和本次临时 ZIP，错误给出恢复路径。若本次已创建目标但复制或关闭失败，只清理本次的未完成目标。共享移动函数的其他调用者沿用各自的覆盖或轮换语义。
 
-## 已交付的修改 {#delivery}
+## 候选版本的修改 {#delivery}
 
-- `ff5069ff` 实现了部分结果保留、默认 net 跳过、按操作绑定凭据、可取消的测速、双阶段签名上传及归档恢复。先让测速失败传递到进程退出码，再将可选 `ServerInfo` 的失败降为警告。这样，即使元数据不可读，被拒绝的测速也会退出 1。
-- `1c5b7cbc` 让参数校验和调度共用五个子命令名，并让上传和下载的共享限速器返回当前请求的取消或超时错误。两次修改均沿用既有的服务端和 SDK 协议。
+- 最初的实现支持部分结果保留、默认 net 跳过、按操作绑定凭据、可取消的测速、双阶段签名上传及归档恢复。先让测速失败传递到进程退出码，再将可选 `ServerInfo` 的失败降为警告。这样，即使元数据不可读，被拒绝的测速也会退出 1。
+- 后续修改让参数校验和调度共用五个子命令名，并让上传和下载的共享限速器返回当前请求的取消或超时错误。两次修改均沿用既有的服务端和 SDK 协议。
 
 ## 验收条件 {#acceptance}
 
@@ -135,7 +138,9 @@ Bubble Tea 自带的信号处理器收到 SIGTERM 会让事件循环正常结束
 | 两次运行在同一目录、同一 alias、同一秒生成同名报告，测量值不同                                                          | 只有取得最终路径的一次报告保存成功。另一次退出 1，从报错中的临时源 ZIP 能读回自己的测量。已存在的报告逐字节保留。                                                         |
 {.wide .expand}
 
-CLI 测试用受控 HTTP 响应核对输出、退出码、请求次数和 ZIP 内容，PTY 用例覆盖按键和进程信号取消。验收版本已通过 `go test -race ./...`、`go vet` 和仓库 lint，并已交叉编译 Windows/amd64 可执行文件。
+若默认组合的 net 和 drive 都不支持，命令应分别报告两项跳过，继续运行 object 和 client，ZIP 保留两个跳过原因。显式运行 drive 收到相同响应时应退出 1。
+
+CLI 测试用受控 HTTP 响应核对输出、退出码、请求次数和 ZIP 内容，PTY 用例覆盖按键和进程信号取消。最初验收的候选版本已通过 `go test -race ./...`、`go vet` 和仓库 lint，并已交叉编译 Windows/amd64 可执行文件。
 
 在隔离的 Linux 单节点 SILO `RELEASE.2026-11-12T00-00-00Z` 上，修复后的 mcli 跳过默认组合中的网络测速，记录磁盘、对象和客户端测量，退出 0。仅有 `admin:OBDInfo` 权限的账号能完成磁盘测速，在元数据被拒后仍能保存 ZIP。同一账号运行默认组合时，客户端上传被拒，退出 1。使用 SILO STS 签发的临时凭据也完成了上传和计时两个阶段。
 

@@ -146,7 +146,7 @@ Everything that reached MinIO SUBNET is disabled at build time. Affected command
 | `mcli support callhome enable`               | notice, exit `1` | `disable` / `status` still work                                |
 {.wide .expand}
 
-`mcli support diag`, `perf`, `profile` and `inspect` run against the target deployment without a SUBNET account. The `perf client` upload sends benchmark data to that deployment. `support perf` saves a local ZIP in text mode and writes results to stdout with `--json`. Builds containing `pgsty/mc` commit `1c5b7cbc` retain partial measurements and exit 1 when a test fails. [Performance results and exit status](/reference/minio-mc/mc-support-perf/#results)
+`mcli support diag`, `perf`, `profile` and `inspect` run against the target deployment without a SUBNET account. The `perf client` upload sends benchmark data to that deployment. `support perf` saves a local ZIP in text mode and writes results to stdout with `--json`. The published mcli 20261112 can exit 0 after a failed benchmark. The unreleased candidate retains partial measurements and exits 1 when a test fails. [Performance results and exit status](/reference/minio-mc/mc-support-perf/#results)
 
 `inspect` no longer falls back to encrypting output with an embedded MinIO public key (your archives stay decryptable by you), and since 20260804 `--debug` output redacts SUBNET credentials — if you ever shared debug logs from older builds, rotate the keys in them. `mcli license info` and `unregister` work locally.
 
