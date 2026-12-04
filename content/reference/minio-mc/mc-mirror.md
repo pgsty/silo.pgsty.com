@@ -452,6 +452,8 @@ Removes object(s) on the Target that do not exist on the Source.
 
 For a one-shot sync of object contents, the maintenance candidate waits for the source and target listings for that pass to finish before applying its removal plan. An incomplete remote listing stops pending removals for that comparison. With `--skip-errors`, an unreadable local subtree keeps its backup while unrelated entries can still be copied or removed. When an exclusion keeps a target-only bucket, the client reads its versioning settings before deleting a current key. If versioning is enabled or suspended, the client refuses a removal that could destroy a null version. In a bucket that has never had versioning enabled, it permanently deletes eligible objects. Keep the bucket’s versioning settings stable during the run. When an entire target-only bucket is eligible for removal, Object Lock can stop the purge after eligible versions have already been removed. Check the exit status and inspect the remaining versions before retrying. [mcli mirror changes](https://github.com/pgsty/mc/pull/88)
 
+For a local destination, the candidate reports a conflict if a nonempty S3 object has a key ending in `/`. It keeps the local backup. Replacing a file with a populated directory requires the filesystem to support a rename that refuses to overwrite a concurrent save. On FreeBSD, NetBSD, OpenBSD, Solaris, and filesystems without this operation, the client reports an error and leaves the original file in place.
+
 Use the `--remove` flag to have the same list of objects on both Source and Target.
 
 For example, objects A, B, and C exist on Source. Objects C, D, and E exist on Target.
