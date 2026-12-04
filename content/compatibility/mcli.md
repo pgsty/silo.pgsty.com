@@ -17,7 +17,7 @@ icon: fa-solid fa-terminal
 
 ## Automation changes after 20261112 {#unreleased-cli}
 
-The mcli maintenance branch writes JSON Lines when a global `--json` precedes a nested command and stdout is redirected. Read each record and check the process exit status. For example, a failed `ls --sort=size` can emit the rows already listed and exit 1. A fatal command error includes the failed target when the command supplies one. [Performance results and exit status](/reference/minio-mc/mc-support-perf/#results)
+On the mcli maintenance branch, a global `--json` applies to nested commands when stdout is redirected. For record-oriented commands such as `support perf` and `ls`, read one record per line and check the process exit status. Policy exports can produce a multiline JSON document, and `batch generate` emits a YAML template. For example, a failed `ls --sort=size` can emit the rows already listed and exit 1. A fatal command error includes the failed target when the command supplies one. [Performance results and exit status](/reference/minio-mc/mc-support-perf/#results)
 
 Scripts can omit the shared `--api-key` flag and `_MC_SUBNET_API_KEY`. The maintenance client accepts them for compatibility. Local diagnostics use the configured deployment credentials. [mcli maintenance changes](https://github.com/pgsty/mc/pull/87)
 

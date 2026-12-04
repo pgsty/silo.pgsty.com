@@ -21,7 +21,7 @@ upstream_modified: true
 >
 > 删除存储桶会永久删除其配置。使用 `--force` 时，mcli 还会尝试删除桶内数据，包括所有[对象版本](/zh/administration/object-management/object-versioning/#minio-bucket-versioning)。桶配置包括 [生命周期管理](/zh/administration/object-management/object-lifecycle-management/#minio-lifecycle-management) 或 [复制](/zh/administration/bucket-replication/#minio-bucket-replication-serverside)。
 
-在 20261112 之后的维护分支中，普通 `mcli rb` 请求 SILO 删除空桶，或请求文件系统删除空目录。后端在实际删除时检查目标是否为空。已有的对象版本、删除标记或并发写入均可能使命令失败并保留数据。已发布的 20261112 客户端会先列举目标内容。[mcli 维护变更](https://github.com/pgsty/mc/pull/87)
+在 20261112 之后的维护分支中，普通 `mcli rb` 请求 SILO 删除空桶，或请求文件系统删除空目录。后端在实际删除时检查目标是否为空。已有的对象版本、删除标记或并发写入均可能使命令失败并保留数据。已发布的 20261112 客户端会先列举目标内容。该版本可能在已成功删除本地目录后仍报告 `ENOENT` 并退出 1。[mcli 维护变更](https://github.com/pgsty/mc/pull/87)
 
 {{< tabs group="example-syntax" >}}
 {{< tab label="EXAMPLE" value="example" >}}

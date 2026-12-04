@@ -17,7 +17,7 @@ icon: fa-solid fa-terminal
 
 ## 20261112 之后的脚本行为 {#unreleased-cli}
 
-在 mcli 维护分支中，将全局 `--json` 写在嵌套子命令之前并重定向标准输出时，命令按行输出 JSON。脚本应逐行读取，并检查进程退出码。例如，`ls --sort=size` 列举失败时可能输出已经取得的数据行，然后退出 1。命令提供了失败目标时，致命错误的 JSON 记录也会带上该目标。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
+在 mcli 维护分支中，重定向标准输出时，全局 `--json` 也适用于嵌套子命令。对 `support perf` 和 `ls` 这类逐条输出记录的命令，脚本应每行读取一条记录，并检查进程退出码。导出的策略可以是跨行的 JSON 文档，`batch generate` 输出 YAML 模板。例如，`ls --sort=size` 列举失败时可能输出已经取得的数据行，然后退出 1。命令提供了失败目标时，致命错误的 JSON 记录也会带上该目标。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
 
 脚本可以省略共用的 `--api-key` 和 `_MC_SUBNET_API_KEY`。维护分支继续接受这两种写法，本地诊断使用所选部署的凭据。[mcli 维护变更](https://github.com/pgsty/mc/pull/87)
 
