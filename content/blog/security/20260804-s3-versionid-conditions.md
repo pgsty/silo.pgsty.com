@@ -153,7 +153,7 @@ Exploiting the `s3:versionid` evaluation bugs required an authenticated caller o
 
 ## Scope Boundaries and Related Fixes {#boundary}
 
-1. **Multi-Delete Object Lock governance bypass (`75a6734e4` / `#104`)**: While auditing `DeleteMultipleObjectsHandler`, we noted how per-entry headers and retention checks interact; [Server 20260903](/blog/security/20260903-server-hardening/) (`75a6734e4`, `SN-2026-008`) subsequently tightened `DeleteMultipleObjectsHandler` so `x-amz-bypass-governance-retention` is only evaluated against the specific locked entry rather than across the batch.
+1. **Explicit version-delete authorization (`75a6734e4` / `#58`)**: [Server 20260903](/blog/security/20260903-server-hardening/#sn-2026-010) (`SN-2026-010`) now selects `s3:DeleteObject` for unversioned deletes and `s3:DeleteObjectVersion` for explicit versions, including each XML entry in `DeleteObjects`; this prevents a principal with only `s3:DeleteObject` from permanently deleting a named historical version.
 2. **Snowball `PutObjectExtract` `minio.versionId` PAX header**: Noted during our `versionId` audit and closed in [Server 20261018](/blog/security/20260926-governance-retention-bypass/) (`SN-2026-016`, `14042b5aa`).
 3. **Other condition keys (`username`, `userid`, `signatureversion`, `authType`)**: We intentionally scoped `744a9dcd7` to `s3:versionid` rather than changing empty-slice semantics for identity keys that are always defined on authenticated requests.
 

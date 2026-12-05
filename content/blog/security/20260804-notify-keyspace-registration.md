@@ -123,7 +123,7 @@ Commit `162ded343` changes both `CheckValidKeys` functions to report **only** th
 
 ## Enforcing the Invariant with an AST Audit Test {#the-audit}
 
-To make sure `Default*KVS`, `parse.go`, and `legacy.go` can never drift apart again, we wrote an AST-based verification test in `cmd/config/notify/config_audit_test.go`. Using `go/ast`, the test parses `parse.go` and `legacy.go`, resolves every `kvs.Get(...)` and `kvs.Set(...)` call back to its string constant definition in `internal/config/notify/target`, and verifies that every referenced key exists in the corresponding `Default*KVS`.
+To make sure `Default*KVS`, `parse.go`, and `legacy.go` can never drift apart again, we wrote an AST-based verification test in `internal/config/notify/parse_test.go`. Using `go/ast`, the test parses `parse.go` and `legacy.go`, resolves every `kvs.Get(...)` and `kvs.Set(...)` call back to its string constant definition in `internal/config/notify/target`, and verifies that every referenced key exists in the corresponding `Default*KVS`.
 
 While reviewing the audit test itself, we found and closed two blind spots in our initial test implementation:
 
@@ -140,7 +140,7 @@ In addition, because `password` was not registered in `DefaultPostgresKVS` or `D
 
 We handled this in two steps across two releases:
 - **Recorded, not registered, in Server 20260804**: The ten writes went into a shrink-only allowlist in the audit test (`knownUnregisteredWrites`), which pinned the gap and kept it from growing. Registering the five keys was tried and dropped, because those key names collide with the legacy connection-string tokenizer (`0c14d8151`). A migrated PostgreSQL or MySQL target was therefore still rejected on load in this release, with an error that names the keys and no longer prints the password.
-- **Repair in [Server 20260903](/blog/design/notify-url/) (`f1ba68358`)**: `SetNotifyPostgres` and `SetNotifyMySQL` stopped writing the five discrete keys, which emptied the allowlist. A pre-KV PostgreSQL or MySQL target without a canonical `connection_string` / `dsn_string` is now rejected with a typed migration error that stops startup, and that error carries no configuration values.
+- **Repair in [Server 20260903](/release/silo-20260903/) (`f1ba68358`)**: `SetNotifyPostgres` and `SetNotifyMySQL` stopped writing the five discrete keys, which emptied the allowlist. A pre-KV PostgreSQL or MySQL target without a canonical `connection_string` / `dsn_string` is now rejected with a typed migration error that stops startup, and that error carries no configuration values.
 
 ---
 
@@ -155,4 +155,4 @@ Code review verified the AST audit's reverse floor assertions, untyped `config.K
 
 ## Summary {#closing}
 
-Shipped in [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z) (`162ded343`) with follow-up cleanup in [Server 20260903](/blog/design/notify-url/) (`f1ba68358`), all notification KVS keys are verified against `Default*KVS` by AST tests and unrecognized-key errors redact values.
+Shipped in [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z) (`162ded343`) with follow-up cleanup in [Server 20260903](/release/silo-20260903/) (`f1ba68358`), all notification KVS keys are verified against `Default*KVS` by AST tests and unrecognized-key errors redact values.

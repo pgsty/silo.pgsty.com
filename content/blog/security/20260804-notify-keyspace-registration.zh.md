@@ -123,7 +123,7 @@ const (
 
 ## 用 AST 审计测试锁死注册不变量 {#the-audit}
 
-为了从根源上杜绝 `Default*KVS`、`parse.go` 与 `legacy.go` 再次出现手工同步遗漏，我们在 `cmd/config/notify/config_audit_test.go` 中编写了基于 `go/ast` 的静态审计测试。该测试会解析 `parse.go` 和 `legacy.go` 的抽象语法树，追踪每一处 `kvs.Get(...)` 和 `kvs.Set(...)` 调用所引用的 `internal/config/notify/target` 字符串常量，并断言这些键全部已在对应的 `Default*KVS` 中注册。
+为了从根源上杜绝 `Default*KVS`、`parse.go` 与 `legacy.go` 再次出现手工同步遗漏，我们在 `internal/config/notify/parse_test.go` 中编写了基于 `go/ast` 的静态审计测试。该测试会解析 `parse.go` 和 `legacy.go` 的抽象语法树，追踪每一处 `kvs.Get(...)` 和 `kvs.Set(...)` 调用所引用的 `internal/config/notify/target` 字符串常量，并断言这些键全部已在对应的 `Default*KVS` 中注册。
 
 在对审计测试本身复核时，我们发现并堵上了初版测试的两个盲区：
 
@@ -140,7 +140,7 @@ const (
 
 我们分两步在两个版本中彻底解决了这一历史包袱：
 - **Server 20260804 只记录，不注册**：这十处写入被记进审计测试中只减不增的白名单（`knownUnregisteredWrites`），缺口就此固定，不会再扩大。补注册这五个键的方案试过后放弃了，因为这些键名与旧版连接串分词器冲突（`0c14d8151`）。因此在这个版本里，迁移得到的 PostgreSQL 或 MySQL 目标在加载时仍会被拒绝，但报错只列出键名，不再打印密码。
-- **[Server 20260903](/zh/blog/design/notify-url/)（`f1ba68358`）修复**：`SetNotifyPostgres` 与 `SetNotifyMySQL` 不再写入这五个离散键，白名单随之清空。旧版（KV 之前）的 PostgreSQL 或 MySQL 目标如果没有规范的 `connection_string` / `dsn_string`，现在会被带类型的迁移错误拒绝并阻止启动，且该错误不携带任何配置值。
+- **[Server 20260903](/zh/release/silo-20260903/)（`f1ba68358`）修复**：`SetNotifyPostgres` 与 `SetNotifyMySQL` 不再写入这五个离散键，白名单随之清空。旧版（KV 之前）的 PostgreSQL 或 MySQL 目标如果没有规范的 `connection_string` / `dsn_string`，现在会被带类型的迁移错误拒绝并阻止启动，且该错误不携带任何配置值。
 
 ---
 
@@ -155,4 +155,4 @@ const (
 
 ## 总结 {#closing}
 
-随 [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z)（`162ded343`）发布并在 [Server 20260903](/zh/blog/design/notify-url/)（`f1ba68358`）完成离散键收敛后，所有通知子系统配置键均由 AST 静态测试锁死在 `Default*KVS` 中，且非法键报错不再回显配置值。
+随 [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z)（`162ded343`）发布并在 [Server 20260903](/zh/release/silo-20260903/)（`f1ba68358`）完成离散键收敛后，所有通知子系统配置键均由 AST 静态测试锁死在 `Default*KVS` 中，且非法键报错不再回显配置值。

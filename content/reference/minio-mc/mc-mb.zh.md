@@ -74,7 +74,7 @@ mc mb ~/mydata/mydir
 
 指示 [`mc mb`](#command-mc.mb) 在存储桶或目录已存在时不执行任何操作。
 
-包含 `bea761ce5` 的 SILO 服务端（`20261112` 之后的改动）会在带锁重试时核对本部署已有桶的持久化配置。`mcli mb --with-lock --ignore-existing` 据此处理响应。
+包含 [`0c28e14a8`](https://github.com/pgsty/silo/commit/0c28e14a8)（[PR #375](https://github.com/pgsty/silo/pull/375)，`20261112` 之后的改动）的 SILO 服务端会在带锁重试时核对本部署已有桶的持久化配置。`mcli mb --with-lock --ignore-existing` 据此处理响应。
 
 - `409 BucketAlreadyOwnedByYou` 表示桶已启用 Object Lock 和全桶版本控制，`mcli` 成功退出。
 - `409 InvalidBucketState` 表示保护配置缺失或不一致，`mcli` 以非零状态退出。用该桶存放备份前，请先[核查桶配置](/zh/administration/object-management/object-retention/#verify-bucket-protection)。

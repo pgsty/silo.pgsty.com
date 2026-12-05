@@ -153,7 +153,7 @@ versionID := strings.TrimSpace(r.URL.Query().Get(xhttp.VersionID))
 
 ## 边界说明与关联修复 {#boundary}
 
-1. **`DeleteObjects` 的 Object Lock 治理模式绕过检查（`75a6734e4` / `#104`）**：在审查 `DeleteMultipleObjectsHandler` 的过程中，我们同步梳理了批量删除中请求头与逐条保留锁的交互；随后在 [Server 20260903](/zh/blog/security/20260903-server-hardening/)（`75a6734e4`，`SN-2026-008`）中收紧了 `x-amz-bypass-governance-retention` 的逐条鉴权边界。
+1. **显式版本删除鉴权（`75a6734e4` / `#58`）**：[Server 20260903](/zh/blog/security/20260903-server-hardening/#sn-2026-010)（`SN-2026-010`）现在对不带版本号的删除选择 `s3:DeleteObject`，对显式版本选择 `s3:DeleteObjectVersion`，`DeleteObjects` 中的每条 XML 条目也独立求值；因此只有 `s3:DeleteObject` 的主体无法永久删除指定的历史版本。
 2. **Snowball `PutObjectExtract` 的 `minio.versionId` PAX 扩展头**：在本次 `versionId` 审计中记录归档，并已在 [Server 20261018](/zh/blog/security/20260926-governance-retention-bypass/)（`SN-2026-016`，`14042b5aa`）中彻底封堵。
 3. **其余身份条件键（`username`、`userid`、`signatureversion`、`authType`）**：`744a9dcd7` 有意将空切片省略限定在 `s3:versionid`，而不改变已认证请求上恒有定义的身份类条件键语义。
 

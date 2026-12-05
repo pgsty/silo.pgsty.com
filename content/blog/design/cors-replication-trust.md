@@ -210,4 +210,4 @@ Automated and black-box two-site TLS replication tests verify:
 
 ## Conclusion {#conclusion}
 
-Merged in [`0079723d3`](https://github.com/pgsty/silo/commit/0079723d35d29a0134d81a7d8d502b1040cec64f) ([PR #159](https://github.com/pgsty/silo/pull/159)) and shipped in [Server 20260916](/release/silo-20260916/), the resident-only CORS lookup and post-authentication replication trust boundary close both the unauthenticated bucket-metadata probe path and untrusted replication-header injection.
+Implemented in [`938603458`](https://github.com/pgsty/silo/commit/938603458d7af34ddf7d6a59b50a716e4cca13ba) ([PR #101](https://github.com/pgsty/silo/pull/101)) and shipped in [Server 20260903](/release/silo-20260903/), the resident-only CORS lookup and post-authentication replication trust boundary close both the unauthenticated bucket-metadata probe path and untrusted replication-header injection.
