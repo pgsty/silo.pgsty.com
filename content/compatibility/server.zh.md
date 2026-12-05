@@ -13,6 +13,17 @@ icon: fa-solid fa-server
 > [!WARNING]
 > **替换 MinIO 部署前请先阅读本页。** 二进制、软件包、服务账号、systemd 单元、默认本地配置目录、容器路径、Helm 资源名、内嵌控制台、更新行为、若干授权判定及部分错误响应已经改变；数据盘和 `MINIO_*` 配置命名空间没有随产品改名。
 
+## Server 20261206 候选变更 {#candidate-20261206}
+
+[Server 20261206](/zh/release/silo-20261206/)（目前在 `pgsty/silo` `main` [`5b4859eb2d03`](https://github.com/pgsty/silo/commit/5b4859eb2d037c18d1822c0e56fd22d2359475cd) 准备发布，尚未打标或公开交付）在 Server `20261112` 之后新增以下运维可感知变更：
+
+- **KMS 密钥级鉴权（`1dfbdd27a`，[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)）：** `kms:CreateKey`、`kms:KeyStatus`、`admin:KMSCreateKey` 与 `admin:KMSKeyStatus`（含默认密钥状态查询）在调用 KMS 前一律按字面密钥名强制评估 `arn:minio:kms:::<key>` 资源与排除。升级前请审计现有 KMS 策略，见[KMS 密钥范围与 IAM 匹配设计记录](/zh/blog/design/kms-key-scope-and-iam-matching/)。
+- **IAM 桶级匹配与 SSE-KMS 上传条件（[PR #381](https://github.com/pgsty/silo/pull/381)，`silo-pkg v3.17.0`）：** 桶级 `Resource` 与 `NotResource` 在保留 `SN-2026-004` 受保护写限制及 `MINIO_API_LEGACY_BUCKET_RESOURCE_MATCH=on` 开关的前提下按裸桶名匹配；SSE-KMS 上传条件键从实际请求头或签名 `POST` 表单字段单次读取并规整一次字面 `arn:aws:kms:` 前缀。
+- **多存储池 `.minio.sys` 一致性（[PR #384](https://github.com/pgsty/silo/pull/384)，`02abeb806`）：** 元数据桶查找、条件写前置检查、退役检查与正文读取须满足 `ceil(N/2)` 块盘明确缺失才判定存储池为空；配置重写定向到最新活跃池、保证单调时间戳并隔离退役池（[设计记录](/zh/blog/design/multi-pool-config-consistency/)）。
+- **覆盖写入分歧恢复与 `CheckParts` 防护（[PR #360](https://github.com/pgsty/silo/pull/360)、[#377](https://github.com/pgsty/silo/pull/377)，`be8f3a90d`）：** 修复断连空 `CheckParts` 流引发的空指针崩溃，支持定点 heal 跨写代核验并重建分片（[设计记录](/zh/blog/design/split-overwrite-heal/)），并在桶级 dry-run 中保留观测盘状态。
+- **S3 列表分页与重复 Object Lock `CreateBucket`（[PR #376](https://github.com/pgsty/silo/pull/376)、[#375](https://github.com/pgsty/silo/pull/375)）：** 修复冷盘游标、`max-keys=1` 目录对象同名冲突、精确前缀匹配与缓存末页判断（[设计记录](/zh/blog/design/list-pagination-markers/)）；带 Object Lock 重复建桶核查持久化锁与全桶版本控制配置（`0c28e14a8`，[#355](https://github.com/pgsty/silo/issues/355)）。
+- **存储、传输与 Helm `7.2.0`：** 持久化 `CleanAbandonedData` 内联清理（`#364`）、按 RFC 9110 去除空白并大小写不敏感匹配 `aws-chunked` `Content-Encoding`（`#365`）、升级 `gobwas/ws` 至 `v1.5.0` 并约束 32 KiB Grid 读缓冲预留（`GO-2026-6940`，`#358`）、刷新 UBI 9 基础镜像摘要（`#352`）、修复 32 位原子对齐（`#356`）、停机时约束 Webhook 内存队列交接（`cb5207ae3`），并将 `helm/silo` 升级至 `7.2.0` 增加可选 Kubernetes 探针与 `commonLabels`（`#351`、`#357`、`#372`）。
+
 <a id="candidate-after-20261109"></a>
 
 ## Server 20261112 升级检查 {#maintenance-20261112}
@@ -146,10 +157,10 @@ replace github.com/minio/console => github.com/pgsty/silo-console ...
 replace github.com/minio/mc      => github.com/pgsty/mc ...
 ```
 
-公共包是刻意的例外。自有模块路径直接消费始于 [pkg v3.13.0](/zh/release/pkg-3.13.0/)，所有维护中的组件——包括服务端（Server 20261109 使用 `v3.16.0`）——都**直接**消费它：
+公共包是刻意的例外。自有模块路径直接消费始于 [pkg v3.13.0](/zh/release/pkg-3.13.0/)，所有维护中的组件——包括已发布的 Server 20261112（`v3.16.1`）以及 2026 年 12 月发布线（`v3.17.0` 已发布并已被 `pgsty/silo` `main`、`mcli 20261206` 与 `Console v2.8.0` 采用）——都**直接**消费它：
 
 ```go
-require github.com/pgsty/silo-pkg/v3 v3.16.0   // 自 v3.13.0 起直接消费，不再使用 replace 安排
+require github.com/pgsty/silo-pkg/v3 v3.17.0   // 自 v3.13.0 起直接消费，不再使用 replace 安排
 ```
 
 历史的 `replace github.com/minio/pkg/v3 => ...` 安排已退役；`github.com/minio/pkg/v3` 现在仅作为遗留的*间接*依赖出现（经 `colorjson`/`dperf`），与维护中的策略实现相互独立。上游 SDK `github.com/minio/minio-go/v7` 是另一个明确例外：以经过验证的 commit 直接消费上游，退役的 `silo-go` 分叉不属于维护依赖图。

@@ -15,11 +15,13 @@ icon: fa-solid fa-terminal
 > [!TIP]
 > **当前正式版：** [mcli 20261112](/zh/release/mcli-20261112/)，标签 `RELEASE.2026-11-12T00-00-00Z`，包版本 `20261112000000.0.0`，源码 `a37a9f054fba`，Docker Hub `pgsty/mc:RELEASE.2026-11-12T00-00-00Z` 与 `latest`（`sha256:b532278b7a3747dbab6fe45eebb40a653efa704e6758e24e9d9ec54fc96c1800`）。Windows 使用 ZIP；Linux/macOS 使用 tar.gz，提供 Linux RPM/DEB/APK。
 
-## 20261112 之后的脚本行为 {#unreleased-cli}
+## 待发布版本：mcli 20261206（Draft Release） {#unreleased-cli}
 
-在 mcli 维护分支中，重定向标准输出时，全局 `--json` 也适用于嵌套子命令。对 `support perf` 和 `ls` 这类逐条输出记录的命令，脚本应每行读取一条记录，并检查进程退出码。导出的策略可以是跨行的 JSON 文档，`batch generate` 输出 YAML 模板。例如，`ls --sort=size` 列举失败时可能输出已经取得的数据行，然后退出 1。命令提供了失败目标时，致命错误的 JSON 记录也会带上该目标。[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
+[mcli 20261206](/zh/release/mcli-20261206/)（`RELEASE.2026-12-06T00-00-00Z`，源码 [`81296ef3fe79`](https://github.com/pgsty/mc/commit/81296ef3fe79c95bd906641429ed2fdb1278a020)，`v0.0.0-20261205115855-81296ef3fe79`，[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)）已打标并暂存于 Draft Release，待公开转正。相比 `20261112` 的主要脚本与行为变更如下：
 
-脚本可以省略共用的 `--api-key` 和 `_MC_SUBNET_API_KEY`。维护分支继续接受这两种写法，本地诊断使用所选部署的凭据。[mcli 维护变更](https://github.com/pgsty/mc/pull/87)
+- **JSON 脚本输出与错误保留：** 重定向标准输出时，全局 `--json` 适用于嵌套子命令。对 `support perf`、`ls` 等逐条输出记录的命令，脚本应逐行读取并检查进程退出码；策略导出保持多行 JSON 文档、`batch generate` 输出 YAML 模板、结构化 JSON 错误保留数值类型，致命错误附带失败目标（[PR #87](https://github.com/pgsty/mc/pull/87)）。脚本可省略 `--api-key` 与 `_MC_SUBNET_API_KEY`，二者仍保持兼容接收，本地诊断直接使用已配置的部署凭据。
+- **排序列举与批处理监控：** `ls --sort=size` 按字节大小降序列举单个目标（`#85`、`#86`，按目标缓存；分页失败时可能输出已排序部分行后退出 `1`）。`batch status` 在持久化运行中状态晚于旧终态更新时继续观察（`f76e0834`）。
+- **安全删除与镜像对账：** 普通 `rb`（不带 `--force`）采用非递归空桶/空目录删除（`#87`）；递归 `rm` 在单对象 WORM 或权限拒绝后继续删除其余独立键、遇到整批请求失败立即止步、排干已确认回执并原样保留 S3 键名（`#91`）；`mirror` 保留空目录（`#83`）并在 `--remove` 修改备份前完成完整比对，执行严格的本地别名、Unicode 与防覆盖替换规则（`#88`）。详见[删除与镜像安全设计](/zh/blog/design/mcli-mirror-and-removal-safety/)与[测速结果与退出码](/zh/reference/minio-mc/mc-support-perf/#results)。
 
 <a id="candidate-policy-edit" data-td-print-local></a><span id="next-release"></span><span id="current-release"></span>
 

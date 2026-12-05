@@ -28,6 +28,9 @@ icon: fa-solid fa-scale-balanced
 {{< /card >}}
 {{< /cards >}}
 
+> [!NOTE] 2026 年 12 月后续变更（silo-pkg v3.17.0 已发布；Server 20261206、mcli 20261206 与 Console v2.8.0 处于发布准备阶段）
+> 在上述已发布的 `20261112` 核查基线之后，已发布的 **[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)** 与即将发布的 **[SILO 20261206](/zh/release/silo-20261206/)** 技术栈引入了 KMS 按密钥范围精确字面鉴权（`arn:minio:kms:::<key>` 对应 `kms:CreateKey` / `kms:KeyStatus`）、保留 `SN-2026-004` 的 `Resource`/`NotResource` 裸桶匹配、SSE-KMS 上传条件绑定（`s3:x-amz-server-side-encryption*`）、重复 Object Lock `CreateBucket` 状态核验、不带 `--force` 的 `mcli rb` 非递归安全删除，以及更严格的 `mcli mirror --remove` 与递归 `mcli rm` 安全保障。详见 [KMS 密钥范围鉴权与 IAM 匹配设计](/zh/blog/design/kms-key-scope-and-iam-matching/)及 [SILO 20261206 发布准备说明](/zh/release/silo-20261206/)。
+
 ## 现有 MinIO 集群能否直接在 SILO 上运行？ {#takeover}
 
 评估存量集群能否直接接管时，需要把**磁盘格式能否直接读取**、**切换过程能否滚动混跑**、**切换后策略与后台任务是否按预期运行**三件事分开判断：

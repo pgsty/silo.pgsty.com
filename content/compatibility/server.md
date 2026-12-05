@@ -14,6 +14,17 @@ icon: fa-solid fa-server
 > [!WARNING]
 > **Read this before replacing a MinIO deployment.** The binary, package, service account, systemd unit, default local configuration directory, container path, Helm resource names, embedded Console, update behavior, several authorization decisions, and some error responses changed. Data disks and the `MINIO_*` configuration namespace did not receive a matching rename.
 
+## Server 20261206 candidate changes {#candidate-20261206}
+
+[Server 20261206](/release/silo-20261206/) (currently in release preparation on `pgsty/silo` `main` at [`5b4859eb2d03`](https://github.com/pgsty/silo/commit/5b4859eb2d037c18d1822c0e56fd22d2359475cd), not yet tagged or published) adds the following operator-visible changes after Server `20261112`:
+
+- **KMS key-scoped authorization (`1dfbdd27a`, [silo-pkg v3.17.0](/release/pkg-3.17.0/)):** `kms:CreateKey`, `kms:KeyStatus`, `admin:KMSCreateKey`, and `admin:KMSKeyStatus` (including default-key status requests) now enforce literal `arn:minio:kms:::<key>` `Resource`/`NotResource` matching before calling the KMS. Audit existing KMS policies before upgrading; see [KMS key scope & IAM matching](/blog/design/kms-key-scope-and-iam-matching/).
+- **IAM bucket matching & SSE-KMS upload conditions ([PR #381](https://github.com/pgsty/silo/pull/381), `silo-pkg v3.17.0`):** Bucket-level `Resource` and `NotResource` match bare bucket names while preserving `SN-2026-004` protected-write restrictions and `MINIO_API_LEGACY_BUCKET_RESOURCE_MATCH=on`; SSE-KMS upload condition keys bind once from the effective upload header or signed `POST` form field and normalize one literal `arn:aws:kms:` prefix.
+- **Multi-pool `.minio.sys` consistency ([PR #384](https://github.com/pgsty/silo/pull/384), `02abeb806`):** Metadata-bucket lookups, conditional prechecks, decommission checks, and body reads require `ceil(N/2)` missing drives before treating a pool as empty; configuration rewrites target the newest active pool with monotonic timestamps and isolate decommissioning pools ([design record](/blog/design/multi-pool-config-consistency/)).
+- **Split-overwrite heal & `CheckParts` safety ([PR #360](https://github.com/pgsty/silo/pull/360), [#377](https://github.com/pgsty/silo/pull/377), `be8f3a90d`):** Eliminates nil-response panics on disconnected `CheckParts` streams, enables verified cross-generation shard recovery in targeted heal ([design record](/blog/design/split-overwrite-heal/)), and preserves bucket dry-run drive states.
+- **S3 listing pagination & duplicate Object Lock `CreateBucket` ([PR #376](https://github.com/pgsty/silo/pull/376), [#375](https://github.com/pgsty/silo/pull/375)):** Fixes cold markers, `max-keys=1` folder-marker collisions, exact prefix matches, and cached final-page detection ([design record](/blog/design/list-pagination-markers/)); duplicate `CreateBucket` with Object Lock checks stored lock and full-bucket versioning (`0c28e14a8`, [#355](https://github.com/pgsty/silo/issues/355)).
+- **Storage, transport, and Helm `7.2.0`:** Persists `CleanAbandonedData` inline cleanup (`#364`), trims whitespace and folds case for `aws-chunked` `Content-Encoding` (`#365`), updates `gobwas/ws` to `v1.5.0` with bounded 32 KiB grid read reservations (`GO-2026-6940`, `#358`), refreshes UBI 9 base image digests (`#352`), fixes 32-bit atomic alignment (`#356`), bounds webhook shutdown queue handoff (`cb5207ae3`), and advances `helm/silo` to `7.2.0` with optional Kubernetes liveness/readiness/startup probes and `commonLabels` (`#351`, `#357`, `#372`).
+
 <a id="candidate-after-20261109"></a>
 
 ## Server 20261112 upgrade checks {#maintenance-20261112}
@@ -147,10 +158,10 @@ replace github.com/minio/console => github.com/pgsty/silo-console ...
 replace github.com/minio/mc      => github.com/pgsty/mc ...
 ```
 
-The shared package is the deliberate exception. Direct consumption under its own module path started in [pkg v3.13.0](/release/pkg-3.13.0/), and every maintained component — including the server (`v3.16.0` in Server 20261109) — consumes it **directly**:
+The shared package is the deliberate exception. Direct consumption under its own module path started in [pkg v3.13.0](/release/pkg-3.13.0/), and every maintained component — including published Server 20261112 (`v3.16.1`) and the December 2026 release line (`v3.17.0` published and adopted on `pgsty/silo` `main`, `mcli 20261206`, and `Console v2.8.0`) — consumes it **directly**:
 
 ```go
-require github.com/pgsty/silo-pkg/v3 v3.16.0   // direct consumption since v3.13.0; no replace arrangement
+require github.com/pgsty/silo-pkg/v3 v3.17.0   // direct consumption since v3.13.0; no replace arrangement
 ```
 
 The historical `replace github.com/minio/pkg/v3 => ...` arrangement is retired; `github.com/minio/pkg/v3` now appears only as a legacy *indirect* dependency (via `colorjson`/`dperf`), separate from the maintained policy implementation. The upstream SDK `github.com/minio/minio-go/v7` is the other explicit exception: it is consumed directly from upstream at a verified commit, and the retired `silo-go` fork is not part of the maintained graph.

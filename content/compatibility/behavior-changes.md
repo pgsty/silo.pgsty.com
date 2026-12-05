@@ -28,6 +28,9 @@ Run pre-cutover drains, offline backups, policy audits, per-node S3 data-path ch
 {{< /card >}}
 {{< /cards >}}
 
+> [!NOTE] Upcoming December 2026 changes (silo-pkg v3.17.0 published; Server 20261206, mcli 20261206, and Console v2.8.0 in release preparation)
+> Beyond the published `20261112` audited baseline above, **[silo-pkg v3.17.0](/release/pkg-3.17.0/)** (published) and the upcoming **[SILO 20261206](/release/silo-20261206/)** stack introduce KMS key-scoped authorization (`arn:minio:kms:::<key>` exact literal matching for `kms:CreateKey` / `kms:KeyStatus`), bare bucket matching in `Resource`/`NotResource` preserving `SN-2026-004`, SSE-KMS upload condition binding (`s3:x-amz-server-side-encryption*`), verified duplicate Object Lock `CreateBucket` responses, non-recursive plain `mcli rb` safety, and stronger `mcli mirror --remove` / recursive `mcli rm` safeguards. See [KMS Key-Scoped Authorization & IAM Matching](/blog/design/kms-key-scope-and-iam-matching/) and the [20261206 release preparation notes](/release/silo-20261206/).
+
 ## Can an Existing MinIO Cluster Run Directly on SILO? {#takeover}
 
 When evaluating an in-place takeover, separate three distinct questions: **whether SILO reads existing disks**, **whether nodes can be swapped one by one while serving traffic**, and **whether existing policies, integrations, and background jobs keep identical semantics afterward**:

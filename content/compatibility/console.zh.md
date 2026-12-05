@@ -17,6 +17,14 @@ SILO Console 是 Silo 构建的 MinIO Console；**[SILO Server 20261112](/zh/rel
 
 <a id="candidate-policy-edit" data-td-print-local></a><a id="release-271" data-td-print-local></a>
 
+## 2.8.0（Draft Release）API 配置安全保存、Windows 下载与前端安全更新 {#release-280}
+
+[Console 2.8.0](/zh/release/console-2.8.0/)（签名标签 `v2.8.0`，源码 [`4d0ca60d3c24`](https://github.com/pgsty/silo-console/commit/4d0ca60d3c2429db0a673f02cbe7c505e09d8a34)，当前处于 Draft Release，待公开转正）是面向 [SILO Server 20261206](/zh/release/silo-20261206/) 的目标独立与内嵌控制台：
+
+- **API 配置安全保存（[#92](https://github.com/pgsty/silo-console/issues/92)、[#94](https://github.com/pgsty/silo-console/pull/94)）：** 仅提交发生变更且受支持的字段（改用 `replication_max_workers`），排除已废弃键和只读环境变量覆盖项，避免误覆盖 CORS 白名单。
+- **Windows 长路径下载与对象详情长文件名溢出（[#91](https://github.com/pgsty/silo-console/pull/91)、[#94](https://github.com/pgsty/silo-console/pull/94)、[#96](https://github.com/pgsty/silo-console/pull/96)、[SILO #367](https://github.com/pgsty/silo/issues/367)）：** 支持在 Windows 上从深前缀直接下载并保留完整对象键、版本号及重命名对话框指定文件名（`override_file_name`）；桌面与移动端对象详情栏中长文件名省略不溢出，悬停显示完整名称。
+- **IDP 提示布局与安全依赖更新（[#93](https://github.com/pgsty/silo-console/issues/93)、[#95](https://github.com/pgsty/silo-console/pull/95)、[#99](https://github.com/pgsty/silo-console/pull/99)、[#103](https://github.com/pgsty/silo-console/pull/103)）：** 窄屏下对齐受环境变量控制的 LDAP/OpenID 提示并保持键盘可达；升级 DOMPurify `3.5.1`、React Router `7.18.7`、`go-swagger v0.36.8` 绑定、[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)、[mcli 20261206](/zh/release/mcli-20261206/)（`81296ef3fe79`）与 `minio-go`（`e5ff8843d678`）。
+
 ## 2.7.2 / 2.7.1 服务账号策略继承保护、严格 JSON 校验与 HTTPS 重定向修复 {#release-272}
 
 [Console 2.7.2](/zh/release/console-2.7.2/)（`0e7953ff59c4`，已内嵌于 [SILO Server 20261112](/zh/release/silo-20261112/)）与 [Console 2.7.1](/zh/release/console-2.7.1/)（`3825ebc44451`）区分继承与 inline policy（`1be8a74bf`），因此修改访问密钥的名称、描述、有效期或状态会保留继承关系，不会把父账号策略保存成一份 inline policy 副本。要移除已有的 inline 限制，关闭 **Restrict beyond user policy** 开关；Console 会发送显式空策略以恢复继承。开启 **Restrict beyond user policy** 时，创建或替换策略不能提交空编辑器、`{}`、`{"Statement":[]}` 或 `{"Statement":null}`（`a1a84cab4`、`1fdb279fd`、`3825ebc44`）；后端接受的大小写、Unicode 折叠与重复键空文档变体同样被拦截，且保存错误直接在编辑弹窗内展示。历史空内联策略未发生变化时，仍可仅编辑元数据并保留既有权限；Console 后端接口同步执行严格策略 JSON 校验（拒绝未知字段、尾部多余载荷、空 `Principal: {}` / `NotPrincipal` 与空命名策略）。启用 TLS 重定向（`CONSOLE_SECURE_TLS_REDIRECT=on`）时，HTTP 至 HTTPS 浏览器重定向保留请求主机名（或显式配置的 `CONSOLE_SECURE_TLS_HOST`），不再将监听 `--host 0.0.0.0` / `[::]` 的实例错误重定向至 `https://0.0.0.0:<tls-port>`（配套升级 `unrolled/secure v1.18.0`）。

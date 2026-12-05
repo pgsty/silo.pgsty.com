@@ -28,6 +28,10 @@ sidebar_expanded: false
 > [!TIP] 需要完整的行为差异对照或存量集群接管判定？
 > 请查阅 **[SILO 与 MinIO 用户可感知行为变化](/zh/compatibility/behavior-changes/)**：包含存量数据卷接管与混跑判定矩阵、按起点版本筛选的速查页签，以及覆盖分叉以来至 `20261112` 的 12 大领域完整行为变化清单。
 
+## 20261206 发布准备 {#candidate-20261206}
+
+当前已发布的生产服务端版本仍是 **[SILO 20261112](/zh/release/silo-20261112/)**；同时 **[silo-pkg 3.17.0](/zh/release/pkg-3.17.0/)** 已正式发布，**[mcli 20261206](/zh/release/mcli-20261206/)** 与 **[Console 2.8.0](/zh/release/console-2.8.0/)** 已完成签名并处于 Draft Release 阶段，**[Server 20261206](/zh/release/silo-20261206/)** 正于 `pgsty/silo` `main` 进行发布准备（Helm chart `7.2.0`）。即将交付的核心变化包括 KMS 密钥范围精确字面鉴权（`arn:minio:kms:::<key>`）、保留 `SN-2026-004` 的 `Resource`/`NotResource` 裸桶匹配、SSE-KMS 上传条件绑定、多存储池 `.minio.sys` 配置读写一致性、S3 列表分页与裂脑覆盖修复、`GO-2026-6940` 与 UBI 9 安全刷新，以及 `mcli` 的 `ls --sort=size`、非递归 `rb`、`mirror --remove` 与递归 `rm` 安全加固。详见[服务端候选变化](/zh/compatibility/server/#candidate-20261206)、[mcli 草稿版说明](/zh/compatibility/mcli/#unreleased-cli)与 [Console 2.8.0 说明](/zh/compatibility/console/#release-280)。
+
 ## 20261112 正式版变化 {#maintenance-20261112}
 
 [Server 20261112](/zh/compatibility/server/#maintenance-20261112) 在服务账号元数据编辑时默认保留内联策略（显式传 `{}` 恢复继承），对各类策略写入与导入执行严格 JSON 解码，按权限过滤本地与双活代理 `GET`/`HEAD` 的标签及对象锁响应头，按真实外层标签在内存中鉴权 ZIP 归档成员，保护暂停版本控制桶中已锁定的 `null` 版本，将全部桶中显式携带 `VersionId` 的 `DeleteObjects` 条目改为单对象顺序执行，并修复压缩加密对象 `Range` 读取、跨池历史版本自复制、历史 `xl.meta` / `UsesDataDir` 修订号分裂以及池退役嵌套子键重扫与仲裁内离线盘判空。同步发布 Helm chart `7.0.5`、Go `1.27.4`、[silo-pkg 3.16.1](/zh/release/pkg-3.16.1/)、内嵌 [Console 2.7.2](/zh/compatibility/console/#release-272) 与 [mcli 20261112](/zh/compatibility/mcli/#release-20261112)。
