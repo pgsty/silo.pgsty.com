@@ -13,9 +13,16 @@ cascade:
 
 Design records document the engineering decisions behind PGSTY SILO: root causes, S3 and IAM protocol invariants, trade-offs against rejected alternatives, operational limits, and regression coverage.
 
-## Maintenance candidates {#maintenance-candidates}
+## December 2026: Pre-Release Engineering Records {#maintenance-candidates}
 
-When two partial writes leave several shards each, heal can verify a complete object before publishing a repair. [Split overwrite recovery](/blog/design/split-overwrite-heal/)
+Design records for changes merged ahead of the December 2026 coordinated release ([silo-pkg v3.17.0](/release/pkg-3.17.0/) is published; [mcli 20261206](/release/mcli-20261206/), [Console 2.8.0](/release/console-2.8.0/), and [SILO Server 20261206](/release/silo-20261206/) are in release preparation):
+
+- [Multi-Pool Internal Configuration Consistency](/blog/design/multi-pool-config-consistency/) (`d156ce55b`, [PR #384](https://github.com/pgsty/silo/pull/384)): Why `.minio.sys` lookups, conditional writes, body reads, and rewrites require pre-quorum per-drive absence proofs (`ceil(N/2)` missing drives), newest-active-pool rewrite placement, monotonic rewrite timestamps, and strict decommissioning isolation.
+- [KMS Key-Scoped Authorization, IAM Bucket Resource Matching, and SSE-KMS Upload Conditions](/blog/design/kms-key-scope-and-iam-matching/) ([silo-pkg v3.17.0](/release/pkg-3.17.0/), [PR #381](https://github.com/pgsty/silo/pull/381), `1dfbdd27a`): Why KMS key creation and status routes now enforce literal `arn:minio:kms:::<key>` resources, how bucket-level `Resource`/`NotResource` matching preserves `SN-2026-004`, and how upload SSE-KMS conditions bind once from effective header or signed form fields.
+- [S3 Listing Pagination: Full Markers, Directory-Object Collisions, and Exact Prefix Matches](/blog/design/list-pagination-markers/) ([#363](https://github.com/pgsty/silo/issues/363), [#373](https://github.com/pgsty/silo/issues/373), [PR #376](https://github.com/pgsty/silo/pull/376)): Why cold markers, `max-keys=1` folder-marker collisions, exact prefix leaves, and cached block boundaries terminated listings early, and how exclusive bytewise-successor lower bounds and one-entry lookahead fix all six paths.
+- [Split Overwrite Recovery](/blog/design/split-overwrite-heal/) ([#361](https://github.com/pgsty/silo/issues/361), [PR #360](https://github.com/pgsty/silo/pull/360), [PR #377](https://github.com/pgsty/silo/pull/377)): How targeted heal verifies cross-generation shards across two partial writes before staging and publishing a repair while keeping prefix `LIST` failures visible.
+- [mcli Safe Removals, Mirror Reconciliation, and Staged Local Replacements](/blog/design/mcli-mirror-and-removal-safety/) ([mc#83](https://github.com/pgsty/mc/pull/83), [mc#87](https://github.com/pgsty/mc/pull/87), [mc#88](https://github.com/pgsty/mc/pull/88), [mc#91](https://github.com/pgsty/mc/pull/91)): Why plain `rb` uses non-recursive deletion, how recursive `rm` preserves per-object WORM errors and drains confirmed deletions, and how `mirror --remove` reconciles complete plans and protects local backups.
+- [Failure Reporting and Archive Handling for `mcli support perf`](/blog/design/mcli-support-perf-results/) ([mc#87](https://github.com/pgsty/mc/pull/87)): How `mcli support perf` distinguishes unsupported 501/Darwin skips from measurement failures, binds per-operation credentials and transfer deadlines, handles TTY cancellation, and writes collision-safe `0600` local archives.
 
 ## November 11: Pre-Release Audit Repairs {#november-11-pre-release-audit}
 

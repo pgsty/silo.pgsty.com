@@ -2,17 +2,17 @@
 title: "Failure reporting and archive handling for mcli support perf"
 linkTitle: "mcli performance test results"
 date: 2026-12-01
-lastmod: 2026-12-04
+lastmod: 2026-12-05
 description: "Implemented design and acceptance results for mcli benchmark status, partial measurements, upload timing, cancellation and local archives."
 tags: [Design, mcli]
 weight: 10
-draft: true
+draft: false
 url: "/blog/design/mcli-support-perf-results/"
 ---
 
 ## Implementation and original failures {#evidence}
 
-This design describes an unreleased mcli candidate. The initial candidate used `madmin-go/v3 v3.0.110` and was tested against SILO 20261112. The benchmark handlers reviewed for that work match the public source at `cbe1603b2`. [SILO benchmark handlers](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [Command behavior and exit status](/reference/minio-mc/mc-support-perf/#results)
+This design describes the `support perf` implementation merged in [pgsty/mc#87](https://github.com/pgsty/mc/pull/87) and tagged in [mcli 20261206](/release/mcli-20261206/) (`RELEASE.2026-12-06T00-00-00Z`, [`81296ef3fe79`](https://github.com/pgsty/mc/commit/81296ef3fe79c95bd906641429ed2fdb1278a020), currently a Draft Release). The initial candidate used `madmin-go/v3 v3.0.110` and was tested against SILO 20261112. The benchmark handlers reviewed for that work match the public source at `cbe1603b2`. [SILO benchmark handlers](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [Command behavior and exit status](/reference/minio-mc/mc-support-perf/#results)
 
 Before the repair, an explicit `perf net` in JSON mode on standalone SILO printed `{}` and exited 0. The published mcli 20261112 gives that result for a 501 `NotImplemented` response. An early patch corrected that case, but its all-denied test checked only network, drive and object errors and overlooked the client upload.
 

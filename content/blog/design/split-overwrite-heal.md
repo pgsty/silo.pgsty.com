@@ -4,12 +4,13 @@ linkTitle: "Split overwrite recovery"
 date: 2026-12-03
 author: "PGSTY SILO Maintainers"
 summary: "How SILO can verify and recover an object across two write timestamps while preserving its source shards and the accuracy of prefix listings."
+description: "How SILO verifies and recovers an object split across two partial writes while preserving source shards and prefix-listing accuracy."
 tags: [Design, Healing, Migration, Erasure Coding]
 weight: 10
 url: "/blog/design/split-overwrite-heal/"
 ---
 
-The December 3 maintenance candidate changes object healing. On the November 12 release, a targeted heal could already recover the reported inline object. An external object with the same layout exposed a separate error in how heal opened surviving parts. The empty `CheckParts` response fixed by #360 can interrupt healing independently. [Migration report #361](https://github.com/pgsty/silo/issues/361) · [November 12 release](/release/silo-20261112/) · [PR #360](https://github.com/pgsty/silo/pull/360)
+The December maintenance candidate merged in [PR #377](https://github.com/pgsty/silo/pull/377) (slated for [SILO 20261206](/release/silo-20261206/)) changes object healing, with follow-up bucket dry-run drive-state reporting in [`be8f3a90d`](https://github.com/pgsty/silo/commit/be8f3a90d). On the November 12 release, a targeted heal could already recover the reported inline object. An external object with the same layout exposed a separate error in how heal opened surviving parts. The empty `CheckParts` response fixed by #360 can interrupt healing independently. [Migration report #361](https://github.com/pgsty/silo/issues/361) · [November 12 release](/release/silo-20261112/) · [PR #360](https://github.com/pgsty/silo/pull/360) · [PR #377](https://github.com/pgsty/silo/pull/377)
 
 ## Why a prefix stalls {#listing}
 

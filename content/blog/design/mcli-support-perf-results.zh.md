@@ -2,17 +2,17 @@
 title: "mcli support perf 的失败判定与报告保存"
 linkTitle: "mcli 测速结果"
 date: 2026-12-01
-lastmod: 2026-12-04
+lastmod: 2026-12-05
 description: "记录 mcli 测速的实现与验收结果，说明退出码、部分测量、上传计时、取消与本地归档。"
 tags: [Design, mcli]
 weight: 10
-draft: true
+draft: false
 url: "/zh/blog/design/mcli-support-perf-results/"
 ---
 
 ## 实现与原始故障 {#evidence}
 
-本文记录尚未发布的 mcli 候选版本。最初验收的客户端使用 `madmin-go/v3 v3.0.110`，集成测试使用 SILO 20261112 正式版。当时核对的服务端测速处理程序与公开提交 `cbe1603b2` 中的代码一致。[SILO 测速处理程序](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [命令行为与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
+本文记录已合入 [pgsty/mc#87](https://github.com/pgsty/mc/pull/87) 并打标进入 [mcli 20261206](/zh/release/mcli-20261206/)（`RELEASE.2026-12-06T00-00-00Z`，[`81296ef3fe79`](https://github.com/pgsty/mc/commit/81296ef3fe79c95bd906641429ed2fdb1278a020)，当前处于 Draft Release）的 `support perf` 实现。最初验收的客户端使用 `madmin-go/v3 v3.0.110`，集成测试使用 SILO 20261112 正式版。当时核对的服务端测速处理程序与公开提交 `cbe1603b2` 中的代码一致。[SILO 测速处理程序](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [命令行为与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
 
 修复前，在单节点 SILO 上以 JSON 模式显式运行 `perf net` 会输出 `{}` 并退出 0。已发布的 mcli 20261112 收到 501 和错误码 `NotImplemented` 时也有这一行为。早期补丁修正了这一例，但在全部请求都被拒绝时，测试只检查 network、drive 和 object 三项错误，漏掉了客户端上传。
 

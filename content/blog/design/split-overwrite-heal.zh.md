@@ -4,12 +4,13 @@ linkTitle: "覆盖写入分歧后的恢复"
 date: 2026-12-03
 author: "PGSTY SILO 维护团队"
 summary: "迁移后，一个有分歧的对象可以阻塞整个前缀的列举。本文说明哪些证据足以重建内容，以及如何在写回失败时保住剩余分片。"
+description: "说明 SILO 如何在两次部分写入造成分片分歧后先核实完整内容再发布修复，同时保持前缀列举异常可见。"
 tags: [设计, 对象修复, 迁移, 纠删码]
 weight: 10
 url: "/zh/blog/design/split-overwrite-heal/"
 ---
 
-12 月 3 日的维护版候选改动了对象修复流程。11 月 12 日的发布版已经能通过定点 heal 恢复报告中的内联对象。把分片放在外置文件中后，同样的盘面布局暴露出 heal 打开来源目录的错误。#360 修复的 `CheckParts` 空响应可独立中断修复。[迁移现场 #361](https://github.com/pgsty/silo/issues/361) · [11 月 12 日发布版](/zh/release/silo-20261112/) · [PR #360](https://github.com/pgsty/silo/pull/360)
+合入 [PR #377](https://github.com/pgsty/silo/pull/377)（计划随 [SILO 20261206](/zh/release/silo-20261206/) 发布）的 12 月维护版改动了对象修复流程，并在 [`be8f3a90d`](https://github.com/pgsty/silo/commit/be8f3a90d) 补充了桶级 dry-run 盘状态报告。11 月 12 日的发布版已经能通过定点 heal 恢复报告中的内联对象。把分片放在外置文件中后，同样的盘面布局暴露出 heal 打开来源目录的错误。#360 修复的 `CheckParts` 空响应可独立中断修复。[迁移现场 #361](https://github.com/pgsty/silo/issues/361) · [11 月 12 日发布版](/zh/release/silo-20261112/) · [PR #360](https://github.com/pgsty/silo/pull/360) · [PR #377](https://github.com/pgsty/silo/pull/377)
 
 ## 为什么一个键会卡住整个前缀 {#listing}
 
