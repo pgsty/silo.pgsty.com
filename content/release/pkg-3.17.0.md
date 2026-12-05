@@ -29,16 +29,16 @@ KMS key creation and status checks — both `kms:CreateKey` / `kms:KeyStatus` an
 
 ## Toolchain and dependency updates {#dependencies}
 
-| Module / Toolchain | v3.16.1 | v3.17.0 |
-| --- | --- | --- |
-| Go toolchain | `1.27.4` | `1.27.4` |
-| `github.com/minio/minio-go/v7` | `v7.4.2-0.20261025165926-320af050c445` | `v7.4.2-0.20261201125331-e5ff8843d678` |
-| `github.com/go-ldap/ldap/v3` | `v3.4.15` | `v3.4.16-0.20261126181651-596b9ca7dc3e` |
-| `go.etcd.io/etcd/client/v3` | `v3.7.3` | `v3.7.4` |
-| `golang.org/x/crypto` | `v0.58.1-0.20261009181718-2f1f834330b2` | `v0.59.0` |
-| `golang.org/x/net` | `v0.62.0` | `v0.63.0` |
-| `github.com/grpc-ecosystem/grpc-gateway/v2` | `v2.33.0` | `v2.34.0` |
-| `github.com/goccy/go-json` | `v0.11.2` | `v0.12.0` |
+| Module / Toolchain                          | v3.16.1                                 | v3.17.0                                 |
+| ------------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Go toolchain                                | `1.27.4`                                | `1.27.4`                                |
+| `github.com/minio/minio-go/v7`              | `v7.4.2-0.20261025165926-320af050c445`  | `v7.4.2-0.20261201125331-e5ff8843d678`  |
+| `github.com/go-ldap/ldap/v3`                | `v3.4.15`                               | `v3.4.16-0.20261126181651-596b9ca7dc3e` |
+| `go.etcd.io/etcd/client/v3`                 | `v3.7.3`                                | `v3.7.4`                                |
+| `golang.org/x/crypto`                       | `v0.58.1-0.20261009181718-2f1f834330b2` | `v0.59.0`                               |
+| `golang.org/x/net`                          | `v0.62.0`                               | `v0.63.0`                               |
+| `github.com/grpc-ecosystem/grpc-gateway/v2` | `v2.33.0`                               | `v2.34.0`                               |
+| `github.com/goccy/go-json`                  | `v0.11.2`                               | `v0.12.0`                               |
 {.wide .expand}
 
 The selected upstream `minio-go` revision (`e5ff8843d678`) checks declared upload lengths on streaming `Core` object and multipart uploads and delivers terminal `ListIncompleteUploads` errors under backpressure (`d7d7b7a`). The `go-ldap/ldap/v3` revision (`596b9ca7dc3e`) brings filter and distinguished-name parsing fixes (`98d9056`). `golang.org/x/crypto v0.59.0` carries forward the previously pinned fix in a tagged release.

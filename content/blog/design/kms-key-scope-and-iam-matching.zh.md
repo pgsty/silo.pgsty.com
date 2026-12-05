@@ -33,11 +33,11 @@ url: "/zh/blog/design/kms-key-scope-and-iam-matching/"
 
 `silo-pkg v3.17.0`（`ad84f9a`、`9d7ff44`，合并上游 `minio/pkg#312` 语义）在 `ResourceSet.matchIAMResource` 中对桶级 S3 与桶级管理动作（`args.ObjectName == "" && args.BucketName != ""`）给出精确分区：
 
-| 语句类型 | 动作类别 | 匹配规则（默认关闭历史开关） | 保持的安全不变量 |
-| --- | --- | --- | --- |
-| `Allow`（`Resource`） | 12 项受保护桶写操作（`SN-2026-004`） | 必须**同时**匹配 `"bucket/"` 与裸 `"bucket"` | 对象级 `arn:aws:s3:::bucket/*` 仍不能授予受保护写权限；同时 `mybucke?` 这类定长通配符也不会凭空获得历史匹配器从未授予的新权限。 |
-| `Deny`（`NotResource` 排除） | 12 项受保护桶写操作（`SN-2026-004`） | 仅检查历史形式 `"bucket/"` | 新增的裸桶名匹配绝不会放大 `NotResource` 例外范围而削弱显式 `Deny`。 |
-| 其余桶级 S3 / 桶级管理 `Resource` 与 `NotResource` | 非对象桶读取、`CreateBucket`、桶级 `admin:*`、非受保护 `Deny`/`NotResource` | 匹配 `"bucket/"` **或**裸 `"bucket"` | 桶级模式在 `Resource` 与 `NotResource` 中均能自然匹配桶名，且不干扰对象级请求与 KMS 密钥动作。 |
+| 语句类型                                           | 动作类别                                                                    | 匹配规则（默认关闭历史开关）                 | 保持的安全不变量                                                                                                                |
+| -------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `Allow`（`Resource`）                              | 12 项受保护桶写操作（`SN-2026-004`）                                        | 必须**同时**匹配 `"bucket/"` 与裸 `"bucket"` | 对象级 `arn:aws:s3:::bucket/*` 仍不能授予受保护写权限；同时 `mybucke?` 这类定长通配符也不会凭空获得历史匹配器从未授予的新权限。 |
+| `Deny`（`NotResource` 排除）                       | 12 项受保护桶写操作（`SN-2026-004`）                                        | 仅检查历史形式 `"bucket/"`                   | 新增的裸桶名匹配绝不会放大 `NotResource` 例外范围而削弱显式 `Deny`。                                                            |
+| 其余桶级 S3 / 桶级管理 `Resource` 与 `NotResource` | 非对象桶读取、`CreateBucket`、桶级 `admin:*`、非受保护 `Deny`/`NotResource` | 匹配 `"bucket/"` **或**裸 `"bucket"`         | 桶级模式在 `Resource` 与 `NotResource` 中均能自然匹配桶名，且不干扰对象级请求与 KMS 密钥动作。                                  |
 {.wide .expand}
 
 启动前在进程环境中设置 `MINIO_API_LEGACY_BUCKET_RESOURCE_MATCH=on` 仍可完整回退到历史匹配器。

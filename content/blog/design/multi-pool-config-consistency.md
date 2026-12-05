@@ -37,12 +37,12 @@ In `cmd/erasure-server-pool-consistency.go` and `cmd/erasure-server-pool.go` (`0
 
 When rewriting an object in `.minio.sys`, SILO selects the destination pool using the same absence-verified multi-pool view:
 
-| Cluster state for the metadata key | Write target and retirement rule |
-| --- | --- |
-| Live copy exists on one or more active (non-decommissioning) pools | Rewrite in the pool holding the newest live copy (ties broken by lowest pool index, matching reads). Retire older live copies on other active pools first on a best-effort basis; an undeletable older copy does not block the rewrite because the rewrite carries a strictly newer timestamp. |
-| Active pools are healthy and no active copy exists, while a decommissioning pool holds a copy | Do **not** write to or retire the decommissioning pool. Place the new write by capacity (or into the first unanswered non-decommissioning pool if one cannot answer). |
-| No active copy is seen, and one or more active pools cannot answer | An unanswered active pool may hold the object; direct the write to the first such pool so it requires that pool's write quorum instead of silently forking a second copy elsewhere. |
-| All pools answer and prove absence | Place by capacity, restoring the single-pool capacity check on the general write path. |
+| Cluster state for the metadata key                                                            | Write target and retirement rule                                                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Live copy exists on one or more active (non-decommissioning) pools                            | Rewrite in the pool holding the newest live copy (ties broken by lowest pool index, matching reads). Retire older live copies on other active pools first on a best-effort basis; an undeletable older copy does not block the rewrite because the rewrite carries a strictly newer timestamp. |
+| Active pools are healthy and no active copy exists, while a decommissioning pool holds a copy | Do **not** write to or retire the decommissioning pool. Place the new write by capacity (or into the first unanswered non-decommissioning pool if one cannot answer).                                                                                                                          |
+| No active copy is seen, and one or more active pools cannot answer                            | An unanswered active pool may hold the object; direct the write to the first such pool so it requires that pool's write quorum instead of silently forking a second copy elsewhere.                                                                                                            |
+| All pools answer and prove absence                                                            | Place by capacity, restoring the single-pool capacity check on the general write path.                                                                                                                                                                                                         |
 {.wide .expand}
 
 Two additional invariants protect ordering and pool-local state:

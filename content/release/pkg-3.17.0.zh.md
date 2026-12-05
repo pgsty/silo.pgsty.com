@@ -29,16 +29,16 @@ KMS 密钥创建与状态查询——涵盖 `kms:CreateKey` / `kms:KeyStatus` �
 
 ## 工具链与依赖更新 {#dependencies}
 
-| 模块 / 工具链 | v3.16.1 | v3.17.0 |
-| --- | --- | --- |
-| Go 工具链 | `1.27.4` | `1.27.4` |
-| `github.com/minio/minio-go/v7` | `v7.4.2-0.20261025165926-320af050c445` | `v7.4.2-0.20261201125331-e5ff8843d678` |
-| `github.com/go-ldap/ldap/v3` | `v3.4.15` | `v3.4.16-0.20261126181651-596b9ca7dc3e` |
-| `go.etcd.io/etcd/client/v3` | `v3.7.3` | `v3.7.4` |
-| `golang.org/x/crypto` | `v0.58.1-0.20261009181718-2f1f834330b2` | `v0.59.0` |
-| `golang.org/x/net` | `v0.62.0` | `v0.63.0` |
-| `github.com/grpc-ecosystem/grpc-gateway/v2` | `v2.33.0` | `v2.34.0` |
-| `github.com/goccy/go-json` | `v0.11.2` | `v0.12.0` |
+| 模块 / 工具链                               | v3.16.1                                 | v3.17.0                                 |
+| ------------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Go 工具链                                   | `1.27.4`                                | `1.27.4`                                |
+| `github.com/minio/minio-go/v7`              | `v7.4.2-0.20261025165926-320af050c445`  | `v7.4.2-0.20261201125331-e5ff8843d678`  |
+| `github.com/go-ldap/ldap/v3`                | `v3.4.15`                               | `v3.4.16-0.20261126181651-596b9ca7dc3e` |
+| `go.etcd.io/etcd/client/v3`                 | `v3.7.3`                                | `v3.7.4`                                |
+| `golang.org/x/crypto`                       | `v0.58.1-0.20261009181718-2f1f834330b2` | `v0.59.0`                               |
+| `golang.org/x/net`                          | `v0.62.0`                               | `v0.63.0`                               |
+| `github.com/grpc-ecosystem/grpc-gateway/v2` | `v2.33.0`                               | `v2.34.0`                               |
+| `github.com/goccy/go-json`                  | `v0.11.2`                               | `v0.12.0`                               |
 {.wide .expand}
 
 选定的上游 `minio-go` 提交（`e5ff8843d678`）对流式 `Core` 对象与分段上传校验声明长度，并在背压下向活跃客户端传递 `ListIncompleteUploads` 终态错误（`d7d7b7a`）。`go-ldap/ldap/v3` 提交（`596b9ca7dc3e`）包含过滤器与 DN 解析修复（`98d9056`）。`golang.org/x/crypto v0.59.0` 将此前锁定的安全修复纳入正式标签版本。

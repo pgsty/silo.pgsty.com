@@ -13,15 +13,15 @@ SILO **20261112** 仍为当前正式公开的服务端版本，基于 **Go 1.27.
 
 ## 2026 年 12 月发布准备 {#release-20261206}
 
-| 组件 | 目标版本 / Go 模块 | 当前状态（2026-12-05） | 已验证源码提交 |
-| --- | --- | --- | --- |
-| Server | `RELEASE.2026-12-06T00-00-00Z`（包版本 `20261206000000.0.0`） | `main` 发布准备中（待最终依赖锁定与打标） | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
-| 内嵌与独立 Console | [v2.8.0](/zh/release/console-2.8.0/) | 已签发 `v2.8.0` 标签，Draft Release（44 份制品） | `4d0ca60d3c2429db0a673f02cbe7c505e09d8a34` |
-| mcli / MC 模块 | [RELEASE.2026-12-06T00-00-00Z](/zh/release/mcli-20261206/)（`v0.0.0-20261205115855-81296ef3fe79`，包版本 `20261206000000.0.0`） | 已签发标签，Draft Release（19 份制品） | `81296ef3fe79c95bd906641429ed2fdb1278a020` |
-| 公共包 | [github.com/pgsty/silo-pkg/v3 v3.17.0](/zh/release/pkg-3.17.0/) | **已正式发布**（纯源码模块，`2026-12-04T14:44:22Z`） | `32f9d62580dcc6cae808b94bc7f2e927927f09de` |
-| 上游 S3 SDK | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678` | 已核验上游提交 | `e5ff8843d678` |
-| 可选 KES | `master` Go `1.27.4` 运行时更新（[kes#2](https://github.com/pgsty/kes/pull/2)） | 已在 `master` 验证通过，尚未打标（公开版：`20261026`） | `dadcbb74e7b0e383a1ecc21fa9a2f550ba072078` |
-| Helm chart | `helm/silo 7.2.0` | 已合入 `main`（发版时同步 `appVersion`） | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
+| 组件               | 目标版本 / Go 模块                                                                                                              | 当前状态（2026-12-05）                                 | 已验证源码提交                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------ |
+| Server             | `RELEASE.2026-12-06T00-00-00Z`（包版本 `20261206000000.0.0`）                                                                   | `main` 发布准备中（待最终依赖锁定与打标）              | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
+| 内嵌与独立 Console | [v2.8.0](/zh/release/console-2.8.0/)                                                                                            | 已签发 `v2.8.0` 标签，Draft Release（44 份制品）       | `4d0ca60d3c2429db0a673f02cbe7c505e09d8a34` |
+| mcli / MC 模块     | [RELEASE.2026-12-06T00-00-00Z](/zh/release/mcli-20261206/)（`v0.0.0-20261205115855-81296ef3fe79`，包版本 `20261206000000.0.0`） | 已签发标签，Draft Release（19 份制品）                 | `81296ef3fe79c95bd906641429ed2fdb1278a020` |
+| 公共包             | [github.com/pgsty/silo-pkg/v3 v3.17.0](/zh/release/pkg-3.17.0/)                                                                 | **已正式发布**（纯源码模块，`2026-12-04T14:44:22Z`）   | `32f9d62580dcc6cae808b94bc7f2e927927f09de` |
+| 上游 S3 SDK        | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                                                             | 已核验上游提交                                         | `e5ff8843d678`                             |
+| 可选 KES           | `master` Go `1.27.4` 运行时更新（[kes#2](https://github.com/pgsty/kes/pull/2)）                                                 | 已在 `master` 验证通过，尚未打标（公开版：`20261026`） | `dadcbb74e7b0e383a1ecc21fa9a2f550ba072078` |
+| Helm chart         | `helm/silo 7.2.0`                                                                                                               | 已合入 `main`（发版时同步 `appVersion`）               | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
 {.wide .expand}
 
 详见 [SILO 20261206 发布前说明](/zh/release/silo-20261206/)、[Console 2.8.0](/zh/release/console-2.8.0/)、[mcli 20261206](/zh/release/mcli-20261206/)、[silo-pkg 3.17.0](/zh/release/pkg-3.17.0/) 以及[12 月设计记录](/zh/blog/design/#maintenance-candidates)。

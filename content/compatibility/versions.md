@@ -13,15 +13,15 @@ SILO **20261112** remains the current published Server release, built with **Go 
 
 ## December 2026 Release Preparation {#release-20261206}
 
-| Component | Target version / Go module | Status (2026-12-05) | Verified source |
-| --- | --- | --- | --- |
-| Server | `RELEASE.2026-12-06T00-00-00Z` (package `20261206000000.0.0`) | Release preparation on `main` (pending final dep bump & tag) | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
-| Embedded / standalone Console | [v2.8.0](/release/console-2.8.0/) | Signed tag `v2.8.0`, Draft Release (44 assets) | `4d0ca60d3c2429db0a673f02cbe7c505e09d8a34` |
-| mcli / MC module | [RELEASE.2026-12-06T00-00-00Z](/release/mcli-20261206/) (`v0.0.0-20261205115855-81296ef3fe79`, package `20261206000000.0.0`) | Signed tag, Draft Release (19 assets) | `81296ef3fe79c95bd906641429ed2fdb1278a020` |
-| Shared package | [github.com/pgsty/silo-pkg/v3 v3.17.0](/release/pkg-3.17.0/) | **Published** (source-only module, `2026-12-04T14:44:22Z`) | `32f9d62580dcc6cae808b94bc7f2e927927f09de` |
-| Upstream S3 SDK | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678` | Verified upstream commit | `e5ff8843d678` |
-| Optional KES | `master` Go `1.27.4` runtime refresh ([kes#2](https://github.com/pgsty/kes/pull/2)) | Validated on `master`, untagged (published: `20261026`) | `dadcbb74e7b0e383a1ecc21fa9a2f550ba072078` |
-| Helm chart | `helm/silo 7.2.0` | Merged on `main` (pending `appVersion` bump at release cut) | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
+| Component                     | Target version / Go module                                                                                                   | Status (2026-12-05)                                          | Verified source                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
+| Server                        | `RELEASE.2026-12-06T00-00-00Z` (package `20261206000000.0.0`)                                                                | Release preparation on `main` (pending final dep bump & tag) | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
+| Embedded / standalone Console | [v2.8.0](/release/console-2.8.0/)                                                                                            | Signed tag `v2.8.0`, Draft Release (44 assets)               | `4d0ca60d3c2429db0a673f02cbe7c505e09d8a34` |
+| mcli / MC module              | [RELEASE.2026-12-06T00-00-00Z](/release/mcli-20261206/) (`v0.0.0-20261205115855-81296ef3fe79`, package `20261206000000.0.0`) | Signed tag, Draft Release (19 assets)                        | `81296ef3fe79c95bd906641429ed2fdb1278a020` |
+| Shared package                | [github.com/pgsty/silo-pkg/v3 v3.17.0](/release/pkg-3.17.0/)                                                                 | **Published** (source-only module, `2026-12-04T14:44:22Z`)   | `32f9d62580dcc6cae808b94bc7f2e927927f09de` |
+| Upstream S3 SDK               | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                                                          | Verified upstream commit                                     | `e5ff8843d678`                             |
+| Optional KES                  | `master` Go `1.27.4` runtime refresh ([kes#2](https://github.com/pgsty/kes/pull/2))                                          | Validated on `master`, untagged (published: `20261026`)      | `dadcbb74e7b0e383a1ecc21fa9a2f550ba072078` |
+| Helm chart                    | `helm/silo 7.2.0`                                                                                                            | Merged on `main` (pending `appVersion` bump at release cut)  | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
 {.wide .expand}
 
 See [SILO 20261206 pre-release notes](/release/silo-20261206/), [Console 2.8.0](/release/console-2.8.0/), [mcli 20261206](/release/mcli-20261206/), [silo-pkg 3.17.0](/release/pkg-3.17.0/), and the [December design records](/blog/design/#maintenance-candidates).
