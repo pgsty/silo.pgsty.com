@@ -6,14 +6,14 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [Server 20261109](/zh/release/silo-20261109/)（`RELEASE.2026-11-09T00-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo-20261109/#upgrade)。
+**版本说明：** 本页命令与输出示例以当前已发布的 [Server 20261112](/zh/release/silo-20261112/)（`RELEASE.2026-11-12T00-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和[20261112 发布说明](/zh/release/silo-20261112/#upgrade)，`helm/silo` `7.2.0` 新增配置见 [SILO 20261206](/zh/release/silo-20261206/#helm)。
 
 <a id="minio-tenant" data-td-print-local></a>
 <a id="deploy-a-minio-tenant"></a>
 <a id="deploy-minio-tenant-redhat-openshift"></a>
 <a id="minio-k8s-deploy-minio-tenant"></a>
 
-本步骤说明如何使用 MinIO Operator v7.1.1 管理运行 Silo 服务端镜像的 Tenant。上游 Operator 仓库已于 2026-03-20 归档并设为只读，因此这是一份冻结的兼容基线，而不是仍在维护的 Operator 路径。`MinIO Operator`、`Tenant`、`minio.min.io` API 组以及 CRD 字段名属于上游 Kubernetes 契约，因此保留原名。若需在不依赖 MinIO Operator 的情况下在 Kubernetes 上直接部署，可使用 SILO 维护的独立 [`helm/silo` Chart `7.0.4`](https://github.com/pgsty/silo/tree/RELEASE.2026-11-09T00-00-00Z/helm/silo)，默认部署 SILO 与 `mcli` `RELEASE.2026-11-09T00-00-00Z`（[#296](https://github.com/pgsty/silo/issues/296)）。
+本步骤说明如何使用 MinIO Operator v7.1.1 管理运行 Silo 服务端镜像的 Tenant。上游 Operator 仓库已于 2026-03-20 归档并设为只读，因此这是一份冻结的兼容基线，而不是仍在维护的 Operator 路径。`MinIO Operator`、`Tenant`、`minio.min.io` API 组以及 CRD 字段名属于上游 Kubernetes 契约，因此保留原名。若需在不依赖 MinIO Operator 的情况下在 Kubernetes 上直接部署，可使用 SILO 维护的独立 [`helm/silo` Chart `7.0.5`](https://github.com/pgsty/silo/tree/RELEASE.2026-11-12T00-00-00Z/helm/silo)，默认部署 SILO 与 `mcli` `RELEASE.2026-11-12T00-00-00Z`（`main` 分支的 Chart `7.2.0` 为即将发布的 [SILO 20261206](/zh/release/silo-20261206/#helm) 新增了可选探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持）。
 
 下文验证过的基线会创建一个四服务端 Tenant。单节点拓扑适合本地测试，但其生产故障模型与存储布局不在本文档覆盖范围内。
 
@@ -50,7 +50,7 @@ upstream_modified: true
 
    ```yaml
    spec:
-     image: docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z
+     image: docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z
      env:
        - name: MINIO_UPDATE
          value: "off"

@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [Server 20261109](/zh/release/silo-20261109/)（`RELEASE.2026-11-09T00-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo-20261109/#upgrade)。
+**版本说明：** 本页命令与输出示例以当前已发布的 [Server 20261112](/zh/release/silo-20261112/)（`RELEASE.2026-11-12T00-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和[20261112 发布说明](/zh/release/silo-20261112/#upgrade)，`helm/silo` `7.2.0` 新增配置见 [SILO 20261206](/zh/release/silo-20261206/#helm)。
 
 <a id="helm-charts-minio-tenant"></a>
 <a id="deploy-a-minio-tenant-with-helm-charts"></a>
@@ -18,12 +18,12 @@ upstream_modified: true
 
 Helm 用于在 Kubernetes 集群上自动部署应用。[Helm chart](https://helm.sh/docs/topics/charts/) 将部署所需的 YAML 模板与默认配置打包在一起。以下步骤使用已归档的 MinIO Operator Tenant Helm Chart（`v7.1.1`）部署由 MinIO Operator 管理的 Tenant。
 
-本步骤要求 Kubernetes 集群中已部署有效的 [Operator](/zh/operations/deployments/kubernetes/#deploy-operator-kubernetes)；不能脱离 Operator 单独使用 MinIO Operator Tenant Chart。若需在不安装 MinIO Operator 的情况下直接部署 Kubernetes 集群，可使用 SILO 维护的独立 [`helm/silo` Chart `7.0.4`](https://github.com/pgsty/silo/tree/RELEASE.2026-11-09T00-00-00Z/helm/silo)，该版本默认部署 `pgsty/silo:RELEASE.2026-11-09T00-00-00Z` 与 `pgsty/mc:RELEASE.2026-11-09T00-00-00Z`（[#296](https://github.com/pgsty/silo/issues/296)）。
+本步骤要求 Kubernetes 集群中已部署有效的 [Operator](/zh/operations/deployments/kubernetes/#deploy-operator-kubernetes)；不能脱离 Operator 单独使用 MinIO Operator Tenant Chart。若需在不安装 MinIO Operator 的情况下直接部署 Kubernetes 集群，可使用 SILO 维护的独立 [`helm/silo` Chart `7.0.5`](https://github.com/pgsty/silo/tree/RELEASE.2026-11-12T00-00-00Z/helm/silo)，该版本默认部署 `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` 与 `pgsty/mc:RELEASE.2026-11-12T00-00-00Z`（`main` 分支的 Chart `7.2.0` 为即将发布的 [SILO 20261206](/zh/release/silo-20261206/#helm) 新增了可选探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持）。
 
 > [!WARNING]
 > **重要**
 >
-> MinIO Operator Tenant Chart 与 SILO 独立的 [`helm/silo` Chart `7.0.4`](https://github.com/pgsty/silo/tree/RELEASE.2026-11-09T00-00-00Z/helm/silo)（继承自服务端仓库原 `helm/minio` Chart）*不同*。对 `helm/silo` 使用 `helm upgrade --reuse-values` 升级时，Helm 会保留此前存储的 `image.tag`，因此必须显式传入 `--set image.tag=RELEASE.2026-11-09T00-00-00Z`。在本指南的 Operator 路线中，上游 Operator 仓库已于 2026 年 3 月 20 日归档，因此本文固定其最终 `v7.1.1` Chart 作为冻结兼容基线，并将 `tenant.image` 覆盖为 `docker.io/pgsty/silo`；Silo 不继承上游厂商的支持承诺。
+> MinIO Operator Tenant Chart 与 SILO 独立的 [`helm/silo` Chart `7.0.5`](https://github.com/pgsty/silo/tree/RELEASE.2026-11-12T00-00-00Z/helm/silo)（继承自服务端仓库原 `helm/minio` Chart）*不同*。对 `helm/silo` 使用 `helm upgrade --reuse-values` 升级时，Helm 会保留此前存储的 `image.tag`，因此必须显式传入 `--set image.tag=RELEASE.2026-11-12T00-00-00Z`。在本指南的 Operator 路线中，上游 Operator 仓库已于 2026 年 3 月 20 日归档，因此本文固定其最终 `v7.1.1` Chart 作为冻结兼容基线，并将 `tenant.image` 覆盖为 `docker.io/pgsty/silo`；Silo 不继承上游厂商的支持承诺。
 
 <a id="id3" data-td-print-local></a>
 
@@ -100,7 +100,7 @@ Helm 用于在 Kubernetes 集群上自动部署应用。[Helm chart](https://hel
    tenant:
      image:
        repository: docker.io/pgsty/silo
-       tag: RELEASE.2026-11-09T00-00-00Z
+       tag: RELEASE.2026-11-12T00-00-00Z
        pullPolicy: IfNotPresent
      env:
        - name: MINIO_UPDATE

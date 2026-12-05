@@ -21,7 +21,7 @@ To remove only the contents of a bucket, use [`mc rm`](/reference/minio-mc/mc-rm
 >
 > Removing a bucket permanently removes its configuration. With `--force`, mcli also attempts to remove its contents, including [object versions](/administration/object-management/object-versioning/#minio-bucket-versioning). Bucket configuration includes [lifecycle management](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management) or [replication](/administration/bucket-replication/#minio-bucket-replication-serverside).
 
-On the maintenance branch after 20261112, plain `mcli rb` asks SILO to remove an empty bucket, or the filesystem to remove an empty directory. The backend checks emptiness at removal time. Existing versions, delete markers or a concurrent write can cause the command to fail and preserve the data. The published 20261112 client checks a listing before proceeding. A local directory can disappear successfully and the command can still exit 1 with `ENOENT` on that release. [mcli maintenance changes](https://github.com/pgsty/mc/pull/87)
+In [mcli 20261206](/release/mcli-20261206/) (Draft Release, [`pgsty/mc#87`](https://github.com/pgsty/mc/pull/87)), plain `mcli rb` asks SILO to remove an empty bucket, or the filesystem to remove an empty directory. The backend checks emptiness at removal time. Existing versions, delete markers or a concurrent write can cause the command to fail and preserve the data. The published 20261112 client checks a listing before proceeding. A local directory can disappear successfully and the command can still exit 1 with `ENOENT` on that release.
 
 {{< tabs group="example-syntax" >}}
 {{< tab label="EXAMPLE" value="example" >}}

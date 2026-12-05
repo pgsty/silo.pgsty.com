@@ -20,7 +20,12 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 
 ## Before You Upgrade {#prerequisites}
 
-**Upgrading to [SILO 20261109](/release/silo-20261109/):**
+**Upgrading to [SILO 20261112](/release/silo-20261112/) (current published release) and preparing for [SILO 20261206](/release/silo-20261206/):**
+
+- Follow the [20261112 upgrade checklist](/release/silo-20261112/#upgrade) for service-account inline policy preservation (`SN-2026-021`), strict policy JSON validation (`silo-pkg v3.16.1`), sequential explicit-version `DeleteObjects`, and embedded Console `v2.7.2` alignment.
+- When preparing for the upcoming **[SILO 20261206](/release/silo-20261206/)** release (currently in release preparation on `main`), review [KMS key-scoped policies](/administration/identity-access-management/policy-based-access-control/#kms-key-resources) (`arn:minio:kms:::<key>` exact literal matching), SSE-KMS upload conditions, and multi-pool `.minio.sys` quorum health ([Multi-Pool Config Consistency](/blog/design/multi-pool-config-consistency/)).
+
+**Upgrading to [SILO 20261109](/release/silo-20261109/) (also applies when upgrading from pre-20261109 builds):**
 
 - Stop batch submissions and drain or cancel every unfinished job, including paused jobs. New manifests and progress reports use formats unsupported by 20261026; unfinished legacy jobs need resubmission after every node upgrades, while completed jobs remain completed. Do not roll back with new jobs pending. Reconcile completed work using the [batch upgrade and rollback checklist](/administration/batch-framework/#upgrade-20261109).
 - A single pool whose erasure sets do not all share the same hosts (typically 18 or more hosts with automatic layout) requires draining and stopping every old process before starting new ones. Rolling upgrades are unsafe because old and new nodes use different lock domains for deletes and copies.

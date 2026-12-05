@@ -23,6 +23,8 @@ For more information on how MinIO performs `DELETE` actions on objects, see [Obj
 >
 > [`mc rm`](#command-mc.rm) supports removing multiple objects *or* files in a single command. Consider using the [`--dry-run`](#mc.rm.-dry-run) option to validate that the operation targets only the desired objects/files.
 
+**Recursive deletion error boundaries (mcli 20261206 Draft Release):** Starting with [mcli 20261206](/release/mcli-20261206/) ([`pgsty/mc#91`](https://github.com/pgsty/mc/pull/91)), recursive `mcli rm` continues deleting independent objects after per-object WORM/Object Lock or permission rejections (printing each failed key and version ID and exiting non-zero), stops further batches and remaining buckets on request-level or transport failures while draining already-confirmed deletion receipts, and preserves raw S3 key paths verbatim (including `.`, `..`, and repeated slashes) in delete receipts. See [mcli Mirror & Removal Safety](/blog/design/mcli-mirror-and-removal-safety/).
+
 {{< tabs group="example-syntax" >}}
 {{< tab label="EXAMPLE" value="example" >}}
 The following command removes multiple objects from the `mydata` bucket on the `myminio` MinIO deployment:

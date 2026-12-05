@@ -8,6 +8,8 @@ upstream_modified: true
 
 > [!NOTE]
 > **Since mcli 20260916:** Per-object permission errors are reported while later objects continue; a finite mirror with failures exits 1. This includes unreadable sources, rejected destination writes and failed local destination removals. `--skip-errors` is not required for these permission errors. In watch mode, listing/watcher failures retain their existing retry behavior. Failed jobs suppress normal success statistics; explicit `--summary` JSON has `status: failure`. Text errors go to stderr; check the exit code, not progress counters. [Release behavior](/compatibility/mcli/#current-release).
+>
+> **In mcli 20261206 (Draft Release):** Empty source directories mirror to S3 targets (`pgsty/mc#83`), and finite `mirror --remove` reconciles against the full diff plan without aborting early on partial removal errors, preserves retained S3 versions cleanly, and fixes Unicode-normalized and local atomic replacement paths (`pgsty/mc#88`). See [mcli Mirror & Removal Safety](/blog/design/mcli-mirror-and-removal-safety/).
 
 
 <a id="mc-mirror"></a>
