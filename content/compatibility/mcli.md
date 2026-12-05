@@ -15,6 +15,12 @@ icon: fa-solid fa-terminal
 > [!TIP]
 > **Current release:** [mcli 20261112](/release/mcli-20261112/), tag `RELEASE.2026-11-12T00-00-00Z`, package `20261112000000.0.0`, source `a37a9f054fba`, Docker Hub `pgsty/mc:RELEASE.2026-11-12T00-00-00Z` & `latest` (`sha256:b532278b7a3747dbab6fe45eebb40a653efa704e6758e24e9d9ec54fc96c1800`). Windows uses ZIP; Linux/macOS use tar.gz, with Linux RPM/DEB/APK.
 
+## Automation changes after 20261112 {#unreleased-cli}
+
+On the mcli maintenance branch, a global `--json` applies to nested commands when stdout is redirected. For record-oriented commands such as `support perf` and `ls`, read one record per line and check the process exit status. Policy exports can produce a multiline JSON document, and `batch generate` emits a YAML template. For example, a failed `ls --sort=size` can emit the rows already listed and exit 1. A fatal command error includes the failed target when the command supplies one. [Performance results and exit status](/reference/minio-mc/mc-support-perf/#results)
+
+Scripts can omit the shared `--api-key` flag and `_MC_SUBNET_API_KEY`. The maintenance client accepts them for compatibility. Local diagnostics use the configured deployment credentials. [mcli maintenance changes](https://github.com/pgsty/mc/pull/87)
+
 <a id="candidate-policy-edit" data-td-print-local></a><span id="next-release"></span><span id="current-release"></span>
 
 ## Current release changes (20261112) {#release-20261112}
@@ -173,7 +179,7 @@ Moving from an official `mc` binary to `mcli`:
 3. **Clean up automation**:
    - remove `mc update` calls — they now always exit `1`;
    - remove `license register`, `support upload`, `support callhome enable`, and `support proxy set` — same stable failure;
-   - Remove steps that expect a SUBNET upload from `support diag`, `perf`, `profile` or `inspect`. For `support perf`, collect the text-mode archive or consume JSON from stdout.
+   - Remove steps that expect a SUBNET upload from `support diag`, `perf`, `profile` or `inspect`. For unattended `support perf` jobs on mcli 20261112, use `--json` and check that stdout contains the expected measurements. Text-mode drive tests on that release require a controlling terminal. The maintenance candidate can also save a ZIP with redirected output or `--quiet`.
    - review anything that greps `--version` output beyond the first line.
 4. **Re-check `play` usage** in tutorials and smoke scripts ([§4](#aliases)).
 5. **Verify**: `mcli --version`, `mcli alias ls`, then `mcli ls <alias>` and `mcli ping <alias>` against your servers.

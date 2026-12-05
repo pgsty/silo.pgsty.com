@@ -159,7 +159,7 @@ mc [GLOBAL FLAGS] support perf net ALIAS [--duration DURATION] [--airgap]
 
 *mc-cmd*
 
-测量本地设备向 SILO 上传数据的吞吐量。上传成功后，mcli 才发起第二个请求，读取服务端报告的等待时间。SILO 要求这两个请求都具备 `admin:BandwidthMonitor` 权限。吞吐量以交给传输层的字节数为分子，以开始上传至收到确认的耗时减去该等待时间为分母。两次请求共用会话 cookie。如果负载均衡切换后端，或有其他测速并发运行，服务端记录的最近一次等待时间可能来自另一次测速。
+测量本地设备向 SILO 上传数据的吞吐量。上传成功后，mcli 才发起第二个请求，读取服务端报告的等待时间。SILO 要求这两个请求都具备 `admin:BandwidthMonitor` 权限。mcli 计算吞吐量时，以交给传输层的字节数为分子，以开始上传至收到确认的耗时减去该等待时间为分母。两次请求共用会话 cookie。如果负载均衡切换后端，或有其他测速并发运行，服务端记录的最近一次等待时间可能来自另一次测速。
 
 ```shell
 mc [GLOBAL FLAGS] support perf client ALIAS [--duration DURATION] [--airgap]
@@ -269,7 +269,7 @@ mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--a
 
 *Required*
 
-默认组合和单项测速都需指定目标部署的[别名](/zh/reference/minio-mc/mc-alias-set/#alias)。子命令缺少别名时退出 1，不发起请求。文本模式显示用法，`--json` 输出一个用法错误。如果别名与子命令同名，在别名末尾加 `/` 即可选择默认组合。例如，`mcli support perf client/` 在别名 `client` 上运行默认组合，`mcli support perf client client` 在该别名上只测上传。
+默认组合和单项测速都需指定目标部署的[别名](/zh/reference/minio-mc/mc-alias-set/#alias)。在 mcli 20261112 上，如果已配置名为 `client` 的别名，单写 `client` 可能运行默认组合。在维护候选版本中，子命令缺少别名时退出 1，不发起请求。文本模式显示用法，`--json` 输出一个用法错误。如果别名与子命令同名，在别名末尾加 `/` 即可选择默认组合。例如，`mcli support perf client/` 在别名 `client` 上运行默认组合，`mcli support perf client client` 在该别名上只测上传。
 
 ##### `--duration` {#mc.support.perf.-duration}
 

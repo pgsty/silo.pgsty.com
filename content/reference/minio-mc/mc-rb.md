@@ -19,9 +19,9 @@ To remove only the contents of a bucket, use [`mc rm`](/reference/minio-mc/mc-rm
 > [!WARNING]
 > **Important**
 >
-> [`mc rb`](#command-mc.rb) *permanently deletes bucket(s)* on the target deployment, including any and all [object versions](/administration/object-management/object-versioning/#minio-bucket-versioning) and bucket configurations such as [lifecycle management](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management) or [replication](/administration/bucket-replication/#minio-bucket-replication-serverside).
+> Removing a bucket permanently removes its configuration. With `--force`, mcli also attempts to remove its contents, including [object versions](/administration/object-management/object-versioning/#minio-bucket-versioning). Bucket configuration includes [lifecycle management](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management) or [replication](/administration/bucket-replication/#minio-bucket-replication-serverside).
 
-You can also use [`mc rb`](#command-mc.rb) against the local filesystem to produce similar results to the `rm --rf` commandline tool.
+On the maintenance branch after 20261112, plain `mcli rb` asks SILO to remove an empty bucket, or the filesystem to remove an empty directory. The backend checks emptiness at removal time. Existing versions, delete markers or a concurrent write can cause the command to fail and preserve the data. The published 20261112 client checks a listing before proceeding. A local directory can disappear successfully and the command can still exit 1 with `ENOENT` on that release. [mcli maintenance changes](https://github.com/pgsty/mc/pull/87)
 
 {{< tabs group="example-syntax" >}}
 {{< tab label="EXAMPLE" value="example" >}}
@@ -36,7 +36,7 @@ The command has the following syntax:
 
 ```shell
 mc [GLOBALFLAGS] rb             \
-                 --force        \
+                 [--force]      \
                  [--dangerous]  \
                  ALIAS [ALIAS...]
 ```
@@ -61,13 +61,13 @@ Copy the example to a text editor and modify as-needed before running the comman
 mc rb --force myminio/mydata
 ```
 
-Omit the bucket path to perform a site-wide removal of buckets on the MinIO deployment. This operation *requires* specifying [`--dangerous`](#mc.rb.-dangerous) to explicitly acknowledge the permanent removal of *all* data on the deployment. For example:
+Omitting the bucket path targets every bucket on the deployment. This operation requires both [`--force`](#mc.rb.-force) and [`--dangerous`](#mc.rb.-dangerous). For example:
 
 ```text
 mc rb --force --dangerous myminio
 ```
 
-For removing a directory and its contents on a local filesystem, specify the full path to that directory. The [`--force`](#mc.rb.-force) flag is ignored if specified. For example:
+To remove an empty local directory, give its full path. Add [`--force`](#mc.rb.-force) to remove its contents recursively.
 
 ```text
 mc rb ~/data/myolddata
@@ -83,15 +83,13 @@ mc rb --force myminio/mydata ~/data/myolddata
 
 *mc-cmd*
 
-*Required* Safety flag to confirm removal of the bucket contents.
+*Optional*. Authorizes removal of bucket contents or local directory contents before removing the target.
 
 ##### `--dangerous` {#mc.rb.-dangerous}
 
 *mc-cmd*
 
 *Optional* Directs [`mc rb`](#command-mc.rb) to perform a site-wide removal of all buckets on each specified [`ALIAS`](#mc.rb.ALIAS) (e.g. `myminio/`).
-
-If any `ALIAS` specifies a filesystem directory, this option results in the removal of all subdirectories and files at that directory path similar to `rm --rf`.
 
 > [!CAUTION]
 > **Warning**
