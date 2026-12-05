@@ -13,6 +13,10 @@ cascade:
 
 Design records document the engineering decisions behind PGSTY SILO: root causes, S3 and IAM protocol invariants, trade-offs against rejected alternatives, operational limits, and regression coverage.
 
+## Maintenance candidates {#maintenance-candidates}
+
+When two partial writes leave several shards each, heal can verify a complete object before publishing a repair. [Split overwrite recovery](/blog/design/split-overwrite-heal/)
+
 ## November 11: Pre-Release Audit Repairs {#november-11-pre-release-audit}
 
 All server design records in this section shipped in [SILO Server 20261112](/release/silo-20261112/) (`RELEASE.2026-11-12T00-00-00Z`).

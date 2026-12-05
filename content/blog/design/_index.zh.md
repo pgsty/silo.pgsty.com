@@ -13,6 +13,10 @@ cascade:
 
 设计归档记录 PGSTY SILO 的核心工程决策：缺陷根因、S3 与 IAM 协议不变量、备选方案取舍、运维边界与回归测试索引。
 
+## 维护版候选 {#maintenance-candidates}
+
+两次覆盖写入各留下一部分分片时，heal 可以先核实完整内容，再逐盘写回。[覆盖写入分歧后的恢复](/zh/blog/design/split-overwrite-heal/)
+
 ## 2026-11-11 发布前审查修复 {#november-11-pre-release-audit}
 
 本节所有服务端设计记录对应的修复均已随 [SILO Server 20261112](/zh/release/silo-20261112/)（`RELEASE.2026-11-12T00-00-00Z`）发布。

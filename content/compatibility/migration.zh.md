@@ -209,3 +209,25 @@ Waiting for at least 1 remote servers with valid configuration to be online
 {.steps}
 
 若发现历史元数据或对象访问异常，请保留错误日志与对象标识并在隔离副本上排查；迁移观察窗口内建议暂缓写入非必需的新特性状态，以便随时按[回滚边界](#rollback)安全恢复。
+
+### 列举前缀时反复在同一个键报错 {#listing-read-quorum}
+
+如果每次列举都在同一个键返回 `503 SlowDownRead`，先从服务端日志记下桶名和键名。一次中断的覆盖写入可能在各盘留下两个不同的时间戳。跳过这个键会让客户端收到缺项的清单，因此 SILO 在这里报错。此时对该键执行 `HEAD` 可能返回 404，也可能返回 200。请先暂停会传播删除操作的同步任务。[迁移现场报告 #361](https://github.com/pgsty/silo/issues/361)
+
+用一致性快照建立隔离副本。以下命令中的 `copy` 是指向该副本的 mcli 别名，请逐条执行。需要排查整个前缀时，可用 `mcli --json admin heal --recursive --dry-run copy/bucket/prefix/` 查找问题键。
+
+```sh
+mcli --json admin heal --dry-run copy/bucket/prefix/key
+mcli --json admin heal copy/bucket/prefix/key
+mcli --json admin heal --scan deep --dry-run copy/bucket/prefix/key
+```
+
+每一步都要看该对象的 `detail` 和各类盘状态计数。dry-run 只读。2026 年 11 月 12 日发布版的定点 heal 已能修复内容一致的内联对象。遇到存放在不同目录的外置分片时，dry-run 可能通过，真正写回时却读不到足够的分片。包含 #361 修复的构建会按每块盘自己记录的目录读取。对于单次普通 PUT 写入的未加密、未压缩对象，跨时间戳修复会核对所有可用分片、完整内容和对象属性。恢复后的 `Last-Modified` 取自内容和属性一致的副本中最晚的时间戳。若修复报告冲突，请保留快照，从已知完好的副本恢复。
+
+跨时间戳修复要求每块盘都能回答这个版本是否存在。有盘失联就先恢复连接，在隔离副本上重新 dry-run。盘明确答复缺少对象时，只要有足够的独立分片并通过内容校验，仍可修复。
+
+跨时间戳 dry-run 成功时，详情会给出已验证的源分片数，并提示元数据仍待修复。在线盘数表示可读的源分片数。在实际写回成功前，LIST 仍然可能返回 503。跨时间戳修复外置对象时，需要为一整套新分片预留空间。请保留源快照，直到实际服务端点通过验收。[分片选择与写回开销](/zh/blog/design/split-overwrite-heal/#publication)
+
+mcli 退出码为零、对象行显示 `success` 时，详情中仍可能有仲裁错误。验收时，请确认重新扫描的盘状态，完整 GET 并与可信原文或独立保存的校验和比对，再把前缀的所有页翻到 `IsTruncated=false`，逐项核对可信清单，包括刚修复的键。2024 年 6 月 6 日的 MinIO 版本可能在自己的清单中漏掉这个键。
+
+副本验收通过后，可以在维护窗口对原集群重复定点修复，也可以切换到已验证的副本。请在最终为客户端提供服务的端点再做一次上述验收，然后恢复同步。
