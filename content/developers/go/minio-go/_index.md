@@ -8,7 +8,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**SDK selected for SILO 20261109:** [SILO 20261109](/release/silo-20261109/) (`RELEASE.2026-11-09T00-00-00Z`), [Console v2.7.0](/release/console-2.7.0/), [mcli 20261109](/release/mcli-20261109/), and [silo-pkg v3.16.0](/release/pkg-3.16.0/) build with Go `1.27.3` and pin upstream `github.com/minio/minio-go/v7 v7.4.2-0.20261025165926-320af050c445` (a Go pseudo-version for upstream commit `320af050c445`). This commit includes short multipart stream validation, `ReadAt`/seek boundary fixes, deduplicated batch-delete fallback errors, and HTTP 204 handling when removing bucket replication; parallel GET/Compose remain opt-in. See the [component matrix](/compatibility/versions/) and [silo-pkg 3.16.0 release notes](/release/pkg-3.16.0/).
+**SDK selected for SILO 20261207:** [SILO 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`), [Console v2.8.2](/release/console-2.8.2/), [mcli 20261207](/release/mcli-20261207/), and [silo-pkg v3.17.3](/release/pkg-3.17.3/) build with Go `1.27.4` (`GO-2026-6859`) and pin upstream `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678` (a Go pseudo-version for upstream commit `e5ff8843d678`). This commit verifies declared upload lengths on streaming `Core` object and multipart uploads, delivers terminal `ListIncompleteUploads` errors under backpressure, and retains earlier multipart stream, `ReadAt`/seek, and batch-delete fixes; parallel GET/Compose remain opt-in. See the [component matrix](/compatibility/versions/) and [silo-pkg 3.17.3 release notes](/release/pkg-3.17.3/).
 
 ## MinIO Go SDK {#go-sdk}
 
@@ -22,7 +22,7 @@ SILO implements the S3-compatible server contract, so Go applications can use th
 From an existing Go module:
 
 ```shell
-go get github.com/minio/minio-go/v7@v7.4.2-0.20261025165926-320af050c445
+go get github.com/minio/minio-go/v7@v7.4.2-0.20261201125331-e5ff8843d678
 ```
 
 ## Configure the connection {#configure}

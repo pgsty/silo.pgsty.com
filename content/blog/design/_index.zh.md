@@ -13,15 +13,17 @@ cascade:
 
 设计归档记录 PGSTY SILO 的核心工程决策：缺陷根因、S3 与 IAM 协议不变量、备选方案取舍、运维边界与回归测试索引。
 
-## 2026 年 12 月：发布前工程设计记录 {#maintenance-candidates}
+<span id="maintenance-candidates"></span>
 
-本节汇总 2026 年 12 月协同发布周期已合入的核心工程设计记录（[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/) 已正式发布；[mcli 20261206](/zh/release/mcli-20261206/)、[Console 2.8.0](/zh/release/console-2.8.0/) 与 [SILO Server 20261206](/zh/release/silo-20261206/) 处于发布准备阶段）：
+## 2026 年 12 月：联合发布工程设计记录 {#december-2026-release}
 
-- [多存储池内部配置一致性：在读取与重写前证明缺失](/zh/blog/design/multi-pool-config-consistency/)（`d156ce55b`、[PR #384](https://github.com/pgsty/silo/pull/384)）：为何 `.minio.sys` 的查找、条件写、正文读取与重写必须在仲裁归约前按盘证明缺失（`ceil(N/2)` 块盘明确缺失），并在最新活跃池原地重写、保证单调时间戳与隔离退役池。
-- [KMS 密钥级鉴权、IAM 桶资源匹配与 SSE-KMS 上传条件绑定](/zh/blog/design/kms-key-scope-and-iam-matching/)（[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)、[PR #381](https://github.com/pgsty/silo/pull/381)、`1dfbdd27a`）：为何 KMS 密钥创建与状态路由现在按字面名强制 `arn:minio:kms:::<key>` 资源、桶级 `Resource`/`NotResource` 匹配如何守住 `SN-2026-004`，以及 SSE-KMS 上传条件如何绑定到实际请求头或签名表单字段。
+本节汇总随 2026 年 12 月联合发布（[SILO Server 20261207](/zh/release/silo-20261207/)、[Console 2.8.2](/zh/release/console-2.8.2/)、[mcli 20261207](/zh/release/mcli-20261207/) 与 [silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)）正式交付的核心工程设计记录：
+
+- [多存储池内部配置一致性：在读取与重写前证明缺失](/zh/blog/design/multi-pool-config-consistency/)（`d156ce55b`、[PR #384](https://github.com/pgsty/silo/pull/384)、[PR #387](https://github.com/pgsty/silo/pull/387)）：为何 `.minio.sys` 的查找、条件写、正文读取与重写必须在仲裁归约前按盘证明缺失（`ceil(N/2)` 块盘明确缺失），并在最新活跃池原地重写、保证单调时间戳、隔离退役池，以及在投票节点断连时对命名空间锁等待执行有界快速失败（`#386`）。
+- [KMS 密钥级鉴权、IAM 桶资源匹配与 SSE-KMS 上传条件绑定](/zh/blog/design/kms-key-scope-and-iam-matching/)（[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)、[PR #381](https://github.com/pgsty/silo/pull/381)、`1dfbdd27a`）：为何 KMS 密钥创建与状态路由按不做路径规整的字面名强制评估 `arn:minio:kms:::<key>` 资源、IAM 与桶策略如何拦截无前缀通配资源并隔离 `NotAction` 命名空间、桶级 `Resource`/`NotResource` 匹配如何守住 `SN-2026-004`，以及 SSE-KMS 上传条件如何绑定到显式请求头或已签名 `POST` 表单字段。
 - [S3 列表分页：完整游标、目录对象冲突与精确前缀匹配](/zh/blog/design/list-pagination-markers/)（[#363](https://github.com/pgsty/silo/issues/363)、[#373](https://github.com/pgsty/silo/issues/373)、[PR #376](https://github.com/pgsty/silo/pull/376)）：冷盘游标、`max-keys=1` 目录对象同名冲突、精确前缀匹配与缓存跨块边界为何会提前结束列表，以及字节序后继开区间下界与单条前瞻如何闭合全部六条路径。
 - [覆盖写入分歧后的恢复](/zh/blog/design/split-overwrite-heal/)（[#361](https://github.com/pgsty/silo/issues/361)、[PR #360](https://github.com/pgsty/silo/pull/360)、[PR #377](https://github.com/pgsty/silo/pull/377)）：两次部分覆盖写入各留下一部分分片时，定点 heal 如何在校验完整内容与属性后再暂存并发布修复，同时保持前缀 `LIST` 异常可见。
-- [mcli 安全删除、镜像对账与本地暂存替换边界](/zh/blog/design/mcli-mirror-and-removal-safety/)（[mc#83](https://github.com/pgsty/mc/pull/83)、[mc#87](https://github.com/pgsty/mc/pull/87)、[mc#88](https://github.com/pgsty/mc/pull/88)、[mc#91](https://github.com/pgsty/mc/pull/91)）：普通 `rb` 为何采用非递归删除、递归 `rm` 如何保留逐对象 WORM 失败并排干已确认删除，以及 `mirror --remove` 如何先完成完整对账并保护本地备份。
+- [mcli 安全删除、镜像对账与本地暂存替换边界](/zh/blog/design/mcli-mirror-and-removal-safety/)（[mc#83](https://github.com/pgsty/mc/pull/83)、[mc#87](https://github.com/pgsty/mc/pull/87)、[mc#88](https://github.com/pgsty/mc/pull/88)、[mc#90](https://github.com/pgsty/mc/issues/90)、[mc#91](https://github.com/pgsty/mc/pull/91)、[mc#93](https://github.com/pgsty/mc/pull/93)）：普通 `rb` 为何采用带全目标预检与 `./<alias>` 本地路径保护的非递归删除、递归 `rm` 如何保留逐对象 WORM 失败并排干已确认删除，以及 `mirror --remove` 如何先完成完整对账并在已签名恢复锁下暂存本地下载。
 - [mcli support perf 的失败判定与报告保存](/zh/blog/design/mcli-support-perf-results/)（[mc#87](https://github.com/pgsty/mc/pull/87)）：`mcli support perf` 如何区分 501/Darwin 跳过与真实失败、按操作绑定凭据与传输截止时间、处理交互取消，并写出防冲突的 `0600` 本地归档。
 
 ## 2026-11-11 发布前审查修复 {#november-11-pre-release-audit}

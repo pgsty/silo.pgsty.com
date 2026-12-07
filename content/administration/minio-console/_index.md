@@ -20,9 +20,9 @@ This page provides an overview of the MinIO Console and describes configuration 
 
 You can use the MinIO Console for administration tasks like Identity and Access Management, Metrics and Log Monitoring, or Server Configuration.
 
-[SILO 20261109](/release/silo-20261109/) embeds [Console v2.7.0](/release/console-2.7.0/) (`4e91ae506e70`). The [Silo Console repository](https://github.com/pgsty/silo-console) documents the downstream source, releases, and compatibility changes; standalone deployment is an advanced integration path and must use a Console version compatible with the target server release.
+[SILO 20261207](/release/silo-20261207/) embeds [Console v2.8.2](/release/console-2.8.2/). The [Silo Console repository](https://github.com/pgsty/silo-console) documents the downstream source, releases, and compatibility changes; standalone deployment is an advanced integration path and must use a Console version compatible with the target server release.
 
-In [Console v2.7.0](/release/console-2.7.0/), the Console UI provides ten languages (English, Simplified Chinese, French, German, Russian, Spanish, Brazilian Portuguese, Japanese, Arabic with a right-to-left layout, and Turkish), selectable from the language menu or the command palette ([design record](/blog/design/console-languages/)). Console serves interactive API documentation with Redoc 3 at `/api/v1/docs`, where `/swagger.json` routes directly to the API instead of the frontend SPA fallback. Standalone `docker.io/pgsty/silo-console:v2.7.0` includes the UBI system CA bundle (`/etc/ssl/certs/ca-certificates.crt`) and a writable `/tmp` directory (`1777`) for outbound HTTPS and temporary file operations.
+In [Console v2.8.2](/release/console-2.8.2/), the Console UI provides ten languages (English, Simplified Chinese, French, German, Russian, Spanish, Brazilian Portuguese, Japanese, Arabic with a right-to-left layout, and Turkish), selectable from the language menu or the command palette ([design record](/blog/design/console-languages/)). Console serves interactive API documentation with Redoc 3 at `/api/v1/docs` (where `/swagger.json` routes directly to the API instead of the frontend SPA fallback), honors Go's default TLS key exchange groups on its inbound HTTPS listener ([`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)), and sizes **Buckets** table columns responsively from the rendered container width ([`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)). Standalone `docker.io/pgsty/silo-console:v2.8.2` includes the UBI system CA bundle (`/etc/ssl/certs/ca-certificates.crt`) and a writable `/tmp` directory (`1777`) for outbound HTTPS and temporary file operations.
 
 ### Supported Browsers {#supported-browsers}
 
@@ -115,7 +115,7 @@ For deployments configured with multiple [identity managers](/administration/ide
 > docker run --rm -p 9000:9000 -p 9001:9001 \
 >   -e MINIO_ROOT_USER=silo-admin \
 >   -e MINIO_ROOT_PASSWORD=change-me-strong-secret \
->   docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z \
+>   docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z \
 >   server /data --console-address ":9001"
 > ```
 >

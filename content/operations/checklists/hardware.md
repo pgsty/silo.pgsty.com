@@ -314,10 +314,10 @@ You **must** use `/etc/fstab` or a similar mount control system to mount drives 
 $ nano /etc/fstab
 
 # <file system>        <mount point>    <type>  <options>         <dump>  <pass>
-LABEL=MINIODRIVE1      /mnt/drive-1     xfs     defaults,noatime  0       2
-LABEL=MINIODRIVE2      /mnt/drive-2     xfs     defaults,noatime  0       2
-LABEL=MINIODRIVE3      /mnt/drive-3     xfs     defaults,noatime  0       2
-LABEL=MINIODRIVE4      /mnt/drive-4     xfs     defaults,noatime  0       2
+LABEL=MINIODRIVE1     /mnt/drive-1     xfs     defaults,noatime  0       2
+LABEL=MINIODRIVE2     /mnt/drive-2     xfs     defaults,noatime  0       2
+LABEL=MINIODRIVE3     /mnt/drive-3     xfs     defaults,noatime  0       2
+LABEL=MINIODRIVE4     /mnt/drive-4     xfs     defaults,noatime  0       2
 ```
 
 You can use `mount -a` to mount those drives at those paths during initial setup. The Operating System should otherwise mount these drives as part of the node startup process.

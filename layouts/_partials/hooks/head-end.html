@@ -1,6 +1,5 @@
 {{- $outputFormat := lower (.Store.Get "tdOutputFormat" | default "html") -}}
 {{- if ne $outputFormat "print" }}
-<link rel="stylesheet" href="{{ "fonts/fonts.css" | relURL }}">
 {{- $author := "Pigsty and SILO contributors" -}}
 {{- with .Params.author }}{{ $author = . | markdownify | plainify }}{{ end }}
 <meta name="author" content="{{ $author }}">

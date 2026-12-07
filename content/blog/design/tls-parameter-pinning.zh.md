@@ -34,9 +34,9 @@ Go 针对混合密钥交换提供了兼容开关 `GODEBUG=tlsmlkem=0`，但该�
 // crypto/tls/defaults.go，Go 1.27.1
 func defaultSupportedSignatureAlgorithms() []SignatureScheme {
     return []SignatureScheme{
-        MLDSA44,        // 0x0904
-        MLDSA65,        // 0x0905
-        MLDSA87,        // 0x0906
+        MLDSA44,       // 0x0904
+        MLDSA65,       // 0x0905
+        MLDSA87,       // 0x0906
         PSSWithSHA256,
         ECDSAWithP256AndSHA256,
         ...
@@ -68,10 +68,10 @@ func defaultSupportedSignatureAlgorithms() []SignatureScheme {
 // crypto/tls/common.go，Go 1.27.1
 func (c *Config) supportsCurve(version uint16, x CurveID) bool {
     if c != nil && len(c.CurvePreferences) != 0 {
-        if !slices.Contains(c.CurvePreferences, x) { return false }   // 只看你的清单
+        if !slices.Contains(c.CurvePreferences, x) { return false }  // 只看你的清单
         ...
     } else {
-        if !defaultCurveEnabled(x) { return false }                   // GODEBUG 在这里
+        if !defaultCurveEnabled(x) { return false }                  // GODEBUG 在这里
     }
 ```
 

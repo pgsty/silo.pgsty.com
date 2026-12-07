@@ -197,14 +197,15 @@ MinIO 策略文档使用与 [AWS IAM Policy](https://docs.aws.amazon.com/IAM/lat
 >
 > 早期版本也会通过对象模式授权这些动作，因为桶级请求被拿去与字符串 `mybucket/` 匹配，而 `mybucket/*` 同样命中它。那是一种过度授予，参见上游 [minio/minio#20449](https://github.com/minio/minio/issues/20449)。在调整策略期间，可将 [`MINIO_API_LEGACY_BUCKET_RESOURCE_MATCH`](/zh/reference/minio-server/settings/core/#envvar.MINIO_API_LEGACY_BUCKET_RESOURCE_MATCH) 设为 `on` 恢复此前的行为。
 
-其余行为一律不变。`ListBucket`、`GetBucketLocation`、各类存储桶配置 **读取** 以及 `CreateBucket` 仍然可以通过对象模式获得授权，因此按这种写法配置的列举与供应流程照常工作。`Deny` 语句与 `NotResource` 排除的匹配方式一如既往，所以任何写在 `mybucket/*` 上的限制都不会被削弱。在 [silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)（[`pgsty/silo-pkg#17`](https://github.com/pgsty/silo-pkg/pull/17)）与 [SILO 20261206](/zh/release/silo-20261206/) 中，桶级 `Resource` 与 `NotResource` 匹配在保留 `SN-2026-004` 边界的前提下统一处理裸桶 ARN（`arn:aws:s3:::mybucket`）：`Allow` 配合 `NotResource` 需同时覆盖 `"bucket/"` 与 `"bucket"` 才放行，`Deny` 配合 `NotResource` 则绝不放宽限制。内置的 `readwrite`、`readonly`、`writeonly`、`diagnostics` 策略使用 `arn:aws:s3:::*`，不受影响。
+其余行为一律不变。`ListBucket`、`GetBucketLocation`、各类存储桶配置 **读取** 以及 `CreateBucket` 仍然可以通过对象模式获得授权，因此按这种写法配置的列举与供应流程照常工作。`Deny` 语句与 `NotResource` 排除的匹配方式一如既往，所以任何写在 `mybucket/*` 上的限制都不会被削弱。在 [silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)（[`pgsty/silo-pkg#17`](https://github.com/pgsty/silo-pkg/pull/17)）与 [SILO 20261207](/zh/release/silo-20261207/) 中，桶级 `Resource` 与 `NotResource` 匹配在保留 `SN-2026-004` 边界的前提下统一处理裸桶 ARN（`arn:aws:s3:::mybucket`）：`Allow` 配合 `NotResource` 需同时覆盖 `"bucket/"` 与 `"bucket"` 才放行，`Deny` 配合 `NotResource` 则绝不放宽限制。内置的 `readwrite`、`readonly`、`writeonly`、`diagnostics` 策略使用 `arn:aws:s3:::*`，不受影响。
 
 ### KMS 密钥资源与 SSE-KMS 条件 {#kms-key-resources}
 
-在 [silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)（`44aa961`）与 [SILO 20261206](/zh/release/silo-20261206/)（`1dfbdd27a`、[`PR #381`](https://github.com/pgsty/silo/pull/381)）中：
+在 [silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)（`44aa961`、`8258c0c`、`69d0635`）与 [SILO 20261207](/zh/release/silo-20261207/)（`1dfbdd27a`、[`PR #381`](https://github.com/pgsty/silo/pull/381)）中：
 
-- **KMS 密钥精确字面范围（`arn:minio:kms:::<key>`）：** 授予 `kms:CreateKey` 或 `kms:KeyStatus`（以及旧版 `admin:KMSCreateKey` / `admin:KMSKeyStatus`）的策略必须将 `Resource` 指定为精确的字面密钥名（如 `arn:minio:kms:::my-key`）或 `*`。除 `*` 以外的通配模式（如 `arn:minio:kms:::team-*`）不会在 KMS 密钥管理动作上展开，避免密钥名称意外越权匹配。
-- **生效 SSE-KMS 上传条件：** `s3:x-amz-server-side-encryption` 与 `s3:x-amz-server-side-encryption-aws-kms-key-id` 在 `PutObject`、`CopyObject`、`CreateMultipartUpload`、`PostPolicy` 与 `PutBucketEncryption` 路径上按请求头或桶默认加密的实际生效配置求值；比较 `s3:x-amz-server-side-encryption-aws-kms-key-id` 时会自动规范化剥离一个字面 `arn:aws:kms:` 前缀（`pgsty/silo-pkg#16`）。
+- **KMS 密钥字面范围（`arn:minio:kms:::<key>`）：** 授予 `kms:CreateKey` 或 `kms:KeyStatus`（以及旧版 `admin:KMSCreateKey` / `admin:KMSKeyStatus`）的策略必须将 `Resource` 指定为 `arn:minio:kms:::<key-pattern>`（例如 `arn:minio:kms:::my-key`、`arn:minio:kms:::team-*` 或 `arn:minio:kms:::*`）或 `*`。KMS 密钥名按字面值匹配而不做文件系统路径规整（`team-a/`、`./team-a`、`other/../team-a` 不会匹配 `team-a`），且 KMS 密钥资源拒绝 `/`、裸 `arn:minio:kms:::` 以及混用 `Resource` + `NotResource` 的语句。
+- **无前缀通配资源严格拦截与 `NotAction` 命名空间隔离：** 策略写入（IAM、`BucketPolicy.ValidateStrict` 及批处理作业鉴权）严格拒绝有歧义的无前缀星号资源（如 `*-prod` 或重复星号 `***`），包含此类条目的存量策略保持可加载并保守求值（`Allow` 不授权，`Deny` 继续生效）；`NotAction` 语句保持 S3、S3 Tables 与 KMS 资源命名空间隔离，且存储桶策略拒绝非 S3 `NotAction` 条目。
+- **显式 SSE-KMS 上传请求条件：** `s3:x-amz-server-side-encryption` 与 `s3:x-amz-server-side-encryption-aws-kms-key-id` 在每次上传请求上从显式 HTTP 请求加密头（`PutObject`、`CopyObject`、`CreateMultipartUpload`）或签名多部分 `POST` 表单字段（`PostPolicy`）单次绑定求值——请求省略加密头时不会回退按存储桶默认加密求值，也不适用于 `PutBucketEncryption`。比较 `s3:x-amz-server-side-encryption-aws-kms-key-id` 时会自动规范化剥离一个字面 `arn:aws:kms:` 前缀（`pgsty/silo-pkg#16`）。
 
 完整策略示例与边界分析见 [KMS 密钥范围鉴权与 IAM 匹配设计](/zh/blog/design/kms-key-scope-and-iam-matching/)。
 

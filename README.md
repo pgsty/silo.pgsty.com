@@ -6,43 +6,40 @@ This repository contains the bilingual documentation for **Silo**, a community f
 
 ## Release state and publication
 
-Current published releases: **SILO Server 20261112** (Go 1.27.4), **SILO Console v2.7.2**,
-**mcli 20261112**, **silo-pkg v3.17.0** (Go 1.27.4), and **KES 20261026** (Go 1.27.3).
-December 2026 pre-release wave: **mcli 20261206** and **Console v2.8.0** are tagged in Draft
-GitHub Releases, **SILO Server 20261206** (with Helm chart `7.2.0`) is in release preparation
-on `main`, and **KES** carries a validated Go `1.27.4` runtime refresh on `master`.
-Published Server 20261112 embeds Console 2.7.2, mcli 20261112 and silo-pkg v3.16.1.
-KES remains a separate, optional external key service.
+The latest public release stack is **[SILO Server 20261207](https://silo.pgsty.com/release/silo-20261207/)** (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`), paired with **[Console 2.8.2](https://silo.pgsty.com/release/console-2.8.2/)**, **[mcli 20261207](https://silo.pgsty.com/release/mcli-20261207/)** (`20261207070000.0.0`), **[silo-pkg 3.17.3](https://silo.pgsty.com/release/pkg-3.17.3/)**, Helm chart **`7.3.0`**, and optional **[KES 20261207](https://silo.pgsty.com/release/kes-20261207/)** (`20261207070000.0.0`).
 
-| Release notes                         | English                                           | 简体中文                                        |
-| ------------------------------------- | ------------------------------------------------- | ----------------------------------------------- |
-| Server 20261206 *(preparation)*       | [Release notes](content/release/silo-20261206.md) | [发布说明](content/release/silo-20261206.zh.md) |
-| Console 2.8.0 *(Draft Release)*       | [Release notes](content/release/console-2.8.0.md) | [发布说明](content/release/console-2.8.0.zh.md) |
-| mcli 20261206 *(Draft Release)*       | [Release notes](content/release/mcli-20261206.md) | [发布说明](content/release/mcli-20261206.zh.md) |
-| silo-pkg 3.17.0 *(published)*         | [Release notes](content/release/pkg-3.17.0.md)    | [发布说明](content/release/pkg-3.17.0.zh.md)    |
-| Server 20261112 *(current published)* | [Release notes](content/release/silo-20261112.md) | [发布说明](content/release/silo-20261112.zh.md) |
-| Console 2.7.2                         | [Release notes](content/release/console-2.7.2.md) | [发布说明](content/release/console-2.7.2.zh.md) |
-| Console 2.7.1                         | [Release notes](content/release/console-2.7.1.md) | [发布说明](content/release/console-2.7.1.zh.md) |
-| mcli 20261112                         | [Release notes](content/release/mcli-20261112.md) | [发布说明](content/release/mcli-20261112.zh.md) |
-| silo-pkg 3.16.1                       | [Release notes](content/release/pkg-3.16.1.md)    | [发布说明](content/release/pkg-3.16.1.zh.md)    |
-| Server 20261109                       | [Release notes](content/release/silo-20261109.md) | [发布说明](content/release/silo-20261109.zh.md) |
-| Console 2.7.0                         | [Release notes](content/release/console-2.7.0.md) | [发布说明](content/release/console-2.7.0.zh.md) |
-| Console 2.6.0                         | [Release notes](content/release/console-2.6.0.md) | [发布说明](content/release/console-2.6.0.zh.md) |
-| mcli 20261109                         | [Release notes](content/release/mcli-20261109.md) | [发布说明](content/release/mcli-20261109.zh.md) |
-| silo-pkg 3.16.0                       | [Release notes](content/release/pkg-3.16.0.md)    | [发布说明](content/release/pkg-3.16.0.zh.md)    |
-| Server / mcli / KES 20261026          | [Release notes](content/release/silo-20261026.md) | [发布说明](content/release/silo-20261026.zh.md) |
-| Console 2.5 series, through 2.5.1     | [Release notes](content/release/console-2.5.1.md) | [发布说明](content/release/console-2.5.1.zh.md) |
-| silo-pkg 3.15 series, through 3.15.2  | [Release notes](content/release/pkg-3.15.2.md)    | [发布说明](content/release/pkg-3.15.2.zh.md)    |
+| Release notes                        | English                                           | 简体中文                                        |
+| ------------------------------------ | ------------------------------------------------- | ----------------------------------------------- |
+| Server 20261207                      | [Release notes](content/release/silo-20261207.md) | [发布说明](content/release/silo-20261207.zh.md) |
+| Console 2.8.2                        | [Release notes](content/release/console-2.8.2.md) | [发布说明](content/release/console-2.8.2.zh.md) |
+| mcli 20261207                        | [Release notes](content/release/mcli-20261207.md) | [发布说明](content/release/mcli-20261207.zh.md) |
+| KES 20261207                         | [Release notes](content/release/kes-20261207.md)  | [发布说明](content/release/kes-20261207.zh.md)  |
+| silo-pkg 3.17.3                      | [Release notes](content/release/pkg-3.17.3.md)    | [发布说明](content/release/pkg-3.17.3.zh.md)    |
+| Server 20261112                      | [Release notes](content/release/silo-20261112.md) | [发布说明](content/release/silo-20261112.zh.md) |
+| Console 2.7.2                        | [Release notes](content/release/console-2.7.2.md) | [发布说明](content/release/console-2.7.2.zh.md) |
+| Console 2.7.1                        | [Release notes](content/release/console-2.7.1.md) | [发布说明](content/release/console-2.7.1.zh.md) |
+| mcli 20261112                        | [Release notes](content/release/mcli-20261112.md) | [发布说明](content/release/mcli-20261112.zh.md) |
+| silo-pkg 3.16.1                      | [Release notes](content/release/pkg-3.16.1.md)    | [发布说明](content/release/pkg-3.16.1.zh.md)    |
+| Server 20261109                      | [Release notes](content/release/silo-20261109.md) | [发布说明](content/release/silo-20261109.zh.md) |
+| Console 2.7.0                        | [Release notes](content/release/console-2.7.0.md) | [发布说明](content/release/console-2.7.0.zh.md) |
+| Console 2.6.0                        | [Release notes](content/release/console-2.6.0.md) | [发布说明](content/release/console-2.6.0.zh.md) |
+| mcli 20261109                        | [Release notes](content/release/mcli-20261109.md) | [发布说明](content/release/mcli-20261109.zh.md) |
+| silo-pkg 3.16.0                      | [Release notes](content/release/pkg-3.16.0.md)    | [发布说明](content/release/pkg-3.16.0.zh.md)    |
+| Server / mcli / KES 20261026         | [Release notes](content/release/silo-20261026.md) | [发布说明](content/release/silo-20261026.zh.md) |
+| Console 2.5 series, through 2.5.1    | [Release notes](content/release/console-2.5.1.md) | [发布说明](content/release/console-2.5.1.zh.md) |
+| silo-pkg 3.15 series, through 3.15.2 | [Release notes](content/release/pkg-3.15.2.md)    | [发布说明](content/release/pkg-3.15.2.zh.md)    |
 
 See the [component matrix](content/compatibility/versions.md) for exact sources,
 upgrade order and compatibility boundaries.
 
-Server 20261112 adds `SN-2026-020` through `SN-2026-025` security repairs,
-strict policy JSON decoding, Object Lock `null`-version and replica hardening,
-and multi-pool / compressed encrypted `Range` repairs. Read its upgrade notes
-before mixing versions during multi-pool or multi-site rollouts. Console 2.7.2
-is published independently and embedded in this Server release; older Server
-binaries retain their original UI and dependencies.
+Server 20261207 includes key-scoped KMS management authorization, IAM bucket
+resource matching, SSE-KMS upload condition binding, multi-pool `.minio.sys`
+consistency and bounded namespace lock quorum waits, split-overwrite heal
+recovery, S3 listing pagination fixes, `GO-2026-6940` and UBI 9 CVE fixes, and
+Helm chart `7.3.0`. Read its upgrade notes before rolling out KMS policy or
+multi-pool changes. Console 2.8.2 is published independently and embedded in
+this Server release; older Server binaries retain their original UI and
+dependencies.
 
 `data/releases.yaml` drives the homepage and download templates.
 `server.published: true` enables public asset links; `published_server` records

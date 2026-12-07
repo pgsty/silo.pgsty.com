@@ -88,8 +88,8 @@ Before [`c11bfda8f`](https://github.com/pgsty/silo/commit/c11bfda8f48153d6bc42b6
    ```go
    nosp := opts.sessionPolicy == nil || opts.sessionPolicy.Version == "" && len(opts.sessionPolicy.Statements) == 0
 
-   // sessionPolicy is nil and there is embedded policy attached we remove
-   // embedded policy at that point.
+  // sessionPolicy is nil and there is embedded policy attached we remove
+  // embedded policy at that point.
    if _, ok := m.Lookup(policy.SessionPolicyName); ok && nosp {
        m.Delete(policy.SessionPolicyName)
        m.Set(iamPolicyClaimNameSA(), inheritedPolicyType)

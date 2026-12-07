@@ -9,7 +9,7 @@ weight: 10
 url: "/blog/design/multi-pool-config-consistency/"
 ---
 
-**Merged on `pgsty/silo` `main` in [`d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b) and [PR #384](https://github.com/pgsty/silo/pull/384) ([`02abeb806`](https://github.com/pgsty/silo/commit/02abeb806)); slated for [SILO Server 20261206](/release/silo-20261206/).**
+**Shipped in [SILO Server 20261207](/release/silo-20261207/) ([`d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b), [PR #384](https://github.com/pgsty/silo/pull/384) [`02abeb806`](https://github.com/pgsty/silo/commit/02abeb806), and [PR #387](https://github.com/pgsty/silo/pull/387) [`84fd5f8ad`](https://github.com/pgsty/silo/commit/84fd5f8ad)).**
 
 Internal cluster metadata — IAM records, bucket configurations, replication state, and usage caches — is stored as objects inside the `.minio.sys` metadata bucket across the same erasure pools that hold user data. In multi-pool deployments, a configuration key can reside on one pool while other pools hold either nothing or an older copy left by an earlier write or pool migration. When a read or rewrite misclassifies an unreachable or corrupt pool as empty, SILO can silently reset configuration to defaults or create split copies across pools.
 
@@ -33,6 +33,8 @@ In `cmd/erasure-server-pool-consistency.go` and `cmd/erasure-server-pool.go` (`0
 - **Parity boundaries preserved:** An even erasure set with half of its drives offline can still satisfy reads; an odd set (or even set) with a majority of drives offline cannot prove absence and returns a read quorum error (`metaAbsenceUnproven`).
 - **Unified across all paths:** Metadata lookups (`poolLookups`), conditional write prechecks, decommission move checks, and `.minio.sys` body reads all apply the same `metaEvidence.provesAbsence()` rule without issuing a second lookup. A newer delete marker also terminates a version-addressed read.
 
+A walk of `.minio.sys` uses the configured drive count in each erasure set. A partial listing fails with a read quorum error if a reported object has neither a readable quorum nor enough evidence of absence, or if too few disk walks complete. IAM keeps its previous cache after a failed refresh. Token revocation reports the error so the caller can retry after the drives recover.
+
 ## Rewrite placement, retirement, and timestamp ordering {#rewrite-rules}
 
 When rewriting an object in `.minio.sys`, SILO selects the destination pool using the same absence-verified multi-pool view:
@@ -50,13 +52,22 @@ Two additional invariants protect ordering and pool-local state:
 - **Monotonic rewrite timestamps:** A plain configuration rewrite sets its `ModTime` strictly after every observed copy across all pools, including copies on decommissioning pools and delete markers. Moves, replication writes, and writes that preserve an explicit version or ETag retain their own timestamps.
 - **Exact scanner cache isolation:** Moving a per-set scanner usage cache matches its exact filename so caches belonging to other pools remain untouched.
 
+## Bounded namespace lock waits during voter outages {#lock-quorum}
+
+Multi-pool `.minio.sys` namespace locks remain anchored on Pool 0 (`erasureServerPools.NewNSLock`). Previously, when Pool 0 (or a majority of lock voters in any erasure set) was disconnected, `dsync` treated missing voters identically to active lock contention and retried until the 10-minute lock timeout expired ([#386](https://github.com/pgsty/silo/issues/386)).
+
+[PR #387](https://github.com/pgsty/silo/pull/387) (`84fd5f8ad`) separates disconnected voter quorum loss from active lock contention:
+
+- **Three-second reconnect grace, then retryable `503`:** When connected lock voters are insufficient to reach quorum (`errLockNoQuorum`), `dsync` waits up to a bounded three-second reconnect grace and makes one final lock attempt before returning a retryable quorum error (`InsufficientReadQuorum` -> `503 SlowDownRead`, `InsufficientWriteQuorum` -> `503 SlowDownWrite`, or `XMinioAdminConfigNoQuorum` on Admin configuration writes).
+- **Separated from storage replication fallbacks and adaptive contention:** Lock quorum errors do not trigger active-active replication proxy fallbacks (which rely on storage evidence) and do not inflate adaptive lock-contention timeouts; configuration bootstrap and queued native restore ownership retry cleanly across transient lock outages.
+
 ## Known limits {#limits}
 
 - **Missed-drive write followed by drive loss:** If some drives miss a copy during initial write and another drive subsequently loses its file before healing repairs the set, the remaining drives can satisfy the `ceil(N/2)` missing threshold and treat the copy as absent.
-- **Split copies while an authoritative pool is unreachable:** A key can still exist on two pools (from an earlier release, or when a rewrite occurred while a decommissioning pool holding the sole copy could not answer). If the unreachable pool holds a copy whose clock-skewed timestamp sorts ahead of the writer's clock, that copy becomes visible again once the pool returns — and if it resides on a decommissioning pool, a subsequent move copies it over the rewrite.
+- **Split copies while an authoritative pool is unreachable:** A key can still exist on two pools (from an earlier release, or when a rewrite occurred while a decommissioning pool holding the sole copy could not answer). If the unreachable pool holds a copy whose clock-skewed timestamp sorts ahead of the writer's clock, that copy becomes visible again once the pool returns — and if it resides on a decommissioning pool, a subsequent move copies it over the rewrite. Restore pool availability before editing or deleting multi-pool configuration and verify stored values afterward.
 
 ## Regression coverage {#verification}
 
-`cmd/erasure-server-pool-config-edge_test.go` and `cmd/erasure-server-pool-config-rewrite_test.go` cover 23 targeted scenarios, including `TestConfigCorruptHoldersAreNotAbsence`, `TestConfigOfflineHoldersAreNotAbsence`, `TestConfigPrechecksProveAbsence`, `TestConfigBodyReadFailureIsNotAbsence`, `TestConfigAbsenceNeedsNoSecondRead`, `TestConfigTieKeepsServedCopy`, `TestConfigRewriteSortsAfterReplacedCopy`, `TestConfigRewriteSortsAfterSuspendedCopy`, `TestConfigMoveRetiresOlderCopies`, `TestConfigWriteWithPoolDown`, `TestConfigDeleteLeftoverIsAbsence`, and `TestConfigMoveCacheNameIsExact`.
+`cmd/erasure-server-pool-config-edge_test.go`, `cmd/erasure-server-pool-config-rewrite_test.go`, and the `dsync` lock-quorum suites in [PR #387](https://github.com/pgsty/silo/pull/387) cover 25+ targeted scenarios, including `TestConfigCorruptHoldersAreNotAbsence`, `TestSinglePoolConfigAbsenceProof`, `TestConfigOfflineHoldersAreNotAbsence`, `TestConfigPrechecksProveAbsence`, `TestConfigBodyReadFailureIsNotAbsence`, `TestConfigAbsenceNeedsNoSecondRead`, `TestConfigTieKeepsServedCopy`, `TestConfigRewriteSortsAfterReplacedCopy`, `TestConfigRewriteSortsAfterSuspendedCopy`, `TestConfigMoveRetiresOlderCopies`, `TestConfigWriteWithPoolDown`, `TestConfigDeleteAcrossPools`, `TestConfigDeleteLeftoverIsAbsence`, and `TestConfigMoveCacheNameIsExact`.
 
-[PR #384](https://github.com/pgsty/silo/pull/384) · [Commit `02abeb806`](https://github.com/pgsty/silo/commit/02abeb806) · [Commit `d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b) · [SILO 20261206 Release Preparation](/release/silo-20261206/)
+[PR #384](https://github.com/pgsty/silo/pull/384) · [PR #387](https://github.com/pgsty/silo/pull/387) · [Issue #386](https://github.com/pgsty/silo/issues/386) · [SILO 20261207 Release Notes](/release/silo-20261207/)

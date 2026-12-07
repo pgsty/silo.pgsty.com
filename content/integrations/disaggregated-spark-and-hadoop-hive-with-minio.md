@@ -278,10 +278,10 @@ Welcome to
 
 
       ____              __
-     / __/__  ___ _____/ /__
+    / __/__  ___ _____/ /__
     _\ \/ _ \/ _ `/ __/  '_/
-   /___/ .__/\_,_/_/ /_/\_\   version 2.1.0.2.6.0.0-598
-      /_/
+  /___/ .__/\_,_/_/ /_/\_\   version 2.1.0.2.6.0.0-598
+     /_/
 
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_112)
 Type in expressions to have them evaluated.

@@ -21,7 +21,7 @@ To remove only the contents of a bucket, use [`mc rm`](/reference/minio-mc/mc-rm
 >
 > Removing a bucket permanently removes its configuration. With `--force`, mcli also attempts to remove its contents, including [object versions](/administration/object-management/object-versioning/#minio-bucket-versioning). Bucket configuration includes [lifecycle management](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management) or [replication](/administration/bucket-replication/#minio-bucket-replication-serverside).
 
-In [mcli 20261206](/release/mcli-20261206/) (Draft Release, [`pgsty/mc#87`](https://github.com/pgsty/mc/pull/87)), plain `mcli rb` asks SILO to remove an empty bucket, or the filesystem to remove an empty directory. The backend checks emptiness at removal time. Existing versions, delete markers or a concurrent write can cause the command to fail and preserve the data. The published 20261112 client checks a listing before proceeding. A local directory can disappear successfully and the command can still exit 1 with `ENOENT` on that release.
+In [mcli 20261207](/release/mcli-20261207/) ([`pgsty/mc#87`](https://github.com/pgsty/mc/pull/87), [`pgsty/mc#93`](https://github.com/pgsty/mc/pull/93), `3713ca1e`), plain `mcli rb` resolves and validates all target arguments upfront before starting any removal, then asks SILO to remove an empty bucket or the filesystem to remove an empty directory directly without a separate pre-listing. Existing versions, delete markers, or a concurrent write cause the backend removal to fail and preserve the data (whereas `mcli 20261112` pre-listed targets and could exit 1 with `ENOENT` after removing a local directory). An S3 target must identify a bucket (including `tenant:bucket`) or explicitly name the site root; S3 object or prefix paths (`alias/bucket/prefix`), empty or dot bucket components, paths climbing back to `/`, and local filesystem roots fail preflight unconditionally even when `--force` and `--dangerous` are passed.
 
 {{< tabs group="example-syntax" >}}
 {{< tab label="EXAMPLE" value="example" >}}
@@ -67,7 +67,7 @@ Omitting the bucket path targets every bucket on the deployment. This operation 
 mc rb --force --dangerous myminio
 ```
 
-To remove an empty local directory, give its full path. Add [`--force`](#mc.rb.-force) to remove its contents recursively.
+To remove an empty local directory, pass its full or relative path (for example `~/data/myolddata` or `./localdir`; an explicit `./NAME` targets the local directory even if an S3 alias named `NAME` is configured, [`pgsty/mc#93`](https://github.com/pgsty/mc/pull/93)). Add [`--force`](#mc.rb.-force) to remove its contents recursively.
 
 ```text
 mc rb ~/data/myolddata

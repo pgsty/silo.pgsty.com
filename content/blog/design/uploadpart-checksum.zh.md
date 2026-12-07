@@ -128,7 +128,7 @@ checksum-enabled MPU
 ```go
 go func() {
     _, err := io.Copy(comp, r)
-    // ...
+   // ...
 }()
 ```
 

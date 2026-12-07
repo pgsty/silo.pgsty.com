@@ -12,7 +12,7 @@ url: "/blog/design/mcli-support-perf-results/"
 
 ## Implementation and original failures {#evidence}
 
-This design describes the `support perf` implementation merged in [pgsty/mc#87](https://github.com/pgsty/mc/pull/87) and tagged in [mcli 20261206](/release/mcli-20261206/) (`RELEASE.2026-12-06T00-00-00Z`, [`81296ef3fe79`](https://github.com/pgsty/mc/commit/81296ef3fe79c95bd906641429ed2fdb1278a020), currently a Draft Release). The initial candidate used `madmin-go/v3 v3.0.110` and was tested against SILO 20261112. The benchmark handlers reviewed for that work match the public source at `cbe1603b2`. [SILO benchmark handlers](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [Command behavior and exit status](/reference/minio-mc/mc-support-perf/#results)
+This design describes the `support perf` implementation merged in [pgsty/mc#87](https://github.com/pgsty/mc/pull/87) and shipped in [mcli 20261207](/release/mcli-20261207/) (`RELEASE.2026-12-07T07-00-00Z`). The initial implementation used `madmin-go/v3 v3.0.110` and was tested against SILO 20261112. The benchmark handlers reviewed for that work match the public source at `cbe1603b2`. [SILO benchmark handlers](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [Command behavior and exit status](/reference/minio-mc/mc-support-perf/#results)
 
 Before the repair, an explicit `perf net` in JSON mode on standalone SILO printed `{}` and exited 0. The published mcli 20261112 gives that result for a 501 `NotImplemented` response. An early patch corrected that case, but its all-denied test checked only network, drive and object errors and overlooked the client upload.
 
@@ -105,7 +105,7 @@ The text report uses `ALIAS-perf_YYYYMMDDhhmmss.zip` in UTC and mode `0600` on U
 
 Final names have one-second resolution. Before the fix, two CLI processes in the same directory both reported a successful save but produced just one ZIP. For perf, create the final path with `O_CREATE|O_EXCL` and write through that same open handle. On a collision, return 1, preserve the existing report and identify this run's finished temporary ZIP in the error. If this run created a destination and copying or closing it fails, remove its incomplete destination. Other callers of the shared move helper retain their existing overwrite or rotation behavior.
 
-## Candidate changes {#delivery}
+## Shipped implementation notes {#delivery}
 
 - The initial implementation added partial results, the default net skip, operation-bound credentials, cancellable collection, the signed two-stage upload and recoverable archives. Benchmark failures propagate to the process before an optional `ServerInfo` failure is downgraded to a warning. A failure to retrieve metadata therefore cannot turn a denied benchmark into a successful empty report.
 - A follow-up made argument validation and dispatch use the same five subcommand names, and made the shared upload and download limiter return the request’s cancellation or deadline error. Neither change required a new server or SDK protocol.

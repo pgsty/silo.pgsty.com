@@ -9,7 +9,7 @@ weight: 10
 url: "/zh/blog/design/list-pagination-markers/"
 ---
 
-**已合入 `pgsty/silo` `main` 分支（[PR #376](https://github.com/pgsty/silo/pull/376)，提交 [`17390407e`](https://github.com/pgsty/silo/commit/17390407e) .. [`0fadd74c8`](https://github.com/pgsty/silo/commit/0fadd74c8)），解决 [#363](https://github.com/pgsty/silo/issues/363) 与 [#373](https://github.com/pgsty/silo/issues/373)；计划随 [SILO Server 20261206](/zh/release/silo-20261206/) 发布。**
+**已随 [SILO Server 20261207](/zh/release/silo-20261207/) 正式发布（[PR #376](https://github.com/pgsty/silo/pull/376)，提交 [`17390407e`](https://github.com/pgsty/silo/commit/17390407e) .. [`0fadd74c8`](https://github.com/pgsty/silo/commit/0fadd74c8)），解决 [#363](https://github.com/pgsty/silo/issues/363) 与 [#373](https://github.com/pgsty/silo/issues/373)。**
 
 正确的 S3 分页语义要求：使用 `ListObjectsV2`（`start-after` / `continuation-token`）、`ListObjectsV1`（`marker`）或 `ListObjectVersions`（`key-marker` / `version-id-marker`）遍历桶或前缀时，必须按字典序不遗漏地返回每个可见键，直到 `IsTruncated=false`。社区报告的两个问题（`@sagiba` 提交的 [#363](https://github.com/pgsty/silo/issues/363) 与 [#373](https://github.com/pgsty/silo/issues/373)）揭示了冷盘遍历、metacache 缓存流和单条分页之间相互叠加的六处缺陷——它们会让列表在仍有后续键时提前以 `IsTruncated=false` 结束。
 
@@ -45,4 +45,4 @@ PR #376 在 `cmd/metacache-walk.go`、`cmd/metacache-set.go`、`cmd/metacache-st
 
 `cmd/metacache-walk-forward_test.go` 与 `cmd/metacache-stream_test.go` 覆盖了冷 V1/V2 分页、连续目录对象碰撞下的显式 marker 与服务端游标续传、带兄弟键与子键的精确前缀匹配、单盘全限额 `WalkDir` 遍历、每页 1/2 键的多版本续传以及跨块缓存分页（`TestWalkDirForwardTo`、`TestWalkDirLimit`、`TestListObjectsForwardPagination`、`TestListObjectVersionsForwardIncludesMarker`、`TestListObjectVersionsForwardPagination` 与 `TestMetacachePageAcrossBlocks`）。
 
-[PR #376](https://github.com/pgsty/silo/pull/376) · [Issue #363](https://github.com/pgsty/silo/issues/363) · [Issue #373](https://github.com/pgsty/silo/issues/373) · [SILO 20261206 发布准备](/zh/release/silo-20261206/)
+[PR #376](https://github.com/pgsty/silo/pull/376) · [Issue #363](https://github.com/pgsty/silo/issues/363) · [Issue #373](https://github.com/pgsty/silo/issues/373) · [SILO 20261207 发布说明](/zh/release/silo-20261207/)

@@ -23,7 +23,7 @@ For more information on how MinIO performs `DELETE` actions on objects, see [Obj
 >
 > [`mc rm`](#command-mc.rm) supports removing multiple objects *or* files in a single command. Consider using the [`--dry-run`](#mc.rm.-dry-run) option to validate that the operation targets only the desired objects/files.
 
-**Recursive deletion error boundaries (mcli 20261206 Draft Release):** Starting with [mcli 20261206](/release/mcli-20261206/) ([`pgsty/mc#91`](https://github.com/pgsty/mc/pull/91)), recursive `mcli rm` continues deleting independent objects after per-object WORM/Object Lock or permission rejections (printing each failed key and version ID and exiting non-zero), stops further batches and remaining buckets on request-level or transport failures while draining already-confirmed deletion receipts, and preserves raw S3 key paths verbatim (including `.`, `..`, and repeated slashes) in delete receipts. See [mcli Mirror & Removal Safety](/blog/design/mcli-mirror-and-removal-safety/).
+**Recursive deletion error boundaries (mcli 20261207):** Starting with [mcli 20261207](/release/mcli-20261207/) ([`pgsty/mc#91`](https://github.com/pgsty/mc/pull/91)), recursive `mcli rm` continues deleting independent objects after per-object WORM/Object Lock or permission rejections (printing each failed key and version ID and exiting non-zero), stops further batches and remaining buckets on request-level or transport failures while draining already-confirmed deletion receipts, and preserves raw S3 key paths verbatim (including `.`, `..`, and repeated slashes) in delete receipts. See [mcli Mirror & Removal Safety](/blog/design/mcli-mirror-and-removal-safety/).
 
 {{< tabs group="example-syntax" >}}
 {{< tab label="EXAMPLE" value="example" >}}
@@ -115,6 +115,8 @@ Allows removing an object held under [GOVERNANCE](/administration/object-managem
 *Optional*
 
 Allows running [`mc rm`](#command-mc.rm) when the [`ALIAS`](#mc.rm.ALIAS) specifies the root (all buckets) on the MinIO deployment.
+
+mcli 20261207 checks the original target against the resolved S3 bucket. It validates all command-line targets before deletion and each `--stdin` target as it is read. An empty or ambiguous bucket component is rejected even with both `--force` and `--dangerous`.
 
 When combined with [`--versions`](#mc.rm.-versions), this flag directs [`mc rm`](#command-mc.rm) to permanently remove all objects *and* versions from the `ALIAS` target.
 

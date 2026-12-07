@@ -18,7 +18,7 @@ Pigsty 维护的客户端在独立归档与 Linux 软件包中以 **`mcli`** 发
 
 Silo 项目无法保证它与每一种其他 S3 兼容服务的行为，因为各家实现存在差异。在将其他服务视为兼容对象前，请先测试工作负载依赖的操作。
 
-当前已发布版本为 [mcli 20261112](/zh/release/mcli-20261112/)（`RELEASE.2026-11-12T00-00-00Z`），使用 Go 1.27.4、`silo-pkg` [v3.16.1](/zh/release/pkg-3.16.1/) 与上游 SDK `v7.4.2-0.20261025165926-320af050c445`；**[mcli 20261206](/zh/release/mcli-20261206/)**（`RELEASE.2026-12-06T00-00-00Z`、`silo-pkg v3.17.0`）目前为已签名待公开的 Draft Release。完整行为变化见[兼容性注记](/zh/compatibility/mcli/#current-release)，Server/Console 版本边界见[组件矩阵](/zh/compatibility/versions/)。
+当前可下载 [mcli 20261207](/zh/release/mcli-20261207/)（`RELEASE.2026-12-07T07-00-00Z`，软件包版本 `20261207070000.0.0`）的安装包与容器镜像，基于 Go 1.27.4（`GO-2026-6859`）、`silo-pkg` [v3.17.3](/zh/release/pkg-3.17.3/) 与上游 SDK `v7.4.2-0.20261201125331-e5ff8843d678` 构建。完整行为变化见[兼容性注记](/zh/compatibility/mcli/#current-release)，Server/Console 版本边界见[组件矩阵](/zh/compatibility/versions/)。
 
 [`mc`](#command-mc) 的语法如下：
 

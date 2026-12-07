@@ -7,7 +7,7 @@ upstream_modified: true
 ---
 
 > [!NOTE]
-> **Console 2.5.1 – 2.7.0 更新：** 新增 Tasks 抽屉用于跟踪分批传输与批量操作进度（取消任务会停止后续批次，但不会回滚已完成的修改）；文本/Markdown/CSV 预览超过 `1 MiB` 时会显示截断提示；ZIP 归档预览在输出首字节前失败时会保留原始 S3 错误状态；对象列表的排序、筛选与全选作用于当前已加载的分页（[Console 2.5.1](/zh/release/console-2.5.1/#objects)）。[Console 2.6.0](/zh/release/console-2.6.0/) 新增按需文件夹大小扫描、带可选 PostgreSQL worker 持久化的存储桶用量刷新、创建前存储桶校验以及精确整数配额换算。[Console v2.7.0](/zh/release/console-2.7.0/)（`4e91ae506e70`，已内嵌于 [SILO Server 20261109](/zh/release/silo-20261109/)）将界面扩展为十种语言，支持在普通 HTTP（`http://<ip>:9001`）下执行**计算文件夹大小**与复制 SSE-C 解密密钥，对畸形或截断的分段上传返回 HTTP `400` 错误，并修复 `console usage-worker` 的 TLS 证书信任、跨时间片累计扫描预算、关停/删桶状态持久化以及 `HTTP 429` 繁忙重试。
+> **Console 2.5.1 – 2.8.2 更新：** 新增 Tasks 抽屉用于跟踪分批传输与批量操作进度（取消任务会停止后续批次，但不会回滚已完成的修改）；文本/Markdown/CSV 预览超过 `1 MiB` 时会显示截断提示；ZIP 归档预览在输出首字节前失败时会保留原始 S3 错误状态；对象列表的排序、筛选与全选作用于当前已加载的分页（[Console 2.5.1](/zh/release/console-2.5.1/#objects)）。[Console 2.6.0](/zh/release/console-2.6.0/) 新增按需文件夹大小扫描、带可选 PostgreSQL worker 持久化的存储桶用量刷新、创建前存储桶校验以及精确整数配额换算。[Console v2.7.0](/zh/release/console-2.7.0/) 将界面扩展为十种语言，支持在普通 HTTP（`http://<ip>:9001`）下执行**计算文件夹大小**与复制 SSE-C 解密密钥，对畸形或截断的分段上传返回 HTTP `400` 错误，并修复 `console usage-worker` 的 TLS 证书信任、跨时间片累计扫描预算、关停/删桶状态持久化以及 `HTTP 429` 繁忙重试。[Console v2.8.2](/zh/release/console-2.8.2/)（内嵌于 [SILO Server 20261207](/zh/release/silo-20261207/)）改为按实际渲染容器宽度（`ResizeObserver`）动态计算**存储桶**列表列宽并保持对称滚动留白（[`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)），同时修复按 `Escape` 关闭上一弹窗后立即打开新弹窗时的实例生命周期问题。
 
 <a id="managing-objects"></a>
 <a id="minio-console-managing-objects"></a>
@@ -27,7 +27,7 @@ upstream_modified: true
 
 自 [SILO Server 20261026](/zh/release/silo-20261026/#server-20261026) 起，Console 的 `account-info` 请求改为读取实时存储桶清单，创建或删除存储桶后刷新即可获取最新列表（存储桶容量统计仍由后台扫描器更新）。此前的 Server 20261018 返回缓存的存储桶列表。
 
-在 [Console v2.7.0](/zh/release/console-2.7.0/)（内嵌于 [SILO Server 20261109](/zh/release/silo-20261109/)）中，**计算文件夹大小**与 SSE-C 解密密钥复制按钮在普通 HTTP（`http://<ip>:9001`）下无需浏览器安全上下文即可正常工作；畸形或截断的分段上传会返回 `400` 客户端错误，而不会导致请求处理器 panic。
+自 [Console v2.7.0](/zh/release/console-2.7.0/) 起（包括当前内嵌于 [SILO Server 20261207](/zh/release/silo-20261207/) 的 [Console v2.8.2](/zh/release/console-2.8.2/)），**计算文件夹大小**与 SSE-C 解密密钥复制按钮在普通 HTTP（`http://<ip>:9001`）下无需浏览器安全上下文即可正常工作；畸形或截断的分段上传会返回 `400` 客户端错误，而不会导致请求处理器 panic。
 
 对象浏览器会列出已认证用户在该部署上有权访问的存储桶和对象。
 

@@ -14,8 +14,8 @@ upstream_modified: true
 
 本文档假定已安装 Docker、Podman 或其他支持 OCI 容器镜像格式的类似 runtime。已发布的 `docker.io/pgsty/silo` 提供两种多架构（`linux/amd64`、`linux/arm64`）发行镜像变体：
 
-- **标准镜像（`docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z`）：** 基于 [Red Hat Universal Base Image 9 Micro](https://catalog.redhat.com/software/container-stacks/detail/609560d9e2b160d361d24f98) 构建，内置 `silo`、`mcli`（含 `mc` 符号链接）、静态 `curl`、POSIX 入口脚本，并在 `/licenses/` 下附带 SILO 许可文件、在 `/licenses/mcli` 下附带 `mcli` 许可文件（[#295](https://github.com/pgsty/silo/pull/295)）。
-- **Distroless 镜像（`docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z-distroless`）：** 基于 `gcr.io/distroless/static-debian12` 构建，仅包含 `silo` 二进制与 `/licenses/`（不含 shell、`mcli`、`curl` 或入口脚本）。该镜像携带与标准 UBI 镜像完全一致的 UBI 系统 CA 根证书束（`/etc/ssl/certs/ca-certificates.crt`，[#295](https://github.com/pgsty/silo/pull/295)），并配置内置 `HEALTHCHECK` 执行 `/usr/bin/silo healthcheck ready`（见[健康检查 API](/zh/operations/monitoring/healthcheck-probe/#native-probe)）。标准镜像部署同样可直接调用 `silo healthcheck` 作为容器探针。
+- **标准镜像（`docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z`）：** 基于 [Red Hat Universal Base Image 9 Micro](https://catalog.redhat.com/software/container-stacks/detail/609560d9e2b160d361d24f98) 构建，内置 `silo`、`mcli`（含 `mc` 符号链接）、静态 `curl`、POSIX 入口脚本，并在 `/licenses/` 下附带 SILO 许可文件、在 `/licenses/mcli` 下附带 `mcli` 许可文件（[#295](https://github.com/pgsty/silo/pull/295)）。
+- **Distroless 镜像（`docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z-distroless`）：** 基于 `gcr.io/distroless/static-debian12` 构建，仅包含 `silo` 二进制与 `/licenses/`（不含 shell、`mcli`、`curl` 或入口脚本）。该镜像携带与标准 UBI 镜像完全一致的 UBI 系统 CA 根证书束（`/etc/ssl/certs/ca-certificates.crt`，[#295](https://github.com/pgsty/silo/pull/295)），并配置内置 `HEALTHCHECK` 执行 `/usr/bin/silo healthcheck ready`（见[健康检查 API](/zh/operations/monitoring/healthcheck-probe/#native-probe)）。标准镜像部署同样可直接调用 `silo healthcheck` 作为容器探针。
 
 Silo 容器的功能和性能可能会受到基础操作系统的限制。
 
@@ -26,7 +26,7 @@ Silo 容器的功能和性能可能会受到基础操作系统的限制。
 >
 > 下面的示例仅覆盖用于开发或评估的单机单盘和单机多盘部署；它们不构成 Docker Compose、Docker Swarm 或其他容器编排器上的生产级多机多盘拓扑或升级契约。生产环境的分布式部署应使用经过验证的 [Kubernetes Tenant 流程](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/)，并针对实际环境验证持久化、网络、故障域与升级。
 >
-> 示例以 [Server 20261109](/zh/release/silo-20261109/)（`RELEASE.2026-11-09T00-00-00Z`）为目标。生产部署还需验证实际负载，并记录镜像摘要以便回滚。
+> 示例以 [Server 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为目标。生产部署还需验证实际负载，并记录镜像摘要以便回滚。
 >
 > SILO 禁止原地自更新，`MINIO_UPDATE=off` 不会重新启用它。容器升级应替换为经过验证的 SILO 标签或摘要，不应调用 `mc admin update`。
 
@@ -83,10 +83,10 @@ podman run \
    -e "MINIO_UPDATE=off" \
    -e "MINIO_ROOT_USER=ROOTNAME" \
    -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-   docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z server /data --console-address ":9001"
+   docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z server /data --console-address ":9001"
 ```
 
-该命令将端口 `9000` 绑定到 S3 API，将端口 `9001` 绑定到 Web Console。若要改用 Distroless 镜像，请将镜像引用替换为 `docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z-distroless`。
+该命令将端口 `9000` 绑定到 S3 API，将端口 `9001` 绑定到 Web Console。若要改用 Distroless 镜像，请将镜像引用替换为 `docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z-distroless`。
 
 宿主机目录 `~/silo/data` 会挂载到容器内的 `/data` 目录。可按需修改 [`MINIO_ROOT_USER`](/zh/reference/minio-server/settings/root-credentials/#envvar.MINIO_ROOT_USER) 和 [`MINIO_ROOT_PASSWORD`](/zh/reference/minio-server/settings/root-credentials/#envvar.MINIO_ROOT_PASSWORD) 设置 root 登录凭据。
 
@@ -106,7 +106,7 @@ podman run \
    -e "MINIO_UPDATE=off" \
    -e "MINIO_ROOT_USER=ROOTNAME" \
    -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-   docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
+   docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
 ```
 
 测试磁盘级故障隔离时，请将 `~/silo/data-1` 至 `~/silo/data-4` 替换为独立挂载的宿主机磁盘路径（例如 `/mnt/drive-1:/mnt/drive-1`）。在 Windows 宿主机上，请使用 Windows 路径语法指定本地目录，例如 `C:\silo\data:/data`。
@@ -125,10 +125,10 @@ docker run \
    -e "MINIO_UPDATE=off" \
    -e "MINIO_ROOT_USER=ROOTNAME" \
    -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-   docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z server /data --console-address ":9001"
+   docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z server /data --console-address ":9001"
 ```
 
-该命令将端口 `9000` 绑定到 S3 API，将端口 `9001` 绑定到 Web Console。若要改用 Distroless 镜像，请将镜像引用替换为 `docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z-distroless`。
+该命令将端口 `9000` 绑定到 S3 API，将端口 `9001` 绑定到 Web Console。若要改用 Distroless 镜像，请将镜像引用替换为 `docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z-distroless`。
 
 宿主机目录 `~/silo/data` 会挂载到容器内的 `/data` 目录。可按需修改 [`MINIO_ROOT_USER`](/zh/reference/minio-server/settings/root-credentials/#envvar.MINIO_ROOT_USER) 和 [`MINIO_ROOT_PASSWORD`](/zh/reference/minio-server/settings/root-credentials/#envvar.MINIO_ROOT_PASSWORD) 设置 root 登录凭据。
 
@@ -148,7 +148,7 @@ docker run \
    -e "MINIO_UPDATE=off" \
    -e "MINIO_ROOT_USER=ROOTNAME" \
    -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-   docker.io/pgsty/silo:RELEASE.2026-11-09T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
+   docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
 ```
 
 测试磁盘级故障隔离时，请将 `~/silo/data-1` 至 `~/silo/data-4` 替换为独立挂载的宿主机磁盘路径（例如 `/mnt/drive-1:/mnt/drive-1`）。在 Windows 宿主机上，请使用 Windows 路径语法指定本地目录，例如 `C:\silo\data:/data`。

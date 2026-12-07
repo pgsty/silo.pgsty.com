@@ -9,17 +9,18 @@ upstream_modified: true
 <a id="minio-console-settings"></a>
 <a id="minio-server-envvar-console"></a>
 
-## 内嵌与独立 Console（SILO 20261109 / Console v2.7.0） {#embedded-compatibility}
+## 内嵌与独立 Console（SILO 20261207 / Console v2.8.2） {#embedded-compatibility}
 
-[SILO 20261109](/zh/release/silo-20261109/)（`RELEASE.2026-11-09T00-00-00Z`）内嵌 [Console v2.7.0](/zh/release/console-2.7.0/)（`4e91ae506e70`）；独立部署使用镜像 `docker.io/pgsty/silo-console:v2.7.0`。单独更新独立部署的 Console 二进制或容器镜像**不会**替换旧版 `silo` 服务端二进制内嵌的 Console。
+[SILO 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）内嵌 [Console v2.8.2](/zh/release/console-2.8.2/)；独立部署使用镜像 `docker.io/pgsty/silo-console:v2.8.2`。单独更新独立部署的 Console 二进制或容器镜像**不会**替换旧版 `silo` 服务端二进制内嵌的 Console。
 
-Console `v2.7.0` 包含以下运行与运维能力：
+Console `v2.8.2` 包含以下运行与运维能力：
 
-- **十种界面语言与文档路由：** 登录页菜单与命令面板提供十种界面语言（含阿拉伯语从右向左布局，详见[设计记录](/zh/blog/design/console-languages/)）；简体中文界面打开 `/zh/` 中文文档，其余界面语言打开英文文档。
-- **API 文档：** 在 `/api/v1/docs` 提供基于 Redoc 3 的 API 文档，并将 `/swagger.json` 直接路由至后端 API 而非前端 SPA 回退页。
-- **普通 HTTP 浏览器操作：** 在普通 HTTP（`http://<ip>:9001`）下无需浏览器安全上下文即可执行**计算文件夹大小**与复制 SSE-C 解密密钥，并对畸形或截断的分段上传返回 HTTP `400`。
-- **独立容器运行环境：** `docker.io/pgsty/silo-console:v2.7.0` 内置 UBI 系统根证书包（`/etc/ssl/certs/ca-certificates.crt`）与可写 `/tmp` 目录（权限 `1777`），支持出站 HTTPS 连接与分段上传临时文件。
-- **用量后台进程（`console usage-worker`）：** 支持 `--certs-dir`，统一信任系统根证书、`certs/CAs` 及 Console 的 `public.crt`；`CONSOLE_USAGE_SCAN_TIMEOUT` 仅跨时间片累计活跃列举耗时，不计入排队等待时间。完整 `CONSOLE_USAGE_*` 配置详见[用量扫描](/zh/administration/console/managing-objects/#usage-scans)。
+- **Go 1.27.4 与入站 HTTPS TLS 密钥交换组：** 基于 Go `1.27.4` 构建（修复 `GO-2026-6859`），入站 HTTPS 监听器遵循 Go 默认 TLS 密钥交换组，不再将 `CurvePreferences` 固定为 `CurveP256`（[`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)）。
+- **IAM 与 KMS 策略对齐：** 升级 [`silo-pkg v3.17.3`](/zh/release/pkg-3.17.3/)，对齐 KMS 密钥 ARN 字面校验（`arn:minio:kms:::<key-pattern>`）、SSE-KMS 密钥 ID 规范化以及桶级裸桶 `Resource`/`NotResource` 匹配。
+- **存储桶表格与弹窗可靠性：** 按实际渲染容器宽度（`ResizeObserver`）动态计算**存储桶**列表列宽并保持滚动条对称留白（[`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)），同时修复按 `Escape` 关闭上一弹窗后立即打开新弹窗时实例被提前清理的问题。
+- **十种界面语言与文档路由（自 `v2.7.0` 起）：** 登录页菜单与命令面板提供十种界面语言（含阿拉伯语从右向左布局，详见[设计记录](/zh/blog/design/console-languages/)）；简体中文界面打开 `/zh/` 中文文档，其余界面语言打开英文文档。
+- **API 文档与普通 HTTP 浏览器操作（自 `v2.7.0` 起）：** 在 `/api/v1/docs` 提供基于 Redoc 3 的 API 文档（`/swagger.json` 直接路由至后端 API），在普通 HTTP（`http://<ip>:9001`）下支持**计算文件夹大小**与复制 SSE-C 解密密钥，并对畸形或截断的分段上传返回 HTTP `400`。
+- **独立容器与用量后台进程（自 `v2.7.0` 起）：** `docker.io/pgsty/silo-console:v2.8.2` 内置 UBI 系统根证书包（`/etc/ssl/certs/ca-certificates.crt`）与可写 `/tmp` 目录（权限 `1777`）；`console usage-worker` 支持 `--certs-dir`，且 `CONSOLE_USAGE_SCAN_TIMEOUT` 仅累计活跃列举耗时而不计入排队等待时间（详见[用量扫描](/zh/administration/console/managing-objects/#usage-scans)）。
 
 本机代理来源地址识别（[#147](https://github.com/pgsty/silo/issues/147)）与内嵌 WebSocket 连接限额（[#148](https://github.com/pgsty/silo/issues/148)）在当前 SILO 版本中按如下规则生效。
 

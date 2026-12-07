@@ -41,7 +41,7 @@ Every bucket-level S3 operation authorizes with an empty object name. The IAM ma
 ```go
 resource.WriteString(args.BucketName)
 if args.ObjectName != "" {
-    // "bucket/object"
+   // "bucket/object"
 } else {
     resource.WriteByte('/') // "bucket/"  <-- the defect
 }

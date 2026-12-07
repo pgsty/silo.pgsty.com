@@ -16,15 +16,15 @@
   --sf-soft: var(--bs-secondary-color, var(--ink-soft, #3d4e61));
   --sf-mute: var(--bs-tertiary-color, var(--ink-mute, #66788c));
   --sf-hover: var(--bs-link-hover-color, var(--pg-strong, #1d588c));
-  --sf-silk: var(--td-shell-muted-fg, #5d7189);
-  --sf-mono: var(--bs-font-monospace, var(--font-mono, ui-monospace, monospace));
+  --sf-silk: var(--td-brand-silk, var(--td-shell-muted-fg, #5d7189));
+  --sf-mono: var(--td-meta-font-family, var(--bs-font-monospace, var(--font-mono, ui-monospace, monospace)));
   margin-top: 3rem;
   position: relative;
   z-index: 115;
   border-top: 1px solid var(--sf-line);
   background: var(--sf-bg);
   font-size: 0.9rem;
-  font-family: var(--bs-body-font-family);
+  font-family: var(--td-body-font-family, var(--bs-body-font-family));
   line-height: 1.7;
   letter-spacing: normal;
 }

@@ -45,7 +45,7 @@ When upstream added trailer-based streaming modes in [`76913a9fd`](https://githu
 // Inherited upstream switch in setAuthMiddleware (cmd/auth-handler.go)
 switch aType {
 case authTypeSigned, authTypeStreamingSigned, authTypeStreamingSignedTrailer:
-    // authTypeStreamingUnsignedTrailer was omitted!
+   // authTypeStreamingUnsignedTrailer was omitted!
     amzDate, errCode := parseAmzDateHeader(r)
     if errCode != ErrNone {
         writeErrorResponse(r.Context(), w, errorCodes.ToAPIErr(errCode), r.URL)

@@ -9,7 +9,7 @@ weight: 10
 url: "/blog/design/list-pagination-markers/"
 ---
 
-**Merged on `pgsty/silo` `main` in [PR #376](https://github.com/pgsty/silo/pull/376) ([`17390407e`](https://github.com/pgsty/silo/commit/17390407e) .. [`0fadd74c8`](https://github.com/pgsty/silo/commit/0fadd74c8)), resolving [#363](https://github.com/pgsty/silo/issues/363) and [#373](https://github.com/pgsty/silo/issues/373); slated for [SILO Server 20261206](/release/silo-20261206/).**
+**Shipped in [SILO Server 20261207](/release/silo-20261207/) ([PR #376](https://github.com/pgsty/silo/pull/376), [`17390407e`](https://github.com/pgsty/silo/commit/17390407e) .. [`0fadd74c8`](https://github.com/pgsty/silo/commit/0fadd74c8)), resolving [#363](https://github.com/pgsty/silo/issues/363) and [#373](https://github.com/pgsty/silo/issues/373).**
 
 Reliable S3 pagination guarantees that walking a bucket or prefix with `ListObjectsV2` (`start-after` / `continuation-token`), `ListObjectsV1` (`marker`), or `ListObjectVersions` (`key-marker` / `version-id-marker`) visits every visible key in lexicographical order until `IsTruncated=false`. Two community bug reports ([#363](https://github.com/pgsty/silo/issues/363), [#373](https://github.com/pgsty/silo/issues/373) by `@sagiba`) exposed six interacting defects across cold disk walks, metacache streams, and single-item page limits that could terminate a listing early with `IsTruncated=false` while additional keys remained.
 
@@ -45,4 +45,4 @@ PR #376 fixes all six paths across `cmd/metacache-walk.go`, `cmd/metacache-set.g
 
 `cmd/metacache-walk-forward_test.go` and `cmd/metacache-stream_test.go` exercise cold V1/V2 pagination, explicit markers and server-issued continuation tokens across successive directory-object collisions, exact prefix leaves with siblings, single-drive `WalkDir` across every limit value, multi-version key resumption at one and two keys per page, and cross-block cached pagination (`TestWalkDirForwardTo`, `TestWalkDirLimit`, `TestListObjectsForwardPagination`, `TestListObjectVersionsForwardIncludesMarker`, `TestListObjectVersionsForwardPagination`, and `TestMetacachePageAcrossBlocks`).
 
-[PR #376](https://github.com/pgsty/silo/pull/376) · [Issue #363](https://github.com/pgsty/silo/issues/363) · [Issue #373](https://github.com/pgsty/silo/issues/373) · [SILO 20261206 Release Preparation](/release/silo-20261206/)
+[PR #376](https://github.com/pgsty/silo/pull/376) · [Issue #363](https://github.com/pgsty/silo/issues/363) · [Issue #373](https://github.com/pgsty/silo/issues/373) · [SILO 20261207 Release Notes](/release/silo-20261207/)

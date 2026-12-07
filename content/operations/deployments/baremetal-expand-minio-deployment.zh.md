@@ -221,24 +221,24 @@ MinIO 建议预先规划足以存放 **至少** 2 年数据的存储容量，并
 
 ### 1) 在新服务器池的每个节点上安装 Silo 二进制 {#install-the-minio-binary-on-each-node-in-the-new-server-pool}
 
-安装与现有 pool **完全相同的公开 Silo 版本**（例如 [SILO 20261109](/zh/release/silo-20261109/)，标签 `RELEASE.2026-11-09T00-00-00Z`，软件包版本 `20261109000000.0.0`）。从[下载与安装](/zh/download/#server)获取 x86-64 或 ARM64 的 RPM、DEB 或独立归档，并在安装前校验 SHA-256 摘要。当前 Silo 发布只提供这两种 Linux 架构，因此已删除继承文档中指向未发布 `ppc64le` 与 `s390x` 制品的说明。
+安装与现有 pool **完全相同的公开 Silo 版本**（例如 [SILO 20261207](/zh/release/silo-20261207/)，标签 `RELEASE.2026-12-07T07-00-00Z`，软件包版本 `20261207070000.0.0`）。从[下载与安装](/zh/download/#server)获取 x86-64 或 ARM64 的 RPM、DEB 或独立归档，并在安装前校验 SHA-256 摘要。当前 Silo 发布只提供这两种 Linux 架构，因此已删除继承文档中指向未发布 `ppc64le` 与 `s390x` 制品的说明。
 
 {{< tabs group="rpmrhel-debdebianubuntu-tab3" >}}
 {{< tab label="RPM（RHEL 系）" value="rpmrhel" >}}
 ```shell
-sudo dnf install ./silo-20261109000000.0.0-*.rpm
+sudo dnf install ./silo-20261207070000.0.0-*.rpm
 ```
 {{< /tab >}}
 {{< tab label="DEB（Debian/Ubuntu）" value="debdebianubuntu" >}}
 ```shell
-sudo dpkg -i ./silo_20261109000000.0.0_amd64.deb
+sudo dpkg -i ./silo_20261207070000.0.0_amd64.deb
 ```
 
 ARM64 主机请使用名称中带 `arm64` 的软件包。
 {{< /tab >}}
 {{< tab label="独立归档" value="tab3" >}}
 ```shell
-tar -xzf silo_20261109000000.0.0_linux_*.tar.gz
+tar -xzf silo_20261207070000.0.0_linux_*.tar.gz
 sudo install -m 0755 ./silo /usr/local/bin/silo
 silo --version
 ```
@@ -273,7 +273,7 @@ SILO 的 RPM/DEB 软件包安装以下文件，并创建 `silo` 系统用户和�
 
 服务以 `silo:silo` 身份运行。为兼容已有部署，服务单元先读取 `/etc/default/minio`，再读取 `/etc/default/silo`，后者的同名配置覆盖前者；单元还声明与 `minio.service` 冲突，避免两个服务同时访问同一份数据。详见[安装布局](/zh/compatibility/binary/#layout)。
 
-手工安装归档时，创建专用的 `silo` 用户和组，并授予其数据目录和证书目录所需权限。以[当前 SILO 服务单元](https://github.com/pgsty/silo/blob/RELEASE.2026-11-09T00-00-00Z/silo.service)为模板，将本地单元安装到 `/etc/systemd/system/silo.service`。如果可执行文件安装在 `/usr/local/bin/silo`，同时调整 `AssertFileIsExecutable` 和 `ExecStart`，不要照搬软件包的 `/usr/bin/silo` 路径。
+手工安装归档时，创建专用的 `silo` 用户和组，并授予其数据目录和证书目录所需权限。以[当前 SILO 服务单元](https://github.com/pgsty/silo/blob/RELEASE.2026-12-07T07-00-00Z/silo.service)为模板，将本地单元安装到 `/etc/systemd/system/silo.service`。如果可执行文件安装在 `/usr/local/bin/silo`，同时调整 `AssertFileIsExecutable` 和 `ExecStart`，不要照搬软件包的 `/usr/bin/silo` 路径。
 
 检查实际生效的单元及覆盖配置，修改后重新加载：
 
@@ -302,8 +302,8 @@ sudo systemctl daemon-reload
   每台主机都有 4 块本地直连驱动器，挂载点连续：
 
   ```shell
-  /mnt/disk1/minio   /mnt/disk3/minio
-  /mnt/disk2/minio   /mnt/disk4/minio
+ /mnt/disk1/minio  /mnt/disk3/minio
+ /mnt/disk2/minio  /mnt/disk4/minio
   ```
 
 - 新的 服务器池 由八台使用连续主机名的新 MinIO 主机构成：
@@ -318,10 +318,10 @@ sudo systemctl daemon-reload
 - 所有主机都具有八块本地直连驱动器，挂载点连续：
 
   ```shell
-  /mnt/disk1/minio  /mnt/disk5/minio
-  /mnt/disk2/minio  /mnt/disk6/minio
-  /mnt/disk3/minio  /mnt/disk7/minio
-  /mnt/disk4/minio  /mnt/disk8/minio
+ /mnt/disk1/minio /mnt/disk5/minio
+ /mnt/disk2/minio /mnt/disk6/minio
+ /mnt/disk3/minio /mnt/disk7/minio
+ /mnt/disk4/minio /mnt/disk8/minio
   ```
 
 - 该部署有一个运行在 `https://minio.example.net` 的负载均衡器，用于管理到所有 MinIO 主机的连接。 在此步骤中，负载均衡器不应将请求路由到新主机，但应已准备好所需的配置更新计划。

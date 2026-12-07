@@ -85,7 +85,7 @@
   color: var(--ink);
   font-family: var(--font-display);
   font-size: clamp(3.4rem, 7vw, 6.8rem);
-  font-weight: 700;
+  font-weight: var(--display-weight, 700);
   letter-spacing: -0.055em;
   line-height: 0.94;
 }
@@ -129,7 +129,7 @@
 .case-scan-board::before {
   inset: 11px;
   border: 1px solid var(--line);
-  border-radius: calc(var(--radius-lg) - 4px);
+  border-radius: var(--radius-md);
 }
 
 .case-scan-board::after {
@@ -426,7 +426,7 @@
   transition: filter 160ms ease, opacity 160ms ease, transform 160ms ease;
 }
 
-html[data-theme='light'] .case-wall-tile__logo img {
+:is(html[data-bs-theme='light'], html[data-theme='light']) .case-wall-tile__logo img {
   filter: grayscale(1) contrast(0.8);
   opacity: 0.72;
 }
@@ -537,7 +537,7 @@ html[data-theme='light'] .case-wall-tile__logo img {
   opacity: 0.92;
 }
 
-html[data-theme='light'] .case-story-visual img {
+:is(html[data-bs-theme='light'], html[data-theme='light']) .case-story-visual img {
   filter: grayscale(1) contrast(0.82);
   opacity: 0.82;
 }

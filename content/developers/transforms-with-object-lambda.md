@@ -7,7 +7,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and illustrative output target [SILO 20261109](/release/silo-20261109/) (`RELEASE.2026-11-09T00-00-00Z`). See [downloads](/download/) and the [release upgrade requirements](/release/silo-20261109/#upgrade).
+**Version scope:** commands and illustrative output target [SILO 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`). See [downloads](/download/) and the [release upgrade requirements](/release/silo-20261207/#upgrade).
 
 <a id="transforms-with-object-lambda"></a>
 <a id="developers-object-lambda"></a>
@@ -211,7 +211,7 @@ Silo Object Storage Server
 Copyright: 2015-2025 MinIO, Inc.
 Modifications: Copyright 2025-2026 PGSTY
 License: GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
-Version: RELEASE.2026-11-09T00-00-00Z (go1.27.3 linux/arm64)
+Version: RELEASE.2026-12-07T07-00-00Z (go1.27.4 linux/arm64)
 
 Status:         1 Online, 0 Offline.
 API: http://192.168.64.21:9000  http://127.0.0.1:9000
@@ -255,7 +255,7 @@ To test the Lambda handler function, first create an object to transform. Then i
 
    func main() {
 
-      // Connect to the MinIO deployment
+     // Connect to the MinIO deployment
       s3Client, err := minio.New("localhost:9000", &minio.Options{
          Creds:  credentials.NewStaticV4("my_admin_user", "my_admin_password", ""),
          Secure: false,
@@ -264,17 +264,17 @@ To test the Lambda handler function, first create an object to transform. Then i
          log.Fatalln(err)
       }
 
-      // Set the Lambda function target using its ARN
+     // Set the Lambda function target using its ARN
       reqParams := make(url.Values)
       reqParams.Set("lambdaArn", "arn:minio:s3-object-lambda::myfunction:webhook")
 
-      // Generate a presigned url to access the original object
+     // Generate a presigned url to access the original object
       presignedURL, err := s3Client.PresignedGetObject(context.Background(), "myfunctionbucket", "testobject", time.Duration(1000)*time.Second, reqParams)
       if err != nil {
          log.Fatalln(err)
       }
 
-      // Print the URL to stdout
+     // Print the URL to stdout
       fmt.Println(presignedURL)
    }
    ```

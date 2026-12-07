@@ -52,11 +52,11 @@ type BatchJobKeyRotateEncryption struct {
 }
 
 func (e BatchJobKeyRotateEncryption) Validate() error {
-    // ... decodes e.Context into ctx ...
+   // ... decodes e.Context into ctx ...
     e.kmsContext = kms.Context{}
     maps.Copy(e.kmsContext, ctx)
     ctx["MinIO batch API"] = "batchrotate"
-    // ... probes GlobalKMS.GenerateKey ...
+   // ... probes GlobalKMS.GenerateKey ...
 }
 ```
 

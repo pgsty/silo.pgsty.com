@@ -9,7 +9,7 @@ weight: 10
 url: "/zh/blog/design/multi-pool-config-consistency/"
 ---
 
-**已合入 `pgsty/silo` `main` 分支（[`d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b) 与 [PR #384](https://github.com/pgsty/silo/pull/384) [`02abeb806`](https://github.com/pgsty/silo/commit/02abeb806)），计划随 [SILO Server 20261206](/zh/release/silo-20261206/) 发布。**
+**已随 [SILO Server 20261207](/zh/release/silo-20261207/) 正式发布（[`d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b)、[PR #384](https://github.com/pgsty/silo/pull/384) [`02abeb806`](https://github.com/pgsty/silo/commit/02abeb806) 与 [PR #387](https://github.com/pgsty/silo/pull/387) [`84fd5f8ad`](https://github.com/pgsty/silo/commit/84fd5f8ad)）。**
 
 集群内部元数据（IAM 记录、存储桶配置、复制状态与用量缓存等）以对象形式保存在 `.minio.sys` 元数据桶中，分布在承载业务数据的同一组纠删码存储池里。在多存储池部署中，同一个配置键可能位于某个存储池，而其他存储池要么没有副本，要么残留历史写入或池迁移留下的旧副本。一旦读取或重写把失联或元数据损坏的存储池误判为“空”，SILO 就可能静默回退到默认配置，或在多个池间分裂出冲突副本。
 
@@ -33,6 +33,8 @@ url: "/zh/blog/design/multi-pool-config-consistency/"
 - **严格守住奇偶冗余边界**：偶数盘组在一半磁盘离线时仍可读取；奇数或偶数盘组在过半磁盘离线时无法证明缺失，统一返回读仲裁错误（`metaAbsenceUnproven`）。
 - **全路径统一语义**：元数据查找（`poolLookups`）、条件写前置检查、退役迁移检查与 `.minio.sys` 正文读取共享同一套 `metaEvidence.provesAbsence()` 判定，无需二次读取。同时，更新的删除标记也会终止指定版本读取。
 
+枚举 `.minio.sys` 时，每个纠删集以配置盘数计算仲裁。即使部分盘在线，某个对象仍可能缺少足够的可读副本或缺失证据。此时或足够多的磁盘遍历失败时，枚举返回读仲裁错误。IAM 刷新保留之前的缓存，令牌撤销也会报错，操作方可在磁盘恢复后重试。
+
 ## 重写选池、旧副本清理与时间戳排序 {#rewrite-rules}
 
 重写 `.minio.sys` 对象时，SILO 基于同一套经缺失证明的多池视图选择目标存储池：
@@ -50,13 +52,22 @@ url: "/zh/blog/design/multi-pool-config-consistency/"
 - **单调重写时间戳**：普通配置重写的 `ModTime` 严格晚于所有可见副本（包括退役池上的副本与删除标记）。迁移、复制以及显式指定版本或保留 ETag 的写入维持各自原有时间戳。
 - **按精确文件名隔离扫描缓存**：迁移单集合扫描用量缓存时按精确文件名匹配，不误删其他存储池的缓存文件。
 
+## 投票节点断连时的命名空间锁有界等待 {#lock-quorum}
+
+多存储池下 `.minio.sys` 的命名空间锁仍锚定在 Pool 0（`erasureServerPools.NewNSLock`）。此前当 Pool 0（或任一纠删集中的过半锁投票节点）离线时，`dsync` 将投票节点失联与正常锁竞争同等对待，持续重试直至耗尽 10 分钟锁超时预算（[#386](https://github.com/pgsty/silo/issues/386)）。
+
+[PR #387](https://github.com/pgsty/silo/pull/387)（`84fd5f8ad`）将投票节点断连导致的仲裁不足与锁竞争显式分离：
+
+- **3 秒重连宽限后返回可重试 `503`**：当已连接的锁投票节点不足以达成仲裁（`errLockNoQuorum`）时，`dsync` 最多等待 3 秒重连宽限并执行最后一次取锁尝试，随后立即返回可重试的仲裁错误（`InsufficientReadQuorum` → `503 SlowDownRead`、`InsufficientWriteQuorum` → `503 SlowDownWrite`，或管理写接口上的 `XMinioAdminConfigNoQuorum`）。
+- **与存储复制回退及自适应竞争退避解耦**：锁仲裁错误不会误触发依赖存储层证据的双活复制代理回退，也不会推高自适应锁竞争超时；配置启动引导与排队中的原生归档恢复所有权接管可在短暂锁失联后安全重试。
+
 ## 已知边界 {#limits}
 
 - **部分写漏盘叠加后续丢盘**：若初始写入时已有部分盘未落盘，随后在 heal 修复前又有另一块盘丢失文件，剩余盘数可能满足 `ceil(N/2)` 缺失条件而被判为缺失。
-- **权威池失联期间的双池分裂**：早期版本遗留，或退役池持有唯一副本且失联期间发生重写，都可能造成一个键同时存在于两个池。若失联池上的副本因时钟偏差排序晚于写入端时钟，在该池恢复后旧副本会重新胜出；若其位于退役池，后续迁移还会将其覆盖到新重写之上。
+- **权威池失联期间的双池分裂**：早期版本遗留，或退役池持有唯一副本且失联期间发生重写，都可能造成一个键同时存在于两个池。若失联池上的副本因时钟偏差排序晚于写入端时钟，在该池恢复后旧副本会重新胜出；若其位于退役池，后续迁移还会将其覆盖到新重写之上。修改或删除多池配置前请先恢复存储池可用性，并在恢复后核对落盘配置值。
 
 ## 回归验证 {#verification}
 
-`cmd/erasure-server-pool-config-edge_test.go` 与 `cmd/erasure-server-pool-config-rewrite_test.go` 覆盖了 23 项边界场景，包括 `TestConfigCorruptHoldersAreNotAbsence`、`TestConfigOfflineHoldersAreNotAbsence`、`TestConfigPrechecksProveAbsence`、`TestConfigBodyReadFailureIsNotAbsence`、`TestConfigAbsenceNeedsNoSecondRead`、`TestConfigTieKeepsServedCopy`、`TestConfigRewriteSortsAfterReplacedCopy`、`TestConfigRewriteSortsAfterSuspendedCopy`、`TestConfigMoveRetiresOlderCopies`、`TestConfigWriteWithPoolDown`、`TestConfigDeleteLeftoverIsAbsence` 与 `TestConfigMoveCacheNameIsExact`。
+`cmd/erasure-server-pool-config-edge_test.go`、`cmd/erasure-server-pool-config-rewrite_test.go` 以及 [PR #387](https://github.com/pgsty/silo/pull/387) 的 `dsync` 锁仲裁测试覆盖了 25+ 项边界场景，包括 `TestConfigCorruptHoldersAreNotAbsence`、`TestSinglePoolConfigAbsenceProof`、`TestConfigOfflineHoldersAreNotAbsence`、`TestConfigPrechecksProveAbsence`、`TestConfigBodyReadFailureIsNotAbsence`、`TestConfigAbsenceNeedsNoSecondRead`、`TestConfigTieKeepsServedCopy`、`TestConfigRewriteSortsAfterReplacedCopy`、`TestConfigRewriteSortsAfterSuspendedCopy`、`TestConfigMoveRetiresOlderCopies`、`TestConfigWriteWithPoolDown`、`TestConfigDeleteAcrossPools`、`TestConfigDeleteLeftoverIsAbsence` 与 `TestConfigMoveCacheNameIsExact`。
 
-[PR #384](https://github.com/pgsty/silo/pull/384) · [提交 `02abeb806`](https://github.com/pgsty/silo/commit/02abeb806) · [提交 `d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b) · [SILO 20261206 发布准备](/zh/release/silo-20261206/)
+[PR #384](https://github.com/pgsty/silo/pull/384) · [PR #387](https://github.com/pgsty/silo/pull/387) · [Issue #386](https://github.com/pgsty/silo/issues/386) · [SILO 20261207 发布说明](/zh/release/silo-20261207/)

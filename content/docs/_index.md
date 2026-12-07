@@ -1,7 +1,7 @@
 ---
 title: "PGSTY SILO Documentation"
 linkTitle: "Docs"
-description: "Documentation entry point for SILO 20261112, Console 2.7.2, mcli 20261112, silo-pkg 3.16.1, and KES 20261026."
+description: "Documentation entry point for SILO 20261207, Console 2.8.2, mcli 20261207, silo-pkg 3.17.3, and KES 20261207."
 url: "/docs/"
 weight: 1
 type: docs

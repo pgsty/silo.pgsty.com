@@ -88,8 +88,8 @@ type UpdateServiceAccountReq struct {
    ```go
    nosp := opts.sessionPolicy == nil || opts.sessionPolicy.Version == "" && len(opts.sessionPolicy.Statements) == 0
 
-   // sessionPolicy is nil and there is embedded policy attached we remove
-   // embedded policy at that point.
+  // sessionPolicy is nil and there is embedded policy attached we remove
+  // embedded policy at that point.
    if _, ok := m.Lookup(policy.SessionPolicyName); ok && nosp {
        m.Delete(policy.SessionPolicyName)
        m.Set(iamPolicyClaimNameSA(), inheritedPolicyType)

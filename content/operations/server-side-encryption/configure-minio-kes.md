@@ -9,7 +9,7 @@ upstream_modified: true
 
 <a id="server-side-object-encryption-with-kes"></a>
 
-Use **PGSTY KES** as a separate key encryption service for SILO. Upstream MinIO KES is deprecated, but the maintained [`pgsty/kes`](https://github.com/pgsty/kes) fork has a published [20261026 release](/release/silo-20261026/#kes) (with a Go 1.27.4 / `GO-2026-6859` runtime refresh and cloud-SDK compatibility updates staged on `pgsty/kes` `master` for the next KES release; see [SILO 20261206 KES notes](/release/silo-20261206/#kes)). KES is optional, independently released, and not embedded in the SILO binary. For SILO IAM policies governing `kms:CreateKey`, `kms:KeyStatus`, and SSE-KMS upload conditions (`silo-pkg v3.17.0` / `Server 20261206`), see [KMS Key Resources and SSE-KMS Conditions](/administration/identity-access-management/policy-based-access-control/#kms-key-resources).
+Use **PGSTY KES** as a separate key encryption service for SILO. Upstream MinIO KES is deprecated, but the maintained [`pgsty/kes`](https://github.com/pgsty/kes) fork has tagged [KES 20261207](/release/kes-20261207/) (`RELEASE.2026-12-07T07-00-00Z`, built with Go `1.27.4` for `GO-2026-6859` with refreshed cloud-SDK compatibility; following [KES 20261026](/release/silo-20261026/#kes)). KES is optional, independently released, and not embedded in the SILO binary. For SILO IAM policies governing `kms:CreateKey`, `kms:KeyStatus`, and SSE-KMS upload conditions (`silo-pkg v3.17.3` / [SILO 20261207](/release/silo-20261207/)), see [KMS Key Resources and SSE-KMS Conditions](/administration/identity-access-management/policy-based-access-control/#kms-key-resources).
 
 The maintained integration is **SILO → PGSTY KES → OpenBao KV v2**. SILO encrypts object data; KES authenticates SILO and generates or decrypts data keys; OpenBao persists KES root keys. OpenBao uses KES's `keystore.vault` configuration. See the [integration design](/blog/design/kes-openbao/) for the tested scope and upgrade boundaries.
 
@@ -41,7 +41,7 @@ keystore:
       secret: "REPLACE_WITH_APPROLE_SECRET"
 ```
 
-Use the [PGSTY KES configuration reference](https://github.com/pgsty/kes/blob/RELEASE.2026-10-26T00-00-00Z/server-config.yaml) for the complete configuration, including TLS trust for the key store. Protect the configuration file and provision real credentials outside source control. Keep OpenBao unsealed and test its backup and recovery procedure.
+Use the [PGSTY KES configuration reference](https://github.com/pgsty/kes/blob/RELEASE.2026-12-07T07-00-00Z/server-config.yaml) for the complete configuration, including TLS trust for the key store. Protect the configuration file and provision real credentials outside source control. Keep OpenBao unsealed and test its backup and recovery procedure.
 
 <a id="minio-sse-aws"></a>
 <a id="minio-sse-azure"></a>

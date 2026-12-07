@@ -7,7 +7,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**SILO 20261109 contract:** This page retains the inherited S3 API catalog. The target is [SILO 20261109](/release/silo-20261109/) (`RELEASE.2026-11-09T00-00-00Z`), including locked bulk-version deletion, two-phase restore, multi-pool lifecycle quorum checks, and current-object multipart conditions. Apply the documented limits and error behavior for [ordinary LIST](/blog/design/listing-recovery-lock-cost/), [Object Lock](/release/silo-20261109/#authorization), and [multipart listing](/blog/design/list-multipart-uploads/#implementation). Checksum message text can change; see the [checksum contract](/blog/design/complete-multipart-checksum-errors/#october-errors).
+**SILO 20261207 contract:** This page retains the inherited S3 API catalog. The target is [SILO 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`), including strict list pagination marker validation ([PR #379](https://github.com/pgsty/silo/pull/379)), duplicate Object Lock `CreateBucket` verification ([PR #375](https://github.com/pgsty/silo/pull/375)), explicit SSE-KMS upload request condition evaluation ([PR #381](https://github.com/pgsty/silo/pull/381)), sequential locked bulk-version deletion, two-phase restore, multi-pool lifecycle quorum checks, and current-object multipart conditions. Apply the documented limits and error behavior for [ordinary LIST](/blog/design/list-pagination-markers/), [Object Lock](/release/silo-20261109/#authorization), and [multipart listing](/blog/design/list-multipart-uploads/#implementation). Checksum message text can change; see the [checksum contract](/blog/design/complete-multipart-checksum-errors/#october-errors).
 
 <a id="s3-api-compatibility"></a>
 
@@ -25,17 +25,18 @@ This page documents S3 APIs supported by MinIO Object Storage. For reference doc
 - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
 - [DeleteObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html)
   - **Conditional DELETE:** published Server 20260903 ignores `If-Match`. Server 20260916 supports nonempty `If-Match` on single `DeleteObject` (#145/#178), including addressed-version comparison. Batch `DeleteObjects` still ignores `<Object><ETag>` and provides no per-item conditional guard. See [scope and limitations](/blog/design/conditional-delete/).
-  - **SILO 20261109:** checks physical version removals sequentially under the mutation lock across all pools (`6ef3a52fc`) so concurrent legal-hold or retention updates cannot be bypassed, checks Object Lock on directory `null` versions (`aa2d79daf`), and runs ordinary bulk-delete erasure-set groups concurrently ([#301](https://github.com/pgsty/silo/issues/301)).
+  - **SILO 20261109 / 20261112:** checks physical version removals sequentially under the mutation lock across all pools (`6ef3a52fc`, extended across explicit-version batches in `1ce6cd1f1`) so concurrent legal-hold or retention updates cannot be bypassed, checks Object Lock on directory `null` versions (`aa2d79daf`), and runs ordinary bulk-delete erasure-set groups concurrently ([#301](https://github.com/pgsty/silo/issues/301)).
 - [DeleteObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html)
 - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-  - **SILO 20261109:** returns retryable `503 ServiceUnavailable` instead of `404 NoSuchKey` when a node sees only a partial drive view of an existing object ([#302](https://github.com/pgsty/silo/issues/302)). Known limitation in 20261109 ([#293](https://github.com/pgsty/silo/issues/293), fixed on `main` via [PR #294](https://github.com/pgsty/silo/pull/294)): reads authorized solely by object tags still return `403 AccessDenied` when the object is unreadable.
+  - **SILO 20261109 / 20261112:** returns retryable `503 ServiceUnavailable` instead of `404 NoSuchKey` when a node sees only a partial drive view of an existing object ([#302](https://github.com/pgsty/silo/issues/302)), including reads authorized solely by object tags (`s3:ExistingObjectTag/<key>`, [#293](https://github.com/pgsty/silo/issues/293), [PR #294](https://github.com/pgsty/silo/pull/294)).
 - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
 - [GetObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html)
 - [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html)
-  - **SILO 20261109:** returns retryable `503 ServiceUnavailable` instead of `404 NoSuchKey` on known partial drive views ([#302](https://github.com/pgsty/silo/issues/302)); tag-only authorization on an unreadable object still returns `403` in 20261109 ([#293](https://github.com/pgsty/silo/issues/293), fixed on `main` via [PR #294](https://github.com/pgsty/silo/pull/294)).
+  - **SILO 20261109 / 20261112:** returns retryable `503 ServiceUnavailable` instead of `404 NoSuchKey` on known partial drive views ([#302](https://github.com/pgsty/silo/issues/302)), including reads authorized solely by object tags ([#293](https://github.com/pgsty/silo/issues/293), [PR #294](https://github.com/pgsty/silo/pull/294)).
 - [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html)
 - [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
 - [ListObjectVersions](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html)
+  - **SILO 20261207 (`ListObjects` / `ListObjectsV2` / `ListObjectVersions`):** rejects malformed continuation tokens (`400 InvalidArgument`), validates `version-id-marker` only when paired with a non-empty `key-marker`, suppresses empty CommonPrefix folders after key purges, and advances `NextKeyMarker` / `NextContinuationToken` strictly past emitted boundaries ([PR #379](https://github.com/pgsty/silo/pull/379); see [List Pagination Markers](/blog/design/list-pagination-markers/)).
 - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 - [PutObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html)
 - [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html)
@@ -84,12 +85,13 @@ PutObjectAcl
 
 - Published Server 20260903 treats a non-empty `ListMultipartUploads` prefix as an exact object name. An empty prefix uses node-local volatile state without complete pagination, marker or delimiter semantics.
 - Server 20260916 adds persistent scanning as an opt-in strict mode while retaining legacy exact-key/cache behavior by default. Its [historical upgrade contract](/blog/design/list-multipart-uploads/#implementation-20260916) still applies to those binaries.
-- **[SILO 20261109](/release/silo-20261109/) (since Server 20261018):** withdraw default persistent scanning and restore node-local cache listing for an empty prefix and exact-key lookup otherwise ([#79](https://github.com/pgsty/silo/issues/79)). Restart omissions, true-prefix and cache-pagination defects remain. Ignore the retired mode switch with a warning and tolerate its obsolete shared key; existing strict users lose optional durable listing and strict cancellation. Diagnostic scans retain resource limits without gating public operations. Preserve identity fields, safety checks, default best-effort Abort and cleanup repairs. See the [decision, capacity and limits](/blog/design/list-multipart-uploads/#decision-20261018).
+- **[SILO 20261207](/release/silo-20261207/) (since Server 20261018):** withdraw default persistent scanning and restore node-local cache listing for an empty prefix and exact-key lookup otherwise ([#79](https://github.com/pgsty/silo/issues/79)). Restart omissions, true-prefix and cache-pagination defects remain. Ignore the retired mode switch with a warning and tolerate its obsolete shared key; existing strict users lose optional durable listing and strict cancellation. Diagnostic scans retain resource limits without gating public operations. Preserve identity fields, safety checks, default best-effort Abort and cleanup repairs. See the [decision, capacity and limits](/blog/design/list-multipart-uploads/#decision-20261018).
 - The `AbortIncompleteMultipartUpload` lifecycle action is not supported with `PutBucketLifecycle`.
 
 ## Bucket APIs {#bucket-apis}
 
 - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+  - **SILO 20261207:** duplicate `CreateBucket` with `x-amz-bucket-object-lock-enabled: true` verifies persisted Object Lock and full-bucket versioning on the existing bucket (`409 InvalidBucketState` if missing, `503 SlowDownRead` if metadata quorum cannot be read; [PR #375](https://github.com/pgsty/silo/pull/375)).
 - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
 - [DeleteBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html)
 - [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)

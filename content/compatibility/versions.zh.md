@@ -1,7 +1,7 @@
 ---
 title: "组件版本"
 linkTitle: "组件版本"
-description: "SILO 2026 年 12 月发布准备状态（pkg 3.17.0 已发布；mcli 20261206、Console 2.8.0、Server 20261206 准备中）、SILO 20261112 已发布服务端基线与升级边界。"
+description: "SILO 20261207 组件版本矩阵（Server 20261207、Console 2.8.2、mcli 20261207、silo-pkg 3.17.3、KES 20261207、Helm 7.3.0）、历史版本基线与升级边界。"
 url: "/zh/compatibility/versions/"
 weight: 5
 type: docs
@@ -9,28 +9,29 @@ page_width: wide
 icon: fa-solid fa-code-branch
 ---
 
-SILO **20261112** 仍为当前正式公开的服务端版本，基于 **Go 1.27.4** 构建，内嵌 **[Console 2.7.2](/zh/release/console-2.7.2/)**、**[mcli 20261112](/zh/release/mcli-20261112/)** 与 **[silo-pkg 3.16.1](/zh/release/pkg-3.16.1/)**。2026 年 12 月联合发布周期中，**[silo-pkg 3.17.0](/zh/release/pkg-3.17.0/)** 已正式发布，**[mcli 20261206](/zh/release/mcli-20261206/)** 与 **[Console 2.8.0](/zh/release/console-2.8.0/)** 已打标进入 Draft Release，**[SILO Server 20261206](/zh/release/silo-20261206/)** 处于 `main` 发布准备阶段，可选外部 KES 已在 `master` 完成 Go `1.27.4` 运行时更新（公开版仍为 `20261026`）。正式支持维护的 PGSTY 组件组合，对原厂 MinIO/MC 尽最大努力兼容。
+当前公开版本为 **[SILO Server 20261207](/zh/release/silo-20261207/)**（`RELEASE.2026-12-07T07-00-00Z`，包版本 `20261207070000.0.0`），配套 **[Console 2.8.2](/zh/release/console-2.8.2/)**、**[mcli 20261207](/zh/release/mcli-20261207/)**（`20261207070000.0.0`）、**[silo-pkg 3.17.3](/zh/release/pkg-3.17.3/)**、Helm Chart **`7.3.0`** 与可选 **[KES 20261207](/zh/release/kes-20261207/)**（`20261207070000.0.0`）。正式支持维护的 PGSTY 组件组合，对原厂 MinIO/MC 尽最大努力兼容。
 
-## 2026 年 12 月发布准备 {#release-20261206}
-
-| 组件               | 目标版本 / Go 模块                                                                                                              | 当前状态（2026-12-05）                                 | 已验证源码提交                             |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------ |
-| Server             | `RELEASE.2026-12-06T00-00-00Z`（包版本 `20261206000000.0.0`）                                                                   | `main` 发布准备中（待最终依赖锁定与打标）              | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
-| 内嵌与独立 Console | [v2.8.0](/zh/release/console-2.8.0/)                                                                                            | 已签发 `v2.8.0` 标签，Draft Release（44 份制品）       | `4d0ca60d3c2429db0a673f02cbe7c505e09d8a34` |
-| mcli / MC 模块     | [RELEASE.2026-12-06T00-00-00Z](/zh/release/mcli-20261206/)（`v0.0.0-20261205115855-81296ef3fe79`，包版本 `20261206000000.0.0`） | 已签发标签，Draft Release（19 份制品）                 | `81296ef3fe79c95bd906641429ed2fdb1278a020` |
-| 公共包             | [github.com/pgsty/silo-pkg/v3 v3.17.0](/zh/release/pkg-3.17.0/)                                                                 | **已正式发布**（纯源码模块，`2026-12-04T14:44:22Z`）   | `32f9d62580dcc6cae808b94bc7f2e927927f09de` |
-| 上游 S3 SDK        | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                                                             | 已核验上游提交                                         | `e5ff8843d678`                             |
-| 可选 KES           | `master` Go `1.27.4` 运行时更新（[kes#2](https://github.com/pgsty/kes/pull/2)）                                                 | 已在 `master` 验证通过，尚未打标（公开版：`20261026`） | `dadcbb74e7b0e383a1ecc21fa9a2f550ba072078` |
-| Helm chart         | `helm/silo 7.2.0`                                                                                                               | 已合入 `main`（发版时同步 `appVersion`）               | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
-{.wide .expand}
-
-详见 [SILO 20261206 发布前说明](/zh/release/silo-20261206/)、[Console 2.8.0](/zh/release/console-2.8.0/)、[mcli 20261206](/zh/release/mcli-20261206/)、[silo-pkg 3.17.0](/zh/release/pkg-3.17.0/) 以及[12 月设计记录](/zh/blog/design/#maintenance-candidates)。
-
-## Server 20261112 {#server-20261112}
+## Server 20261207 {#server-20261207}
 
 <span id="published"></span>
 
-| 组件               | 正式版本 / Go 模块                                                                                  | 固定源码                                                      |
+| 组件               | 正式版本 / Go 模块                                                                          | 说明 / 源码                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Server             | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/silo-20261207/)（包版本 `20261207070000.0.0`） | [SILO 20261207 发布说明](/zh/release/silo-20261207/)                        |
+| 内嵌与独立 Console | [`v2.8.2`](/zh/release/console-2.8.2/)（`v0.0.0-20261207000234-2e9e7c17f5ef`）              | `2e9e7c17f5efe584b9119f51d498b7284eaa2f5e`                                  |
+| mcli / MC 模块     | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/mcli-20261207/)（包版本 `20261207070000.0.0`） | `3713ca1e713edd143c588bc6d97167fe07b00e99`                                  |
+| 公共包             | [`github.com/pgsty/silo-pkg/v3 v3.17.3`](/zh/release/pkg-3.17.3/)                           | `69d06355f82ba891824278f25721edfa9e29d69f`                                  |
+| 上游 S3 SDK        | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                         | `e5ff8843d678`（已核验上游提交）                                            |
+| 可选 KES           | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/kes-20261207/)（包版本 `20261207070000.0.0`）  | `227f3239e0d13592ab7cced8f31c8e455e38aaf9`                                  |
+| Helm chart         | `helm/silo 7.3.0`                                                                           | 可选 Kubernetes 探针（`#372`），`appVersion` `RELEASE.2026-12-07T07-00-00Z` |
+| Go / 平台归档      | **Go 1.27.4**                                                                               | Windows ZIP；Linux/macOS tar.gz（Console Windows 仅含 amd64）               |
+{.wide .expand}
+
+可下载版本和对应镜像见[下载页](/zh/download/)。
+
+## Server 20261112 {#server-20261112}
+
+| 组件               | 版本 / Go 模块                                                                                      | 固定源码                                                      |
 | ------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Server             | `RELEASE.2026-11-12T00-00-00Z`（包版本 `20261112000000.0.0`，发布于 `2026-11-12T05:17:26Z`）        | `44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b`                    |
 | 内嵌与独立 Console | `v2.7.2`（`v0.0.0-20261112031746-0e7953ff59c4`）                                                    | `0e7953ff59c4a1eb77c7d203b265e6783ff18d01`                    |
@@ -55,7 +56,7 @@ KES 不内嵌于 Server，独立维护版本节奏。[20261112 发布与升级�
 
 ## Server 20261109 {#server-20261109}
 
-| 组件               | 正式版本 / Go 模块                                                                                  | 固定源码                                                      |
+| 组件               | 版本 / Go 模块                                                                                      | 固定源码                                                      |
 | ------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Server             | `RELEASE.2026-11-09T00-00-00Z`（包版本 `20261109000000.0.0`，发布于 `2026-11-09T17:01:27Z`）        | `d998292387ccf1d2907749e0fb1575ef5fb93fda`                    |
 | 内嵌与独立 Console | `v2.7.0`（`v0.0.0-20261109114619-4e91ae506e70`）                                                    | `4e91ae506e706ccdecb512b1d8b5ab4d9871d505`                    |
@@ -71,35 +72,27 @@ KES 不内嵌于 Server，独立维护版本节奏。[20261112 发布与升级�
 
 ## 独立 Console {#console}
 
-<span id="console-2-6-0"></span>
+<span id="console-2-7-2"></span><span id="console-2-6-0"></span>
 
-最新正式发布的独立及内嵌 Console 为 [2.7.2](/zh/release/console-2.7.2/)，
-源码提交为 `0e7953ff59c4a1eb77c7d203b265e6783ff18d01`（`v0.0.0-20261112031746-0e7953ff59c4`），
-在 [2.7.1](/zh/release/console-2.7.1/)（`3825ebc44451fdc8eefda3d4ec523a79dfecb236`）基础上同步发布元数据与优化后的前端静态资源，配套 [SILO Server 20261112](/zh/release/silo-20261112/) 交付。
-该版本在编辑元数据时保留服务账号策略继承关系、拦截各类空内联策略变体、在编辑弹窗内直接显示保存报错、在 `--host 0.0.0.0` HTTP→HTTPS 重定向时保留请求主机名（或使用 `CONSOLE_SECURE_TLS_HOST`）并执行严格策略 JSON 校验，
-使用 Go 1.27.4、[silo-pkg v3.16.1](/zh/release/pkg-3.16.1/) 与 [mcli 20261112](/zh/release/mcli-20261112/)（Go 伪版本 `v0.0.0-20261111180825-a37a9f054fba`）构建。
-[2.7.0](/zh/release/console-2.7.0/)（源码 `4e91ae506e706ccdecb512b1d8b5ab4d9871d505`）加入了十种界面语言、阿拉伯语 RTL、容器 CA／临时目录修复，以及用量后台任务、普通 HTTP 浏览器操作与上传修复；
-[2.6.0](/zh/release/console-2.6.0/)（源码 `f8ab146695fd1df74e4b84128a286d552921bf00`）加入了用量扫描、保留版本统计与存储桶管理修复。
-已发布的 Server 20261112 内嵌 Console 2.7.2；历史 Server 20261109 内嵌 Console 2.7.0，Server 20261026 保留 Console 2.5.1。
+[SILO Server 20261207](/zh/release/silo-20261207/) 选用的 Console 为 [2.8.2](/zh/release/console-2.8.2/)（`2e9e7c17f5ef`），
+同时独立交付并内嵌于服务端二进制。
+该版本在自定义存储桶策略写入时启用严格校验（`BucketPolicy.ValidateStrict`）、在入站 HTTPS 监听器启用 Go 默认 TLS 密钥交换组（`#104`）、按可用容器宽度自适应 **Buckets** 表格列宽并对齐滚动条槽位（`#98`）、在开启瞬间按 `Escape` 关闭时保留弹窗实例、仅提交实际修改的受支持 API 配置项（`#92`、`#94`）、修复 Windows 深层路径下载与重命名下载（`#91`、`#94`）、约束对象详情页超长文件名（`#96`、`SILO #367`）、对齐窄屏 LDAP／OpenID 环境变量提示（`#93`、`#94`），并基于 Go 1.27.4 升级 DOMPurify（`3.5.1`）、React Router（`7.18.7`）、[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)、[mcli 20261207](/zh/release/mcli-20261207/)（`3713ca1e713e`）与上游 `minio-go`（`e5ff8843d678`）。
 
-## mcli 20261112 {#mcli-20261112}
+此前的 [2.7.2](/zh/release/console-2.7.2/)（`0e7953ff59c4a1eb77c7d203b265e6783ff18d01`，内嵌于 [SILO Server 20261112](/zh/release/silo-20261112/)）与 [2.7.1](/zh/release/console-2.7.1/)（`3825ebc44451fdc8eefda3d4ec523a79dfecb236`）保留服务账号策略继承、拦截空内联策略变体、保留 `--host 0.0.0.0` HTTP→HTTPS 重定向主机名并启用严格策略 JSON 校验；[2.7.0](/zh/release/console-2.7.0/)（`4e91ae506e706ccdecb512b1d8b5ab4d9871d505`，内嵌于 Server 20261109）加入十种界面语言与用量 worker TLS 修复；[2.6.0](/zh/release/console-2.6.0/)（`f8ab146695fd1df74e4b84128a286d552921bf00`）加入用量扫描；Server 20261026 保留 Console 2.5.1。
 
-<span id="mcli-20261109"></span>
+## mcli 20261207 {#mcli-20261207}
 
-最新[独立客户端发布](/zh/release/mcli-20261112/)使用标签
-`RELEASE.2026-11-12T00-00-00Z`，包版本为 `20261112000000.0.0`，源码为
-[`a37a9f054fba828a0bbbceb4e9ff247ccf09c28d`](https://github.com/pgsty/mc/commit/a37a9f054fba828a0bbbceb4e9ff247ccf09c28d)
-（`v0.0.0-20261111180825-a37a9f054fba`），基于 Go 1.27.4、[silo-pkg v3.16.1](/zh/release/pkg-3.16.1/) 与上游 minio-go
-`v7.4.2-0.20261025165926-320af050c445` 构建，对齐各访问密钥编辑命令的显式空内联策略重置行为并启用严格策略 JSON 校验。
-Server 20261112 与 Console 2.7.2 已采用 mcli 20261112；历史 Server 20261109 保留 [mcli 20261109](/zh/release/mcli-20261109/)（`e1d4cc5abfe00b674eb36347399e7398990be467`），更早二进制仍保留各自原有的内嵌客户端构建。
+<span id="mcli-20261112"></span><span id="mcli-20261109"></span>
 
-## 共享包 v3.17.0 {#pkg-3-17-0}
+[mcli 20261207](/zh/release/mcli-20261207/) 使用标签 `RELEASE.2026-12-07T07-00-00Z`（`3713ca1e713e`），包版本为 `20261207070000.0.0`，基于 Go 1.27.4、[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/) 与上游 `minio-go` `v7.4.2-0.20261201125331-e5ff8843d678` 构建，交付 `ls --sort=size`、带全目标预检与 `./<alias>` 本地路径保护的非递归普通 `rb`、保留 WORM 错误详情的递归 `rm`、先完成全量对比再执行的 `mirror --remove`、S3 原始对象键保留、`watch` 排除屏障、跨文件系统暂存下载、TLS／代理校验加固、可靠的 `support perf` 结果及脚本化 `--json` 输出。Server 20261207 与 Console 2.8.2 均采用 mcli 20261207；历史 Server 20261112 保留 [mcli 20261112](/zh/release/mcli-20261112/)（`a37a9f054fba828a0bbbceb4e9ff247ccf09c28d`），Server 20261109 保留 [mcli 20261109](/zh/release/mcli-20261109/)（`e1d4cc5abfe00b674eb36347399e7398990be467`），更早二进制保留各自原有的内嵌客户端构建。
 
-<span id="pkg-3-16-1"></span><span id="pkg-3-16-0"></span>
+## 共享包 v3.17.3 {#pkg-3-17-3}
 
-[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)（`32f9d62580dcc6cae808b94bc7f2e927927f09de`，2026-12-04 正式发布）是最新的纯源码模块版本，要求 Go 1.27.4。该版本对专用与旧版 KMS 管理动作强制按字面密钥名评估资源（`arn:minio:kms:::<key>`）、在保留 `SN-2026-004` 防护的前提下更新 `Resource` 与 `NotResource` 的 IAM 桶名匹配、规范化 SSE-KMS 条件密钥名比对，并升级 `minio-go`（`e5ff8843d678`）、`go-ldap/ldap/v3`（`596b9ca7dc3e`）、etcd `v3.7.4`、`x/crypto v0.59.0` 与 `x/net v0.63.0`。[mcli 20261206](/zh/release/mcli-20261206/) 与 [Console 2.8.0](/zh/release/console-2.8.0/) 已选用 `v3.17.0`；`pgsty/silo` 已将稳定版发布最低要求提升至 `v3.17.0` 用于 [Server 20261206](/zh/release/silo-20261206/)。
+<span id="pkg-3-17-2"></span><span id="pkg-3-17-1"></span><span id="pkg-3-17-0"></span><span id="pkg-3-16-1"></span><span id="pkg-3-16-0"></span>
 
-当前已发布的 Server 20261112、Console 2.7.2 与 mcli 20261112 保留 [silo-pkg v3.16.1](/zh/release/pkg-3.16.1/)（`433f7eefa714a30b72ca70c4dffcd5faca25804f`）；历史 Server 20261109 保留 [silo-pkg v3.16.0](/zh/release/pkg-3.16.0/)（`b7aeea85e84e8888d6ab424c7123a1297711bc3f`）。外部 Go 调用方需选择 `v3.17.0` 并重新构建。
+[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)（`69d06355f82ba891824278f25721edfa9e29d69f`）对 KMS 管理动作强制执行字面密钥资源鉴权（`44aa961`），在 IAM 与桶策略写入时拒绝有歧义的无前缀星号资源（`*-prod`、`***`）并对存量策略保守求值，在 `admin:*` 与 `NotAction` 语句中保持 S3、S3 Tables 与 KMS 资源命名空间隔离，新增 `BucketPolicy.ValidateStrict`，完善 IAM 桶级资源匹配（`#17`），并统一 SSE-KMS 条件密钥名比对（`#16`）。
+
+历史 Server 20261112、Console 2.7.2 与 mcli 20261112 保留 [silo-pkg v3.16.1](/zh/release/pkg-3.16.1/)（`433f7eefa714a30b72ca70c4dffcd5faca25804f`）；历史 Server 20261109 保留 [silo-pkg v3.16.0](/zh/release/pkg-3.16.0/)（`b7aeea85e84e8888d6ab424c7123a1297711bc3f`）。外部 Go 调用方需选择 `v3.17.3` 并重新构建。
 
 ## 20261026 正式组件 {#server-20261026}
 
@@ -120,7 +113,7 @@ Server 20261112 与 Console 2.7.2 已采用 mcli 20261112；历史 Server 202611
 
 [三合一发布日志](/zh/release/silo-20261026/) · [Console 2.5](/zh/release/console-2.5.1/) · [pkg 3.15](/zh/release/pkg-3.15.2/) · [升级检查](/zh/compatibility/server/#maintenance-20261026) · [下载](/zh/download/)
 
-官方容器镜像发布于 Docker Hub：`pgsty/silo`、`pgsty/mc`、`pgsty/silo-console` 与 `pgsty/kes`（软件源镜像同步可能略晚于 GitHub Release）。下文保留各历史版本的依赖矩阵，供升级与回滚核对。
+可下载版本和对应镜像见[下载页](/zh/download/)。
 
 ## Server 20261018 正式发布 {#october-release}
 

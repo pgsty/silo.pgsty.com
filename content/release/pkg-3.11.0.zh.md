@@ -41,7 +41,7 @@ replace github.com/minio/pkg/v3 => github.com/pgsty/silo-pkg/v3 v3.11.0
 ```go
 resource.WriteString(args.BucketName)
 if args.ObjectName != "" {
-    // "bucket/object"
+   // "bucket/object"
 } else {
     resource.WriteByte('/') // "bucket/"  <-- 缺陷所在
 }

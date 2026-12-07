@@ -40,10 +40,10 @@ The structure of objects on the MinIO server might look similar to the following
 /videos/
    2020-01-04-MinIO-Interview.mp4
 /articles/
-   /john.doe/
+  /john.doe/
       2020-01-02-MinIO-Object-Storage.md
       2020-01-02-MinIO-Object-Storage-comments.json
-   /jane.doe/
+  /jane.doe/
       2020-01-03-MinIO-Advanced-Deployment.png
       2020-01-02-MinIO-Advanced-Deployment-comments.json
       2020-01-04-MinIO-Interview.md

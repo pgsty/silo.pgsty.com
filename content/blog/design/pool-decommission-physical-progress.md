@@ -57,7 +57,7 @@ In [`9af6c6cee`](https://github.com/pgsty/silo/commit/9af6c6ceeff5d63dc90c8e0fe3
 
 ```go
 if decommissioned == len(fivs.Versions) {
-    // delete migrated versions from source pool
+   // delete migrated versions from source pool
 }
 ```
 

@@ -37,9 +37,9 @@ However, **`GODEBUG=tlsmlkem=0` disables post-quantum key exchange (ML-KEM); it 
 // crypto/tls/defaults.go, Go 1.27.1
 func defaultSupportedSignatureAlgorithms() []SignatureScheme {
     return []SignatureScheme{
-        MLDSA44,        // 0x0904
-        MLDSA65,        // 0x0905
-        MLDSA87,        // 0x0906
+        MLDSA44,       // 0x0904
+        MLDSA65,       // 0x0905
+        MLDSA87,       // 0x0906
         PSSWithSHA256,
         ECDSAWithP256AndSHA256,
         ...
@@ -69,10 +69,10 @@ In code it is one branch: an explicit list is used verbatim; only the empty case
 // crypto/tls/common.go, Go 1.27.1
 func (c *Config) supportsCurve(version uint16, x CurveID) bool {
     if c != nil && len(c.CurvePreferences) != 0 {
-        if !slices.Contains(c.CurvePreferences, x) { return false }   // your list, verbatim
+        if !slices.Contains(c.CurvePreferences, x) { return false }  // your list, verbatim
         ...
     } else {
-        if !defaultCurveEnabled(x) { return false }                   // the GODEBUG lives here
+        if !defaultCurveEnabled(x) { return false }                  // the GODEBUG lives here
     }
 ```
 

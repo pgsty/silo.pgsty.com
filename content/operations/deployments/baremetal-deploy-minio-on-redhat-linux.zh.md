@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [Server 20261109](/zh/release/silo-20261109/)（`RELEASE.2026-11-09T00-00-00Z`，软件包版本 `20261109000000.0.0`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo-20261109/#upgrade)。
+**版本说明：** 本页命令与输出示例以 [Server 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`，软件包版本 `20261207070000.0.0`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo-20261207/#upgrade)。
 
 <a id="redhat-linux-minio"></a>
 <a id="deploy-minio-on-redhat-linux"></a>
@@ -58,10 +58,10 @@ MinIO 建议在存储使用率达到 70% 之前，预先规划足以存放 **至
 
 ### 1. 下载 Silo RPM 包 {#download-the-minio-rpm}
 
-从[下载与安装](/zh/download/#server)获取版本 `20261109000000.0.0` 的 x86-64 或 ARM64 RPM，校验发布 SHA-256 摘要后安装：
+从[下载与安装](/zh/download/#server)获取版本 `20261207070000.0.0` 的 x86-64 或 ARM64 RPM，校验发布 SHA-256 摘要后安装：
 
 ```shell
-sudo dnf install ./silo-20261109000000.0.0-*.rpm
+sudo dnf install ./silo-20261207070000.0.0-*.rpm
 ```
 
 当前 Silo 发布不提供继承文档中提到的 `ppc64le` 或 `s390x` 软件包变体。
@@ -298,7 +298,7 @@ Silo 对象存储服务端
 Copyright: 2015-2025 MinIO, Inc.
 Modifications: Copyright 2025-2026 PGSTY
 License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
-Version: RELEASE.2026-11-09T00-00-00Z (go1.27.3 linux/amd64)
+Version: RELEASE.2026-12-07T07-00-00Z (go1.27.4 linux/amd64)
 
 API: https://minio-1.example.net:9000 https://203.0.113.10:9000 https://127.0.0.1:9000
    RootUser: minioadmin

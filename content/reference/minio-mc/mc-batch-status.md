@@ -34,7 +34,7 @@ The client uses a complete live snapshot when available, including explicit zero
 
 If the live stream ends while the saved state is still paused, the command prints the pause reason and exits nonzero because it has no terminal result. Re-run the command to continue observation; this does not cancel or resubmit the job.
 
-The same freshness check applies after the stream ends: a saved terminal result older than the progress already observed is rejected with a nonzero exit status. Delayed live samples cannot move progress backward, and a report that claims both complete and failed is rejected. In [mcli 20261206](/release/mcli-20261206/) (`f76e0834`, Draft Release), `batch status` also continues observing when a newer saved running state supersedes an older terminal update.
+The same freshness check applies after the stream ends: a saved terminal result older than the progress already observed is rejected with a nonzero exit status. Delayed live samples cannot move progress backward, and a report that claims both complete and failed is rejected. In [mcli 20261207](/release/mcli-20261207/) (`f76e0834`, `3713ca1e`), `batch status` also continues observing when a newer saved running state supersedes an older terminal update, periodically rechecks active job definitions during live streaming so canceled jobs exit cleanly, and verifies terminal live metrics carrying lock-skip counters against persisted job status.
 
 ## Syntax {#syntax}
 

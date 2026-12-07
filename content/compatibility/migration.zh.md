@@ -10,7 +10,7 @@ icon: fa-solid fa-arrow-right-arrow-left
 
 从 MinIO 迁移到 Silo 可直接复用现有对象数据卷，无需逐对象导出与重新导入。**普通 S3 应用无需修改代码，管理员只需核对部署配置、权限规则与状态兼容性。**
 
-当前最新发布目标为 **Server 20261112**（`RELEASE.2026-11-12T00-00-00Z`，内嵌 **Console v2.7.2** 并配套 **mcli 20261112**）。升级前请一并核对其[升级要求](/zh/release/silo-20261112/#upgrade)与 [20261109 升级清单](/zh/release/silo-20261109/#upgrade)，包括 batch 作业、锁域、混合版本恢复与多池写入、严格策略 JSON 校验及逐节点 S3 就绪检查。[十月兼容性增量](/zh/compatibility/server/#october-2026)仍然适用，尤其是曾启用 `strict` 分片列举的部署。建议先对照[三档兼容性总览](/zh/compatibility/)中的 [O01–O08](/zh/compatibility/#conditional) 筛选适用条件，再执行本页步骤。RPM/DEB 软件包升级见[原生软件包迁移](/zh/compatibility/binary/)，版本配套关系见[组件矩阵](/zh/compatibility/versions/)。
+当前推荐升级目标为已发布的 **[Server 20261207](/zh/release/silo-20261207/#upgrade)**（`RELEASE.2026-12-07T07-00-00Z`，内嵌 **Console v2.8.2**、配套 **mcli 20261207** 与 Helm chart **`7.3.0`**）。升级前请一并核对其[升级要求](/zh/release/silo-20261207/#upgrade)与 [20261112](/zh/release/silo-20261112/#upgrade)、[20261109](/zh/release/silo-20261109/#upgrade) 升级清单，包括 KMS 密钥级鉴权、IAM 桶级匹配、多存储池 `.minio.sys` 一致性、batch 作业、锁域、混合版本恢复与多池写入、严格策略 JSON 校验及逐节点 S3 就绪检查。[十月兼容性增量](/zh/compatibility/server/#october-2026)仍然适用，尤其是曾启用 `strict` 分片列举的部署。建议先对照[三档兼容性总览](/zh/compatibility/)中的 [O01–O08](/zh/compatibility/#conditional) 筛选适用条件，再执行本页步骤。RPM/DEB 软件包升级见[原生软件包迁移](/zh/compatibility/binary/)，版本配套关系见[组件矩阵](/zh/compatibility/versions/)。
 
 ## 哪些改变 {#scope}
 
@@ -26,7 +26,7 @@ icon: fa-solid fa-arrow-right-arrow-left
 ## 哪些不变 {#unchanged}
 
 - **对象布局、纠删码格式和 `.minio.sys` 元数据目录完全保留**，可直接挂载兼容基线的数据盘（跨版本降级要求见[回滚边界](#rollback)）。
-- **既有桶、对象版本、用户、Access Key、IAM 策略、生命周期与加密配置继续生效**。授权判定、复制状态和新增元数据的行为收敛见 [O02](/zh/compatibility/#o02)、[O07](/zh/compatibility/#o07) 及目标版本的[发布说明](/zh/release/silo-20261112/)。
+- **既有桶、对象版本、用户、Access Key、IAM 策略、生命周期与加密配置继续生效**。授权判定、复制状态和新增元数据的行为收敛见 [O02](/zh/compatibility/#o02)、[O07](/zh/compatibility/#o07) 及目标版本的[发布说明](/zh/release/silo-20261207/)。
 - **常用 S3 API、SigV4 签名、SDK、`mc`/`mcli` 与预签名 URL 接入方式保持不变**；校验和、条件请求和错误码收敛见 [O04](/zh/compatibility/#o04)。
 - **网络与挂载**：端点主机名、API 端口 `9000`、Console 端口与卷挂载路径不变。
 - **运行参数**：`MINIO_*` 环境变量与既有服务端启动参数不变。
@@ -81,7 +81,7 @@ docker.io/pgsty/silo:<RELEASE-tag>
 ```yaml
 services:
   minio:                              # 服务名可保持为 "minio"
-    image: docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    image: docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z
     command: server /data --console-address ":9001"
     environment:                      # 保留既有凭据来源
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -141,7 +141,7 @@ docker compose exec -T minio silo healthcheck ready
 
 ### Kubernetes {#kubernetes}
 
-Kubernetes kubelet 直接通过 Pod spec 中的 `httpGet` 探针检查容器，忽略 Docker 镜像内置的 `HEALTHCHECK`，因此标准镜像与 distroless 镜像在 Kubernetes 下的探针配置完全一致，既有探针无需修改。使用 Helm 升级（`helm/silo` chart `7.0.5` 默认使用 `RELEASE.2026-11-12T00-00-00Z`）时，通过 `nameOverride` / `fullnameOverride` 保持 release 名称与 PVC 绑定不变；执行 `helm upgrade --reuse-values` 时须显式传入 `--set image.tag=RELEASE.2026-11-12T00-00-00Z`（否则 `--reuse-values` 会保留上次保存的 `image.tag`），并在应用前对比 `helm template` 的渲染输出（详见[服务端兼容性 — Helm](/zh/compatibility/server/#helm)）。
+Kubernetes kubelet 直接通过 Pod spec 中的 `httpGet` 探针检查容器，忽略 Docker 镜像内置的 `HEALTHCHECK`，因此标准镜像与 distroless 镜像在 Kubernetes 下的探针配置完全一致，既有探针无需修改。使用 Helm 升级（`helm/silo` chart `7.3.0` 默认使用 `RELEASE.2026-12-07T07-00-00Z` 并支持可选 Pod 探针模板）时，通过 `nameOverride` / `fullnameOverride` 保持 release 名称与 PVC 绑定不变；执行 `helm upgrade --reuse-values` 时须显式传入 `--set-string image.tag=RELEASE.2026-12-07T07-00-00Z` 与 `--set-string mcImage.tag=RELEASE.2026-12-07T07-00-00Z`（否则 `--reuse-values` 会保留上次保存的镜像标签），并在应用前对比 `helm template` 的渲染输出（详见[服务端兼容性 — Helm](/zh/compatibility/server/#helm)）。
 
 ### 回滚边界 {#rollback}
 
@@ -160,7 +160,7 @@ Kubernetes kubelet 直接通过 Pod spec 中的 `httpGet` 探针检查容器，�
 | 条件删除             | 自 20260916 起，单对象 `DeleteObject` 严格执行非空 `If-Match`，ETag 不匹配时返回 `412 PreconditionFailed`（批量 `DeleteObjects` 不包含此语义）。见[条件 DELETE](/zh/blog/design/conditional-delete/)。                                                                                                      |
 | 分片上传列举         | 20260916 曾提供可选的 `MINIO_API_MULTIPART_LISTING=strict` 磁盘扫描模式；20261018 已将其撤回并恢复 legacy 内存缓存行为（省略 `max-uploads` 默认 1,000，但默认缓存路径不执行严格分页）。见 [20260916 说明](/zh/release/silo-20260916/#multipart)与 [20261018 升级要求](/zh/release/silo-20261018/#upgrade)。 |
 | 反向代理来源地址信任 | 未设置 `MINIO_API_TRUSTED_PROXIES` 时，S3 监听器保留对转发头的历史信任行为。直连部署建议设为 `none`；经过反向代理时，显式配置代理 IP/CIDR 并确保代理覆盖客户端伪造的转发头。Console 与 LDAP STS 遵循各自的信任规则。见[来源地址信任](/zh/compatibility/server/#trusted-proxies)。                           |
-| 身份与对象状态       | 若部署使用了 IAM 子用户密码策略、服务账号、STS、OIDC、Object Lock、batch 作业或复制，请按[目标发行版说明](/zh/release/silo-20261112/#upgrade)、[密码权限迁移](/zh/compatibility/password-permissions/)和 [IAM 恢复流程](/zh/operations/replication/iam-upgrade/)逐项核对。                                  |
+| 身份与对象状态       | 若部署使用了 IAM 子用户密码策略、服务账号、STS、OIDC、KMS 策略、Object Lock、batch 作业或复制，请按[目标发行版说明](/zh/release/silo-20261207/#upgrade)、[密码权限迁移](/zh/compatibility/password-permissions/)和 [IAM 恢复流程](/zh/operations/replication/iam-upgrade/)逐项核对。                        |
 {.wide .expand}
 
 ## 从 RELEASE.2026-08-06 升级 {#since-20260806}
@@ -222,7 +222,7 @@ mcli --json admin heal copy/bucket/prefix/key
 mcli --json admin heal --scan deep --dry-run copy/bucket/prefix/key
 ```
 
-每一步都要看该对象的 `detail` 和各类盘状态计数。dry-run 只读。2026 年 11 月 12 日发布版的定点 heal 已能修复内容一致的内联对象。遇到存放在不同目录的外置分片时，dry-run 可能通过，真正写回时却读不到足够的分片。包含 #361 修复的构建会按每块盘自己记录的目录读取。对于单次普通 PUT 写入的未加密、未压缩对象，跨时间戳修复会核对所有可用分片、完整内容和对象属性。恢复后的 `Last-Modified` 取自内容和属性一致的副本中最晚的时间戳。若修复报告冲突，请保留快照，从已知完好的副本恢复。
+每一步都要看该对象的 `detail` 和各类盘状态计数。dry-run 只读。2026 年 11 月 12 日发布版的定点 heal 已能修复内容一致的内联对象。遇到存放在不同目录的外置分片时，dry-run 可能通过，真正写回时却读不到足够的分片。**SILO 20261207**（[#361](https://github.com/pgsty/silo/issues/361)、[#377](https://github.com/pgsty/silo/pull/377)）会按每块盘自己记录的目录读取。对于单次普通 PUT 写入的未加密、未压缩对象，跨时间戳修复会核对所有可用分片、完整内容和对象属性。恢复后的 `Last-Modified` 取自内容和属性一致的副本中最晚的时间戳。若修复报告冲突，请保留快照，从已知完好的副本恢复。
 
 跨时间戳修复要求每块盘都能回答这个版本是否存在。有盘失联就先恢复连接，在隔离副本上重新 dry-run。盘明确答复缺少对象时，只要有足够的独立分片并通过内容校验，仍可修复。
 

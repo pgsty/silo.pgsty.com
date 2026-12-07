@@ -9,17 +9,18 @@ upstream_modified: true
 <a id="minio-console-settings"></a>
 <a id="minio-server-envvar-console"></a>
 
-## Embedded and standalone Console (SILO 20261109 / Console v2.7.0) {#embedded-compatibility}
+## Embedded and standalone Console (SILO 20261207 / Console v2.8.2) {#embedded-compatibility}
 
-[SILO 20261109](/release/silo-20261109/) (`RELEASE.2026-11-09T00-00-00Z`) embeds [Console v2.7.0](/release/console-2.7.0/) (`4e91ae506e70`). Standalone deployments use `docker.io/pgsty/silo-console:v2.7.0`. Updating a standalone Console binary or container does **not** replace the Console embedded inside an older `silo` server binary.
+[SILO 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`) embeds [Console v2.8.2](/release/console-2.8.2/). Standalone deployments use `docker.io/pgsty/silo-console:v2.8.2`. Updating a standalone Console binary or container does **not** replace the Console embedded inside an older `silo` server binary.
 
-Console `v2.7.0` includes the following runtime and operational capabilities:
+Console `v2.8.2` includes the following runtime and operational capabilities:
 
-- **Ten UI languages and locale routing:** Offers ten languages (including Arabic right-to-left layout) in the login menu and command palette ([design record](/blog/design/console-languages/)). Simplified Chinese UI links open `/zh/` documentation; other UI languages open English documentation.
-- **API documentation:** Serves Redoc 3 documentation at `/api/v1/docs` and routes `/swagger.json` directly to the backend API instead of the frontend SPA fallback.
-- **Plain-HTTP browser actions:** Enables **Calculate folder sizes** and SSE-C decryption-key copy over plain HTTP (`http://<ip>:9001`) without requiring a browser secure context, and rejects malformed or truncated multipart uploads with HTTP `400`.
-- **Standalone container runtime:** Ships the UBI system CA bundle (`/etc/ssl/certs/ca-certificates.crt`) and a writable `/tmp` directory (`1777`) in `docker.io/pgsty/silo-console:v2.7.0` for outbound HTTPS and multipart temporary files.
-- **Usage worker (`console usage-worker`):** Accepts `--certs-dir` to trust system roots, `certs/CAs`, and Console's `public.crt`, and counts `CONSOLE_USAGE_SCAN_TIMEOUT` across active listing slices rather than queue wait time. See [Usage scans](/administration/console/managing-objects/#usage-scans) for full `CONSOLE_USAGE_*` settings.
+- **Go 1.27.4 & inbound HTTPS TLS groups:** Built with Go `1.27.4` (`GO-2026-6859`), and the inbound HTTPS listener honors Go's default TLS key exchange groups instead of restricting `CurvePreferences` to `CurveP256` ([`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)).
+- **IAM & KMS policy alignment:** Adopts [`silo-pkg v3.17.3`](/release/pkg-3.17.3/) for literal KMS key-ARN validation (`arn:minio:kms:::<key-pattern>`), SSE-KMS key-ID normalization, and consistent bare-bucket `Resource`/`NotResource` matching.
+- **Buckets table & modal reliability:** Sizes **Buckets** table columns from the rendered table container width (`ResizeObserver`) with symmetric scrollbar gutters ([`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)), and preserves the opening modal dialog across immediate `Escape` dismissal of a previous dialog.
+- **Ten UI languages and locale routing (since `v2.7.0`):** Offers ten languages (including Arabic right-to-left layout) in the login menu and command palette ([design record](/blog/design/console-languages/)). Simplified Chinese UI links open `/zh/` documentation; other UI languages open English documentation.
+- **API documentation & plain-HTTP actions (since `v2.7.0`):** Serves Redoc 3 documentation at `/api/v1/docs` (routing `/swagger.json` directly to the backend API), enables **Calculate folder sizes** and SSE-C decryption-key copy over plain HTTP (`http://<ip>:9001`), and rejects malformed or truncated multipart uploads with HTTP `400`.
+- **Standalone container & usage worker (since `v2.7.0`):** Ships the UBI system CA bundle (`/etc/ssl/certs/ca-certificates.crt`) and a writable `/tmp` directory (`1777`) in `docker.io/pgsty/silo-console:v2.8.2`, and `console usage-worker` accepts `--certs-dir` while counting `CONSOLE_USAGE_SCAN_TIMEOUT` across active listing slices rather than queue wait time ([Usage scans](/administration/console/managing-objects/#usage-scans)).
 
 Local-proxy source attribution ([#147](https://github.com/pgsty/silo/issues/147)) and embedded WebSocket connection limits ([#148](https://github.com/pgsty/silo/issues/148)) apply in current SILO releases as described below.
 

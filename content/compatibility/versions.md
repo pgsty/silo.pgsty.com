@@ -1,7 +1,7 @@
 ---
 title: "Component Versions"
 linkTitle: "Component Versions"
-description: "SILO December 2026 release preparation status (pkg 3.17.0 published; mcli 20261206, Console 2.8.0, Server 20261206 in preparation), SILO 20261112 published Server baseline, and upgrade boundaries."
+description: "SILO 20261207 component matrix (Server 20261207, Console 2.8.2, mcli 20261207, silo-pkg 3.17.3, KES 20261207, Helm 7.3.0), historical component baselines, and upgrade boundaries."
 url: "/compatibility/versions/"
 weight: 5
 type: docs
@@ -9,26 +9,27 @@ page_width: wide
 icon: fa-solid fa-code-branch
 ---
 
-SILO **20261112** remains the current published Server release, built with **Go 1.27.4** and embedding **[Console 2.7.2](/release/console-2.7.2/)**, **[mcli 20261112](/release/mcli-20261112/)**, and **[silo-pkg 3.16.1](/release/pkg-3.16.1/)**. In the December 2026 release wave, **[silo-pkg 3.17.0](/release/pkg-3.17.0/)** is published, **[mcli 20261206](/release/mcli-20261206/)** and **[Console 2.8.0](/release/console-2.8.0/)** are tagged in Draft Releases, **[SILO Server 20261206](/release/silo-20261206/)** is in release preparation on `main`, and optional external KES carries a Go `1.27.4` runtime update on `master` (published KES remains `20261026`). The maintained PGSTY stack is supported; upstream MinIO/MC compatibility is best effort.
+The current public release stack is **[SILO Server 20261207](/release/silo-20261207/)** (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`), paired with **[Console 2.8.2](/release/console-2.8.2/)**, **[mcli 20261207](/release/mcli-20261207/)** (`20261207070000.0.0`), **[silo-pkg 3.17.3](/release/pkg-3.17.3/)**, Helm chart **`7.3.0`**, and optional **[KES 20261207](/release/kes-20261207/)** (`20261207070000.0.0`). The maintained PGSTY stack is supported. Upstream MinIO/MC compatibility is best effort.
 
-## December 2026 Release Preparation {#release-20261206}
-
-| Component                     | Target version / Go module                                                                                                   | Status (2026-12-05)                                          | Verified source                            |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
-| Server                        | `RELEASE.2026-12-06T00-00-00Z` (package `20261206000000.0.0`)                                                                | Release preparation on `main` (pending final dep bump & tag) | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
-| Embedded / standalone Console | [v2.8.0](/release/console-2.8.0/)                                                                                            | Signed tag `v2.8.0`, Draft Release (44 assets)               | `4d0ca60d3c2429db0a673f02cbe7c505e09d8a34` |
-| mcli / MC module              | [RELEASE.2026-12-06T00-00-00Z](/release/mcli-20261206/) (`v0.0.0-20261205115855-81296ef3fe79`, package `20261206000000.0.0`) | Signed tag, Draft Release (19 assets)                        | `81296ef3fe79c95bd906641429ed2fdb1278a020` |
-| Shared package                | [github.com/pgsty/silo-pkg/v3 v3.17.0](/release/pkg-3.17.0/)                                                                 | **Published** (source-only module, `2026-12-04T14:44:22Z`)   | `32f9d62580dcc6cae808b94bc7f2e927927f09de` |
-| Upstream S3 SDK               | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                                                          | Verified upstream commit                                     | `e5ff8843d678`                             |
-| Optional KES                  | `master` Go `1.27.4` runtime refresh ([kes#2](https://github.com/pgsty/kes/pull/2))                                          | Validated on `master`, untagged (published: `20261026`)      | `dadcbb74e7b0e383a1ecc21fa9a2f550ba072078` |
-| Helm chart                    | `helm/silo 7.2.0`                                                                                                            | Merged on `main` (pending `appVersion` bump at release cut)  | `5b4859eb2d037c18d1822c0e56fd22d2359475cd` |
-{.wide .expand}
-
-See [SILO 20261206 pre-release notes](/release/silo-20261206/), [Console 2.8.0](/release/console-2.8.0/), [mcli 20261206](/release/mcli-20261206/), [silo-pkg 3.17.0](/release/pkg-3.17.0/), and the [December design records](/blog/design/#maintenance-candidates).
-
-## Server 20261112 {#server-20261112}
+## Server 20261207 {#server-20261207}
 
 <span id="published"></span>
+
+| Component                       | Released version / Go module                                                             | Notes / source                                                                   |
+| ------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Server                          | [`RELEASE.2026-12-07T07-00-00Z`](/release/silo-20261207/) (package `20261207070000.0.0`) | [SILO 20261207 release notes](/release/silo-20261207/)                           |
+| Embedded and standalone Console | [`v2.8.2`](/release/console-2.8.2/) (`v0.0.0-20261207000234-2e9e7c17f5ef`)               | `2e9e7c17f5efe584b9119f51d498b7284eaa2f5e`                                       |
+| mcli / MC module                | [`RELEASE.2026-12-07T07-00-00Z`](/release/mcli-20261207/) (package `20261207070000.0.0`) | `3713ca1e713edd143c588bc6d97167fe07b00e99`                                       |
+| Shared package                  | [`github.com/pgsty/silo-pkg/v3 v3.17.3`](/release/pkg-3.17.3/)                           | `69d06355f82ba891824278f25721edfa9e29d69f`                                       |
+| Upstream S3 SDK                 | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                      | `e5ff8843d678` (verified upstream commit)                                        |
+| Optional KES                    | [`RELEASE.2026-12-07T07-00-00Z`](/release/kes-20261207/) (package `20261207070000.0.0`)  | `227f3239e0d13592ab7cced8f31c8e455e38aaf9`                                       |
+| Helm chart                      | `helm/silo 7.3.0`                                                                        | Optional Kubernetes probes (`#372`), `appVersion` `RELEASE.2026-12-07T07-00-00Z` |
+| Go / platform archives          | **Go 1.27.4**                                                                            | Windows ZIP; Linux/macOS tar.gz (Console Windows is amd64 only)                  |
+{.wide .expand}
+
+Published binaries and their image tags are listed on the [download page](/download/).
+
+## Server 20261112 {#server-20261112}
 
 | Component                       | Released version / Go module                                                                        | Fixed source                                                    |
 | ------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -71,49 +72,52 @@ Historical 20261109 Docker Hub digests: `pgsty/silo:RELEASE.2026-11-09T00-00-00Z
 
 ## Standalone Console {#console}
 
-<span id="console-2-6-0"></span>
+<span id="console-2-7-2"></span><span id="console-2-6-0"></span>
 
-The latest published standalone and embedded Console is [2.7.2](/release/console-2.7.2/),
-from source `0e7953ff59c4a1eb77c7d203b265e6783ff18d01` (`v0.0.0-20261112031746-0e7953ff59c4`),
-synchronizing release metadata and optimized embedded assets for [SILO Server 20261112](/release/silo-20261112/)
-on top of [2.7.1](/release/console-2.7.1/) (`3825ebc44451fdc8eefda3d4ec523a79dfecb236`).
-It preserves service-account policy inheritance on metadata edits, blocks empty
-inline-policy variants, renders save errors inside the edit modal, preserves the
-request host (or `CONSOLE_SECURE_TLS_HOST`) on `--host 0.0.0.0` HTTP-to-HTTPS
-redirects, and enforces strict policy JSON decoding, built with Go 1.27.4,
-[silo-pkg v3.16.1](/release/pkg-3.16.1/) and [mcli 20261112](/release/mcli-20261112/)
-(`v0.0.0-20261111180825-a37a9f054fba`).
-[2.7.0](/release/console-2.7.0/) (source
-`4e91ae506e706ccdecb512b1d8b5ab4d9871d505`) added ten UI languages, Arabic RTL,
-container CA/temporary-directory fixes, and usage-worker, plain-HTTP and upload
-fixes; [2.6.0](/release/console-2.6.0/) (source
-`f8ab146695fd1df74e4b84128a286d552921bf00`) added usage scans, retained-version
-totals and bucket-administration fixes.
-Published Server 20261112 embeds Console 2.7.2; historical Server 20261109 embeds
-Console 2.7.0 and Server 20261026 retains Console 2.5.1.
+[SILO Server 20261207](/release/silo-20261207/) embeds and ships alongside standalone [Console 2.8.2](/release/console-2.8.2/) (`2e9e7c17f5ef`).
+It enforces strict custom bucket-policy validation (`BucketPolicy.ValidateStrict`),
+honors Go default TLS key exchange groups on the inbound HTTPS listener (`#104`),
+sizes **Buckets** table columns to the container width with stable scrollbar gutters (`#98`),
+retains opening modals across immediate `Escape` dismissal, saves only modified supported
+API settings (`#92`, `#94`), fixes Windows deep-path downloads and custom download filenames
+(`#91`, `#94`), constrains long filenames in Object details (`#96`, `SILO #367`), aligns
+LDAP/OpenID environment tooltips (`#93`, `#94`), and updates DOMPurify (`3.5.1`), React
+Router (`7.18.7`), [silo-pkg v3.17.3](/release/pkg-3.17.3/), [mcli 20261207](/release/mcli-20261207/) (`3713ca1e713e`),
+and upstream `minio-go` (`e5ff8843d678`) on Go 1.27.4.
 
-## mcli 20261112 {#mcli-20261112}
+Previous [2.7.2](/release/console-2.7.2/) (`0e7953ff59c4a1eb77c7d203b265e6783ff18d01`, embedded in
+[SILO Server 20261112](/release/silo-20261112/)) and [2.7.1](/release/console-2.7.1/) (`3825ebc44451fdc8eefda3d4ec523a79dfecb236`)
+preserved service-account policy inheritance on metadata edits, blocked empty
+inline-policy variants, preserved request hosts on `--host 0.0.0.0` HTTP-to-HTTPS
+redirects, and enforced strict policy JSON decoding; [2.7.0](/release/console-2.7.0/)
+(`4e91ae506e706ccdecb512b1d8b5ab4d9871d505`, embedded in Server 20261109) added ten UI languages
+and usage-worker TLS fixes; [2.6.0](/release/console-2.6.0/) (`f8ab146695fd1df74e4b84128a286d552921bf00`)
+added usage scans; and Server 20261026 retains Console 2.5.1.
 
-<span id="mcli-20261109"></span>
+## mcli 20261207 {#mcli-20261207}
 
-The latest [standalone client release](/release/mcli-20261112/) uses tag
-`RELEASE.2026-11-12T00-00-00Z`, package `20261112000000.0.0`, and source
-[`a37a9f054fba828a0bbbceb4e9ff247ccf09c28d`](https://github.com/pgsty/mc/commit/a37a9f054fba828a0bbbceb4e9ff247ccf09c28d)
-(`v0.0.0-20261111180825-a37a9f054fba`). It is built with Go 1.27.4,
-[silo-pkg v3.16.1](/release/pkg-3.16.1/) and upstream minio-go
-`v7.4.2-0.20261025165926-320af050c445`, aligning explicit empty inline-policy
-resets across access-key edit commands and enforcing strict policy JSON decoding.
-Server 20261112 and Console 2.7.2 adopt mcli 20261112; historical Server 20261109 retains
-[mcli 20261109](/release/mcli-20261109/) (`e1d4cc5abfe00b674eb36347399e7398990be467`),
+<span id="mcli-20261112"></span><span id="mcli-20261109"></span>
+
+[mcli 20261207](/release/mcli-20261207/) uses tag
+`RELEASE.2026-12-07T07-00-00Z` and package `20261207070000.0.0` (`3713ca1e713e`), built with Go 1.27.4,
+[silo-pkg v3.17.3](/release/pkg-3.17.3/), and upstream `minio-go`
+`v7.4.2-0.20261201125331-e5ff8843d678`. It delivers `ls --sort=size`, non-recursive
+plain `rb` with all-target preflight and `./<alias>` local path resolution, recursive
+`rm` WORM failure preservation, full-plan `mirror --remove` reconciliation, raw S3 key
+preservation, watch exclusion barriers, portable staged local downloads, TLS/proxy hardening,
+reliable `support perf` outcomes, and scriptable `--json` output.
+Server 20261207 and Console 2.8.2 adopt mcli 20261207; historical Server 20261112 retains
+[mcli 20261112](/release/mcli-20261112/) (`a37a9f054fba828a0bbbceb4e9ff247ccf09c28d`),
+Server 20261109 retains [mcli 20261109](/release/mcli-20261109/) (`e1d4cc5abfe00b674eb36347399e7398990be467`),
 and older binaries retain their original embedded client builds.
 
-## Shared package v3.17.0 {#pkg-3-17-0}
+## Shared package v3.17.3 {#pkg-3-17-3}
 
-<span id="pkg-3-16-1"></span><span id="pkg-3-16-0"></span>
+<span id="pkg-3-17-2"></span><span id="pkg-3-17-1"></span><span id="pkg-3-17-0"></span><span id="pkg-3-16-1"></span><span id="pkg-3-16-0"></span>
 
-[silo-pkg v3.17.0](/release/pkg-3.17.0/) (`32f9d62580dcc6cae808b94bc7f2e927927f09de`, published `2026-12-04`) is the latest source-only release requiring Go 1.27.4. It enforces literal key-scoped KMS resources (`arn:minio:kms:::<key>`) across dedicated and legacy KMS actions, updates IAM bucket resource matching in `Resource` and `NotResource` while preserving `SN-2026-004`, normalizes SSE-KMS condition key names, and updates `minio-go` (`e5ff8843d678`), `go-ldap/ldap/v3` (`596b9ca7dc3e`), etcd `v3.7.4`, `x/crypto v0.59.0`, and `x/net v0.63.0`. [mcli 20261206](/release/mcli-20261206/) and [Console 2.8.0](/release/console-2.8.0/) already select `v3.17.0`; `pgsty/silo` raises its stable release floor to `v3.17.0` for [Server 20261206](/release/silo-20261206/).
+[silo-pkg v3.17.3](/release/pkg-3.17.3/) (`69d06355f82ba891824278f25721edfa9e29d69f`) enforces literal KMS key-scoped authorization (`44aa961`), rejects ambiguous star-prefixed unqualified resources (`*-prod`, `***`) on policy writes while failing closed on stored policies, isolates S3, S3 Tables, and KMS resource namespaces across `admin:*` and `NotAction` statements, adds `BucketPolicy.ValidateStrict`, refines IAM bucket-level resource matching (`#17`), and normalizes SSE-KMS condition key comparison (`#16`).
 
-Published Server 20261112, Console 2.7.2, and mcli 20261112 retain [silo-pkg v3.16.1](/release/pkg-3.16.1/) (`433f7eefa714a30b72ca70c4dffcd5faca25804f`); historical Server 20261109 retains [silo-pkg v3.16.0](/release/pkg-3.16.0/) (`b7aeea85e84e8888d6ab424c7123a1297711bc3f`). External Go consumers must select `v3.17.0` and rebuild.
+Historical Server 20261112, Console 2.7.2, and mcli 20261112 retain [silo-pkg v3.16.1](/release/pkg-3.16.1/) (`433f7eefa714a30b72ca70c4dffcd5faca25804f`); historical Server 20261109 retains [silo-pkg v3.16.0](/release/pkg-3.16.0/) (`b7aeea85e84e8888d6ab424c7123a1297711bc3f`). External Go consumers must select `v3.17.3` and rebuild.
 
 ## Released 20261026 components {#server-20261026}
 

@@ -20,10 +20,10 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 
 ## Before You Upgrade {#prerequisites}
 
-**Upgrading to [SILO 20261112](/release/silo-20261112/) (current published release) and preparing for [SILO 20261206](/release/silo-20261206/):**
+**Upgrading to [SILO 20261207](/release/silo-20261207/):**
 
-- Follow the [20261112 upgrade checklist](/release/silo-20261112/#upgrade) for service-account inline policy preservation (`SN-2026-021`), strict policy JSON validation (`silo-pkg v3.16.1`), sequential explicit-version `DeleteObjects`, and embedded Console `v2.7.2` alignment.
-- When preparing for the upcoming **[SILO 20261206](/release/silo-20261206/)** release (currently in release preparation on `main`), review [KMS key-scoped policies](/administration/identity-access-management/policy-based-access-control/#kms-key-resources) (`arn:minio:kms:::<key>` exact literal matching), SSE-KMS upload conditions, and multi-pool `.minio.sys` quorum health ([Multi-Pool Config Consistency](/blog/design/multi-pool-config-consistency/)).
+- Follow the [20261207 upgrade checklist](/release/silo-20261207/#upgrade) to review [KMS key-scoped policies](/administration/identity-access-management/policy-based-access-control/#kms-key-resources) (`arn:minio:kms:::<key-pattern>` literal matching without filesystem path normalization), explicit SSE-KMS upload request conditions, multi-pool `.minio.sys` config consistency and bounded distributed lock quorum ([Multi-Pool Config Consistency](/blog/design/multi-pool-config-consistency/)), and embedded Console `v2.8.2` alignment.
+- When upgrading across `20261112`, also follow the [20261112 upgrade checklist](/release/silo-20261112/#upgrade) for service-account inline policy preservation (`SN-2026-021`), strict policy JSON validation (`silo-pkg v3.16.1+`), and sequential explicit-version `DeleteObjects`.
 
 **Upgrading to [SILO 20261109](/release/silo-20261109/) (also applies when upgrading from pre-20261109 builds):**
 
@@ -31,7 +31,7 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 - A single pool whose erasure sets do not all share the same hosts (typically 18 or more hosts with automatic layout) requires draining and stopping every old process before starting new ones. Rolling upgrades are unsafe because old and new nodes use different lock domains for deletes and copies.
 - During a rolling upgrade, new nodes return `503` for `POST ?restore` while any peer is old or unreachable. Pause new restores until all nodes upgrade. Full multi-pool lifecycle and S3 bulk-delete protection also require all serving nodes to run the fixed version.
 - Preserve peer discovery during bootstrap; Kubernetes headless services must retain `publishNotReadyAddresses: true`. `ready` does not wait for storage and IAM, and `cluster` can succeed before a restarted node mounts its remote drives. Before resuming applications, write a small object through each node, then read every acknowledged object through every node and verify bytes and versions, using an overall deadline and per-request timeouts. See the [startup window and data-path checks](/operations/monitoring/healthcheck-probe/#startup-readiness-window).
-- With `helm upgrade --reuse-values`, explicitly set `image.tag=RELEASE.2026-11-09T00-00-00Z`; otherwise the saved old image tag remains in use.
+- With `helm upgrade --reuse-values`, explicitly set `image.tag` to the target release tag (for example `image.tag=RELEASE.2026-12-07T07-00-00Z`); otherwise the saved old image tag remains in use.
 
 **Upgrading to 20261026:** Upgrade all writer nodes and verify built-in policy Reset, LDAP long-DN login, remote-tier historical reads and multipart replication. Storage timeout and cancellation behavior is retained; a timeout does not prove that underlying I/O stopped or that the write did not commit. Read-quorum and healing rules are unchanged; this release does not add distributed fencing or repair pre-existing inconsistent objects. See the [20261026 upgrade checks](/compatibility/server/#maintenance-20261026).
 

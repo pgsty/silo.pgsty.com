@@ -68,7 +68,7 @@ For `../B/secret`, `checkDelObjArgs` (via `hasBadPathComponent`) returns `Object
 
 ```go
 if dErrsByPool[pool][j] == nil && dObjectsByPool[pool][j].found {
-    // A fast exit when the object is found and removed
+   // A fast exit when the object is found and removed
     dobjects[i] = dObjectsByPool[pool][j]
     derrs[i] = nil
     break

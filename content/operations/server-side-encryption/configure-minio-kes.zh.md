@@ -10,7 +10,7 @@ upstream_modified: true
 <a id="kes"></a>
 <a id="server-side-object-encryption-with-kes"></a>
 
-使用 **PGSTY KES** 作为 SILO 的独立密钥加密服务。上游 MinIO KES 已弃用，但持续维护的 [`pgsty/kes`](https://github.com/pgsty/kes) 分支已正式发布 [20261026](/zh/release/silo-20261026/#kes)（`pgsty/kes` `master` 已完成 Go 1.27.4 / `GO-2026-6859` 运行时刷新与云端 SDK 兼容测试更新，待切下一个 KES 版本标签，详见 [SILO 20261206 KES 说明](/zh/release/silo-20261206/#kes)）。KES 是可选的独立服务，不内嵌于 SILO 二进制。关于控制 `kms:CreateKey`、`kms:KeyStatus` 及 SSE-KMS 上传条件的 SILO IAM 策略规则（`silo-pkg v3.17.0` / `Server 20261206`），详见 [KMS 密钥资源与 SSE-KMS 条件](/zh/administration/identity-access-management/policy-based-access-control/#kms-key-resources)。
+使用 **PGSTY KES** 作为 SILO 的独立密钥加密服务。上游 MinIO KES 已弃用，但持续维护的 [`pgsty/kes`](https://github.com/pgsty/kes) 分支已打上 [KES 20261207](/zh/release/kes-20261207/)（`RELEASE.2026-12-07T07-00-00Z`，基于 Go `1.27.4` 修复 `GO-2026-6859` 并更新云端 SDK 兼容性；上一版本为 [KES 20261026](/zh/release/silo-20261026/#kes)）。KES 是可选的独立服务，不内嵌于 SILO 二进制。关于控制 `kms:CreateKey`、`kms:KeyStatus` 及 SSE-KMS 上传条件的 SILO IAM 策略规则（`silo-pkg v3.17.3` / [SILO 20261207](/zh/release/silo-20261207/)），详见 [KMS 密钥资源与 SSE-KMS 条件](/zh/administration/identity-access-management/policy-based-access-control/#kms-key-resources)。
 
 维护的集成路径为 **SILO → PGSTY KES → OpenBao KV v2**：SILO 加密对象数据，KES 验证 SILO 身份并生成或解密数据密钥，OpenBao 持久保存 KES 根密钥。OpenBao 使用 KES 的 `keystore.vault` 配置。验证范围与升级边界见[集成设计](/zh/blog/design/kes-openbao/)。
 
@@ -44,7 +44,7 @@ keystore:
       secret: "REPLACE_WITH_APPROLE_SECRET"
 ```
 
-完整配置（包括密钥存储的 TLS 信任）见 [PGSTY KES 配置参考](https://github.com/pgsty/kes/blob/RELEASE.2026-10-26T00-00-00Z/server-config.yaml)。保护配置文件，将真实凭据保存在源码管理之外。保持 OpenBao 解封，并演练其备份恢复流程。
+完整配置（包括密钥存储的 TLS 信任）见 [PGSTY KES 配置参考](https://github.com/pgsty/kes/blob/RELEASE.2026-12-07T07-00-00Z/server-config.yaml)。保护配置文件，将真实凭据保存在源码管理之外。保持 OpenBao 解封，并演练其备份恢复流程。
 
 <a id="minio-sse-aws"></a>
 <a id="minio-sse-azure"></a>

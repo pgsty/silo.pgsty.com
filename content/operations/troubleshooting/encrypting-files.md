@@ -31,10 +31,10 @@ If you provide `support_public.pem`, keep the matching private key safe. Quote p
 
 <a id="go"></a>
 
-Build the `inspect` decryption utility from the maintained SILO source repository using the Go toolchain version required by that release (Go `1.27.4` for [SILO 20261112](/release/silo-20261112/)):
+Build the `inspect` decryption utility from the maintained SILO source repository using the Go toolchain version required by that release (Go `1.27.4` for [SILO 20261207](/release/silo-20261207/)):
 
 ```shell
-git clone --branch RELEASE.2026-11-12T00-00-00Z --depth 1 https://github.com/pgsty/silo.git
+git clone --branch RELEASE.2026-12-07T07-00-00Z --depth 1 https://github.com/pgsty/silo.git
 cd silo/docs/debugging/inspect
 go build -o inspect .
 ```

@@ -36,7 +36,7 @@
 }
 
 /* —— 暗色：通电的板卡 —— */
-html[data-theme="dark"] {
+:is(html[data-bs-theme="dark"], html[data-theme="dark"]) {
   color-scheme: dark;
   --bg: #0b1119;
   --bg-soft: #0e1620;
@@ -74,7 +74,7 @@ html[data-theme="dark"] {
 }
 
 /* —— 亮色：印刷的图纸 —— */
-html[data-theme="light"] {
+:is(html[data-bs-theme="light"], html[data-theme="light"]) {
   color-scheme: light;
   --bg: #f1f4f8;
   --bg-soft: #e9eef4;
@@ -119,7 +119,7 @@ html { scroll-behavior: smooth; }
 body.landing-page {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
@@ -172,15 +172,13 @@ body.landing-page::before {
 
 main { display: block; }
 
-::selection { background: rgba(65, 158, 219, 0.35); }
-
 /* ------------------------------------------------------------
    2. Silkscreen 丝印体系（小标签 / 章节铭牌）
    ------------------------------------------------------------ */
 .silkscreen {
-  font-family: var(--font-mono);
+  font-family: var(--font-meta, var(--font-mono));
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--silk);
@@ -229,7 +227,7 @@ main { display: block; }
 .section-title {
   margin: 0;
   font-family: var(--font-head);
-  font-weight: 900;
+  font-weight: var(--title-weight, 800);
   font-size: clamp(1.9rem, 3.8vw, 2.85rem);
   line-height: 1.16;
   letter-spacing: 0.005em;
@@ -251,7 +249,7 @@ main { display: block; }
   flex-wrap: wrap;
   gap: 10px 26px;
   margin-top: 18px;
-  font-family: var(--font-mono);
+  font-family: var(--font-meta, var(--font-mono));
   font-size: 0.88rem;
 }
 .section-links a { color: var(--copper); }
@@ -259,9 +257,9 @@ main { display: block; }
 .section-links a i:last-child { font-size: 0.75em; margin-left: 2px; }
 
 /* ------------------------------------------------------------
-   3. Buttons
+   3. Buttons (scoped to landing <main> so OINK chrome buttons keep their own styles)
    ------------------------------------------------------------ */
-.btn {
+.landing-page main .btn {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -270,296 +268,57 @@ main { display: block; }
   border: 1px solid transparent;
   font-family: var(--font-body);
   font-size: 0.98rem;
-  font-weight: 700;
+  font-weight: var(--btn-font-weight, 700);
   line-height: 1;
   cursor: pointer;
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease, color 160ms ease;
 }
-.btn i { font-size: 0.92em; }
-.btn:active { transform: translateY(1px); }
+.landing-page main .btn i { font-size: 0.92em; }
+.landing-page main .btn:active { transform: translateY(1px); }
 
-.landing-page .btn-primary {
+.landing-page main .btn-primary {
   background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border, transparent);
   color: var(--btn-primary-ink);
-  box-shadow: 0 6px 22px rgba(47, 103, 147, 0.35);
+  box-shadow: var(--btn-primary-shadow, 0 6px 22px rgba(47, 103, 147, 0.35));
 }
-.landing-page .btn-primary:hover {
+.landing-page main .btn-primary:hover {
   background: var(--btn-primary-bg-hover);
+  border-color: var(--btn-primary-border, transparent);
   color: var(--btn-primary-ink);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(47, 103, 147, 0.45);
+  box-shadow: var(--btn-primary-shadow-hover, 0 10px 30px rgba(47, 103, 147, 0.45));
 }
 
-.landing-page .btn-ghost {
-  background: transparent;
-  border-color: var(--line-strong);
-  color: var(--ink);
+.landing-page main .btn-ghost {
+  background: var(--btn-ghost-bg, transparent);
+  border-color: var(--btn-ghost-border, var(--line-strong));
+  color: var(--btn-ghost-ink, var(--ink));
 }
-.landing-page .btn-ghost:hover {
-  border-color: var(--pg);
-  color: var(--pg-strong);
+.landing-page main .btn-ghost:hover {
+  background: var(--btn-ghost-bg-hover, transparent);
+  border-color: var(--btn-ghost-border-hover, var(--pg));
+  color: var(--btn-ghost-ink-hover, var(--pg-strong));
   transform: translateY(-2px);
 }
 
-.landing-page .btn-line {
+.landing-page main .btn-line {
   background: transparent;
   border: 1px dashed var(--copper-dim);
   color: var(--copper);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-.landing-page .btn-line:hover { border-style: solid; color: var(--copper); background: rgba(224, 163, 92, 0.08); }
-
-.btn-lg { padding: 15px 32px; font-size: 1.06rem; }
-
-/* ------------------------------------------------------------
-   4. Navigation
-   ------------------------------------------------------------ */
-/* 与文档站 chrome（fumadocs 风格）对齐：56px 高、8px 毛玻璃、小号字标。 */
-.landing-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--header-bg);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-  transition: box-shadow 200ms ease;
-}
-.landing-header.scrolled { box-shadow: var(--shadow-sm); }
-
-.landing-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 56px;
-}
-
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink) !important;
-}
-.landing-page .nav-logo { display: block; width: 24px; height: 24px; }
-.landing-page .nav-wordmark { display: block; width: auto; height: 17px; }
-.nav-links { display: flex; align-items: center; gap: 4px; }
-
-.nav-link {
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-soft) !important;
-  transition: background-color 100ms ease, color 100ms ease;
-}
-.nav-link:hover { color: var(--ink) !important; background: var(--bg-elev); }
-
-.nav-util {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 8px;
-  margin-left: 0;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink-mute) !important;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 100ms ease, color 100ms ease;
-}
-.nav-util:hover { color: var(--ink) !important; background: var(--bg-elev); }
-
-/* 与文档站同款 lucide/simple-icons 图标（18px）。 */
-.nav-util .td-shell-icon,
-.nav-github .td-shell-icon {
-  width: 18px;
-  height: 18px;
-  display: block;
-}
-/* 亮暗直切钮显示「目标模式」图标：亮色下出月亮，点击即切暗。 */
-[data-theme-toggle] .td-shell-icon--sun { display: none; }
-html[data-theme='dark'] [data-theme-toggle] .td-shell-icon--moon { display: none; }
-html[data-theme='dark'] [data-theme-toggle] .td-shell-icon--sun { display: block; }
-
-.nav-github {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-left: 0;
-  padding: 6px 8px;
-  border-radius: 8px;
-  color: var(--ink-mute) !important;
-  font-size: 1rem;
-  transition: background-color 100ms ease, color 100ms ease;
-}
-.nav-github:hover { color: var(--ink) !important; background: var(--bg-elev); }
-.nav-star {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-family: var(--font-meta, var(--font-mono));
   font-weight: 600;
-  color: var(--ink-soft);
-}
-.nav-star i { color: var(--copper); font-size: 0.72rem; margin-right: 2px; }
-
-/* —— 下拉菜单（文档 / 扩展）—— */
-.nav-item { position: relative; }
-.nav-caret {
-  font-size: 0.58em;
-  margin-left: 3px;
-  opacity: 0.55;
-  transition: transform 180ms ease;
-}
-.nav-item:hover .nav-caret,
-.nav-item:focus-within .nav-caret { transform: rotate(180deg); }
-
-.nav-dropdown {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 50%;
-  z-index: 110;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  width: max-content;
-  max-width: min(94vw, 880px);
-  padding: 14px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  background: var(--bg-elev);
-  box-shadow: var(--shadow-lg);
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 8px);
-  transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
-}
-/* 悬停桥：填补触发项与面板之间的空隙，避免鼠标掉落 */
-.nav-dropdown::before {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; top: -14px;
-  height: 14px;
-}
-.nav-item:hover .nav-dropdown,
-.nav-item:focus-within .nav-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-  transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
-}
-
-.dropdown-group { min-width: 0; }
-.dropdown-group-title {
-  margin: 0 0 8px;
-  padding-left: 9px;
-  font-size: 0.66rem;
-  color: var(--copper);
-}
-.dropdown-cols { display: flex; gap: 2px; }
-.dropdown-col {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.dropdown-col a {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  height: 33px;  /* 定高：保证各栏行行对齐，与字体无关 */
-  padding: 0 9px;
-  border-radius: 6px;
-  font-size: 0.86rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--ink-soft) !important;
-  white-space: nowrap;
-  transition: background 140ms ease, color 140ms ease;
-}
-.dropdown-col a:hover {
-  background: var(--bg-elev-2);
-  color: var(--ink) !important;
-}
-.dropdown-col a i {
-  flex: none;
-  width: 18px;
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--silk);
-  transition: color 140ms ease;
-}
-.dropdown-col a:hover i { color: var(--copper); }
-/* 模块 / 分类代号用等宽丝印体 */
-.nav-dropdown--docs .dropdown-group:last-child .dropdown-col a,
-.nav-dropdown--ext .dropdown-group:last-child .dropdown-col a {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
   letter-spacing: 0.04em;
 }
-.dropdown-sep {
-  flex: none;
-  width: 1px;
-  align-self: stretch;
-  background: var(--line);
+.landing-page main .btn-line:hover {
+  border-style: solid;
+  color: var(--copper);
+  background: color-mix(in srgb, var(--copper) 8%, transparent);
 }
 
-/* Mobile menu */
-.mobile-menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 42px;
-  height: 42px;
-  padding: 8px;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  cursor: pointer;
-}
-.mobile-menu-toggle span {
-  display: block;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--ink);
-  transition: transform 200ms ease, opacity 200ms ease;
-}
-.mobile-menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
-.mobile-menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.landing-page main .btn-lg { padding: 15px 32px; font-size: 1.06rem; }
 
-.mobile-menu {
-  position: fixed;
-  top: 62px;
-  left: 0; right: 0;
-  z-index: 99;
-  display: none;
-  flex-direction: column;
-  padding: 10px 20px 18px;
-  background: var(--header-bg);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
-  box-shadow: var(--shadow-md);
-}
-.mobile-menu.active { display: flex; }
-.mobile-menu-link {
-  padding: 13px 6px;
-  border: none;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  color: var(--ink) !important;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-}
-.mobile-menu-link:last-child { border-bottom: none; }
-.mobile-menu-link i { width: 22px; color: var(--ink-mute); }
+/* Navigation is owned by OINK's .td-site-header. */
 
 /* ------------------------------------------------------------
    5. Hero — The Powered Board
@@ -599,15 +358,15 @@ html[data-theme='dark'] [data-theme-toggle] .td-shell-icon--sun { display: block
   width: 9px; height: 9px;
   border-radius: 50%;
   background: var(--ok);
-  box-shadow: 0 0 0 3px rgba(85, 201, 138, 0.18);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent);
   animation: mark-breathe 2.6s ease-in-out infinite;
 }
 @keyframes mark-breathe {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(85, 201, 138, 0.18); }
-  50% { box-shadow: 0 0 0 6px rgba(85, 201, 138, 0.06); }
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ok) 6%, transparent); }
 }
 .eyebrow-en {
-  font-family: var(--font-mono);
+  font-family: var(--font-meta, var(--font-mono));
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   color: var(--silk);
@@ -623,22 +382,22 @@ html[data-theme='dark'] [data-theme-toggle] .td-shell-icon--sun { display: block
 .hero-title {
   margin: 0 0 20px;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--display-weight, 700);
   font-size: clamp(2.5rem, 5vw, 4.15rem);
   line-height: 1.06;
   letter-spacing: 0.005em;
   color: var(--ink);
 }
 .hero-title-line { display: block; white-space: nowrap; }
-.ini { font-style: normal; font-weight: 700; }
+.ini { font-style: normal; font-weight: inherit; }
 .ini-p { color: var(--brand-p); }
 .ini-i { color: var(--brand-i); }
 .ini-g { color: var(--brand-g); }
 .ini-s { color: var(--brand-s); }
 .ini-t { color: var(--brand-t); }
 .ini-y { color: var(--brand-y); }
-html[data-theme="dark"] .ini-p { color: #4d89ba; }
-html[data-theme="dark"] .ini-s { color: #8b93a0; }
+:is(html[data-bs-theme="dark"], html[data-theme="dark"]) .ini-p { color: #4d89ba; }
+:is(html[data-bs-theme="dark"], html[data-theme="dark"]) .ini-s { color: #8b93a0; }
 
 .hero-sub {
   margin: 0 0 30px;
@@ -662,7 +421,7 @@ html[data-theme="dark"] .ini-s { color: #8b93a0; }
   align-items: center;
   gap: 8px;
   color: var(--ink-mute);
-  font-family: var(--font-mono);
+  font-family: var(--font-meta, var(--font-mono));
   font-size: 0.76rem;
   letter-spacing: 0.04em;
   transition: color 150ms ease;
@@ -732,14 +491,14 @@ html[data-theme="dark"] .ini-s { color: #8b93a0; }
     radial-gradient(30% 30% at 60% 40%, var(--glow-blue), transparent 75%);
   mix-blend-mode: screen;
 }
-html[data-theme="light"] .board-stage::after { display: none; }
+:is(html[data-bs-theme="light"], html[data-theme="light"]) .board-stage::after { display: none; }
 
 .board-img {
   display: block;
   width: 100%;
   filter: drop-shadow(0 24px 44px rgba(2, 8, 18, 0.45));
 }
-html[data-theme="light"] .board-img { filter: drop-shadow(0 18px 36px rgba(23, 42, 66, 0.22)); }
+:is(html[data-bs-theme="light"], html[data-theme="light"]) .board-img { filter: drop-shadow(0 18px 36px rgba(23, 42, 66, 0.22)); }
 
 /* 元件标注引脚：默认隐藏，悬停主板区域时依次点亮 */
 .board-pin {
@@ -947,7 +706,7 @@ html.js .anim {
   opacity: 0.85;
 }
 
-.module-title { margin: 0 0 6px; font-size: clamp(1.65rem, 2.6vw, 2.2rem); font-weight: 900; font-family: var(--font-head); line-height: 1.25; }
+.module-title { margin: 0 0 6px; font-size: clamp(1.65rem, 2.6vw, 2.2rem); font-weight: var(--title-weight, 800); font-family: var(--font-head); line-height: 1.25; }
 .module-title a { color: var(--ink); }
 .module-title a:hover { color: var(--pg-strong); }
 
@@ -989,7 +748,7 @@ html.js .anim {
   margin: 18px 0 0;
   padding: 10px 16px;
   border-left: 2px solid var(--copper);
-  background: linear-gradient(90deg, rgba(224, 163, 92, 0.08), transparent 80%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--copper) 8%, transparent), transparent 80%);
   color: var(--ink-soft);
   font-size: 0.92rem;
 }
@@ -1004,7 +763,7 @@ html.js .anim {
   filter: drop-shadow(0 16px 32px rgba(2, 8, 18, 0.35));
   transition: transform 220ms ease;
 }
-html[data-theme="light"] .module-img img {
+:is(html[data-bs-theme="light"], html[data-theme="light"]) .module-img img {
   filter: drop-shadow(0 12px 26px rgba(23, 42, 66, 0.16));
 }
 .module-img:hover img { transform: translateY(-4px); }
@@ -1209,9 +968,9 @@ html[data-theme="light"] .module-img img {
   flex: none;
   padding: 6px 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill, 999px);
   background: var(--pill-bg);
-  font-family: var(--font-mono);
+  font-family: var(--font-meta, var(--font-mono));
   font-size: 0.78rem;
   color: var(--ink-soft) !important;
   transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
@@ -1219,7 +978,7 @@ html[data-theme="light"] .module-img img {
 .ext-pill:hover {
   border-color: var(--copper);
   color: var(--copper) !important;
-  background: rgba(224, 163, 92, 0.08);
+  background: color-mix(in srgb, var(--copper) 8%, transparent);
 }
 
 .extbus-cta { margin-top: 26px; text-align: center; }
@@ -1239,7 +998,7 @@ html[data-theme="light"] .module-img img {
 .dashwall-head .section-eyebrow { grid-column: 1 / -1; margin-bottom: 10px; }
 .dashwall-head .section-subtitle { grid-column: 1; margin-top: 10px; }
 .landing-page .dashwall-link {
-  font-family: var(--font-mono);
+  font-family: var(--font-meta, var(--font-mono));
   font-size: 0.88rem;
   color: var(--copper);
   white-space: nowrap;
@@ -1264,7 +1023,7 @@ html[data-theme="light"] .module-img img {
   flex: none;
   height: clamp(300px, 30vw, 420px);
   aspect-ratio: 1920 / 2112;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   position: relative;
 }
@@ -1307,12 +1066,12 @@ html[data-theme="light"] .module-img img {
   filter: grayscale(1);
   transition: opacity 200ms ease, filter 200ms ease;
 }
-html[data-theme="dark"] .logo-item img {
+:is(html[data-bs-theme="dark"], html[data-theme="dark"]) .logo-item img {
   filter: grayscale(1) invert(1) brightness(1.7) contrast(0.86);
   opacity: 0.8;
 }
 .logo-item:hover img { opacity: 1; filter: none; }
-html[data-theme="dark"] .logo-item:hover img {
+:is(html[data-bs-theme="dark"], html[data-theme="dark"]) .logo-item:hover img {
   opacity: 1;
   filter: grayscale(1) invert(1) brightness(2) contrast(0.9);
 }
@@ -1626,7 +1385,7 @@ a.stat-item:hover { transform: translateY(-3px); border-color: var(--card-hover-
   justify-content: center;
   width: 40px; height: 40px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   color: var(--copper);
   font-size: 1rem;
 }
@@ -1768,17 +1527,15 @@ html.js [data-reveal].revealed { opacity: 1; transform: none; }
 }
 
 @media (max-width: 768px) {
-  .nav-links { display: none; }
-  .mobile-menu-toggle { display: flex; }
   .landing-container { padding: 0 18px; }
-  .hero { padding-top: 30px; }
+  .hero { padding-top: 24px; }
   .hero-title { font-size: clamp(2.1rem, 9vw, 2.7rem); }
   .section-eyebrow { gap: 10px; }
   .section-eyebrow .silkscreen { font-size: 0.62rem; letter-spacing: 0.1em; }
   .section-eyebrow .silkscreen::before { width: 7px; height: 7px; margin-right: 8px; }
   .eyebrow-trace { min-width: 14px; }
   .eyebrow-en { font-size: 0.62rem; letter-spacing: 0.1em; white-space: nowrap; }
-  .hero-sub span { display: inline; }
+  .hero-sub span + span { margin-top: 0.25em; }
   .eyebrow-zh { border-left: none; padding-left: 0; }
   .command-box { font-size: 0.8rem; }
   .command-text { white-space: pre-wrap; word-break: break-all; }

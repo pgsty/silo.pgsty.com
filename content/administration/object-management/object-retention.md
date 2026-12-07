@@ -136,7 +136,7 @@ mc mb --with-lock ALIAS/BUCKET
 
 ### Verify a backup bucket after a creation failure {#verify-bucket-protection}
 
-After a full-cluster restart, `CreateBucket` can create the bucket volumes and then fail to save the requested protection settings. On SILO `20261112`, the first request can return `503 SlowDownWrite` and the retry `409 BucketAlreadyOwnedByYou` even for an unprotected bucket. Before sending backups to such a bucket, verify both settings with signed S3 requests. [SILO issue #355](https://github.com/pgsty/silo/issues/355)
+After a full-cluster restart, `CreateBucket` can create the bucket volumes and then fail to save the requested protection settings ([SILO issue #355](https://github.com/pgsty/silo/issues/355)). On SILO `20261112`, the first request can return `503 SlowDownWrite` and the retry `409 BucketAlreadyOwnedByYou` even for an unprotected bucket. Starting in [SILO 20261207](/release/silo-20261207/) ([`PR #375`](https://github.com/pgsty/silo/pull/375)), retrying `CreateBucket` with Object Lock verifies stored Object Lock and full-bucket versioning on the existing bucket — returning `409 InvalidBucketState` if either is missing and `503 SlowDownRead` if metadata quorum cannot be read. Before sending backups to a bucket after an interrupted creation, verify both settings with signed S3 requests:
 
 - `GetObjectLockConfiguration` (`GET /BUCKET?object-lock`) should return `ObjectLockEnabled=Enabled`. On an existing bucket, `ObjectLockConfigurationNotFoundError` means Object Lock is unconfigured.
 - `GetBucketVersioning` (`GET /BUCKET?versioning`) should return `Status=Enabled` with no prefix or folder exclusions. An absent status, `Suspended`, or any exclusion means the bucket lacks full versioning coverage.

@@ -23,10 +23,10 @@ upstream_modified: true
 
 ## 升级前准备 {#prerequisites}
 
-**升级到 [SILO 20261112](/zh/release/silo-20261112/)（当前已发布版本）及面向 [SILO 20261206](/zh/release/silo-20261206/) 的准备：**
+**升级到 [SILO 20261207](/zh/release/silo-20261207/)：**
 
-- 遵循 [20261112 升级检查清单](/zh/release/silo-20261112/#upgrade)，核对服务账号内联策略保留（`SN-2026-021`）、严格策略 JSON 校验（`silo-pkg v3.16.1`）、显式版本 `DeleteObjects` 顺序执行以及内嵌 Console `v2.7.2` 对齐。
-- 若为即将发布的 **[SILO 20261206](/zh/release/silo-20261206/)**（当前位于 `main` 发布准备阶段）做预检，请提前核对 [KMS 密钥范围策略](/zh/administration/identity-access-management/policy-based-access-control/#kms-key-resources)（`arn:minio:kms:::<key>` 精确字面匹配）、SSE-KMS 上传条件以及多池 `.minio.sys` 配置仲裁健康状态（[多池配置一致性设计](/zh/blog/design/multi-pool-config-consistency/)）。
+- 遵循 [20261207 升级检查清单](/zh/release/silo-20261207/#upgrade)，核对 [KMS 密钥范围策略](/zh/administration/identity-access-management/policy-based-access-control/#kms-key-resources)（`arn:minio:kms:::<key-pattern>` 字面匹配且不做文件系统路径规整）、显式 SSE-KMS 上传请求条件、多池 `.minio.sys` 配置读写一致性与受控分布式锁法定多数（[多池配置一致性设计](/zh/blog/design/multi-pool-config-consistency/)）以及内嵌 Console `v2.8.2` 对齐。
+- 若跨 `20261112` 升级，请同时核对 [20261112 升级检查清单](/zh/release/silo-20261112/#upgrade)中的服务账号内联策略保留（`SN-2026-021`）、严格策略 JSON 校验（`silo-pkg v3.16.1+`）与显式版本 `DeleteObjects` 顺序执行。
 
 **升级到 [SILO 20261109](/zh/release/silo-20261109/)（从 `20261109` 之前版本跨版升级时同样适用）：**
 
@@ -34,7 +34,7 @@ upstream_modified: true
 - 单池的各纠删集不全在同一组主机上时（自动布局通常为 18 台及以上），必须排空并停止所有旧进程后再启动新版本，不能滚动升级。旧、新节点的删除和复制锁域不同。
 - 滚动升级时，只要还有旧节点或不可达节点，新节点对 `POST ?restore` 返回 `503`；暂停新恢复任务，直到全部节点升级。多池生命周期与 S3 批量删除的完整保护也需要所有服务节点都运行修复版本。
 - 保持节点间的启动发现机制；Kubernetes 无头服务保留 `publishNotReadyAddresses: true`。`ready` 不等待存储和 IAM，`cluster` 成功也可能早于该节点挂载远端磁盘。恢复应用前，通过每个节点写小对象，再通过每个节点读取并核对全部已确认对象的字节和版本；设置整体截止时间及单次请求超时。详见[启动窗口与数据面检查](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)。
-- 使用 `helm upgrade --reuse-values` 时显式设置 `image.tag=RELEASE.2026-11-09T00-00-00Z`，否则仍使用保存的旧镜像标签。
+- 使用 `helm upgrade --reuse-values` 时显式将 `image.tag` 设为目标版本标签（例如 `image.tag=RELEASE.2026-12-07T07-00-00Z`），否则仍使用保存的旧镜像标签。
 
 **升级到 20261026：** 统一升级全部写入节点，并验证内置策略 Reset、LDAP 长 DN 登录、远端分层历史版本读取与分片复制。存储超时和取消保留既有行为；超时不证明底层 I/O 停止，也不保证写入未提交。读仲裁与自愈策略不变，升级不新增分布式 fencing、不修复存量不一致对象。见 [20261026 升级检查](/zh/compatibility/server/#maintenance-20261026)。
 

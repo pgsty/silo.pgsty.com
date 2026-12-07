@@ -45,7 +45,7 @@ url: "/zh/blog/security/20261111-streaming-unsigned-trailer-replay/"
 // 继承自上游的 setAuthMiddleware 分支（cmd/auth-handler.go）
 switch aType {
 case authTypeSigned, authTypeStreamingSigned, authTypeStreamingSignedTrailer:
-    // 遗漏了携带 Authorization 的 authTypeStreamingUnsignedTrailer！
+   // 遗漏了携带 Authorization 的 authTypeStreamingUnsignedTrailer！
     amzDate, errCode := parseAmzDateHeader(r)
     if errCode != ErrNone {
         writeErrorResponse(r.Context(), w, errorCodes.ToAPIErr(errCode), r.URL)

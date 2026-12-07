@@ -10,7 +10,7 @@ icon: fa-solid fa-arrow-right-arrow-left
 
 Migrating from MinIO to Silo reuses existing object data volumes in place without an object-by-object export and import. **Ordinary S3 applications require no code changes; administrators only need to verify deployment settings, authorization rules, and state compatibility.**
 
-The current published target is **Server 20261112** (`RELEASE.2026-11-12T00-00-00Z`, with embedded **Console v2.7.2** and **mcli 20261112**). Review its [upgrade requirements](/release/silo-20261112/#upgrade) alongside the [20261109 upgrade checklist](/release/silo-20261109/#upgrade), including batch jobs, lock domains, mixed-version restore/multi-pool writes, strict policy JSON decoding, and per-node S3 readiness. The [October compatibility delta](/compatibility/server/#october-2026) still applies, especially if your deployment used `strict` multipart listing. Check the applicable [O01–O08 conditions](/compatibility/#conditional) in the [three-level compatibility overview](/compatibility/) before following this guide. RPM/DEB installations are covered in [Native Package Migration](/compatibility/binary/), and component pairings are listed in the [version matrix](/compatibility/versions/).
+The current public upgrade target is **[Server 20261207](/release/silo-20261207/#upgrade)** (`RELEASE.2026-12-07T07-00-00Z`, with embedded **Console v2.8.2**, **mcli 20261207**, and Helm chart **`7.3.0`**). Review its [upgrade requirements](/release/silo-20261207/#upgrade) alongside the [20261112](/release/silo-20261112/#upgrade) and [20261109](/release/silo-20261109/#upgrade) checklists, including KMS key-scoped authorization, IAM bucket matching, multi-pool `.minio.sys` consistency, batch jobs, lock domains, mixed-version restore/multi-pool writes, strict policy JSON decoding, and per-node S3 readiness. The [October compatibility delta](/compatibility/server/#october-2026) still applies, especially if your deployment used `strict` multipart listing. Check the applicable [O01–O08 conditions](/compatibility/#conditional) in the [three-level compatibility overview](/compatibility/) before following this guide. RPM/DEB installations are covered in [Native Package Migration](/compatibility/binary/), and component pairings are listed in the [version matrix](/compatibility/versions/).
 
 ## What changes {#scope}
 
@@ -26,7 +26,7 @@ In order of operational impact:
 ## What stays {#unchanged}
 
 - **Object layouts, erasure formats, and the `.minio.sys` metadata directory remain unchanged**, allowing data drives from compatible baselines to be reused directly (see [rollback scope](#rollback) for downgrade constraints).
-- **Existing buckets, object versions, users, access keys, IAM policies, lifecycle rules, and encryption configurations remain active.** Specific authorization, replication, and metadata tightening rules are documented in [O02](/compatibility/#o02), [O07](/compatibility/#o07), and the target [release notes](/release/silo-20261112/).
+- **Existing buckets, object versions, users, access keys, IAM policies, lifecycle rules, and encryption configurations remain active.** Specific authorization, replication, and metadata tightening rules are documented in [O02](/compatibility/#o02), [O07](/compatibility/#o07), and the target [release notes](/release/silo-20261207/).
 - **Common S3 APIs, SigV4 signing, SDKs, `mc`/`mcli`, and presigned URLs work as before**; checksum validation, conditional requests, and error-code refinements are listed under [O04](/compatibility/#o04).
 - **Network and mounts**: endpoint hostnames, API port `9000`, Console ports, and volume mount paths remain unchanged.
 - **Runtime configuration**: `MINIO_*` environment variables and existing server CLI flags remain unchanged.
@@ -81,7 +81,7 @@ The snippet below shows the standard image and native health probe. **Do not bli
 ```yaml
 services:
   minio:                              # service name may stay "minio"
-    image: docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    image: docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z
     command: server /data --console-address ":9001"
     environment:                      # retain existing credential sources
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -141,7 +141,7 @@ The image includes a built-in native `HEALTHCHECK`. Because an existing Compose 
 
 ### Kubernetes {#kubernetes}
 
-Kubernetes kubelet executes `httpGet` probes defined in the Pod spec and ignores the Docker `HEALTHCHECK` instruction, so standard and distroless images behave identically under existing Kubernetes probe configurations. For Helm deployments (`helm/silo` chart `7.0.5` defaults to `RELEASE.2026-11-12T00-00-00Z`), preserve the release identity and PVC bindings with `nameOverride` / `fullnameOverride`, explicitly pass `--set image.tag=RELEASE.2026-11-12T00-00-00Z` when running `helm upgrade --reuse-values` (which otherwise retains the saved `image.tag`), and diff `helm template` output before applying ([details](/compatibility/server/#helm)).
+Kubernetes kubelet executes `httpGet` probes defined in the Pod spec and ignores the Docker `HEALTHCHECK` instruction, so standard and distroless images behave identically under existing Kubernetes probe configurations. For Helm deployments (`helm/silo` chart `7.3.0` defaults to `RELEASE.2026-12-07T07-00-00Z` and adds opt-in Pod probe templates), preserve the release identity and PVC bindings with `nameOverride` / `fullnameOverride`, explicitly pass `--set-string image.tag=RELEASE.2026-12-07T07-00-00Z` and `--set-string mcImage.tag=RELEASE.2026-12-07T07-00-00Z` when running `helm upgrade --reuse-values` (which otherwise retains the saved image tags), and diff `helm template` output before applying ([details](/compatibility/server/#helm)).
 
 ### Rollback {#rollback}
 
@@ -160,7 +160,7 @@ On-disk object layout compatibility does not mean an older binary understands ne
 | Conditional deletion               | Since 20260916, single-object `DeleteObject` enforces nonempty `If-Match` headers and returns `412 PreconditionFailed` on ETag mismatch (batch `DeleteObjects` is unchanged). See [conditional DELETE](/blog/design/conditional-delete/).                                                                                                                                                                                     |
 | Multipart listing                  | 20260916 offered an optional `MINIO_API_MULTIPART_LISTING=strict` disk-scan mode; 20261018 removes it and restores legacy in-memory cache behavior (omitting `max-uploads` defaults to 1,000, though the legacy cache path does not enforce strict pagination). See [20260916 behavior](/release/silo-20260916/#multipart) and [20261018 upgrade requirements](/release/silo-20261018/#upgrade).                              |
 | Reverse-proxy source-address trust | When `MINIO_API_TRUSTED_PROXIES` is unset, the S3 listener preserves historical trust of forwarded client-IP headers. Set `none` for direct client connections, or explicitly list proxy IPs/CIDRs and ensure proxies overwrite client-supplied headers. Console and LDAP STS follow their own trust rules. See [source-address trust](/compatibility/server/#trusted-proxies).                                               |
-| Identity and object state          | If your deployment uses IAM sub-user password policies, service accounts, STS, OIDC, Object Lock, batch jobs, or replication, review the [target release notes](/release/silo-20261112/#upgrade), [password permission migration](/compatibility/password-permissions/), and [IAM recovery](/operations/replication/iam-upgrade/).                                                                                            |
+| Identity and object state          | If your deployment uses IAM sub-user password policies, service accounts, STS, OIDC, KMS policies, Object Lock, batch jobs, or replication, review the [target release notes](/release/silo-20261207/#upgrade), [password permission migration](/compatibility/password-permissions/), and [IAM recovery](/operations/replication/iam-upgrade/).                                                                              |
 {.wide .expand}
 
 ## Upgrading from RELEASE.2026-08-06 {#since-20260806}
@@ -222,7 +222,7 @@ mcli --json admin heal copy/bucket/prefix/key
 mcli --json admin heal --scan deep --dry-run copy/bucket/prefix/key
 ```
 
-Inspect the object's `detail` and per-drive counts at each step. A dry-run writes nothing. On the November 12, 2026 release, a targeted heal can recover an inline object, while a dry-run can succeed on external parts that the actual heal fails to read. Builds containing the #361 fix use each drive's own directory. When combining writes with different timestamps, they verify all available shards, the complete content and the object attributes for a plain, single-part PUT. The recovered `Last-Modified` is the latest matching timestamp observed on disk. If the worker reports a conflict, preserve the snapshot and recover from a known-good copy.
+Inspect the object's `detail` and per-drive counts at each step. A dry-run writes nothing. On the November 12, 2026 release, a targeted heal can recover an inline object, while a dry-run can succeed on external parts that the actual heal fails to read. **SILO 20261207** ([#361](https://github.com/pgsty/silo/issues/361), [#377](https://github.com/pgsty/silo/pull/377)) uses each drive's own directory. When combining writes with different timestamps, it verifies all available shards, the complete content and the object attributes for a plain, single-part PUT. The recovered `Last-Modified` is the latest matching timestamp observed on disk. If the worker reports a conflict, preserve the snapshot and recover from a known-good copy.
 
 For cross-timestamp recovery, every drive must be able to answer whether it has the version. If a drive is unreachable, restore connectivity and repeat the dry-run on the isolated copy. A drive can confirm that the object is missing. Recovery can then proceed if enough distinct shards pass the content checks.
 

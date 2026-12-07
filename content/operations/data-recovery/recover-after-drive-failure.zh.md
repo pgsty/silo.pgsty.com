@@ -62,10 +62,10 @@ MinIO **强烈建议** 使用基于标签的挂载方式，以确保驱动器顺
 $ cat /etc/fstab
 
   # <file system>  <mount point>  <type>  <options>         <dump>  <pass>
-  LABEL=DRIVE1     /mnt/drive1    xfs     defaults,noatime  0       2
-  LABEL=DRIVE2     /mnt/drive2    xfs     defaults,noatime  0       2
-  LABEL=DRIVE3     /mnt/drive3    xfs     defaults,noatime  0       2
-  LABEL=DRIVE4     /mnt/drive4    xfs     defaults,noatime  0       2
+  LABEL=DRIVE1    /mnt/drive1    xfs     defaults,noatime  0       2
+  LABEL=DRIVE2    /mnt/drive2    xfs     defaults,noatime  0       2
+  LABEL=DRIVE3    /mnt/drive3    xfs     defaults,noatime  0       2
+  LABEL=DRIVE4    /mnt/drive4    xfs     defaults,noatime  0       2
 ```
 
 > [!NOTE]

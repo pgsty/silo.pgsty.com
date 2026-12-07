@@ -128,7 +128,7 @@ Design review caught a critical flaw on the compression path. `newS2CompressRead
 ```go
 go func() {
     _, err := io.Copy(comp, r)
-    // ...
+   // ...
 }()
 ```
 

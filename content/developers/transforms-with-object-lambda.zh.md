@@ -7,7 +7,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [SILO 20261109](/zh/release/silo-20261109/)（`RELEASE.2026-11-09T00-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo-20261109/#upgrade)。
+**版本说明：** 本页命令与输出示例以 [SILO 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo-20261207/#upgrade)。
 
 <a id="object-lambda"></a>
 <a id="developers-object-lambda"></a>
@@ -227,7 +227,7 @@ Silo Object Storage Server
 Copyright: 2015-2025 MinIO, Inc.
 Modifications: Copyright 2025-2026 PGSTY
 License: GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
-Version: RELEASE.2026-11-09T00-00-00Z (go1.27.3 linux/arm64)
+Version: RELEASE.2026-12-07T07-00-00Z (go1.27.4 linux/arm64)
 
 Status:         1 Online, 0 Offline.
 API: http://192.168.64.21:9000  http://127.0.0.1:9000
@@ -273,7 +273,7 @@ Object Lambda ARNs: arn:minio:s3-object-lambda::myfunction:webhook
 
    func main() {
 
-      // Connect to the MinIO deployment
+     // Connect to the MinIO deployment
       s3Client, err := minio.New("localhost:9000", &minio.Options{
          Creds:  credentials.NewStaticV4("my_admin_user", "my_admin_password", ""),
          Secure: false,
@@ -282,17 +282,17 @@ Object Lambda ARNs: arn:minio:s3-object-lambda::myfunction:webhook
          log.Fatalln(err)
       }
 
-      // Set the Lambda function target using its ARN
+     // Set the Lambda function target using its ARN
       reqParams := make(url.Values)
       reqParams.Set("lambdaArn", "arn:minio:s3-object-lambda::myfunction:webhook")
 
-      // Generate a presigned url to access the original object
+     // Generate a presigned url to access the original object
       presignedURL, err := s3Client.PresignedGetObject(context.Background(), "myfunctionbucket", "testobject", time.Duration(1000)*time.Second, reqParams)
       if err != nil {
          log.Fatalln(err)
       }
 
-      // Print the URL to stdout
+     // Print the URL to stdout
       fmt.Println(presignedURL)
    }
    ```

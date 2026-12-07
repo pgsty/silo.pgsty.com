@@ -330,10 +330,10 @@ MinIO **要求** 驱动器在重启后仍保持其挂载位置上的顺序不变
 $ nano /etc/fstab
 
 # <file system>        <mount point>    <type>  <options>         <dump>  <pass>
-LABEL=MINIODRIVE1      /mnt/drive-1     xfs     defaults,noatime  0       2
-LABEL=MINIODRIVE2      /mnt/drive-2     xfs     defaults,noatime  0       2
-LABEL=MINIODRIVE3      /mnt/drive-3     xfs     defaults,noatime  0       2
-LABEL=MINIODRIVE4      /mnt/drive-4     xfs     defaults,noatime  0       2
+LABEL=MINIODRIVE1     /mnt/drive-1     xfs     defaults,noatime  0       2
+LABEL=MINIODRIVE2     /mnt/drive-2     xfs     defaults,noatime  0       2
+LABEL=MINIODRIVE3     /mnt/drive-3     xfs     defaults,noatime  0       2
+LABEL=MINIODRIVE4     /mnt/drive-4     xfs     defaults,noatime  0       2
 ```
 
 在初始设置期间，你可以使用 `mount -a` 将这些驱动器挂载到这些路径。 否则，操作系统应在节点启动过程中自动完成这些驱动器的挂载。

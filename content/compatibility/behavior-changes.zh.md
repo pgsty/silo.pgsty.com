@@ -1,7 +1,7 @@
 ---
 title: "SILO 与 MinIO 用户可感知行为变化"
 linkTitle: "行为变化清单"
-description: "从上游 MinIO 分叉基线到 SILO 20261112，全部用户可感知的接管条件、部署身份、权限、S3 读写、复制、多池、生命周期、Batch、mcli 与 Console 行为变化对照。"
+description: "从上游 MinIO 分叉基线到 SILO 20261207，全部用户可感知的接管条件、部署身份、权限、S3 读写、复制、多池、生命周期、Batch、mcli 与 Console 行为变化对照。"
 url: "/zh/compatibility/behavior-changes/"
 weight: 4
 type: docs
@@ -10,8 +10,8 @@ icon: fa-solid fa-scale-balanced
 
 **标准 S3 应用通常无需修改代码即可从 MinIO 切换到 SILO，现代 `xl` / `xl-single` 数据卷也可原地挂载读取，无需重写对象。** 但从上游 MinIO 迁移到 SILO 属于**全集群协调停机切换**（不支持新旧节点混跑滚动升级），且安全加固与一致性修复对交付身份、IAM 策略求值、请求签名、Object Lock、多池写入及后台作业引入了明确的边界。
 
-> [!IMPORTANT] 当前核查基线：SILO 20261112
-> 本页完整覆盖从上游分叉基线 [`minio/minio@27742d469462`](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2)（`2025-12-03`，位于上游最后发行版 `RELEASE.2025-10-15T17-29-55Z` 之后）至 **[SILO Server 20261112](/zh/release/silo-20261112/)**（`RELEASE.2026-11-12T00-00-00Z`，源码 [`44e848fedf8c`](https://github.com/pgsty/silo/commit/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b)，内嵌 **[Console v2.7.2](/zh/release/console-2.7.2/)** [`0e7953ff59c4`](https://github.com/pgsty/silo-console/commit/0e7953ff59c4a1eb77c7d203b265e6783ff18d01)、配套 **[mcli 20261112](/zh/release/mcli-20261112/)** [`a37a9f054fba`](https://github.com/pgsty/mc/commit/a37a9f054fba828a0bbbceb4e9ff247ccf09c28d)、`silo-pkg v3.16.1`、Helm chart `7.0.5`、Go `1.27.4`）的全部用户可感知变化。高层分类见[三层兼容性总览](/zh/compatibility/)，操作步骤见[迁移指南](/zh/compatibility/migration/)。
+> [!IMPORTANT] 当前核查基线：SILO 20261207
+> 本页完整覆盖从上游分叉基线 [`minio/minio@27742d469462`](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2)（`2025-12-03`，位于上游最后发行版 `RELEASE.2025-10-15T17-29-55Z` 之后）至 **[SILO Server 20261207](/zh/release/silo-20261207/)**（`RELEASE.2026-12-07T07-00-00Z`，内嵌 **[Console v2.8.2](/zh/release/console-2.8.2/)**、配套 **[mcli 20261207](/zh/release/mcli-20261207/)**、**[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)**、可选外部 **[KES 20261207](/zh/release/kes-20261207/)**、Helm chart `7.3.0`、Go `1.27.4`，承接 [20261112](/zh/release/silo-20261112/) `44e848fedf8c` 基线）的全部用户可感知变化。高层分类见[三层兼容性总览](/zh/compatibility/)，操作步骤见[迁移指南](/zh/compatibility/migration/)。
 
 {{< cards >}}
 {{< card title="旧集群接管判定矩阵" link="#takeover" icon="fa-solid fa-hard-drive" badge="先看这里" >}}
@@ -28,8 +28,8 @@ icon: fa-solid fa-scale-balanced
 {{< /card >}}
 {{< /cards >}}
 
-> [!NOTE] 2026 年 12 月后续变更（silo-pkg v3.17.0 已发布；Server 20261206、mcli 20261206 与 Console v2.8.0 处于发布准备阶段）
-> 在上述已发布的 `20261112` 核查基线之后，已发布的 **[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)** 与即将发布的 **[SILO 20261206](/zh/release/silo-20261206/)** 技术栈引入了 KMS 按密钥范围精确字面鉴权（`arn:minio:kms:::<key>` 对应 `kms:CreateKey` / `kms:KeyStatus`）、保留 `SN-2026-004` 的 `Resource`/`NotResource` 裸桶匹配、SSE-KMS 上传条件绑定（`s3:x-amz-server-side-encryption*`）、重复 Object Lock `CreateBucket` 状态核验、不带 `--force` 的 `mcli rb` 非递归安全删除，以及更严格的 `mcli mirror --remove` 与递归 `mcli rm` 安全保障。详见 [KMS 密钥范围鉴权与 IAM 匹配设计](/zh/blog/design/kms-key-scope-and-iam-matching/)及 [SILO 20261206 发布准备说明](/zh/release/silo-20261206/)。
+> [!NOTE] SILO 20261207 正式版新增关键增量（相对 20261112）
+> **[SILO 20261207](/zh/release/silo-20261207/)**（[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)、[Console v2.8.2](/zh/release/console-2.8.2/)、[mcli 20261207](/zh/release/mcli-20261207/)）引入了不做路径规整的 KMS 密钥范围字面鉴权（`arn:minio:kms:::<key>` 对应 `kms:CreateKey` / `kms:KeyStatus`）、保留 `SN-2026-004` 的 `Resource`/`NotResource` 裸桶匹配、SSE-KMS 上传条件绑定（从请求加密头或已签名 `POST` 表单字段读取 `s3:x-amz-server-side-encryption*`）、多存储池 `.minio.sys` 判空证据与投票节点断连下 3 秒有界锁仲裁等待（`#387`）、重复 Object Lock `CreateBucket` 状态核验、Console 入站 HTTPS Go 默认 TLS 密钥交换组（`silo-console#104`）、Helm chart `7.3.0` 可选 Pod 探针、带全目标预检的不带 `--force` 非递归 `mcli rb`（`#87`、`#93`），以及全量对比后执行的 `mcli mirror --remove` 与带签名恢复标记的本地下载暂存回收（`#88`、`#90`）及递归 `mcli rm` WORM 保护（`#91`）。详见 [KMS 密钥范围鉴权与 IAM 匹配设计](/zh/blog/design/kms-key-scope-and-iam-matching/)及 [SILO 20261207 发布说明](/zh/release/silo-20261207/)。
 
 ## 现有 MinIO 集群能否直接在 SILO 上运行？ {#takeover}
 
@@ -59,7 +59,7 @@ icon: fa-solid fa-scale-balanced
 从上游 MinIO（例如最后正式版 `RELEASE.2025-10-15T17-29-55Z`）迁移到 `SILO 20261112` 时，会一次性跨越分叉以来的全部交付与安全边界：
 
 - **切换方式与磁盘确认**：确认 `.minio.sys/format.json` 为 `xl` 或 `xl-single`，保留完整离线备份，并采用**全集群停机切换**（切勿 MinIO 与 SILO 混跑）。已有单节点原地迁移实录见[迁移案例](/zh/compatibility/migration/#single-node-case)。
-- **部署与交付物身份（[第 1 节](#deployment)）**：镜像改为 `docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z`，二进制与 systemd 服务改为 `silo`，客户端包改为 `mcli`；容器内硬编码 `/usr/bin/minio` 需改为 `silo`；Helm 升级必须保留原有资源名称并显式固定 `image.tag`；自更新（`admin update` / `mcli update`）与 SUBNET 在线服务已停用。
+- **部署与交付物身份（[第 1 节](#deployment)）**：镜像改为 `docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z`，二进制与 systemd 服务改为 `silo`，客户端包改为 `mcli`；容器内硬编码 `/usr/bin/minio` 需改为 `silo`；Helm 升级必须保留原有资源名称并显式固定 `image.tag` 与 `mcImage.tag`；自更新（`admin update` / `mcli update`）与 SUBNET 在线服务已停用。
 - **IAM 策略与外部认证（[第 2 节](#iam)、[第 3 节](#object-authorization)）**：
   - 仅写 `arn:aws:s3:::bucket/*` 的策略不再自动获得 `PutBucketPolicy`、`PutBucketLifecycle`、`DeleteBucket` 等 12 个桶级写动作，需补齐裸桶 ARN `arn:aws:s3:::bucket`；
   - 带 `versionId` 的永久删除需要 `s3:DeleteObjectVersion`；仅写 `Deny s3:DeleteObject` 的防删策略需同步加上 `Deny s3:DeleteObjectVersion`；
@@ -109,16 +109,16 @@ icon: fa-solid fa-scale-balanced
 
 ## 1. 部署、交付物身份与外联边界 {#deployment}
 
-| 场景                                    | 引入版本                  | 旧行为 → SILO 当前行为                                                                                                                                                          | 影响与处理建议                                                                                                                                                            |
-| :-------------------------------------- | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 软件包、可执行文件与 systemd 服务       | `20260806+`               | `minio` / `minio.service` / `/usr/local/bin/minio` → 服务端包与二进制统一为 `silo`（`silo.service`），客户端包与二进制统一为 `mcli`；不安装 `/usr/bin/minio` 别名               | 更新启动脚本、监控探针与运维自动化；软件包迁移步骤见[原生软件包迁移](/zh/compatibility/binary/)                                                                           |
-| 系统运行账号与环境文件优先级            | `20260806+`               | 默认系统账号 `minio-user` → 全新安装默认使用 `silo:silo`；环境文件优先读取 `/etc/default/silo`，不存在时回退读取 `/etc/default/minio`                                           | 原地接管旧数据盘时，保持原运行 UID/GID 或将卷与证书目录授权给 `silo:silo`；勿同时留下冲突的两份环境文件                                                                   |
-| 本地配置与 TLS 证书目录回退             | `20260806+`               | 固定 `~/.minio` → 全新环境默认 `~/.silo`；仅存在 `~/.minio` 时自动回退复用，且当 `~/.silo/certs` 缺少证书时仍会回退读取 `~/.minio/certs`                                        | 建议在启动参数中显式指定 `--config-dir` 或 `--certs-dir`，避免误建空 `~/.silo` 后遮蔽旧配置                                                                               |
-| 容器镜像、入口与 `-distroless` 变体     | `20260806+` / `20261109+` | `minio/minio`（含 `/usr/bin/minio`） → `docker.io/pgsty/silo`（提供经典 UBI 与 `-distroless` 镜像）；entrypoint 兼容参数形式的 `minio server ...`，但镜像内只有 `/usr/bin/silo` | 将写死 `/usr/bin/minio` 的 `command` 或健康检查改为 `silo`；`-distroless` 不含 shell 与 `mcli`，探针请用 `["CMD", "silo", "healthcheck", "ready"]`                        |
-| Helm chart 升级与资源命名（`7.0.5`）    | `20260806+` / `20261112`  | 旧版 `minio` chart 资源名与默认运行身份 → SILO chart 默认使用 `silo` 命名与非 root 安全上下文，且 `--reuse-values` 会保留旧 `image.tag`                                         | 接管存量 PVC/Service 时固定 `nameOverride`、`fullnameOverride`、`serviceAccount.name` 与 `securityContext`，升级时显式传入 `--set image.tag=RELEASE.2026-11-12T00-00-00Z` |
-| 在线自更新、SUBNET、遥测与 Windows 归档 | `20260804+` / `20261026+` | 支持 `mc admin update`、`mc update`、SUBNET 注册上传与默认 `play` 别名 → 在线自更新、遥测与 SUBNET 全面停用并显式返回错误；Windows 产物改为 `.zip`                              | 清理定时 `update` 脚本与 SUBNET 自动化，改用软件包、容器镜像或编排器发布                                                                                                  |
-| TLS 密码套件与系统 CA 信任根            | `20260903+` / `20261109+` | 旧版 Go TLS 默认项与较宽根证书集 → 采用 Go `1.27.4` TLS 实现，且 `-distroless` 对齐 UBI `ca-certificates`（移除已停用的旧 GlobalSign R2 与部分泛域名受信根）                    | 若 KMS、OIDC、LDAP、etcd、Webhook 或复制对端使用老旧 TLS 实现或旧私有 CA，需提前在 `certs/CAs/` 补齐根证书并实测握手                                                      |
-| Go 模块嵌入与共享库路径                 | `20260903+`               | 通过 `github.com/minio/pkg/v3` 间接引用 → 服务端保留 `github.com/minio/minio` 模块名，但维护代码直接依赖 `github.com/pgsty/silo-pkg/v3`（当前 `v3.16.1`）                       | 仅影响在 Go 代码中直接 import 内部包的二次开发者；标准 S3 SDK 用户完全无感                                                                                                |
+| 场景                                    | 引入版本                  | 旧行为 → SILO 当前行为                                                                                                                                                          | 影响与处理建议                                                                                                                                                                                                                         |
+| :-------------------------------------- | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 软件包、可执行文件与 systemd 服务       | `20260806+`               | `minio` / `minio.service` / `/usr/local/bin/minio` → 服务端包与二进制统一为 `silo`（`silo.service`），客户端包与二进制统一为 `mcli`；不安装 `/usr/bin/minio` 别名               | 更新启动脚本、监控探针与运维自动化；软件包迁移步骤见[原生软件包迁移](/zh/compatibility/binary/)                                                                                                                                        |
+| 系统运行账号与环境文件优先级            | `20260806+`               | 默认系统账号 `minio-user` → 全新安装默认使用 `silo:silo`；环境文件优先读取 `/etc/default/silo`，不存在时回退读取 `/etc/default/minio`                                           | 原地接管旧数据盘时，保持原运行 UID/GID 或将卷与证书目录授权给 `silo:silo`；勿同时留下冲突的两份环境文件                                                                                                                                |
+| 本地配置与 TLS 证书目录回退             | `20260806+`               | 固定 `~/.minio` → 全新环境默认 `~/.silo`；仅存在 `~/.minio` 时自动回退复用，且当 `~/.silo/certs` 缺少证书时仍会回退读取 `~/.minio/certs`                                        | 建议在启动参数中显式指定 `--config-dir` 或 `--certs-dir`，避免误建空 `~/.silo` 后遮蔽旧配置                                                                                                                                            |
+| 容器镜像、入口与 `-distroless` 变体     | `20260806+` / `20261109+` | `minio/minio`（含 `/usr/bin/minio`） → `docker.io/pgsty/silo`（提供经典 UBI 与 `-distroless` 镜像）；entrypoint 兼容参数形式的 `minio server ...`，但镜像内只有 `/usr/bin/silo` | 将写死 `/usr/bin/minio` 的 `command` 或健康检查改为 `silo`；`-distroless` 不含 shell 与 `mcli`，探针请用 `["CMD", "silo", "healthcheck", "ready"]`                                                                                     |
+| Helm chart 升级与资源命名（`7.3.0`）    | `20260806+` / `20261207`  | 旧版 `minio` chart 资源名与默认运行身份 → SILO chart 默认使用 `silo` 命名、非 root 安全上下文与可选 Pod 探针（`7.3.0`），且 `--reuse-values` 会保留已保存的镜像标签             | 接管存量 PVC/Service 时固定 `nameOverride`、`fullnameOverride`、`serviceAccount.name` 与 `securityContext`，升级时显式传入 `--set-string image.tag=RELEASE.2026-12-07T07-00-00Z --set-string mcImage.tag=RELEASE.2026-12-07T07-00-00Z` |
+| 在线自更新、SUBNET、遥测与 Windows 归档 | `20260804+` / `20261026+` | 支持 `mc admin update`、`mc update`、SUBNET 注册上传与默认 `play` 别名 → 在线自更新、遥测与 SUBNET 全面停用并显式返回错误；Windows 产物改为 `.zip`                              | 清理定时 `update` 脚本与 SUBNET 自动化，改用软件包、容器镜像或编排器发布                                                                                                                                                               |
+| TLS 密码套件与系统 CA 信任根            | `20260903+` / `20261109+` | 旧版 Go TLS 默认项与较宽根证书集 → 采用 Go `1.27.4` TLS 实现，且 `-distroless` 对齐 UBI `ca-certificates`（移除已停用的旧 GlobalSign R2 与部分泛域名受信根）                    | 若 KMS、OIDC、LDAP、etcd、Webhook 或复制对端使用老旧 TLS 实现或旧私有 CA，需提前在 `certs/CAs/` 补齐根证书并实测握手                                                                                                                   |
+| Go 模块嵌入与共享库路径                 | `20260903+` / `20261207`  | 通过 `github.com/minio/pkg/v3` 间接引用 → 服务端保留 `github.com/minio/minio` 模块名，但维护代码直接依赖 `github.com/pgsty/silo-pkg/v3`（当前 `v3.17.3`）                       | 仅影响在 Go 代码中直接 import 内部包的二次开发者；标准 S3 SDK 用户完全无感                                                                                                                                                             |
 {.wide .expand}
 
 ## 2. 认证、IAM、权限策略与代理信任 {#iam}
@@ -278,13 +278,13 @@ icon: fa-solid fa-scale-balanced
 
 ## 14. 切换前核查与回滚准备清单 {#upgrade}
 
-准备将生产 MinIO 或早期 SILO 集群切换到 **SILO `20261112`** 时，按以下 5 步执行：
+准备将生产 MinIO 或早期 SILO 集群切换到 **SILO `20261207`** 时，按以下 5 步执行：
 
 1. **确认磁盘格式、仲裁健康与拓扑切换方式**：以只读方式检查 `.minio.sys/format.json` 确认为 `xl` 或 `xl-single`，通过 `mcli admin info` 确认所有池与纠删集具备健康读仲裁。从上游 MinIO 迁移，或单池跨 ≥ 18 台主机（不同纠删集跨不同主机集合）从 `≤ 20261026` 升级时，规划**全集群停机切换窗口**；多池 SILO 滚动升级前排空并发 S3 写入。
 2. **排空后台作业并留存离线一致恢复点**：停止提交新 Batch 作业，等待运行中／排队／暂停的 Batch 作业完成或主动取消；记录当前镜像 digest／二进制版本、systemd／Compose／Helm 渲染结果，导出 IAM 与桶元数据备份（`mcli admin cluster iam export`、`mcli admin cluster bucket export`），并在停机切流后保留 `.minio.sys` 与配置文件的一致恢复点。
-3. **完成配置与策略预审**：将硬编码 `/usr/bin/minio` 改为 `silo`，Helm `--reuse-values` 显式附带 `--set image.tag=RELEASE.2026-11-12T00-00-00Z`；核查自定义策略中的 12 个桶级写动作（裸桶 ARN）、`s3:DeleteObjectVersion`、`admin:ChangeMyPassword`、严格 JSON 语法与服务账号内联策略；确认 OIDC 使用非对称 JWKS（RSA ≤ 4096 位）、PostgreSQL/MySQL 通知已改用连接串、`MINIO_API_TRUSTED_PROXIES` 与外部 TLS 根证书配置无误。
+3. **完成配置与策略预审**：将硬编码 `/usr/bin/minio` 改为 `silo`，Helm `--reuse-values` 显式附带 `--set-string image.tag=RELEASE.2026-12-07T07-00-00Z --set-string mcImage.tag=RELEASE.2026-12-07T07-00-00Z`；核查自定义策略中的 `arn:minio:kms:::<key>` KMS 密钥资源、12 个桶级写动作（裸桶 ARN）、`s3:DeleteObjectVersion`、`admin:ChangeMyPassword`、严格 JSON 语法与服务账号内联策略；确认 OIDC 使用非对称 JWKS（RSA ≤ 4096 位）、PostgreSQL/MySQL 通知已改用连接串、`MINIO_API_TRUSTED_PROXIES` 与外部 TLS 根证书配置无误。
 4. **原子切换并逐节点验证真实 S3 数据面**：启动新版本后，除确认 `silo healthcheck ready` 通过外，务必**直连每一个节点**执行一次有界签名 S3 写入、读取、条件请求与历史对象抽检（覆盖加密对象、分片对象、压缩对象 `Range` 读取），再验证 Console 登录、代表性子账号权限、复制队列与事件通知。
-5. **在全站升齐后收尾后台任务与策略复核**：确认全部节点与复制对端站点均已稳定运行 `20261112` 后，再重新提交 Batch 作业、恢复归档 `POST ?restore` 请求，并复核多站点服务账号策略是否符合预期。
+5. **在全站升齐后收尾后台任务与策略复核**：确认全部节点与复制对端站点均已稳定运行 `20261207` 后，再重新提交 Batch 作业、恢复归档 `POST ?restore` 请求，并复核多站点服务账号策略是否符合预期。
 {.steps}
 
 > [!CAUTION] 关于降级与回滚的硬边界
@@ -293,6 +293,6 @@ icon: fa-solid fa-scale-balanced
 ## 15. 核查范围与延伸参考 {#references}
 
 - **分叉对照起点**：服务端 [`minio/minio@27742d469462`](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2)（`2025-12-03`），客户端 [`minio/mc@77f82e18b540`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88)，控制台 [`silo-console@feff71e48e39`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563)。
-- **当前发布基线（`2026-11-12`）**：[SILO Server 20261112](/zh/release/silo-20261112/)（[`44e848fedf8c`](https://github.com/pgsty/silo/commit/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b)）、[Console v2.7.2](/zh/release/console-2.7.2/)（[`0e7953ff59c4`](https://github.com/pgsty/silo-console/commit/0e7953ff59c4a1eb77c7d203b265e6783ff18d01)）、[mcli 20261112](/zh/release/mcli-20261112/)（[`a37a9f054fba`](https://github.com/pgsty/mc/commit/a37a9f054fba828a0bbbceb4e9ff247ccf09c28d)）、`silo-pkg v3.16.1`（[`433f7eefa714`](https://github.com/pgsty/silo-pkg/commit/433f7eefa714a30b72ca70c4dffcd5faca25804f)）。
+- **当前发布基线（`2026-12-07`）**：[SILO Server 20261207](/zh/release/silo-20261207/)、[Console v2.8.2](/zh/release/console-2.8.2/)、[mcli 20261207](/zh/release/mcli-20261207/)、[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)、[KES 20261207](/zh/release/kes-20261207/)；上一版基线为 [SILO Server 20261112](/zh/release/silo-20261112/)（[`44e848fedf8c`](https://github.com/pgsty/silo/commit/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b)）。
 - **配套深入文档**：[三层兼容性总览](/zh/compatibility/) · [组件版本矩阵](/zh/compatibility/versions/) · [迁移操作指南](/zh/compatibility/migration/) · [原生软件包迁移](/zh/compatibility/binary/) · [服务端源码审计台账](/zh/compatibility/server/) · [mcli 兼容性](/zh/compatibility/mcli/) · [Console 兼容性](/zh/compatibility/console/) · [安全公告汇总](/zh/about/security-advisories/)。
 

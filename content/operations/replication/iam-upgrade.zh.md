@@ -6,7 +6,7 @@ weight: 25
 icon: fa-solid fa-user-shield
 ---
 
-**当前已发布的升级目标为 [SILO 20261112](/zh/release/silo-20261112/)**（`main` 分支正处于发布准备阶段的 **[SILO 20261206](/zh/release/silo-20261206/)** 还将新增 KMS 密钥范围鉴权与多池 `.minio.sys` 配置读写一致性）。下述 20260916、20261018、20261026 与 20261109 的撤销历史及授权要求继续适用。在 [SILO 20261112](/zh/release/silo-20261112/) 中，不传策略的服务账号元数据编辑会保留内联会话策略（`SN-2026-021`），IAM 导入会恢复已禁用服务账号与组的状态（`SN-2026-025`），策略写入强制执行严格 JSON 解码（`silo-pkg v3.16.1`）。在 [SILO 20261109](/zh/release/silo-20261109/) 中，IAM 拒绝不完整的策略加载（[#316](https://github.com/pgsty/silo/issues/316)），在惰性加载期间保持缓存认证可用（[#317](https://github.com/pgsty/silo/issues/317)），并直接基于持久化记录执行 IAM 编辑、LDAP 组刷新与服务账户创建，使陈旧对等节点无法恢复旧凭据或复活已删除身份（[#321](https://github.com/pgsty/silo/issues/321)–[#323](https://github.com/pgsty/silo/issues/323)）。从 `20261109` 之前版本升级前，请按[批处理清单](/zh/administration/batch-framework/#upgrade-20261109)排空或取消未完成作业，并按[组件矩阵](/zh/compatibility/versions/)协调所有参与节点。
+**当前正式升级目标为 [SILO 20261207](/zh/release/silo-20261207/)。** 下述 20260916、20261018、20261026、20261109 与 20261112 的撤销历史及授权要求继续适用。在 [SILO 20261207](/zh/release/silo-20261207/) 中，KMS 密钥管理动作强制执行密钥 ARN 字面范围鉴权（`1dfbdd27a`、`silo-pkg v3.17.3`），桶级策略统一处理裸桶 `Resource`/`NotResource` 匹配，且多池 `.minio.sys` 配置读写一致性与受控分布式锁法定多数共同避免配置脑裂（[#384](https://github.com/pgsty/silo/pull/384)、[#387](https://github.com/pgsty/silo/pull/387)）。在 [SILO 20261112](/zh/release/silo-20261112/) 中，不传策略的服务账号元数据编辑会保留内联会话策略（`SN-2026-021`），IAM 导入会恢复已禁用服务账号与组的状态（`SN-2026-025`），策略写入强制执行严格 JSON 解码（`silo-pkg v3.16.1`）。在 [SILO 20261109](/zh/release/silo-20261109/) 中，IAM 拒绝不完整的策略加载（[#316](https://github.com/pgsty/silo/issues/316)），在惰性加载期间保持缓存认证可用（[#317](https://github.com/pgsty/silo/issues/317)），并直接基于持久化记录执行 IAM 编辑、LDAP 组刷新与服务账户创建，使陈旧对等节点无法恢复旧凭据或复活已删除身份（[#321](https://github.com/pgsty/silo/issues/321)–[#323](https://github.com/pgsty/silo/issues/323)）。从 `20261109` 之前版本升级前，请按[批处理清单](/zh/administration/batch-framework/#upgrade-20261109)排空或取消未完成作业，并按[组件矩阵](/zh/compatibility/versions/)协调所有参与节点。
 
 **STS 撤销验证：**20261018 同时补齐[持久枚举与撤销传播](/zh/blog/design/iam-revocations/#scoped-sts-20261018)。用实际父身份／令牌类型撤销后，逐个节点与站点确认旧令牌被拒绝、新令牌仍可用，并覆盖离线节点重连。请求集群未曾收到的孤立站点令牌不在撤销快照中；不要据一次成功响应推断分区中的全局瞬时失效。
 
@@ -17,13 +17,13 @@ icon: fa-solid fa-user-shield
 [#192](https://github.com/pgsty/silo/pull/192) 持久化删除修订及父身份撤销边界，防止延迟的站点事件恢复已撤销身份和旧授权。
 所有参与服务器必须协调升级，包括没有配置站点复制、但共享 IAM 后端的节点。不支持共享后端的新旧节点混用，也不支持滚动降级。
 
-**发布状态：** 基础撤销历史修复随 [Server 20260916](/zh/release/silo-20260916/) 发布（Server 20260903 不包含），内置策略覆盖删除修复随 [Server 20261026](/zh/release/silo-20261026/#server-20261026) 发布，基于持久化记录的 IAM 编辑与不完整策略加载保护随 [SILO 20261109](/zh/release/silo-20261109/) 发布，服务账号内联策略保留与 IAM 导入状态恢复随 [SILO 20261112](/zh/release/silo-20261112/) 发布。
+**发布状态：** 基础撤销历史修复随 [Server 20260916](/zh/release/silo-20260916/) 发布（Server 20260903 不包含），内置策略覆盖删除修复随 [Server 20261026](/zh/release/silo-20261026/#server-20261026) 发布，基于持久化记录的 IAM 编辑与不完整策略加载保护随 [SILO 20261109](/zh/release/silo-20261109/) 发布，服务账号内联策略保留与 IAM 导入状态恢复随 [SILO 20261112](/zh/release/silo-20261112/) 发布，KMS 密钥范围鉴权及多池 `.minio.sys` 配置与锁法定多数保护随 [SILO 20261207](/zh/release/silo-20261207/) 发布。
 本页说明这些版本的协调升级与恢复流程。隔离升级与恢复的观察结果、剩余恢复检查由
 [#200](https://github.com/pgsty/silo/issues/200) 跟踪，参阅[验证范围](#validation)；文档发布不代表生产升级验收通过。
 
 ## 准备维护窗口 {#prepare}
 
-列出所有节点、站点、共享 IAM 后端、离线节点和备份。记录原版本与候选版本的 Server SHA、二进制校验值或镜像摘要、
+列出所有节点、站点、共享 IAM 后端、离线节点和备份。记录原版本与目标版本的 Server SHA、二进制校验值或镜像摘要、
 部署配置、root 凭据来源、外部身份提供方设置及 KMS 依赖。按[组件版本表](/zh/compatibility/versions/)选择维护组件组合；
 升级独立 Console 不会替换 Server 内嵌的 Console。
 

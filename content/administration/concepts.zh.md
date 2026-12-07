@@ -66,10 +66,10 @@ MinIO 使用对象名称及其前缀，自动为已存储对象生成一系列�
 /videos/
    2022-01-04-MinIO-Interview.mp4
 /articles/
-   /john.doe/
+  /john.doe/
       2022-01-02-MinIO-Object-Storage.md
       2022-01-02-MinIO-Object-Storage-comments.json
-   /jane.doe/
+  /jane.doe/
       2022-01-03-MinIO-Advanced-Deployment.png
       2022-01-02-MinIO-Advanced-Deployment-comments.json
       2022-01-04-MinIO-Interview.md

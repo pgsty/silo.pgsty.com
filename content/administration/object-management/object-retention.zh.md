@@ -136,7 +136,7 @@ mc mb --with-lock ALIAS/BUCKET
 
 ### 建桶失败后核查备份桶 {#verify-bucket-protection}
 
-集群整体重启后，`CreateBucket` 可能已创建桶卷，却在保存所请求的保护配置时失败。在 SILO `20261112` 上，首次请求可能返回 `503 SlowDownWrite`，即使桶缺少保护，重试也可能返回 `409 BucketAlreadyOwnedByYou`。向这类桶写入备份前，先对同一个桶发起以下两项签名 S3 读取。[SILO issue #355](https://github.com/pgsty/silo/issues/355)
+集群整体重启后，`CreateBucket` 可能已创建桶卷，却在保存所请求的保护配置时失败（[SILO issue #355](https://github.com/pgsty/silo/issues/355)）。在 SILO `20261112` 上，首次请求可能返回 `503 SlowDownWrite`，即使桶缺少保护，重试也可能返回 `409 BucketAlreadyOwnedByYou`。自 [SILO 20261207](/zh/release/silo-20261207/)（[`PR #375`](https://github.com/pgsty/silo/pull/375)）起，带 Object Lock 重试 `CreateBucket` 时会核查已存在桶持久化的 Object Lock 与全桶版本控制配置——任一缺失时返回 `409 InvalidBucketState`，无法读取元数据法定多数时返回 `503 SlowDownRead`。在建桶中断后向该桶写入备份前，仍请发起以下两项签名 S3 读取进行核实：
 
 - `GetObjectLockConfiguration`（`GET /BUCKET?object-lock`）应返回 `ObjectLockEnabled=Enabled`。对于已存在的桶，`ObjectLockConfigurationNotFoundError` 表示未配置对象锁定。
 - `GetBucketVersioning`（`GET /BUCKET?versioning`）应返回 `Status=Enabled`，且未排除任何前缀或目录。状态缺失、为 `Suspended` 或存在排除项，都表示版本控制未覆盖全桶。

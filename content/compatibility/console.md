@@ -9,21 +9,24 @@ icon: fa-solid fa-window-maximize
 ---
 
 > [!NOTE]
-> **Latest published release:** [Console v2.7.2](/release/console-2.7.2/) (2026-11-12, UTC+8) synchronizes version metadata (`0e7953ff59c4`) on top of [v2.7.1](/release/console-2.7.1/) and ships both standalone and embedded in **[SILO Server 20261112](/release/silo-20261112/)** (Server 20261109 embeds v2.7.0; Server 20261026 embeds v2.5.1), preserving service-account policy inheritance on metadata edits, blocking empty inline-policy variants, surfacing save errors inside the edit modal, enforcing strict policy JSON decoding, and adopting Go 1.27.4, [silo-pkg v3.16.1](/release/pkg-3.16.1/), and [mcli 20261112](/release/mcli-20261112/). Upgrading standalone Console does not replace an older Server's embedded Console; explicit inline-policy reset (`{}`) requires Server 20261112 or later, and built-in policy Reset and live bucket inventory reads require Server 20261026 or later. See the [component matrix](/compatibility/versions/).
+> The current release is [Console v2.8.2](/release/console-2.8.2/) (2026-12-07, UTC+8), published standalone and embedded in **[SILO Server 20261207](/release/silo-20261207/)** (Server 20261112 embeds v2.7.2; Server 20261109 embeds v2.7.0; Server 20261026 embeds v2.5.1), enforcing strict custom bucket-policy validation (`BucketPolicy.ValidateStrict`), honoring Go default TLS key exchange groups on the inbound HTTPS listener, saving only changed supported API settings, fixing Windows deep-path downloads and responsive Buckets/Object/IDP layouts, retaining opening modals across early `Escape` dismissal, and adopting Go 1.27.4, [silo-pkg v3.17.3](/release/pkg-3.17.3/), and [mcli 20261207](/release/mcli-20261207/). Upgrading standalone Console does not replace an older Server's embedded Console; explicit inline-policy reset (`{}`) requires Server 20261112 or later, and built-in policy Reset and live bucket inventory reads require Server 20261026 or later. See the [component matrix](/compatibility/versions/).
 
-SILO Console is Silo's build of the MinIO Console; **[SILO Server 20261112](/release/silo-20261112/) embeds Console v2.7.2** (Server 20261109 embeds v2.7.0; Server 20261026 embeds v2.5.1), and standalone builds are published independently. This page records where SILO Console and the upstream MinIO Console are interchangeable and where they differ. Start with the [three-level overview](/compatibility/), then use the details below to check UI and automation behavior.
+SILO Console is Silo's build of the MinIO Console; **[SILO Server 20261207](/release/silo-20261207/) embeds Console v2.8.2** (Server 20261112 embeds v2.7.2; Server 20261109 embeds v2.7.0; Server 20261026 embeds v2.5.1), and standalone builds are published independently. This page records where SILO Console and the upstream MinIO Console are interchangeable and where they differ. Start with the [three-level overview](/compatibility/), then use the details below to check UI and automation behavior.
 
-[`pgsty/silo-console`](https://github.com/pgsty/silo-console) continues the upstream `minio/console` history from its final commit, [`feff71e4`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563) (2026-04-16); the rebrand begins at `50797deb` (2026-08-04). The upstream repository is no longer published — `github.com/minio/console` now returns 404, where `minio/mc` was merely archived — so the source lineage survives only in this fork. The Go module path still resolves, because the module proxy continues to serve the versions it already cached. Release records: [v2.0.0](/release/console-2.0.0/), [v2.1.0](/release/console-2.1.0/), [v2.1.1], [v2.2.0](/release/console-2.2.0/), [v2.2.1], [v2.3.0](https://github.com/pgsty/silo-console/releases/tag/v2.3.0), [v2.4.0](/release/console-2.4.0/), [v2.4.1](/release/console-2.4.1/), [v2.4.2](/release/console-2.4.2/), [v2.5.1](/release/console-2.5.1/), [v2.6.0](/release/console-2.6.0/), [v2.7.0](/release/console-2.7.0/), [v2.7.1](/release/console-2.7.1/), and [v2.7.2](/release/console-2.7.2/).
+[`pgsty/silo-console`](https://github.com/pgsty/silo-console) continues the upstream `minio/console` history from its final commit, [`feff71e4`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563) (2026-04-16); the rebrand begins at `50797deb` (2026-08-04). The upstream repository is no longer published — `github.com/minio/console` now returns 404, where `minio/mc` was merely archived — so the source lineage survives only in this fork. The Go module path still resolves, because the module proxy continues to serve the versions it already cached. Release records: [v2.0.0](/release/console-2.0.0/), [v2.1.0](/release/console-2.1.0/), [v2.1.1], [v2.2.0](/release/console-2.2.0/), [v2.2.1], [v2.3.0](https://github.com/pgsty/silo-console/releases/tag/v2.3.0), [v2.4.0](/release/console-2.4.0/), [v2.4.1](/release/console-2.4.1/), [v2.4.2](/release/console-2.4.2/), [v2.5.1](/release/console-2.5.1/), [v2.6.0](/release/console-2.6.0/), [v2.7.0](/release/console-2.7.0/), [v2.7.1](/release/console-2.7.1/), [v2.7.2](/release/console-2.7.2/), and [v2.8.2](/release/console-2.8.2/).
 
-<a id="candidate-policy-edit" data-td-print-local></a><a id="release-271" data-td-print-local></a>
+<a id="candidate-policy-edit" data-td-print-local></a><a id="release-271" data-td-print-local></a><a id="release-281" data-td-print-local></a>
 
-## 2.8.0 (Draft Release) API settings safety, Windows downloads, and UI/security updates {#release-280}
+## 2.8.2 strict bucket-policy validation, Go default TLS key exchanges, safe API settings, Windows downloads, and UI/security updates {#release-282}
 
-[Console 2.8.0](/release/console-2.8.0/) (signed tag `v2.8.0`, source [`4d0ca60d3c24`](https://github.com/pgsty/silo-console/commit/4d0ca60d3c2429db0a673f02cbe7c505e09d8a34), currently a Draft Release awaiting public promotion) is the target standalone and embedded Console for [SILO Server 20261206](/release/silo-20261206/):
+[Console 2.8.2](/release/console-2.8.2/) (tag `v2.8.2`, embedded in [SILO Server 20261207](/release/silo-20261207/)):
 
-- **Safe API configuration saves ([#92](https://github.com/pgsty/silo-console/issues/92), [#94](https://github.com/pgsty/silo-console/pull/94)):** Saves only changed, supported settings using `replication_max_workers` and excludes retired keys and read-only environment overrides so unrelated edits do not overwrite the CORS allowlist.
+- **Strict custom bucket-policy validation (`2.8.2`, [silo-pkg v3.17.3](/release/pkg-3.17.3/)):** Enforces `BucketPolicy.ValidateStrict` on custom bucket-policy writes alongside IAM policy writes, rejecting ambiguous star-prefixed unqualified resources (`*bucktest1*`, `***`) and non-S3 `NotAction` entries while keeping stored policies loadable and failing closed.
+
+- **Go default TLS key exchange groups on inbound HTTPS ([#104](https://github.com/pgsty/silo-console/pull/104)):** Removes the legacy `CurveP256`-only restriction on the inbound HTTPS Console listener so standalone and embedded servers use Go's default TLS key exchange preferences (`X25519MLKEM768` plus classical ECDHE curves under Go 1.27.4, honoring `GODEBUG=tlsmlkem=0` and `GODEBUG=tlssecpmlkem=0`), matching the SILO S3 listener and outbound Console connections.
+- **Safe API configuration saves ([#92](https://github.com/pgsty/silo-console/issues/92), [#94](https://github.com/pgsty/silo-console/pull/94)):** Saves only changed, supported settings and excludes retired keys and read-only environment overrides so unrelated edits (such as updating the replication worker limit) do not overwrite the CORS allowlist.
 - **Windows long-path downloads and Object details overflow ([#91](https://github.com/pgsty/silo-console/pull/91), [#94](https://github.com/pgsty/silo-console/pull/94), [#96](https://github.com/pgsty/silo-console/pull/96), [SILO #367](https://github.com/pgsty/silo/issues/367)):** Enables downloads from deep prefixes on Windows while preserving the full key, version ID, and custom rename dialog filename (`override_file_name`); keeps long filenames ellipsized inside the Object details header on desktop and mobile with full name on hover.
-- **IDP tooltips and security dependencies ([#93](https://github.com/pgsty/silo-console/issues/93), [#95](https://github.com/pgsty/silo-console/pull/95), [#99](https://github.com/pgsty/silo-console/pull/99), [#103](https://github.com/pgsty/silo-console/pull/103)):** Aligns environment-controlled LDAP/OpenID tooltips at narrow widths with keyboard access; updates DOMPurify to `3.5.1`, React Router to `7.18.7`, `go-swagger` bindings to `v0.36.8`, `silo-pkg` to [v3.17.0](/release/pkg-3.17.0/), `mc` to [20261206](/release/mcli-20261206/) (`81296ef3fe79`), and `minio-go` to `e5ff8843d678`.
+- **Responsive Buckets table, IDP tooltips, modal early dismissal, and security updates ([#93](https://github.com/pgsty/silo-console/issues/93), [#95](https://github.com/pgsty/silo-console/pull/95), [#98](https://github.com/pgsty/silo-console/pull/98), [#99](https://github.com/pgsty/silo-console/pull/99)):** Sizes **Buckets** table columns to the container width with font-relative numeric widths and aligned scrollbar gutters; aligns environment-controlled LDAP/OpenID tooltips at narrow widths with keyboard access; retains opening modal instances across immediate `Escape` dismissal; and updates DOMPurify to `3.5.1`, React Router to `7.18.7`, `go-swagger` bindings to `v0.36.8`, `silo-pkg` to [v3.17.3](/release/pkg-3.17.3/), `mc` to [20261207](/release/mcli-20261207/) (`3713ca1e713e`), and `minio-go` to `e5ff8843d678`.
 
 ## 2.7.2 / 2.7.1 service-account policy inheritance, strict JSON validation, and HTTPS redirects {#release-272}
 
@@ -103,13 +106,14 @@ Console v2.4.2 preserves wrapped S3 errors from bucket-versioning operations and
 
 ### 7. For developers: the module graph {#source}
 
-Console v2.7.2 requires Go 1.27.4, directly selects `github.com/pgsty/silo-pkg/v3` v3.16.1 and
-upstream SDK `v7.4.2-0.20261025165926-320af050c445`, and retains the historical
-`github.com/minio/console` module path. Embedders explicitly select these released sources:
+Console v2.8.2 requires Go 1.27.4, directly selects `github.com/pgsty/silo-pkg/v3` v3.17.3 and
+upstream SDK `v7.4.2-0.20261201125331-e5ff8843d678`, and retains the historical
+`github.com/minio/console` module path. Embedders explicitly select both PGSTY replacements
+from the published `README.md` (`<!-- silo-replacements -->`) and `hack/deps-release.json`:
 
 ```go
-replace github.com/minio/console => github.com/pgsty/silo-console v0.0.0-20261112031746-0e7953ff59c4
-replace github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261111180825-a37a9f054fba
+replace github.com/minio/console => github.com/pgsty/silo-console <v2.8.2-pseudo-version>
+replace github.com/minio/mc => github.com/pgsty/mc <mcli-20261207-pseudo-version>
 ```
 
 Go does not inherit dependency replacements. Server must select both PGSTY
@@ -118,7 +122,7 @@ v0.0.5 preserves the MC API. Legacy transitive minio/pkg from colorjson remains
 separate from the maintained silo-pkg policy implementation. The old
 `minio/pkg => silo-pkg` and `minio-go => silo-go` replacements are unsupported.
 See the [component matrix](/compatibility/versions/) and
-[embedding guide](https://github.com/pgsty/silo-console/blob/v2.7.2/docs/Embedding.md).
+[embedding guide](https://github.com/pgsty/silo-console/blob/v2.8.2/docs/Embedding.md).
 
 The release-gating target is the coordinated SILO, Console, mcli and pkg stack.
 Upstream MinIO/MC probes remain non-blocking compatibility signals and do not
@@ -126,7 +130,7 @@ require pkg downgrades or duplicate APIs.
 
 ## Migration {#migration}
 
-The official image is [`docker.io/pgsty/silo-console`](https://hub.docker.com/r/pgsty/silo-console). **Linux amd64/arm64 images are published** for `v2.7.2` and `latest` (`sha256:41ea21e782475e230fc19f59da6c96373387da2974c3cffea0bd4eebf604cb47`; `v2.7.1`: `sha256:2afef06f8505eadb24d657acd0f68c78bce8b148b1d9b74981454560fa3b055f`; `v2.7.0`: `sha256:85aeb3ce802eb4aaae33503bcb665dc72c7544db037b5cda5ffae73b26719892`); see [release verification](/release/console-2.7.2/#verification). Published [GitHub binaries and packages](https://github.com/pgsty/silo-console/releases/tag/v2.7.2) are also available.
+The official image is [`docker.io/pgsty/silo-console`](https://hub.docker.com/r/pgsty/silo-console). **Linux amd64/arm64 images are published** for `v2.8.2` and `latest` (`sha256:5b7bd823e4997e6a4f030f80937b98ee73564858b502ffc45cdbf7271e2df411`; historical `v2.7.2`: `sha256:41ea21e782475e230fc19f59da6c96373387da2974c3cffea0bd4eebf604cb47`; `v2.7.1`: `sha256:2afef06f8505eadb24d657acd0f68c78bce8b148b1d9b74981454560fa3b055f`; `v2.7.0`: `sha256:85aeb3ce802eb4aaae33503bcb665dc72c7544db037b5cda5ffae73b26719892`); see [release verification](/release/console-2.8.2/#verification) and [GitHub Releases](https://github.com/pgsty/silo-console/releases).
 
 The image runs as UID 1000 with no home directory, so its default certificate directory is `/.console/certs`: mount private CA certificates into `/.console/certs/CAs/`, or choose another path with `--certs-dir`. Starting in `v2.7.0`, the scratch container image includes the system CA bundle at `/etc/ssl/certs/ca-certificates.crt` and a writable `/tmp` (`1777`) out of the box (images on `v2.6.0` and earlier omitted both, requiring a read-only host CA mount at `/etc/ssl/certs/ca-certificates.crt` to reach public HTTPS endpoints).
 

@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and illustrative output target published [Server 20261112](/release/silo-20261112/) (`RELEASE.2026-11-12T00-00-00Z`). See [downloads](/download/), the [20261112 upgrade requirements](/release/silo-20261112/#upgrade), and upcoming `helm/silo` `7.2.0` additions in [SILO 20261206](/release/silo-20261206/#helm).
+**Version scope:** commands and illustrative output illustrate [SILO Server 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`). See [downloads](/download/), the [20261207 upgrade requirements](/release/silo-20261207/#upgrade), and `helm/silo` `7.3.0` notes in [SILO 20261207](/release/silo-20261207/#helm).
 
 <a id="deploy-a-minio-tenant-with-helm-charts"></a>
 <a id="deploy-tenant-helm"></a>
@@ -15,12 +15,12 @@ upstream_modified: true
 
 Helm automates application deployment on Kubernetes clusters. A [Helm chart](https://helm.sh/docs/topics/charts/) packages YAML templates and default values for a deployment. The following procedure uses the archived MinIO Operator Tenant Helm chart (`v7.1.1`) to deploy a Tenant managed by the MinIO Operator.
 
-This procedure requires an existing [Operator](/operations/deployments/kubernetes/#deploy-operator-kubernetes) deployment in the Kubernetes cluster. You cannot use the MinIO Operator Tenant chart to deploy a Tenant without the Operator. For standalone Kubernetes deployments without the MinIO Operator, SILO ships the maintained [`helm/silo` chart `7.0.5`](https://github.com/pgsty/silo/tree/RELEASE.2026-11-12T00-00-00Z/helm/silo), which deploys `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` and `pgsty/mc:RELEASE.2026-11-12T00-00-00Z` by default (with chart `7.2.0` on `main` adding optional probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support for [SILO 20261206](/release/silo-20261206/#helm)).
+This procedure requires an existing [Operator](/operations/deployments/kubernetes/#deploy-operator-kubernetes) deployment in the Kubernetes cluster. You cannot use the MinIO Operator Tenant chart to deploy a Tenant without the Operator. For standalone Kubernetes deployments without the MinIO Operator, SILO ships the maintained [`helm/silo` chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo), which deploys `pgsty/silo:RELEASE.2026-12-07T07-00-00Z` and `pgsty/mc:RELEASE.2026-12-07T07-00-00Z` by default and includes optional startup/readiness/liveness probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20261207 Helm notes](/release/silo-20261207/#helm)).
 
 > [!WARNING]
 > **Important**
 >
-> The MinIO Operator Tenant Chart is distinct from SILO's standalone [`helm/silo` chart `7.0.5`](https://github.com/pgsty/silo/tree/RELEASE.2026-11-12T00-00-00Z/helm/silo) (inherited from the server repository's `helm/minio` chart). When upgrading `helm/silo` releases with `helm upgrade --reuse-values`, Helm keeps the previously stored `image.tag`, so pass `--set image.tag=RELEASE.2026-11-12T00-00-00Z` explicitly. In this Operator guide, the upstream Operator repository was archived on March 20, 2026, so this procedure pins its final `v7.1.1` chart as a frozen compatibility baseline and overrides `tenant.image` to `docker.io/pgsty/silo`. Silo does not inherit upstream vendor support commitments.
+> The MinIO Operator Tenant Chart is distinct from SILO's standalone [`helm/silo` chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) (inherited from the server repository's `helm/minio` chart). When upgrading `helm/silo` releases with `helm upgrade --reuse-values`, Helm keeps the previously stored `image.tag`, so pass `--set image.tag=RELEASE.2026-12-07T07-00-00Z` explicitly. In this Operator guide, the upstream Operator repository was archived on March 20, 2026, so this procedure pins its final `v7.1.1` chart as a frozen compatibility baseline and overrides `tenant.image` to `docker.io/pgsty/silo`. Silo does not inherit upstream vendor support commitments.
 
 ## Prerequisites {#prerequisites}
 
@@ -92,7 +92,7 @@ This procedure is not exhaustive of all possible configuration options available
    tenant:
      image:
        repository: docker.io/pgsty/silo
-       tag: RELEASE.2026-11-12T00-00-00Z
+       tag: RELEASE.2026-12-07T07-00-00Z
        pullPolicy: IfNotPresent
      env:
        - name: MINIO_UPDATE

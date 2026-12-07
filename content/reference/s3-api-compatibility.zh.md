@@ -7,7 +7,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**SILO 20261109 契约：** 本页继承 S3 API 目录，当前目标为 [SILO 20261109](/zh/release/silo-20261109/)（`RELEASE.2026-11-09T00-00-00Z`），包括持锁批量版本清除、两阶段恢复、跨池生命周期仲裁检查以及按当前对象求值的分片条件。[普通 LIST](/zh/blog/design/listing-recovery-lock-cost/)、[Object Lock](/zh/release/silo-20261109/#authorization) 和[分片列表](/zh/blog/design/list-multipart-uploads/#implementation)仍有文档列出的限定与错误行为。校验和消息可能改变，错误码契约见[校验和说明](/zh/blog/design/complete-multipart-checksum-errors/#october-errors)。
+**SILO 20261207 契约：** 本页继承 S3 API 目录，当前目标为 [SILO 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`），包括严格列举分页游标校验（[PR #379](https://github.com/pgsty/silo/pull/379)）、重复带锁 `CreateBucket` 持久化保护核查（[PR #375](https://github.com/pgsty/silo/pull/375)）、显式 SSE-KMS 上传请求条件求值（[PR #381](https://github.com/pgsty/silo/pull/381)）、持锁串行批量版本清除、两阶段恢复、跨池生命周期仲裁检查以及按当前对象求值的分片条件。[普通 LIST 分页](/zh/blog/design/list-pagination-markers/)、[Object Lock](/zh/release/silo-20261109/#authorization) 和[分片列表](/zh/blog/design/list-multipart-uploads/#implementation)仍有文档列出的限定与错误行为。校验和消息可能改变，错误码契约见[校验和说明](/zh/blog/design/complete-multipart-checksum-errors/#october-errors)。
 
 <a id="s3-api"></a>
 
@@ -27,17 +27,18 @@ upstream_modified: true
 - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
 - [DeleteObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html)
   - **条件 DELETE：**已发布的 Server 20260903 忽略 `If-Match`。Server 20260916 通过 #145/#178 支持单个 `DeleteObject` 的非空 `If-Match`，显式版本比较指定版本。批量 `DeleteObjects` 仍忽略 `<Object><ETag>`，没有逐项条件保护。详见[范围与限制](/zh/blog/design/conditional-delete/)。
-  - **SILO 20261109：** 在变更锁内跨所有存储池串行核验物理版本删除（`6ef3a52fc`），防止并发修改法定保留或保留期时绕过锁定保护；删除目录对象 `null` 版本前检查 Object Lock（`aa2d79daf`）；普通批量删除按纠删码集合分组并发执行（[#301](https://github.com/pgsty/silo/issues/301)）。
+  - **SILO 20261109 / 20261112：** 在变更锁内跨所有存储池串行核验物理版本删除（`6ef3a52fc`，`1ce6cd1f1` 进一步覆盖显式版本批量删除），防止并发修改法定保留或保留期时绕过锁定保护；删除目录对象 `null` 版本前检查 Object Lock（`aa2d79daf`）；普通批量删除按纠删码集合分组并发执行（[#301](https://github.com/pgsty/silo/issues/301)）。
 - [DeleteObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html)
 - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-  - **SILO 20261109：** 当节点仅看到已存在对象的部分驱动器视图时，返回可重试的 `503 ServiceUnavailable` 而非 `404 NoSuchKey`（[#302](https://github.com/pgsty/silo/issues/302)）。20261109 已知限制（[#293](https://github.com/pgsty/silo/issues/293)，`main` 已由 [PR #294](https://github.com/pgsty/silo/pull/294) 修复）：仅通过对象标签授权的读取在底层对象不可读时仍返回 `403 AccessDenied`。
+  - **SILO 20261109 / 20261112：** 当节点仅看到已存在对象的部分驱动器视图时，返回可重试的 `503 ServiceUnavailable` 而非 `404 NoSuchKey`（[#302](https://github.com/pgsty/silo/issues/302)），并覆盖仅通过对象标签（`s3:ExistingObjectTag/<key>`）授权的读取请求（[#293](https://github.com/pgsty/silo/issues/293)、[PR #294](https://github.com/pgsty/silo/pull/294)）。
 - [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html)
 - [GetObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectTagging.html)
 - [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html)
-  - **SILO 20261109：** 已知部分驱动器视图场景下返回可重试的 `503 ServiceUnavailable` 而非 `404 NoSuchKey`（[#302](https://github.com/pgsty/silo/issues/302)）；仅通过对象标签授权且对象不可读时在 20261109 中仍返回 `403`（[#293](https://github.com/pgsty/silo/issues/293)，`main` 已由 [PR #294](https://github.com/pgsty/silo/pull/294) 修复）。
+  - **SILO 20261109 / 20261112：** 已知部分驱动器视图场景下返回可重试的 `503 ServiceUnavailable` 而非 `404 NoSuchKey`（[#302](https://github.com/pgsty/silo/issues/302)），并覆盖仅通过对象标签授权的读取请求（[#293](https://github.com/pgsty/silo/issues/293)、[PR #294](https://github.com/pgsty/silo/pull/294)）。
 - [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html)
 - [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)
 - [ListObjectVersions](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html)
+  - **SILO 20261207（`ListObjects` / `ListObjectsV2` / `ListObjectVersions`）：** 拒绝格式错误的继续游标（`400 InvalidArgument`），仅在携带非空 `key-marker` 时校验 `version-id-marker`，过滤清理对象版本后遗留的空 CommonPrefix 目录，并确保 `NextKeyMarker` / `NextContinuationToken` 严格推进至已返回边界之后（[PR #379](https://github.com/pgsty/silo/pull/379)，详见[列举分页游标设计](/zh/blog/design/list-pagination-markers/)）。
 - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 - [PutObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html)
 - [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html)
@@ -91,7 +92,7 @@ PutObjectAcl
 
 - 已发布的 Server 20260903：`ListMultipartUploads` 将非空 `prefix` 当成精确对象名；空 prefix 使用节点本地易失缓存，不具备完整分页、marker 和 delimiter 语义。
 - Server 20260916 以可选 strict 模式增加持久扫描，默认仍保留 legacy 精确键／缓存行为。运行该版本时仍适用其[历史升级契约](/zh/blog/design/list-multipart-uploads/#implementation-20260916)。
-- **[SILO 20261109](/zh/release/silo-20261109/)（自 Server 20261018 起）：** 撤回默认持久扫描，公开列表恢复无 prefix 的节点缓存和非空 prefix 的精确对象查找（[#79](https://github.com/pgsty/silo/issues/79)）；重启漏项、真正前缀筛选及缓存分页缺陷仍然存在。模式开关被忽略并告警，旧共享配置键被容忍；已有 strict 用户会失去可选持久列表和严格取消。诊断扫描保留资源限制但不控制业务入口。身份字段、安全校验、默认尽力取消和后台清理修复保留。见[决策、容量与限制](/zh/blog/design/list-multipart-uploads/#decision-20261018)。
+- **[SILO 20261207](/zh/release/silo-20261207/)（自 Server 20261018 起）：** 撤回默认持久扫描，公开列表恢复无 prefix 的节点缓存和非空 prefix 的精确对象查找（[#79](https://github.com/pgsty/silo/issues/79)）；重启漏项、真正前缀筛选及缓存分页缺陷仍然存在。模式开关被忽略并告警，旧共享配置键被容忍；已有 strict 用户会失去可选持久列表和严格取消。诊断扫描保留资源限制但不控制业务入口。身份字段、安全校验、默认尽力取消和后台清理修复保留。见[决策、容量与限制](/zh/blog/design/list-multipart-uploads/#decision-20261018)。
 - `PutBucketLifecycle` 不支持 `AbortIncompleteMultipartUpload` 生命周期动作。
 
 <a id="id6" data-td-print-local></a>
@@ -99,6 +100,7 @@ PutObjectAcl
 ## 存储桶 API {#bucket-apis}
 
 - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
+  - **SILO 20261207：** 带 `x-amz-bucket-object-lock-enabled: true` 重复调用 `CreateBucket` 时核查已存在桶持久化的 Object Lock 与全桶版本控制配置（任一缺失返回 `409 InvalidBucketState`，无法读取元数据法定多数返回 `503 SlowDownRead`；[PR #375](https://github.com/pgsty/silo/pull/375)）。
 - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
 - [DeleteBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketEncryption.html)
 - [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)

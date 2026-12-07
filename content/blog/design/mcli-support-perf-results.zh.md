@@ -12,7 +12,7 @@ url: "/zh/blog/design/mcli-support-perf-results/"
 
 ## 实现与原始故障 {#evidence}
 
-本文记录已合入 [pgsty/mc#87](https://github.com/pgsty/mc/pull/87) 并打标进入 [mcli 20261206](/zh/release/mcli-20261206/)（`RELEASE.2026-12-06T00-00-00Z`，[`81296ef3fe79`](https://github.com/pgsty/mc/commit/81296ef3fe79c95bd906641429ed2fdb1278a020)，当前处于 Draft Release）的 `support perf` 实现。最初验收的客户端使用 `madmin-go/v3 v3.0.110`，集成测试使用 SILO 20261112 正式版。当时核对的服务端测速处理程序与公开提交 `cbe1603b2` 中的代码一致。[SILO 测速处理程序](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [命令行为与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
+本文记录已合入 [pgsty/mc#87](https://github.com/pgsty/mc/pull/87) 并随 [mcli 20261207](/zh/release/mcli-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）正式发布的 `support perf` 实现。最初验收的客户端使用 `madmin-go/v3 v3.0.110`，集成测试使用 SILO 20261112 正式版。当时核对的服务端测速处理程序与公开提交 `cbe1603b2` 中的代码一致。[SILO 测速处理程序](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [命令行为与退出码](/zh/reference/minio-mc/mc-support-perf/#results)
 
 修复前，在单节点 SILO 上以 JSON 模式显式运行 `perf net` 会输出 `{}` 并退出 0。已发布的 mcli 20261112 收到 501 和错误码 `NotImplemented` 时也有这一行为。早期补丁修正了这一例，但在全部请求都被拒绝时，测试只检查 network、drive 和 object 三项错误，漏掉了客户端上传。
 
@@ -105,7 +105,7 @@ Bubble Tea 自带的信号处理器收到 SIGTERM 会让事件循环正常结束
 
 最终文件名的时间戳精确到秒。修复前，同一目录内的两次 CLI 运行曾同时报告保存成功，实际只剩一份 ZIP。perf 写最终路径时，用 `O_CREATE|O_EXCL` 在同一次打开操作中创建并取得写入句柄。遇到同名文件返回 1，保留已有报告和本次临时 ZIP，错误给出恢复路径。若本次已创建目标但复制或关闭失败，只清理本次的未完成目标。共享移动函数的其他调用者沿用各自的覆盖或轮换语义。
 
-## 候选版本的修改 {#delivery}
+## 实现迭代记录 {#delivery}
 
 - 最初的实现支持部分结果保留、默认 net 跳过、按操作绑定凭据、可取消的测速、双阶段签名上传及归档恢复。先让测速失败传递到进程退出码，再将可选 `ServerInfo` 的失败降为警告。这样，即使元数据不可读，被拒绝的测速也会退出 1。
 - 后续修改让参数校验和调度共用五个子命令名，并让上传和下载的共享限速器返回当前请求的取消或超时错误。两次修改均沿用既有的服务端和 SDK 协议。

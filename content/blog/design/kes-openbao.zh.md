@@ -42,9 +42,9 @@ admin:
   identity: ${KES_ADMIN_IDENTITY}
 
 tls:
-  key:  /etc/kes/kes-server.key
+  key: /etc/kes/kes-server.key
   cert: /etc/kes/kes-server.crt
-  ca:   /etc/kes/client-ca.crt
+  ca:  /etc/kes/client-ca.crt
 
 policy:
   silo-server:

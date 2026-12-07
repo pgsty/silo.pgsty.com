@@ -9,7 +9,7 @@ icon: fa-solid fa-heart-pulse
 ---
 
 > [!NOTE]
-> **状态**：P1（`silo healthcheck` 子命令，`2ff594f4b`）、P2（distroless 镜像 + CI 门禁，`4c34d2309`，并在 **SILO Server 20261109** 的 [#295](https://github.com/pgsty/silo/pull/295) 中对齐 UBI CA 信任库）与 P4（[健康检查探针指南](/zh/operations/monitoring/healthcheck-probe/)及 [`e21b1c3a7`](https://github.com/pgsty/silo/commit/e21b1c3a7) 中的 `ready` 探针说明）已发布；P3 中，`helm/silo` chart `7.0.4`（**SILO Server 20261109** 的 [`47275042f`](https://github.com/pgsty/silo/commit/47275042f)）已将默认 Server 与 `mcli` 镜像标签刷新为 `RELEASE.2026-11-09T00-00-00Z`，可选启用的 Kubernetes liveness/readiness Pod 探针模板仍由 [#288](https://github.com/pgsty/silo/issues/288) 跟踪 · **决策日期**：2026-08-06 · **归属**：[`pgsty/silo`](https://github.com/pgsty/silo)（命令、镜像、Helm chart）与本站（文档）
+> **状态**：P1–P4 四个阶段已全部交付。P1（`silo healthcheck` 子命令，`2ff594f4b`）、P2（distroless 镜像 + CI 门禁，`4c34d2309`，并在 **SILO Server 20261109** 的 [#295](https://github.com/pgsty/silo/pull/295) 中对齐 UBI CA 信任库）、P3（`helm/silo` chart `7.3.0` 中的可选 Kubernetes `startupProbe`/`livenessProbe`/`readinessProbe` Pod 探针模板，[#372](https://github.com/pgsty/silo/pull/372) / [#288](https://github.com/pgsty/silo/pull/288)，随 **[SILO Server 20261207](/zh/release/silo-20261207/#helm)** 发布）与 P4（[健康检查探针指南](/zh/operations/monitoring/healthcheck-probe/)及 [`e21b1c3a7`](https://github.com/pgsty/silo/commit/e21b1c3a7) 中的 `ready` 探针说明）均已完成 · **决策日期**：2026-08-06 · **归属**：[`pgsty/silo`](https://github.com/pgsty/silo)（命令、镜像、Helm chart）与本站（文档）
 
 Silo 将新增一个原生的 `silo healthcheck` 子命令，并在现有容器镜像之外发布一个新的 **Distroless** 镜像变体——里面真正要紧的文件只有一个：`silo` 二进制。本文在动手实现之前把推理过程和设计决策记录下来，让代码有一份可以对照检验的规格，也让"为什么要做成这样"永远有出处可查。
 
@@ -158,16 +158,16 @@ readinessProbe:          # 何时摘除流量：可以包含硬依赖（KMS/etcd
 
 任何这类配置旁边都应放上三条警示：`cluster` 端点永远不进探针（放进 liveness 意味着 quorum 一丢整个集群同时重启；放进 readiness 会与分布式引导互相纠缠——chart 的 headless service 设置 `publishNotReadyAddresses: true` 正是为此）；`live` 在请求队列持续饱和时会有意返回 503，所以饱和节点约 90 秒后被重启是设计使然；`scheme: HTTPS` 下 kubelet 跳过证书校验，自签部署无需任何额外配置。
 
-Silo 的 Helm chart 目前 **尚未内置 Pod 探针**（上游的 chart 也一样，尽管其文档写了探针示例）。向 `helm/silo` 增加可选启用的 Kubernetes liveness/readiness Pod 探针模板作为独立后续项由 [#288](https://github.com/pgsty/silo/issues/288) 跟踪——它不依赖任何一条镜像轨道，而且相对上游这是差异化优势，不是兼容性风险。
+自 `helm/silo` **`7.3.0`**（**[SILO Server 20261207](/zh/release/silo-20261207/#helm)**，[#372](https://github.com/pgsty/silo/pull/372) / [#288](https://github.com/pgsty/silo/pull/288)）起，Silo Helm chart 在 Deployment 与 StatefulSet 模板中内置了可选启用的 `startupProbe`、`livenessProbe` 与 `readinessProbe` 配置项（默认关闭，不显式开启时不改变既有升级行为）。
 
 ## 落地路线 {#rollout}
 
-| 阶段   | 范围                                                                                                                                                                                                                                                                                                               | 仓库         |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| **P1** | `silo healthcheck` 子命令 + 测试；随发布版二进制交付（所有镜像同时继承该能力，镜像行为零变化）                                                                                                                                                                                                                     | `pgsty/silo` |
-| **P2** | `Dockerfile.distroless` + CI 构建与健康门禁 + 发布 `-distroless` 标签（**SILO Server 20261109** 在 [#295](https://github.com/pgsty/silo/pull/295) 对齐 UBI CA 信任库）                                                                                                                                             | `pgsty/silo` |
-| **P3** | Helm chart：`helm/silo` `7.0.4`（**SILO Server 20261109** 的 [`47275042f`](https://github.com/pgsty/silo/commit/47275042f)）已将默认 Server 与 `mcli` 镜像标签刷新为 `RELEASE.2026-11-09T00-00-00Z`；可选启用的 Kubernetes liveness/readiness Pod 探针模板待办（[#288](https://github.com/pgsty/silo/issues/288)） | `pgsty/silo` |
-| **P4** | 文档：命令参考、探针指南、`ready` 探针范围说明（[`e21b1c3a7`](https://github.com/pgsty/silo/commit/e21b1c3a7)）、Distroless 迁移说明；试点反馈 → 决定是否将 Distroless 晋升为推荐默认                                                                                                                              | 本站         |
+| 阶段   | 范围                                                                                                                                                                                                                                                                                                                       | 仓库         |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| **P1** | `silo healthcheck` 子命令 + 测试；随发布版二进制交付（所有镜像同时继承该能力，镜像行为零变化）                                                                                                                                                                                                                             | `pgsty/silo` |
+| **P2** | `Dockerfile.distroless` + CI 构建与健康门禁 + 发布 `-distroless` 标签（**SILO Server 20261109** 在 [#295](https://github.com/pgsty/silo/pull/295) 对齐 UBI CA 信任库）                                                                                                                                                     | `pgsty/silo` |
+| **P3** | Helm chart：在 `helm/silo` `7.3.0`（[#372](https://github.com/pgsty/silo/pull/372)，**SILO Server 20261207**）中交付可选启用的 Kubernetes `startupProbe`、`livenessProbe`（`/minio/health/live`）与 `readinessProbe`（`/minio/health/ready`）模板，并将默认 Server 与 `mcli` 镜像标签刷新为 `RELEASE.2026-12-07T07-00-00Z` | `pgsty/silo` |
+| **P4** | 文档：命令参考、探针指南、`ready` 探针范围说明（[`e21b1c3a7`](https://github.com/pgsty/silo/commit/e21b1c3a7)）、Distroless 迁移说明；试点反馈 → 决定是否将 Distroless 晋升为推荐默认                                                                                                                                      | 本站         |
 {.wide .expand}
 
 贯穿所有阶段的兼容性承诺：经典镜像的内容物与示例不变；`mc ready local` 在今天能用的地方继续能用；健康 HTTP API 不动（子命令纯属增量）；`/minio/health/*` 路径与本分支的其他所有 `/minio/*` 路由一样，作为兼容性表面继续冻结。

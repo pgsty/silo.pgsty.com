@@ -23,14 +23,14 @@ sidebar_expanded: false
 {{< /card >}}
 {{< /cards >}}
 
-**当前发布基线为 [SILO 20261112](/zh/release/silo-20261112/)。** 请先阅读 [20261112 升级要求](/zh/release/silo-20261112/#upgrade)与 [20261109 升级清单](/zh/release/silo-20261109/#upgrade)，核对服务账号策略保留与重置、严格策略 JSON 校验、批量删版本顺序执行、锁域升级、batch 记录边界、混合版本恢复与 S3 就绪检查。本页汇总分叉以来的源码与配套组件变化，标明各项修复首次发布的版本。当前组件组合与旧版缺失的修复见[组件版本矩阵](/zh/compatibility/versions/)。
+**当前服务端正式版本为 [SILO 20261207](/zh/release/silo-20261207/)。** 请先阅读 [20261207 升级要求](/zh/release/silo-20261207/#upgrade)以及 [20261112](/zh/release/silo-20261112/#upgrade) 和 [20261109](/zh/release/silo-20261109/#upgrade) 升级清单，核对 KMS 密钥级鉴权、IAM 桶级匹配、多存储池 `.minio.sys` 一致性、服务账号策略保留与重置、严格策略 JSON 校验、锁域升级、batch 记录边界、混合版本恢复与 S3 就绪检查。本页汇总分叉以来的源码与配套组件变化，标明各项修复首次发布的版本。当前组件组合与旧版缺失的修复见[组件版本矩阵](/zh/compatibility/versions/)。
 
 > [!TIP] 需要完整的行为差异对照或存量集群接管判定？
-> 请查阅 **[SILO 与 MinIO 用户可感知行为变化](/zh/compatibility/behavior-changes/)**：包含存量数据卷接管与混跑判定矩阵、按起点版本筛选的速查页签，以及覆盖分叉以来至 `20261112` 的 12 大领域完整行为变化清单。
+> 请查阅 **[SILO 与 MinIO 用户可感知行为变化](/zh/compatibility/behavior-changes/)**：包含存量数据卷接管与混跑判定矩阵、按起点版本筛选的速查页签，以及覆盖分叉以来至 `20261207` 的 12 大领域完整行为变化清单。
 
-## 20261206 发布准备 {#candidate-20261206}
+## 20261207 正式版变化 {#maintenance-20261207}
 
-当前已发布的生产服务端版本仍是 **[SILO 20261112](/zh/release/silo-20261112/)**；同时 **[silo-pkg 3.17.0](/zh/release/pkg-3.17.0/)** 已正式发布，**[mcli 20261206](/zh/release/mcli-20261206/)** 与 **[Console 2.8.0](/zh/release/console-2.8.0/)** 已完成签名并处于 Draft Release 阶段，**[Server 20261206](/zh/release/silo-20261206/)** 正于 `pgsty/silo` `main` 进行发布准备（Helm chart `7.2.0`）。即将交付的核心变化包括 KMS 密钥范围精确字面鉴权（`arn:minio:kms:::<key>`）、保留 `SN-2026-004` 的 `Resource`/`NotResource` 裸桶匹配、SSE-KMS 上传条件绑定、多存储池 `.minio.sys` 配置读写一致性、S3 列表分页与裂脑覆盖修复、`GO-2026-6940` 与 UBI 9 安全刷新，以及 `mcli` 的 `ls --sort=size`、非递归 `rb`、`mirror --remove` 与递归 `rm` 安全加固。详见[服务端候选变化](/zh/compatibility/server/#candidate-20261206)、[mcli 草稿版说明](/zh/compatibility/mcli/#unreleased-cli)与 [Console 2.8.0 说明](/zh/compatibility/console/#release-280)。
+[Server 20261207](/zh/compatibility/server/#maintenance-20261207) 强制执行不做路径规整的 KMS 密钥范围字面鉴权（`arn:minio:kms:::<key>`），在保留 `SN-2026-004` 的前提下恢复 IAM `Resource`/`NotResource` 裸桶匹配，将 SSE-KMS 上传条件绑定至显式请求头或已签名 `POST` 表单字段，在多存储池 `.minio.sys` 仲裁前证明池缺失并对投票节点断连下的命名空间锁等待施加有界快速失败（`#387`），支持定点 heal 跨写代恢复分裂覆盖分片，修复 S3 列表分页游标与 `max-keys=1` 边界，核验重复 Object Lock `CreateBucket` 请求的保护状态，并升级 `gobwas/ws v1.5.0`（`GO-2026-6940`）与 UBI 9 基础镜像摘要。同步发布 Helm chart `7.3.0`（新增可选 Kubernetes 健康探针）、Go `1.27.4`、[silo-pkg 3.17.3](/zh/release/pkg-3.17.3/)、内嵌 [Console 2.8.2](/zh/compatibility/console/#release-282)、[mcli 20261207](/zh/compatibility/mcli/#release-20261207) 与可选外部 [KES 20261207](/zh/release/kes-20261207/)。
 
 ## 20261112 正式版变化 {#maintenance-20261112}
 

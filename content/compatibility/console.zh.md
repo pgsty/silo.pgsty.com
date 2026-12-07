@@ -9,21 +9,24 @@ icon: fa-solid fa-window-maximize
 ---
 
 > [!NOTE]
-> **最新正式版：** [Console v2.7.2](/zh/release/console-2.7.2/)（2026-11-12，UTC+8）在 [v2.7.1](/zh/release/console-2.7.1/) 基础上同步版本元数据（`0e7953ff59c4`），同时提供独立版并内嵌于 **[SILO Server 20261112](/zh/release/silo-20261112/)**（Server 20261109 内嵌 v2.7.0；Server 20261026 内嵌 v2.5.1），在元数据编辑时保留服务账号策略继承关系、拦截各类空内联策略变体、在编辑弹窗内直接提示保存错误、启用严格策略 JSON 校验，并升级至 Go 1.27.4、[silo-pkg v3.16.1](/zh/release/pkg-3.16.1/) 与 [mcli 20261112](/zh/release/mcli-20261112/)。升级独立 Console 不会替换旧版 Server 内嵌控制台；显式重置内联策略恢复继承（`{}`）需配合 Server 20261112 及后续版本，内置策略 Reset 与实时存储桶列表需配合 Server 20261026 及后续版本生效。配套版本见[组件矩阵](/zh/compatibility/versions/)。
+> 当前正式版本为 [Console v2.8.2](/zh/release/console-2.8.2/)（2026-12-07，UTC+8），独立提供安装包并内嵌于 **[SILO Server 20261207](/zh/release/silo-20261207/)**（Server 20261112 内嵌 v2.7.2；Server 20261109 内嵌 v2.7.0；Server 20261026 内嵌 v2.5.1），在自定义存储桶策略写入时启用严格校验（`BucketPolicy.ValidateStrict`）、在入站 HTTPS 监听器启用 Go 默认 TLS 密钥交换组、仅保存实际修改的受支持 API 配置项、修复 Windows 深层路径下载与 Buckets／对象详情／IDP 响应式布局、在开启瞬间按 `Escape` 关闭时保留弹窗实例，并采用 Go 1.27.4、[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/) 与 [mcli 20261207](/zh/release/mcli-20261207/)。升级独立 Console 不会替换旧版 Server 内嵌控制台；显式重置内联策略恢复继承（`{}`）需配合 Server 20261112 及后续版本，内置策略 Reset 与实时存储桶列表需配合 Server 20261026 及后续版本生效。配套版本见[组件矩阵](/zh/compatibility/versions/)。
 
-SILO Console 是 Silo 构建的 MinIO Console；**[SILO Server 20261112](/zh/release/silo-20261112/) 内嵌 Console v2.7.2**（Server 20261109 内嵌 v2.7.0；Server 20261026 内嵌 v2.5.1），同时也提供独立发布的制品。本页记录 SILO Console 与上游 MinIO Console 在哪些地方可以互换使用，在哪些地方存在差异。先看[三档兼容性总览](/zh/compatibility/)，再按下文核对界面与自动化接口。
+SILO Console 是 Silo 构建的 MinIO Console；**[SILO Server 20261207](/zh/release/silo-20261207/) 内嵌 Console v2.8.2**（Server 20261112 内嵌 v2.7.2；Server 20261109 内嵌 v2.7.0；Server 20261026 内嵌 v2.5.1），同时也提供独立发布的制品。本页记录 SILO Console 与上游 MinIO Console 在哪些地方可以互换使用，在哪些地方存在差异。先看[三档兼容性总览](/zh/compatibility/)，再按下文核对界面与自动化接口。
 
-[`pgsty/silo-console`](https://github.com/pgsty/silo-console) 延续上游 `minio/console` 的历史，起点是其最终提交 [`feff71e4`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563)（2026-04-16），品牌重塑自 `50797deb`（2026-08-04）开始。上游仓库已不再公开 —— `github.com/minio/console` 现在返回 404，而 `minio/mc` 只是归档 —— 因此源码谱系只在这个分支中留存。Go 模块路径仍可解析，因为模块代理继续提供它此前缓存的版本。历次版本记录：[v2.0.0](/zh/release/console-2.0.0/)、[v2.1.0](/zh/release/console-2.1.0/)、[v2.1.1]、[v2.2.0](/zh/release/console-2.2.0/)、[v2.2.1]、[v2.3.0](https://github.com/pgsty/silo-console/releases/tag/v2.3.0)、[v2.4.0](/zh/release/console-2.4.0/)、[v2.4.1](/zh/release/console-2.4.1/)、[v2.4.2](/zh/release/console-2.4.2/)、[v2.5.1](/zh/release/console-2.5.1/)、[v2.6.0](/zh/release/console-2.6.0/)、[v2.7.0](/zh/release/console-2.7.0/)、[v2.7.1](/zh/release/console-2.7.1/) 与 [v2.7.2](/zh/release/console-2.7.2/)。
+[`pgsty/silo-console`](https://github.com/pgsty/silo-console) 延续上游 `minio/console` 的历史，起点是其最终提交 [`feff71e4`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563)（2026-04-16），品牌重塑自 `50797deb`（2026-08-04）开始。上游仓库已不再公开 —— `github.com/minio/console` 现在返回 404，而 `minio/mc` 只是归档 —— 因此源码谱系只在这个分支中留存。Go 模块路径仍可解析，因为模块代理继续提供它此前缓存的版本。历次版本记录：[v2.0.0](/zh/release/console-2.0.0/)、[v2.1.0](/zh/release/console-2.1.0/)、[v2.1.1]、[v2.2.0](/zh/release/console-2.2.0/)、[v2.2.1]、[v2.3.0](https://github.com/pgsty/silo-console/releases/tag/v2.3.0)、[v2.4.0](/zh/release/console-2.4.0/)、[v2.4.1](/zh/release/console-2.4.1/)、[v2.4.2](/zh/release/console-2.4.2/)、[v2.5.1](/zh/release/console-2.5.1/)、[v2.6.0](/zh/release/console-2.6.0/)、[v2.7.0](/zh/release/console-2.7.0/)、[v2.7.1](/zh/release/console-2.7.1/)、[v2.7.2](/zh/release/console-2.7.2/) 与 [v2.8.2](/zh/release/console-2.8.2/)。
 
-<a id="candidate-policy-edit" data-td-print-local></a><a id="release-271" data-td-print-local></a>
+<a id="candidate-policy-edit" data-td-print-local></a><a id="release-271" data-td-print-local></a><a id="release-281" data-td-print-local></a>
 
-## 2.8.0（Draft Release）API 配置安全保存、Windows 下载与前端安全更新 {#release-280}
+## 2.8.2 严格桶策略校验、Go 默认 TLS 密钥交换、API 配置安全保存、Windows 下载与前端更新 {#release-282}
 
-[Console 2.8.0](/zh/release/console-2.8.0/)（签名标签 `v2.8.0`，源码 [`4d0ca60d3c24`](https://github.com/pgsty/silo-console/commit/4d0ca60d3c2429db0a673f02cbe7c505e09d8a34)，当前处于 Draft Release，待公开转正）是面向 [SILO Server 20261206](/zh/release/silo-20261206/) 的目标独立与内嵌控制台：
+[Console 2.8.2](/zh/release/console-2.8.2/)（标签 `v2.8.2`，内嵌于 [SILO Server 20261207](/zh/release/silo-20261207/)）：
 
-- **API 配置安全保存（[#92](https://github.com/pgsty/silo-console/issues/92)、[#94](https://github.com/pgsty/silo-console/pull/94)）：** 仅提交发生变更且受支持的字段（改用 `replication_max_workers`），排除已废弃键和只读环境变量覆盖项，避免误覆盖 CORS 白名单。
+- **自定义存储桶策略严格校验（`2.8.2`，[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)）：** 在自定义存储桶策略写入接口启用 `BucketPolicy.ValidateStrict`（与 IAM 策略写入一致），拒绝有歧义的无前缀通配资源（`*bucktest1*`、`***`）及非 S3 `NotAction` 条目，同时保留存量策略可加载与保守求值。
+
+- **入站 HTTPS 监听器启用 Go 默认 TLS 密钥交换组（[#104](https://github.com/pgsty/silo-console/pull/104)）：** 移除入站 HTTPS Console 监听器仅允许 `CurveP256` 的历史限制，使独立版与内嵌版按 Go 1.27.4 默认策略协商密钥交换（`X25519MLKEM768` 后量子混合密钥交换及经典 ECDHE 曲线，遵循 `GODEBUG=tlsmlkem=0` 与 `GODEBUG=tlssecpmlkem=0`），与 SILO S3 监听器及 Console 出站连接保持一致。
+- **API 配置安全保存（[#92](https://github.com/pgsty/silo-console/issues/92)、[#94](https://github.com/pgsty/silo-console/pull/94)）：** 仅提交发生变更且受支持的字段，排除已废弃键和只读环境变量覆盖项，使调整复制并发数等无关操作不再误覆盖 CORS 白名单。
 - **Windows 长路径下载与对象详情长文件名溢出（[#91](https://github.com/pgsty/silo-console/pull/91)、[#94](https://github.com/pgsty/silo-console/pull/94)、[#96](https://github.com/pgsty/silo-console/pull/96)、[SILO #367](https://github.com/pgsty/silo/issues/367)）：** 支持在 Windows 上从深前缀直接下载并保留完整对象键、版本号及重命名对话框指定文件名（`override_file_name`）；桌面与移动端对象详情栏中长文件名省略不溢出，悬停显示完整名称。
-- **IDP 提示布局与安全依赖更新（[#93](https://github.com/pgsty/silo-console/issues/93)、[#95](https://github.com/pgsty/silo-console/pull/95)、[#99](https://github.com/pgsty/silo-console/pull/99)、[#103](https://github.com/pgsty/silo-console/pull/103)）：** 窄屏下对齐受环境变量控制的 LDAP/OpenID 提示并保持键盘可达；升级 DOMPurify `3.5.1`、React Router `7.18.7`、`go-swagger v0.36.8` 绑定、[silo-pkg v3.17.0](/zh/release/pkg-3.17.0/)、[mcli 20261206](/zh/release/mcli-20261206/)（`81296ef3fe79`）与 `minio-go`（`e5ff8843d678`）。
+- **Buckets 响应式表格、IDP 提示布局、弹窗瞬间关闭保持与安全依赖更新（[#93](https://github.com/pgsty/silo-console/issues/93)、[#95](https://github.com/pgsty/silo-console/pull/95)、[#98](https://github.com/pgsty/silo-console/pull/98)、[#99](https://github.com/pgsty/silo-console/pull/99)）：** 按容器宽度计算 **Buckets** 表格列宽并对齐数值宽度与滚动条槽位；窄屏下对齐受环境变量控制的 LDAP/OpenID 提示并保持键盘可达；在开启瞬间按 `Escape` 关闭时保留弹窗实例；升级 DOMPurify `3.5.1`、React Router `7.18.7`、`go-swagger v0.36.8` 绑定、[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)、[mcli 20261207](/zh/release/mcli-20261207/)（`3713ca1e713e`）与 `minio-go`（`e5ff8843d678`）。
 
 ## 2.7.2 / 2.7.1 服务账号策略继承保护、严格 JSON 校验与 HTTPS 重定向修复 {#release-272}
 
@@ -100,26 +103,26 @@ Console v2.4.2 保留桶版本控制操作中被包装的 S3 错误；当 Object
 
 ### 7. 面向开发者：模块图 {#source}
 
-Console v2.7.2 要求 Go 1.27.4，直接 require `github.com/pgsty/silo-pkg/v3` v3.16.1 与上游 SDK
-`v7.4.2-0.20261025165926-320af050c445`，保留历史模块路径 `github.com/minio/console`。
-嵌入方显式选择以下已发布源码：
+Console v2.8.2 要求 Go 1.27.4，直接 require `github.com/pgsty/silo-pkg/v3` v3.17.3 与上游 SDK
+`v7.4.2-0.20261201125331-e5ff8843d678`，保留历史模块路径 `github.com/minio/console`。
+嵌入方按已发布 `README.md`（`<!-- silo-replacements -->`）及 `hack/deps-release.json` 显式选择两条 PGSTY replacement：
 
 ```go
-replace github.com/minio/console => github.com/pgsty/silo-console v0.0.0-20261112031746-0e7953ff59c4
-replace github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261111180825-a37a9f054fba
+replace github.com/minio/console => github.com/pgsty/silo-console <v2.8.2-pseudo-version>
+replace github.com/minio/mc => github.com/pgsty/mc <mcli-20261207-pseudo-version>
 ```
 
 Go 不继承依赖模块的 replacement，Server 必须同时选择 PGSTY Console 与 MC。
 go-systemd v22.6.0 保留 NetBSD 兼容，tablewriter v0.0.5 保留 MC API 兼容。
 colorjson 带入的历史 minio/pkg 传递依赖与维护中的 silo-pkg 策略实现分开；不使用旧的
 `minio/pkg => silo-pkg` 或 `minio-go => silo-go` replacement。
-详见[组件矩阵](/zh/compatibility/versions/)和[嵌入指南](https://github.com/pgsty/silo-console/blob/v2.7.2/docs/Embedding.md)。
+详见[组件矩阵](/zh/compatibility/versions/)和[嵌入指南](https://github.com/pgsty/silo-console/blob/v2.8.2/docs/Embedding.md)。
 
 发布门禁验证配套 SILO、Console、mcli 与 pkg；上游 MinIO/MC 探针属于非阻塞兼容信号，不要求降低 pkg 版本或复制 API。
 
 ## 迁移 {#migration}
 
-官方镜像为 [`docker.io/pgsty/silo-console`](https://hub.docker.com/r/pgsty/silo-console)。**`v2.7.2` 与 `latest` 已发布 Linux amd64/arm64 多架构镜像**（`sha256:41ea21e782475e230fc19f59da6c96373387da2974c3cffea0bd4eebf604cb47`；`v2.7.1` 为 `sha256:2afef06f8505eadb24d657acd0f68c78bce8b148b1d9b74981454560fa3b055f`；`v2.7.0` 为 `sha256:85aeb3ce802eb4aaae33503bcb665dc72c7544db037b5cda5ffae73b26719892`），核验细节见 [v2.7.2 发布验收](/zh/release/console-2.7.2/#verification)。同时提供 [GitHub 二进制与软件包](https://github.com/pgsty/silo-console/releases/tag/v2.7.2)。
+官方镜像为 [`docker.io/pgsty/silo-console`](https://hub.docker.com/r/pgsty/silo-console)。**`v2.8.2` 与 `latest` 已发布 Linux amd64/arm64 多架构镜像**（`sha256:5b7bd823e4997e6a4f030f80937b98ee73564858b502ffc45cdbf7271e2df411`；历史版本 `v2.7.2` 为 `sha256:41ea21e782475e230fc19f59da6c96373387da2974c3cffea0bd4eebf604cb47`；`v2.7.1` 为 `sha256:2afef06f8505eadb24d657acd0f68c78bce8b148b1d9b74981454560fa3b055f`；`v2.7.0` 为 `sha256:85aeb3ce802eb4aaae33503bcb665dc72c7544db037b5cda5ffae73b26719892`），核验细节见 [v2.8.2 发布验收](/zh/release/console-2.8.2/#verification)与 [GitHub Releases](https://github.com/pgsty/silo-console/releases)。
 
 镜像以 UID 1000 运行且没有主目录，默认证书目录因此是 `/.console/certs`：私有 CA 证书挂载到 `/.console/certs/CAs/`，或用 `--certs-dir` 指定其他路径。自 `v2.7.0` 起，scratch 容器镜像已内置系统 CA 证书库 `/etc/ssl/certs/ca-certificates.crt` 与权限为 `1777` 的 `/tmp` 目录，可直接访问公共 HTTPS 端点（`v2.6.0` 及更早镜像缺少上述两项，访问公共证书 HTTPS 端点时需将宿主机证书包只读挂载到 `/etc/ssl/certs/ca-certificates.crt`）。
 

@@ -195,24 +195,24 @@ Complete any planned hardware expansion prior to [decommissioning older hardware
 
 ### 1) Install the Silo Binary on Each Node in the New Server Pool {#install-the-minio-binary-on-each-node-in-the-new-server-pool}
 
-Install the **same published Silo release** used by the existing pool (for example, [SILO 20261109](/release/silo-20261109/), tag `RELEASE.2026-11-09T00-00-00Z`, package `20261109000000.0.0`). Download the x86-64 or ARM64 RPM, DEB, or standalone archive from [Download & Install](/download/#server), and verify its SHA-256 checksum before installation. The Silo release publishes those two Linux architectures; inherited references to unsupported `ppc64le` and `s390x` downloads have been removed.
+Install the **same published Silo release** used by the existing pool (for example, [SILO 20261207](/release/silo-20261207/), tag `RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`). Download the x86-64 or ARM64 RPM, DEB, or standalone archive from [Download & Install](/download/#server), and verify its SHA-256 checksum before installation. The Silo release publishes those two Linux architectures; inherited references to unsupported `ppc64le` and `s390x` downloads have been removed.
 
 {{< tabs group="tabs-0082ddfa" >}}
 {{< tab label="RPM (RHEL family)" value="rpm-rhel-family" >}}
 ```shell
-sudo dnf install ./silo-20261109000000.0.0-*.rpm
+sudo dnf install ./silo-20261207070000.0.0-*.rpm
 ```
 {{< /tab >}}
 {{< tab label="DEB (Debian/Ubuntu)" value="deb-debianubuntu" >}}
 ```shell
-sudo dpkg -i ./silo_20261109000000.0.0_amd64.deb
+sudo dpkg -i ./silo_20261207070000.0.0_amd64.deb
 ```
 
 Use the `arm64` package name on ARM64 hosts.
 {{< /tab >}}
 {{< tab label="Standalone archive" value="standalone-archive" >}}
 ```shell
-tar -xzf silo_20261109000000.0.0_linux_*.tar.gz
+tar -xzf silo_20261207070000.0.0_linux_*.tar.gz
 sudo install -m 0755 ./silo /usr/local/bin/silo
 silo --version
 ```
@@ -243,7 +243,7 @@ SILO RPM/DEB packages install the following files and create the `silo` system u
 
 The service runs as `silo:silo`. For existing deployments, the unit reads `/etc/default/minio` first, then `/etc/default/silo`; values in the latter override matching keys in the former. It also declares a conflict with `minio.service` so the two services do not access the same data concurrently. See the [installation layout](/compatibility/binary/#layout).
 
-For a manual archive installation, create a dedicated `silo` user and group and grant the required access to data and certificate directories. Use the [current SILO unit](https://github.com/pgsty/silo/blob/RELEASE.2026-11-09T00-00-00Z/silo.service) as a template and install the local unit at `/etc/systemd/system/silo.service`. If the executable is installed at `/usr/local/bin/silo`, adjust both `AssertFileIsExecutable` and `ExecStart` instead of retaining the package's `/usr/bin/silo` path.
+For a manual archive installation, create a dedicated `silo` user and group and grant the required access to data and certificate directories. Use the [current SILO unit](https://github.com/pgsty/silo/blob/RELEASE.2026-12-07T07-00-00Z/silo.service) as a template and install the local unit at `/etc/systemd/system/silo.service`. If the executable is installed at `/usr/local/bin/silo`, adjust both `AssertFileIsExecutable` and `ExecStart` instead of retaining the package's `/usr/bin/silo` path.
 
 Inspect the effective unit and any overrides, then reload after changes:
 
@@ -270,8 +270,8 @@ The following examples assumes that:
   Each host has 4 locally attached drives with sequential mount points:
 
   ```shell
-  /mnt/disk1/minio   /mnt/disk3/minio
-  /mnt/disk2/minio   /mnt/disk4/minio
+ /mnt/disk1/minio  /mnt/disk3/minio
+ /mnt/disk2/minio  /mnt/disk4/minio
   ```
 
 - The new server pool consists of eight new MinIO hosts with sequential hostnames:
@@ -286,10 +286,10 @@ The following examples assumes that:
 - All hosts have eight locally-attached drives with sequential mount-points:
 
   ```shell
-  /mnt/disk1/minio  /mnt/disk5/minio
-  /mnt/disk2/minio  /mnt/disk6/minio
-  /mnt/disk3/minio  /mnt/disk7/minio
-  /mnt/disk4/minio  /mnt/disk8/minio
+ /mnt/disk1/minio /mnt/disk5/minio
+ /mnt/disk2/minio /mnt/disk6/minio
+ /mnt/disk3/minio /mnt/disk7/minio
+ /mnt/disk4/minio /mnt/disk8/minio
   ```
 
 - The deployment has a load balancer running at `https://minio.example.net` that manages connections across all MinIO hosts. The load balancer should not be routing requests to the new hosts at this step, but should have the necessary configuration updates planned.
