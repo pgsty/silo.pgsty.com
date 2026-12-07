@@ -15,16 +15,25 @@ icon: fa-solid fa-code-branch
 
 <span id="published"></span>
 
-| 组件               | 正式版本 / Go 模块                                                                          | 说明 / 源码                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Server             | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/silo-20261207/)（包版本 `20261207070000.0.0`） | [SILO 20261207 发布说明](/zh/release/silo-20261207/)                        |
-| 内嵌与独立 Console | [`v2.8.2`](/zh/release/console-2.8.2/)（`v0.0.0-20261207000234-2e9e7c17f5ef`）              | `2e9e7c17f5efe584b9119f51d498b7284eaa2f5e`                                  |
-| mcli / MC 模块     | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/mcli-20261207/)（包版本 `20261207070000.0.0`） | `3713ca1e713edd143c588bc6d97167fe07b00e99`                                  |
-| 公共包             | [`github.com/pgsty/silo-pkg/v3 v3.17.3`](/zh/release/pkg-3.17.3/)                           | `69d06355f82ba891824278f25721edfa9e29d69f`                                  |
-| 上游 S3 SDK        | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                         | `e5ff8843d678`（已核验上游提交）                                            |
-| 可选 KES           | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/kes-20261207/)（包版本 `20261207070000.0.0`）  | `227f3239e0d13592ab7cced8f31c8e455e38aaf9`                                  |
-| Helm chart         | `helm/silo 7.3.0`                                                                           | 可选 Kubernetes 探针（`#372`），`appVersion` `RELEASE.2026-12-07T07-00-00Z` |
-| Go / 平台归档      | **Go 1.27.4**                                                                               | Windows ZIP；Linux/macOS tar.gz（Console Windows 仅含 amd64）               |
+| 组件               | 正式版本 / Go 模块                                                                                                         | 说明 / 源码                                                                 |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Server             | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/silo-20261207/)（包版本 `20261207070000.0.0`，发布于 `2026-12-07T03:15:28Z`） | `ce33110a0f5b7a16a162846ade0e1b07117266c8`                                  |
+| 内嵌与独立 Console | [`v2.8.2`](/zh/release/console-2.8.2/)（`v0.0.0-20261207000234-2e9e7c17f5ef`）                                             | `2e9e7c17f5efe584b9119f51d498b7284eaa2f5e`                                  |
+| mcli / MC 模块     | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/mcli-20261207/)（包版本 `20261207070000.0.0`）                                | `3713ca1e713edd143c588bc6d97167fe07b00e99`                                  |
+| 公共包             | [`github.com/pgsty/silo-pkg/v3 v3.17.3`](/zh/release/pkg-3.17.3/)                                                          | `69d06355f82ba891824278f25721edfa9e29d69f`                                  |
+| 上游 S3 SDK        | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                                                        | `e5ff8843d678`（已核验上游提交）                                            |
+| 可选 KES           | [`RELEASE.2026-12-07T07-00-00Z`](/zh/release/kes-20261207/)（包版本 `20261207070000.0.0`）                                 | `227f3239e0d13592ab7cced8f31c8e455e38aaf9`                                  |
+| Helm chart         | `helm/silo 7.3.0`                                                                                                          | 可选 Kubernetes 探针（`#372`），`appVersion` `RELEASE.2026-12-07T07-00-00Z` |
+| Go / 平台归档      | **Go 1.27.4**                                                                                                              | Windows ZIP；Linux/macOS tar.gz（Console Windows 仅含 amd64）               |
+{.wide .expand}
+
+| Docker Hub 镜像                      | 已发布标签                                              | 多架构清单摘要（Digest）                                                  |
+| ------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `docker.io/pgsty/silo`               | `RELEASE.2026-12-07T07-00-00Z`、`latest`                | `sha256:03a0c8c46c8d171499b7a7765aaea4e868b1efa6c2706b792f863ceffcf3a293` |
+| `docker.io/pgsty/silo`（distroless） | `RELEASE.2026-12-07T07-00-00Z-distroless`、`distroless` | `sha256:f9785ef1b41589d4fb2363e4d2a1923c4349006b1cdcc842365374d64fdbfb3a` |
+| `docker.io/pgsty/silo-console`       | `v2.8.2`、`latest`                                      | `sha256:5b7bd823e4997e6a4f030f80937b98ee73564858b502ffc45cdbf7271e2df411` |
+| `docker.io/pgsty/mc`                 | `RELEASE.2026-12-07T07-00-00Z`、`latest`                | `sha256:a06865b0188e26e91e710f38ade6025c71de209a90035607822f1518f949e6b9` |
+| `docker.io/pgsty/kes`                | `RELEASE.2026-12-07T07-00-00Z`、`latest`                | `sha256:5aed8e915f13888637f3a558f6c218cc2cddbbe700f08520df2f3c5d0833c44e` |
 {.wide .expand}
 
 可下载版本和对应镜像见[下载页](/zh/download/)。
@@ -43,13 +52,13 @@ icon: fa-solid fa-code-branch
 | Go / 平台归档      | **Go 1.27.4**                                                                                       | Windows ZIP；Linux/macOS tar.gz（Console Windows 仅含 amd64） |
 {.wide .expand}
 
-| Docker Hub 镜像                      | 已发布标签                                                                                                | 多架构清单摘要（Digest）                                                  |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `docker.io/pgsty/silo`               | `RELEASE.2026-11-12T00-00-00Z`、`latest`                                                                  | `sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329` |
-| `docker.io/pgsty/silo`（distroless） | `RELEASE.2026-11-12T00-00-00Z-distroless`、`distroless`                                                   | `sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd` |
-| `docker.io/pgsty/silo-console`       | `v2.7.2`、`latest`（`v2.7.1`：`sha256:2afef06f8505eadb24d657acd0f68c78bce8b148b1d9b74981454560fa3b055f`） | `sha256:41ea21e782475e230fc19f59da6c96373387da2974c3cffea0bd4eebf604cb47` |
-| `docker.io/pgsty/mc`                 | `RELEASE.2026-11-12T00-00-00Z`、`latest`                                                                  | `sha256:b532278b7a3747dbab6fe45eebb40a653efa704e6758e24e9d9ec54fc96c1800` |
-| `docker.io/pgsty/kes`                | `RELEASE.2026-10-26T00-00-00Z`、`latest`                                                                  | `sha256:ea36fcdd260c606eb89e693b0949aea73b149359605273a98fcf13c8433049cd` |
+| Docker Hub 镜像                      | 20261112 历史标签                                                                               | 多架构清单摘要（Digest）                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `docker.io/pgsty/silo`               | `RELEASE.2026-11-12T00-00-00Z`                                                                  | `sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329` |
+| `docker.io/pgsty/silo`（distroless） | `RELEASE.2026-11-12T00-00-00Z-distroless`                                                       | `sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd` |
+| `docker.io/pgsty/silo-console`       | `v2.7.2`（`v2.7.1`：`sha256:2afef06f8505eadb24d657acd0f68c78bce8b148b1d9b74981454560fa3b055f`） | `sha256:41ea21e782475e230fc19f59da6c96373387da2974c3cffea0bd4eebf604cb47` |
+| `docker.io/pgsty/mc`                 | `RELEASE.2026-11-12T00-00-00Z`                                                                  | `sha256:b532278b7a3747dbab6fe45eebb40a653efa704e6758e24e9d9ec54fc96c1800` |
+| `docker.io/pgsty/kes`                | `RELEASE.2026-10-26T00-00-00Z`                                                                  | `sha256:ea36fcdd260c606eb89e693b0949aea73b149359605273a98fcf13c8433049cd` |
 {.wide .expand}
 
 KES 不内嵌于 Server，独立维护版本节奏。[20261112 发布与升级说明](/zh/release/silo-20261112/)与 [Server 20261112 升级检查](/zh/compatibility/server/#maintenance-20261112)记录 `.minio.sys` 仲裁校验、多存储池混合版本写排空、多站点服务账号编辑冻结、严格策略 JSON 解析与逐节点 S3 就绪检查；从 `20261026` 及更早版本升级时，[20261109 升级边界](/zh/release/silo-20261109/#upgrade)继续适用。

@@ -15,16 +15,25 @@ The current public release stack is **[SILO Server 20261207](/release/silo-20261
 
 <span id="published"></span>
 
-| Component                       | Released version / Go module                                                             | Notes / source                                                                   |
-| ------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Server                          | [`RELEASE.2026-12-07T07-00-00Z`](/release/silo-20261207/) (package `20261207070000.0.0`) | [SILO 20261207 release notes](/release/silo-20261207/)                           |
-| Embedded and standalone Console | [`v2.8.2`](/release/console-2.8.2/) (`v0.0.0-20261207000234-2e9e7c17f5ef`)               | `2e9e7c17f5efe584b9119f51d498b7284eaa2f5e`                                       |
-| mcli / MC module                | [`RELEASE.2026-12-07T07-00-00Z`](/release/mcli-20261207/) (package `20261207070000.0.0`) | `3713ca1e713edd143c588bc6d97167fe07b00e99`                                       |
-| Shared package                  | [`github.com/pgsty/silo-pkg/v3 v3.17.3`](/release/pkg-3.17.3/)                           | `69d06355f82ba891824278f25721edfa9e29d69f`                                       |
-| Upstream S3 SDK                 | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                      | `e5ff8843d678` (verified upstream commit)                                        |
-| Optional KES                    | [`RELEASE.2026-12-07T07-00-00Z`](/release/kes-20261207/) (package `20261207070000.0.0`)  | `227f3239e0d13592ab7cced8f31c8e455e38aaf9`                                       |
-| Helm chart                      | `helm/silo 7.3.0`                                                                        | Optional Kubernetes probes (`#372`), `appVersion` `RELEASE.2026-12-07T07-00-00Z` |
-| Go / platform archives          | **Go 1.27.4**                                                                            | Windows ZIP; Linux/macOS tar.gz (Console Windows is amd64 only)                  |
+| Component                       | Released version / Go module                                                                                               | Notes / source                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Server                          | [`RELEASE.2026-12-07T07-00-00Z`](/release/silo-20261207/) (package `20261207070000.0.0`, published `2026-12-07T03:15:28Z`) | `ce33110a0f5b7a16a162846ade0e1b07117266c8`                                       |
+| Embedded and standalone Console | [`v2.8.2`](/release/console-2.8.2/) (`v0.0.0-20261207000234-2e9e7c17f5ef`)                                                 | `2e9e7c17f5efe584b9119f51d498b7284eaa2f5e`                                       |
+| mcli / MC module                | [`RELEASE.2026-12-07T07-00-00Z`](/release/mcli-20261207/) (package `20261207070000.0.0`)                                   | `3713ca1e713edd143c588bc6d97167fe07b00e99`                                       |
+| Shared package                  | [`github.com/pgsty/silo-pkg/v3 v3.17.3`](/release/pkg-3.17.3/)                                                             | `69d06355f82ba891824278f25721edfa9e29d69f`                                       |
+| Upstream S3 SDK                 | `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`                                                        | `e5ff8843d678` (verified upstream commit)                                        |
+| Optional KES                    | [`RELEASE.2026-12-07T07-00-00Z`](/release/kes-20261207/) (package `20261207070000.0.0`)                                    | `227f3239e0d13592ab7cced8f31c8e455e38aaf9`                                       |
+| Helm chart                      | `helm/silo 7.3.0`                                                                                                          | Optional Kubernetes probes (`#372`), `appVersion` `RELEASE.2026-12-07T07-00-00Z` |
+| Go / platform archives          | **Go 1.27.4**                                                                                                              | Windows ZIP; Linux/macOS tar.gz (Console Windows is amd64 only)                  |
+{.wide .expand}
+
+| Docker Hub image                    | Published tags                                          | Multi-platform manifest digest                                            |
+| ----------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `docker.io/pgsty/silo`              | `RELEASE.2026-12-07T07-00-00Z`, `latest`                | `sha256:03a0c8c46c8d171499b7a7765aaea4e868b1efa6c2706b792f863ceffcf3a293` |
+| `docker.io/pgsty/silo` (distroless) | `RELEASE.2026-12-07T07-00-00Z-distroless`, `distroless` | `sha256:f9785ef1b41589d4fb2363e4d2a1923c4349006b1cdcc842365374d64fdbfb3a` |
+| `docker.io/pgsty/silo-console`      | `v2.8.2`, `latest`                                      | `sha256:5b7bd823e4997e6a4f030f80937b98ee73564858b502ffc45cdbf7271e2df411` |
+| `docker.io/pgsty/mc`                | `RELEASE.2026-12-07T07-00-00Z`, `latest`                | `sha256:a06865b0188e26e91e710f38ade6025c71de209a90035607822f1518f949e6b9` |
+| `docker.io/pgsty/kes`               | `RELEASE.2026-12-07T07-00-00Z`, `latest`                | `sha256:5aed8e915f13888637f3a558f6c218cc2cddbbe700f08520df2f3c5d0833c44e` |
 {.wide .expand}
 
 Published binaries and their image tags are listed on the [download page](/download/).
@@ -43,13 +52,13 @@ Published binaries and their image tags are listed on the [download page](/downl
 | Go / platform archives          | **Go 1.27.4**                                                                                       | Windows ZIP; Linux/macOS tar.gz (Console Windows is amd64 only) |
 {.wide .expand}
 
-| Docker Hub image                    | Published tags                                                                                           | Multi-platform manifest digest                                            |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `docker.io/pgsty/silo`              | `RELEASE.2026-11-12T00-00-00Z`, `latest`                                                                 | `sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329` |
-| `docker.io/pgsty/silo` (distroless) | `RELEASE.2026-11-12T00-00-00Z-distroless`, `distroless`                                                  | `sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd` |
-| `docker.io/pgsty/silo-console`      | `v2.7.2`, `latest` (`v2.7.1`: `sha256:2afef06f8505eadb24d657acd0f68c78bce8b148b1d9b74981454560fa3b055f`) | `sha256:41ea21e782475e230fc19f59da6c96373387da2974c3cffea0bd4eebf604cb47` |
-| `docker.io/pgsty/mc`                | `RELEASE.2026-11-12T00-00-00Z`, `latest`                                                                 | `sha256:b532278b7a3747dbab6fe45eebb40a653efa704e6758e24e9d9ec54fc96c1800` |
-| `docker.io/pgsty/kes`               | `RELEASE.2026-10-26T00-00-00Z`, `latest`                                                                 | `sha256:ea36fcdd260c606eb89e693b0949aea73b149359605273a98fcf13c8433049cd` |
+| Docker Hub image                    | Historical 20261112 tags                                                                       | Multi-platform manifest digest                                            |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `docker.io/pgsty/silo`              | `RELEASE.2026-11-12T00-00-00Z`                                                                 | `sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329` |
+| `docker.io/pgsty/silo` (distroless) | `RELEASE.2026-11-12T00-00-00Z-distroless`                                                      | `sha256:a72e17773bdeb151999f9bf9d3bd842fb03850a577b730ab8c63343bb1f468fd` |
+| `docker.io/pgsty/silo-console`      | `v2.7.2` (`v2.7.1`: `sha256:2afef06f8505eadb24d657acd0f68c78bce8b148b1d9b74981454560fa3b055f`) | `sha256:41ea21e782475e230fc19f59da6c96373387da2974c3cffea0bd4eebf604cb47` |
+| `docker.io/pgsty/mc`                | `RELEASE.2026-11-12T00-00-00Z`                                                                 | `sha256:b532278b7a3747dbab6fe45eebb40a653efa704e6758e24e9d9ec54fc96c1800` |
+| `docker.io/pgsty/kes`               | `RELEASE.2026-10-26T00-00-00Z`                                                                 | `sha256:ea36fcdd260c606eb89e693b0949aea73b149359605273a98fcf13c8433049cd` |
 {.wide .expand}
 
 KES is not embedded in Server and maintains an independent release cycle. [20261112 release and upgrade notes](/release/silo-20261112/) and [Server 20261112 upgrade checks](/compatibility/server/#maintenance-20261112) cover `.minio.sys` quorum verification, mixed-version multi-pool write draining, multi-site service-account edit freezes, strict policy JSON decoding, and per-node S3 readiness checks; the [20261109 upgrade boundaries](/release/silo-20261109/#upgrade) continue to apply when upgrading from `20261026` or earlier.
