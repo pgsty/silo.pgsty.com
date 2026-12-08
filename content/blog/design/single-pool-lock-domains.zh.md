@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释在纠删集不共享相同主机的分布式单池部署中，DELETE 与 CopyObject 为何可能无法与同一键上的 PUT 互斥；哪些布局受影响；竞争对 xl.meta 造成什么后果；以及关闭它的最小路由改动。
-tags: [设计, 锁, 存储, 运维]
+tags: [纠删码]
 weight: 10
 draft: false
 url: "/zh/blog/design/single-pool-lock-domains/"

@@ -5,7 +5,7 @@ date: 2026-08-23
 lastmod: 2026-09-16
 author: "冯若航"
 summary: "文件夹流式 ZIP 下载显示 NaN% 的修复设计：不改变服务端流式 API 与普通文件下载，用诚实的不确定进度（Indeterminate）替代非法百分比。"
-tags: [设计, Console, 下载]
+tags: [管理界面]
 weight: 20
 draft: false
 url: "/zh/blog/design/dir-percentage/"

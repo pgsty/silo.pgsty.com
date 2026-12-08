@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   PR #193 与 #196 合入的复制标签修复决策记录：SSE-KMS 目的端复制静默丢弃标签修订时间戳；空标签值没有可表达的修订，迟到的事件可以复活已删除的标签。涵盖墓碑语义、存量胜的平局变化、双端升级要求，以及 resync 期间额外元数据复制的成本。
-tags: [设计, 复制, S3, 评审]
+tags: [复制, S3 API]
 weight: 8
 draft: false
 url: "/zh/blog/design/replicated-tag-ordering/"

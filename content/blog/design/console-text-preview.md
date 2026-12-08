@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   Design for previewing small log, text, JSON, and XML objects in SILO Console as bounded, strict UTF-8 text—never as a same-origin executable document.
-tags: [Design, Console, Preview, Security]
+tags: [Web UI]
 weight: 10
 draft: false
 url: "/blog/design/console-text-preview/"

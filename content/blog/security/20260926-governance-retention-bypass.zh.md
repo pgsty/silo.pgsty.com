@@ -4,7 +4,7 @@ linkTitle: "SN-2026-015：保留锁绕过分析"
 date: 2026-09-26
 author: "[冯若航](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "深入解析 PutObjectRetention 治理保留锁绕过（SN-2026-015）与指定版本号原地覆盖漏洞（SN-2026-016）的根因、复现路径与修复设计，已于 SILO Server 20261018 完整修复。"
-tags: ["Security", "Object Lock", "S3", "WORM", "Compliance", "Governance", "IAM", "SILO"]
+tags: [对象锁, IAM]
 weight: 1
 url: "/zh/blog/security/20260926-governance-retention-bypass/"
 ---

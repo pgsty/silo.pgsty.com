@@ -4,7 +4,7 @@ linkTitle: "SN-2026-025 · IAM 导入与控制台策略"
 date: 2026-11-11
 author: "冯若航"
 description: "通过 ImportIAM 导入集群 IAM 归档会静默将所有已禁用的服务账号与已禁用用户组重新启用；同时在 Console 中编辑继承型服务账号会将父用户当前策略静态固化为内联策略，并在父策略超过 4 KiB 时导致无法禁用密钥。"
-tags: [安全, IAM, Service Account, Console, Access Control, SILO]
+tags: [IAM, 管理界面]
 weight: 1
 draft: false
 url: "/zh/blog/security/20261111-iam-import-status-and-console-policy/"

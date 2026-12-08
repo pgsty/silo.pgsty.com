@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   三条 ListObjects 快捷路径会在访问存储前直接返回 EOF，导致不存在的桶被错误地表示为空列表。本文记录 SILO #32 / PR #37 的回归来源、S3 兼容性价值、只在快捷路径检查桶存在性的最小修复、集群扇出代价、衍生边界与验收决策。
-tags: [设计, S3, 兼容性, ListObjects]
+tags: [对象列举, S3 API]
 weight: 25
 draft: false
 url: "/zh/blog/design/listobjects-nosuchbucket/"

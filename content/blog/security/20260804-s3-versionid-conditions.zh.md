@@ -5,7 +5,7 @@ date: 2026-08-04
 author: "[冯若航](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "解析 s3:versionid 上的 Null 条件为何发生逻辑反转、为何仅修改 getConditionValues 会捅出 DeleteObjects XML 绕过漏洞，以及 SN-2026-003 与 SN-2026-005 的完整加固方案。"
 url: "/zh/blog/security/s3-versionid-conditions/"
-tags: ["Security", "IAM", "S3", "Versioning", "Bucket Policy", "SILO"]
+tags: [IAM, S3 API]
 ---
 
 **`SN-2026-003`** 与 **`SN-2026-005`** 涵盖了随 [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z)（提交 `744a9dcd7`、`2f55347f7`、`eee05a17c` 以及 [silo-pkg `v3.12.0`](https://github.com/pgsty/silo-pkg/releases/tag/v3.12.0) 提交 `2b087a1`；[`pgsty/silo#40`](https://github.com/pgsty/silo/issues/40)、[`pgsty/silo#53`](https://github.com/pgsty/silo/issues/53)）发布的一组 S3 IAM 策略求值加固：

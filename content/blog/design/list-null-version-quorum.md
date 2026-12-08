@@ -6,7 +6,7 @@ lastmod: 2026-10-19
 author: "Ruohang Feng"
 summary: >
   A successful ListObjects omitted keys that existed and were readable. One cause is an order-sensitive version selection inherited from upstream healing tolerance; it is repaired in Server 20260916. A second, rolling-restart omission reproduced on the repaired build and was subsequently closed in Server 20261018.
-tags: [Design, S3, ListObjects, Review]
+tags: [Listing, Erasure Coding]
 weight: 25
 draft: false
 url: "/blog/design/list-null-version-quorum/"

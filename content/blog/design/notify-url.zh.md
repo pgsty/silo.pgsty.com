@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   SILO 保留 PostgreSQL 与 MySQL 通知目标，但将配置统一收敛到完整连接串。KV 配置体系之前（pre-KV）的数据库离散字段属于不受支持的迁移输入，必须让服务器启动明确失败，而不是被接受后静默拖垮全部桶通知。
-tags: [设计, 通知, 兼容性]
+tags: [配置与通知]
 weight: 10
 draft: false
 url: "/zh/blog/design/notify-url/"

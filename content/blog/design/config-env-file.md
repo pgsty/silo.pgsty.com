@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   MINIO_CONFIG_ENV_FILE is parsed directly by SILO, not sourced by a shell. A shell-identifier check rejected valid named configuration targets such as my-hook. This note defines the key grammar, whitespace and quoting rules, failure behavior, and the #65 restart trap.
-tags: [Design, Configuration, Compatibility, Operations]
+tags: [Configuration]
 weight: 16
 draft: false
 url: "/blog/design/config-env-file/"

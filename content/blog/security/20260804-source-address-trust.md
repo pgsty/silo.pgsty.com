@@ -5,7 +5,7 @@ date: 2026-08-04
 author: "[Ruohang Feng](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "Why _MINIO_API_XFF_HEADER=off still trusted X-Real-IP and Forwarded, why a naive reverse-proxy setup is not enough, and how MINIO_API_TRUSTED_PROXIES fixes source IP attribution (SN-2026-018)."
 url: "/blog/security/source-address-trust/"
-tags: ["Security", "IAM", "Network", "Reverse Proxy", "aws:SourceIp", "Audit", "SILO"]
+tags: [TLS, IAM]
 ---
 
 **`SN-2026-018`** addresses client source-IP spoofing across `aws:SourceIp` IAM conditions, audit logs, bucket notification events, and admin HTTP traces in [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z) ([`fe6dc4780`](https://github.com/pgsty/silo/commit/fe6dc47804e9fdce2711756a9c3d9840e2d4d40a)): `handlers.GetSourceIP` previously trusted `X-Forwarded-For`, `X-Real-IP`, and RFC 7239 `Forwarded` from any TCP peer by default, and setting `_MINIO_API_XFF_HEADER=off` only disabled `X-Forwarded-For` while continuing to trust client-supplied `X-Real-IP` and `Forwarded` headers.

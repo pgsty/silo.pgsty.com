@@ -6,7 +6,7 @@ lastmod: 2026-10-26
 author: "冯若航"
 summary: >
   PR #255 为分片 CRC 对象的复制恢复 FULL_OBJECT 校验和类型。本文记录 BadDigest 故障链路、上游回归来源、三行条件为何同时修复 CopyObject 复制，以及验证与升级要点。
-tags: [Design, Replication, S3, Checksum]
+tags: [复制, 校验和]
 weight: 8
 draft: false
 url: "/zh/blog/design/replication-full-object-checksum/"

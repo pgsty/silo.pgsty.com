@@ -5,7 +5,7 @@ date: 2026-10-24
 lastmod: 2026-10-24
 author: "Ruohang Feng"
 summary: "The design, correctness fixes, two rounds of m3 benchmarks, and decision to stop the overwrite-affinity experiment: fewer stale copies did not justify the remaining small-object write cost."
-tags: [Design, S3, Storage, Performance, Review]
+tags: [Multi-Pool, S3 API]
 weight: 9
 draft: false
 url: "/blog/design/overwrite-pool-affinity/"

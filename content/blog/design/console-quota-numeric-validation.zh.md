@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释为什么在 Web Console 里设置的配额在桶列表中显示为短横线，为什么创建桶的表单会把 1000 Ei 变成 1 字节配额、又拒绝 0.5 Gi，两个缺陷分别出现在哪些发布中，以及为什么共用一个配额读取规则和一套换算与边界检查，是最小而完整的修复。
-tags: [Design, Console, Quota, Retention]
+tags: [管理界面, 配置与通知]
 weight: 10
 draft: false
 url: "/zh/blog/design/console-quota-numeric-validation/"

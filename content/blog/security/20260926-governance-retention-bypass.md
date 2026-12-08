@@ -4,7 +4,7 @@ linkTitle: "SN-2026-015: Retention Bypass"
 date: 2026-09-26
 author: "[Ruohang Feng](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "Root-cause analysis, reproduction, and repair design for the PutObjectRetention governance bypass (SN-2026-015) and version-addressed object overwrite vulnerabilities (SN-2026-016), fixed in SILO Server 20261018."
-tags: ["Security", "Object Lock", "S3", "WORM", "Compliance", "Governance", "IAM", "SILO"]
+tags: [Object Lock, IAM]
 weight: 1
 url: "/blog/security/20260926-governance-retention-bypass/"
 ---

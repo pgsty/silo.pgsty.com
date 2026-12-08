@@ -6,7 +6,7 @@ lastmod: 2026-09-03
 author: "Ruohang Feng"
 summary: >
   MCLI can audit stored S3 checksums against logical object bytes without mutating data. Shipped in mcli 20260903 (PR #8, PR #13, #5), this record defines candidate selection, classification, report and exit semantics, and the non-TTY output contract required by pipelines and CI.
-tags: [Design, S3, Compatibility, Checksum, mcli]
+tags: [Checksum, CLI]
 weight: 28
 draft: false
 url: "/blog/design/checksum-verify/"

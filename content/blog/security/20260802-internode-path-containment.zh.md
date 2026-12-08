@@ -4,7 +4,7 @@ linkTitle: "SN-2026-002 · 节点间路径审计"
 date: 2026-08-02
 author: "冯若航"
 description: "SN-2026-002 在 CVE-2026-42600 之后对全部四个节点间协议面开展系统审计，闭合 12 项继承自上游的路径穿越、卷根别名、除零崩溃与无界内存分配缺陷，并完整记录开发过程中自造并拦截的 4 次回归。"
-tags: [安全, Path Containment]
+tags: [纠删码]
 weight: 90
 draft: false
 url: "/zh/blog/security/internode-path-containment/"

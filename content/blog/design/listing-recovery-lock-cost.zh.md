@@ -6,7 +6,7 @@ lastmod: 2026-10-19
 author: "Ruohang Feng"
 summary: >
   #218 / #239 的最终设计：正常列举保留快路径，仅对符合条件的分歧对象跨池补读确认；严格区分真实删除与磁盘故障，覆盖既有写锁路由，并限制短暂锁冲突造成的额外等待。
-tags: [Design, S3, ListObjects, Performance, Review]
+tags: [对象列举, 纠删码]
 weight: 96
 draft: false
 url: "/zh/blog/design/listing-recovery-lock-cost/"

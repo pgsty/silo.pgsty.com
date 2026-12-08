@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   Shared user and group status endpoints historically checked their Enable action even for disable requests. This record explains the least-privilege defect, SILO's strict target-state authorization design, the user repair merged through PR #73, the group follow-up, four-way IAM tests, and migration guidance.
-tags: [Design, IAM, Security, Compatibility]
+tags: [IAM]
 weight: 15
 draft: false
 url: "/blog/design/user-status-permissions/"

@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释暂存数据已经消失的写入，为何会留下一个空的对象目录，并在之后表现为一个下面什么都没有的公共前缀；以及为什么在重命名失败路径上清理空目录，是最小而完整的修复。
-tags: [设计, 存储, ListObjects, 运维]
+tags: [对象列举, 纠删码]
 weight: 10
 draft: false
 url: "/zh/blog/design/failed-rename-empty-prefix/"

@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   SILO 曾要求开启校验和的分片上传在每次 UploadPart 请求中都必须携带分片级校验和，导致省略可选请求头的普通分片上传报错，并使 UploadPartCopy 完全不可用。本文记录问题排查、AWS 与 AIStor 行为比对、备选方案取舍、明文流单遍计算设计、兼容性基线守卫处理及完整验证证据。
-tags: [设计, S3, 兼容性, Checksum]
+tags: [校验和, S3 API]
 weight: 30
 draft: false
 url: "/zh/blog/design/uploadpart-checksum/"

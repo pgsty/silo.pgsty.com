@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释 tier free version 是什么、为何把它当作普通版本会破坏生命周期与存储池迁移，以及 PR #264 为何是最小完整修复。
-tags: [设计, Tier, 生命周期, 存储池, 兼容性]
+tags: [生命周期, 多存储池]
 weight: 12
 draft: false
 url: "/zh/blog/design/tier-free-version-semantics/"

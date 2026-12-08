@@ -4,7 +4,7 @@ linkTitle: "SN-2026-021 · Service Account Policy Reset"
 date: 2026-11-10
 author: "Ruohang Feng"
 description: "UpdateServiceAccount treated an omitted or null newPolicy field identically to an explicit empty policy document, stripping a service account's inline restriction and elevating it to its parent user's full permissions on any status toggle, secret rotation, rename, description change, or expiry update."
-tags: [Security, IAM, Service Account, Access Control, Site Replication, SILO]
+tags: [IAM, Replication]
 weight: 1
 draft: false
 url: "/blog/security/20261110-svcacct-inline-policy-preservation/"

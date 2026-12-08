@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why lifecycle expiry and pool migration disagree about a versioned current object, what #266 fixes, and how #276 completes the tier and lifecycle safety boundaries.
-tags: [Design, Lifecycle, Storage Pools, Replication]
+tags: [Lifecycle, Multi-Pool]
 weight: 13
 draft: false
 url: "/blog/design/ilm-migration-ordering/"

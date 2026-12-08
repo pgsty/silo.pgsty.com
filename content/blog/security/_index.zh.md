@@ -5,7 +5,6 @@ description: PGSTY SILO 的 CVE 与 SN-2026 安全公告、根因分析、修复
 weight: 30
 icon: fa-solid fa-shield-halved
 sidebar_expanded: true
-module: [BLOG]
 blog_index: list
 cascade:
   images: [/images/blog/silo-security.webp]

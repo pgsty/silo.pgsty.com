@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   未达到写 quorum 的 CompleteMultipartUpload，为什么会在 rename 已成功的盘上毁掉这个上传，使它一直卡到过期清理；以及为什么修复推迟到 SILO Server 20261109 之后，与存储操作 fencing 一并完成。
-tags: [设计, Multipart, 纠删码, S3 兼容性]
+tags: [S3 API, 纠删码]
 weight: 10
 draft: false
 url: "/zh/blog/design/multipart-complete-retry/"

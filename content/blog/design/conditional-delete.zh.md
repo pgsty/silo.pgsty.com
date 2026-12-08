@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   单对象 If-Match DELETE 在外层跨池共享锁内针对选中的逻辑版本只执行一次条件判断。批量 DeleteObjects 的 ETag、额外 GetObject 授权与递归前缀条件保护不在本契约范围内。
-tags: [设计, S3, 兼容性, DELETE]
+tags: [S3 API, 多存储池]
 weight: 10
 draft: false
 url: "/zh/blog/design/conditional-delete/"

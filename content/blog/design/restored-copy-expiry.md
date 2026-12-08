@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why the expiry of a restored copy of a current version hid the object or stripped an older null version, why addressing the exact version is the core repair, and which storage and native-restore safeguards have to ship with it.
-tags: [Design, Lifecycle, Tiering, Data Safety]
+tags: [Lifecycle]
 weight: 10
 draft: false
 url: "/blog/design/restored-copy-expiry/"

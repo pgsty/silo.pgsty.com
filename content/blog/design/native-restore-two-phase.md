@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why a native restore held the object lock for its whole tier download, why the first fix of #281 also stranded failed ordinary uploads, and how staging outside the lock and a short, checked commit replace the private upload.
-tags: [Design, Tiering, Locking, Availability]
+tags: [Lifecycle, Erasure Coding]
 weight: 10
 draft: false
 url: "/blog/design/native-restore-two-phase/"

@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why a tier free version is an internal cleanup record, how treating it as a normal version breaks lifecycle and pool migration, and why PR #264 is the minimum complete repair.
-tags: [Design, Tiering, Lifecycle, Storage Pools, Compatibility]
+tags: [Lifecycle, Multi-Pool]
 weight: 12
 draft: false
 url: "/blog/design/tier-free-version-semantics/"

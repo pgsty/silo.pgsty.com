@@ -5,7 +5,7 @@ date: 2026-09-16
 lastmod: 2026-09-16
 author: "冯若航"
 summary: "原始密文、逻辑分段大小、重传与压缩排除共同构成副本契约。"
-tags: [Design, S3, Operations]
+tags: [加密, 复制]
 weight: 7
 draft: false
 url: "/zh/blog/design/ssec-replica-integrity/"

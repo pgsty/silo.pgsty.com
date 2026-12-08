@@ -5,7 +5,7 @@ date: 2026-08-04
 author: "[冯若航](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "解析当 ObjectName 为空时 arn:aws:s3:::bucket/* 为何会命中桶级变更操作，以及 SN-2026-004 如何阻断该提权路径。"
 url: "/zh/blog/security/object-grant-bucket-reach/"
-tags: ["Security", "IAM", "Bucket Policy", "S3", "Authorization", "SILO"]
+tags: [IAM]
 ---
 
 **`SN-2026-004`** 修复了 [silo-pkg `v3.11.0`](https://github.com/pgsty/silo-pkg/releases/tag/v3.11.0)（提交 `3c24ad1`、`1f97549`、`d8b1fa7`）与 [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z)（`97b7d2804`；上游参考 [`minio/minio#20449`](https://github.com/minio/minio/issues/20449)）中的一处 IAM 资源匹配缺陷：在评估桶级 S3 请求（`args.ObjectName == ""`）时，`Statement.IsAllowed` 会固定在桶名末尾拼接 `'/'` 生成 `"bucket/"` 作为待匹配资源字符串，导致原本仅面向桶内对象的通配授权（如 `Allow s3:* on arn:aws:s3:::bucket/*`）能够越界放行 `s3:PutBucketPolicy`、`s3:DeleteBucket` 等高危桶级变更操作。

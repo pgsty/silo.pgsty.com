@@ -4,7 +4,7 @@ linkTitle: "mcli 删除与镜像安全"
 date: 2026-12-05
 author: "PGSTY SILO 维护团队"
 description: "说明 mcli 20261207 中普通 rb 非递归删除与全目标预检、递归 rm 保留逐对象 WORM 失败、mirror --remove 完整计划对账、签名暂存本地下载与原子本地替换的工程契约与平台边界。"
-tags: [设计, mcli, 镜像, 安全, 存储]
+tags: [命令行, 对象锁]
 weight: 10
 url: "/zh/blog/design/mcli-mirror-and-removal-safety/"
 ---

@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   2024-04-28 之前的 MinIO 写入的数据，在纠删集里换过一部分盘之后，生命周期过期为什么会被永久拒绝；以及为什么把两个随写入版本而变的头部字段从修订标识里拿掉，就是最小而完整的修复。
-tags: [设计, 生命周期, 纠删码, 兼容性]
+tags: [生命周期, 纠删码]
 weight: 10
 draft: false
 url: "/zh/blog/design/lifecycle-history-old-headers/"

@@ -4,7 +4,7 @@ linkTitle: "KMS key scope & IAM matching"
 date: 2026-12-05
 author: "PGSTY SILO Maintainers"
 description: "How silo-pkg v3.17.3 and SILO Server enforce literal KMS key resources, reject ambiguous unqualified wildcards, isolate S3, S3 Tables, and KMS namespaces across admin:* and NotAction, align IAM bucket resource matching without weakening SN-2026-004, and bind SSE-KMS upload conditions to effective encryption fields."
-tags: [Design, Security, IAM, KMS, Encryption, SILO]
+tags: [Encryption, IAM]
 weight: 10
 url: "/blog/design/kms-key-scope-and-iam-matching/"
 ---

@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   记录 Go 1.27 工具链升级在 TLS 层的行为变化、按连接阶段定位 OIDC discovery 故障的方法，以及能够反映身份系统离线状态的健康检查端点。整理自 issue #154 的排查与合成实验验证。
-tags: [设计, TLS, OIDC, 运维]
+tags: [TLS, IAM]
 weight: 11
 draft: false
 url: "/zh/blog/design/go127-tls-oidc-discovery/"

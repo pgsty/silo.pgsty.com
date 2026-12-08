@@ -3,7 +3,7 @@ title: "Object Lock Retention Bypass and Version-Overwrite Repair Design (SN-202
 date: 2026-10-14
 lastmod: 2026-11-10
 summary: "Report verification, Git provenance, entry and write-lock defense-in-depth design, fail-closed preflight hardening, and candidate trade-off evaluation for SN-2026-015 and SN-2026-016."
-tags: ["Silo", "Security", "Object Lock", "WORM", "S3", "IAM"]
+tags: [Object Lock, IAM]
 ---
 
 This document records the verification, Git provenance, repair design, critical-path evaluation, and candidate trade-offs for two Object Lock (WORM) security vulnerabilities identified through external reports and an internal write-path audit: **`SN-2026-015` (`PutObjectRetention` bypass header authorization and condition-key short-circuit)** and **`SN-2026-016` (version-addressed write overwrite bypass and write-path lock gaps)**. The complete repair (`#234`, `#235`, `#241`) shipped in [Server 20261018](/release/silo/20261018/#security).

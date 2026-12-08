@@ -5,7 +5,7 @@ date: 2026-09-16
 lastmod: 2026-11-10
 author: "冯若航"
 summary: "持久删除版本、签名父边界、安全重放、协调升级以及 IAM 恢复限制。"
-tags: [Design, S3, Operations]
+tags: [IAM]
 weight: 7
 draft: false
 url: "/zh/blog/design/iam-revocations/"

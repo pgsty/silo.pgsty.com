@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   SILO #153、#152、#137 的设计与实现归档：修正删除标记 purge 分类，公开有界 MRF 队列的丢弃指标，以任务专属上下文实现可靠的 resync 取消；并记录第二轮 worker 侧 purge 分类与持久 MRF 标记恢复（PR #196），以及第三轮指定版本清除、删除标记自愈与过期排队创建修复。
-tags: [设计, 复制, S3, 评审]
+tags: [复制]
 weight: 7
 draft: false
 url: "/zh/blog/design/replication-reliability/"

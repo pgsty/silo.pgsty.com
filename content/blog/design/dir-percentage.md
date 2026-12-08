@@ -5,7 +5,7 @@ date: 2026-08-23
 lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: "Design for replacing NaN% with truthful indeterminate progress when SILO Console downloads a streamed folder ZIP, without changing the server API or ordinary file downloads."
-tags: [Design, Console, Download]
+tags: [Web UI]
 weight: 20
 draft: false
 url: "/blog/design/dir-percentage/"

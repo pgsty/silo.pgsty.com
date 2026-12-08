@@ -4,7 +4,7 @@ linkTitle: "版本删除授权"
 date: 2026-09-02T00:00:00+08:00
 author: "冯若航"
 description: "SILO 现在根据请求的实际 versionId 选择 DeleteObject 或 DeleteObjectVersion，同时保留既有的最小权限复制目标策略。"
-tags: [设计, 安全, IAM, S3, 兼容性]
+tags: [IAM, S3 API]
 weight: 10
 draft: false
 url: "/zh/blog/design/delete-object-version-authorization/"

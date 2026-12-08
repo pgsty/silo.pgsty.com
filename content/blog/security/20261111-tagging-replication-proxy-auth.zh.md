@@ -4,7 +4,7 @@ linkTitle: "SN-2026-022 · 标签复制代理鉴权"
 date: 2026-11-11
 author: "冯若航"
 description: "双活（Active-Active）复制场景下，DeleteObjectTagging 在认证调用方之前即向远端复制站点发起代理删除，且 GetObjectTagging、PutObjectTagging 与 DeleteObjectTagging 在本地缺副本时未读取并校验远端副本标签，可绕过基于 s3:ExistingObjectTag 的 IAM 限制策略。"
-tags: [安全, S3, Replication, Tagging, IAM, SILO]
+tags: [复制, IAM]
 weight: 1
 draft: false
 url: "/zh/blog/security/20261111-tagging-replication-proxy-auth/"

@@ -6,7 +6,7 @@ lastmod: 2026-10-19
 author: "冯若航"
 summary: >
   成功返回的 ListObjects 漏掉了存在且可读的 key。一个原因是继承自上游 healing 容错的、对输入顺序敏感的版本选择，已在 Server 20260916 修复；另一个滚动重启下的漏项在后续 Server 20261018 中通过 #239 闭环。
-tags: [设计, S3, ListObjects, 评审]
+tags: [对象列举, 纠删码]
 weight: 25
 draft: false
 url: "/zh/blog/design/list-null-version-quorum/"

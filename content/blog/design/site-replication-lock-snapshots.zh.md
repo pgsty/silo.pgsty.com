@@ -6,7 +6,7 @@ lastmod: 2026-11-11
 author: "PGSTY SILO Maintainers"
 summary: >
   为什么在 IAM 自愈、桶自愈、状态采集与同步钩子执行期间持有 SiteReplicationSys.RLock() 会在配置写锁排队时触发 Go sync.RWMutex 永久死锁；以及为什么将状态读锁收敛为纯内存叶节点快照是最小且完整的修复。
-tags: [设计, 站点复制, 并发控制, 可用性]
+tags: [复制]
 weight: 10
 draft: false
 url: "/zh/blog/design/site-replication-lock-snapshots/"

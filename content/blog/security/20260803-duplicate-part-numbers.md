@@ -5,7 +5,7 @@ date: 2026-08-03
 author: "[Ruohang Feng](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "How CompleteMultipartUpload accepted duplicate part numbers in ascending order, why sort.SliceIsSorted missed [1, 1], and how Server 20260804 fixes it."
 url: "/blog/security/duplicate-part-numbers/"
-tags: ["S3", "Multipart Upload", "Correctness", "SILO"]
+tags: [S3 API, Checksum]
 ---
 
 In `CompleteMultipartUpload`, the S3 API requires part numbers in the completion XML to be strictly ascending. Up through Server `20260725`, SILO enforced that invariant with `sort.SliceIsSorted` and a strict `<` comparator—which accepts non-decreasing sequences such as `[1, 1]` and duplicates the referenced part in the assembled object. [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z) ([`pgsty/silo#49`](https://github.com/pgsty/silo/issues/49)) replaces that check with an explicit adjacent-pair comparison (`Parts[i-1].PartNumber >= Parts[i].PartNumber`) and fixes an adjacent empty-part panic in `ReadParts` (`2602177ef`).

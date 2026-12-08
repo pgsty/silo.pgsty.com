@@ -4,7 +4,7 @@ linkTitle: "SN-2026-023 · 无签名尾标重放"
 date: 2026-11-11
 author: "冯若航"
 description: "通过 Authorization 请求头认证的 STREAMING-UNSIGNED-PAYLOAD-TRAILER 流式上传漏检了 15 分钟 X-Amz-Date 时钟偏差窗口，导致被截获或落盘记录的请求头可在任意未来时刻搭配同长度任意数据无限重放覆写对象，且策略求值时缺失 s3:signatureversion 与 s3:authType。"
-tags: [安全, S3, SigV4, Streaming, Authentication, SILO]
+tags: [SigV4]
 weight: 1
 draft: false
 url: "/zh/blog/security/20261111-streaming-unsigned-trailer-replay/"

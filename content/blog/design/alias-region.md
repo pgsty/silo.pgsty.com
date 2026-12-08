@@ -5,7 +5,7 @@ date: 2026-10-23
 lastmod: 2026-11-09
 author: "Ruohang Feng"
 summary: "Why mcli needs an optional region per alias, why the resolved region belongs in the client cache key, and how to preserve ordinary upgrades without promising lossless downgrades."
-tags: [Design, mcli, S3, Compatibility]
+tags: [CLI, S3 API]
 weight: 8
 draft: false
 url: "/blog/design/alias-region/"

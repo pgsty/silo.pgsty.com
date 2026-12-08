@@ -5,7 +5,7 @@ date: 2026-08-04
 author: "[冯若航](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "解析未注册的通知配置键如何导致配置校验失败、拖垮全局通知目标并在报错信息中回显敏感凭据（SN-2026-019）。"
 url: "/zh/blog/security/notify-keyspace-registration/"
-tags: ["Security", "Notifications", "Configuration", "NATS", "AMQP", "PostgreSQL", "MySQL", "SILO"]
+tags: [配置与通知]
 ---
 
 **`SN-2026-019`** 涵盖了 [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z)（提交 `162ded343`，[`pgsty/silo#39`](https://github.com/pgsty/silo/issues/39)）修复的一类通知子系统配置缺陷：通知解析器与旧版配置迁移代码读写了未在 `Default*KVS` 中注册的配置键，`CheckValidKeys` 在校验失败时将包含敏感凭据的原始 `key=value` 拼入错误消息，且 `FetchEnabledTargets` 在遇到首个校验错误时会直接中止全部通知目标的加载。随后在 [Server 20260903](/zh/blog/design/notify-url/)（`f1ba68358`）中，由本次 AST 审计顺带揪出的 PostgreSQL 与 MySQL 离散连接字段被正式废弃，统一收敛为 `connection_string` 与 `dsn_string`。

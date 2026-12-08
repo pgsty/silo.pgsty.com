@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释以演练（dry run）方式运行的管理 heal，为何在对象版本的元数据没有读 quorum 时仍可能删除悬空版本；为什么五行的提前返回是 SILO Server 20261109 的正确修复；以及为什么同一修复还必须在桶 heal 中把演练标志传给远端节点。
-tags: [设计, Heal, 数据安全, 运维]
+tags: [纠删码]
 weight: 10
 draft: false
 url: "/zh/blog/design/heal-dry-run-safety/"

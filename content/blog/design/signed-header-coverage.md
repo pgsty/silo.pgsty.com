@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   A presigned or signed PUT authorized for a single object could be turned into a server-side copy of any object the signing key can read, because SigV4 verification only walked the list of signed header names without checking the x-amz-* headers that actually arrived, while the router dispatches CopyObject from an unsigned x-amz-copy-source header. This record documents SILO's unsigned-header rejection boundary, the payload-hash exemption and signature-age derivation, the PutObjectTagging injection reorder, scope across signature modes, and verification evidence.
-tags: [Design, Security, SigV4, CopyObject, Presigned, Compatibility]
+tags: [SigV4, S3 API]
 weight: 6
 draft: false
 url: "/blog/design/signed-header-coverage/"

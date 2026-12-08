@@ -120,8 +120,6 @@ languages:
 # Taxonomies and blog URLs
 #=======================================#
 taxonomies:
-  module: module
-  categories: categories
   tags: tags
 
 permalinks:

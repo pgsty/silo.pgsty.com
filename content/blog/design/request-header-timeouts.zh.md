@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   PR #196 的 HTTP 截止时间修复（055030ea5）设计记录：连接层包装器的滚动截止时间覆盖了绝对读头截止时间，且 --read-header-timeout 参数未传入服务器配置。本文说明两类超时的职责边界、配置矩阵、HTTP/1、HTTP/2 与 TLS 各阶段的行为，以及被否决方案为何会中断长上传。
-tags: [设计, HTTP, S3, 评审]
+tags: [TLS, S3 API]
 weight: 10
 draft: false
 url: "/zh/blog/design/request-header-timeouts/"

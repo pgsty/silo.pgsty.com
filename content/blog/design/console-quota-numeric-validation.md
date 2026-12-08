@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why a quota set in the web Console showed as a dash in the bucket list, why the bucket-creation form turned 1000 Ei into a one-byte quota and rejected 0.5 Gi, which releases carried each defect, and why one shared conversion and one shared quota reader are the minimum complete repair.
-tags: [Design, Console, Quota, Retention]
+tags: [Web UI, Configuration]
 weight: 10
 draft: false
 url: "/blog/design/console-quota-numeric-validation/"

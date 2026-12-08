@@ -6,7 +6,7 @@ lastmod: 2026-11-11
 author: "PGSTY SILO Maintainers"
 summary: >
   为什么继承自上游的存储池退役会漏掉被同名父对象遮蔽的子键、在兄弟版本被并发删除时滞留已迁移副本，以及如何在保证每块在线盘零残留的前提下容忍纠删码读仲裁范围内的离线坏盘。
-tags: [设计, 多存储池, 池退役, 再平衡, 纠删码]
+tags: [多存储池, 纠删码]
 weight: 10
 draft: false
 url: "/zh/blog/design/pool-decommission-physical-progress/"

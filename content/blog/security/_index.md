@@ -5,7 +5,6 @@ description: Security advisories (CVE and SN-2026 identifiers), root-cause analy
 weight: 30
 icon: fa-solid fa-shield-halved
 sidebar_expanded: true
-module: [BLOG]
 blog_index: list
 cascade:
   images: [/images/blog/silo-security.webp]

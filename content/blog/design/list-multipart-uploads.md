@@ -8,6 +8,7 @@ weight: 20
 summary: "Why public ListMultipartUploads returned to MinIO-compatible behavior in Server 20261018, what on-disk scanning cost on 16-drive erasure sets, and which multipart repairs were kept."
 description: "Why public ListMultipartUploads returned to MinIO-compatible behavior in Server 20261018, what on-disk scanning cost on 16-drive erasure sets, and which multipart repairs were kept."
 url: "/blog/design/list-multipart-uploads/"
+tags: [Listing, S3 API]
 ---
 
 This note documents the `ListMultipartUploads` design across its full engineering lifecycle: the current MinIO-compatible contract in Server `20261018`, the October 18 partial rollback after 16-drive erasure-set capacity testing, the October 17 on-disk scan experiment (`#243`, merged as [`7e9454456`](https://github.com/pgsty/silo/commit/7e9454456ee7065cd1d782fc4498338324a94894)), the September 16 opt-in `strict` mode (`#198`), and the original August 30 root-cause analysis.

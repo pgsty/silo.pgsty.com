@@ -8,6 +8,7 @@ weight: 20
 summary: "说明为什么 Server 20261018 将公共 ListMultipartUploads 恢复为 MinIO 兼容行为、16 盘纠删集上的磁盘扫描开销，以及保留下来的分片上传修复。"
 description: "说明为什么 Server 20261018 将公共 ListMultipartUploads 恢复为 MinIO 兼容行为、16 盘纠删集上的磁盘扫描开销，以及保留下来的分片上传修复。"
 url: "/zh/blog/design/list-multipart-uploads/"
+tags: [对象列举, S3 API]
 ---
 
 本文记录 `ListMultipartUploads` 在完整工程生命周期中的设计与演进：Server `20261018` 当前采用的 MinIO 兼容契约、16 盘纠删集容量压测后于 10 月 18 日执行的部分回滚、10 月 17 日无条件磁盘扫描尝试（`#243`，合入提交 [`7e9454456`](https://github.com/pgsty/silo/commit/7e9454456ee7065cd1d782fc4498338324a94894)）、9 月 16 日可选 `strict` 模式（`#198`），以及 8 月 30 日的原始根因分析。

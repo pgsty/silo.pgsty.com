@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why an admin heal run as a dry run can still delete a dangling object version when its metadata has no read quorum, why a five-line early return is the right fix for SILO Server 20261109, and why the same fix must also carry the dry-run flag to remote nodes during bucket heal.
-tags: [Design, Healing, Data Safety, Operations]
+tags: [Erasure Coding]
 weight: 10
 draft: false
 url: "/blog/design/heal-dry-run-safety/"

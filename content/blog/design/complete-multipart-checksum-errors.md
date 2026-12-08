@@ -6,7 +6,7 @@ lastmod: 2026-10-19
 author: "Ruohang Feng"
 summary: >
   CompleteMultipartUpload validates stored checksum types and returns operation-specific S3 error codes. CRC64NVME plus COMPOSITE is rejected in Server 20260903, and streaming-checksum validation shipped in Server 20260916.
-tags: [Design, S3, Compatibility, Checksum]
+tags: [Checksum, S3 API]
 weight: 31
 draft: false
 url: "/blog/design/complete-multipart-checksum-errors/"

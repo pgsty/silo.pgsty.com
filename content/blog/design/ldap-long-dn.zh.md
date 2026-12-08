@@ -5,7 +5,7 @@ date: 2026-10-23
 lastmod: 2026-11-10
 author: "冯若航"
 summary: "解析 LDAP DN 规范化为何触发 IAM 单文件名 255 字节上限、父身份版本读取如何放大登录回归，以及为何仅将确定无法落盘的纯 ASCII 超长路径分量归类为记录不存在。"
-tags: [Design, LDAP, IAM, Operations]
+tags: [IAM]
 weight: 8
 draft: false
 url: "/zh/blog/design/ldap-long-dn/"

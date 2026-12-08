@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   CopyObject can carry one SSE-C key for the source and another for the destination. SILO stored the destination checksum under the destination key but tried to decrypt it for the response with the source key, silently omitting checksum fields.
-tags: [Design, S3, SSE-C, Checksum, Compatibility]
+tags: [Encryption, Checksum]
 weight: 17
 draft: false
 url: "/blog/design/copyobject-ssec-checksum-response/"

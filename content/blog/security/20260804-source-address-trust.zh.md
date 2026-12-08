@@ -5,7 +5,7 @@ date: 2026-08-04
 author: "[冯若航](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "解析为何设置 _MINIO_API_XFF_HEADER=off 后仍会无条件信任 X-Real-IP 与 Forwarded、为何单纯部署反向代理不足以防御伪造，以及 MINIO_API_TRUSTED_PROXIES 如何闭环源 IP 归属（SN-2026-018）。"
 url: "/zh/blog/security/source-address-trust/"
-tags: ["Security", "IAM", "Network", "Reverse Proxy", "aws:SourceIp", "Audit", "SILO"]
+tags: [TLS, IAM]
 ---
 
 **`SN-2026-018`** 修复了 [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z)（[`fe6dc4780`](https://github.com/pgsty/silo/commit/fe6dc47804e9fdce2711756a9c3d9840e2d4d40a)）中影响 `aws:SourceIp` IAM 条件求值、审计日志、桶事件通知及管理端 HTTP 追踪的客户端源 IP 欺骗问题：`handlers.GetSourceIP` 此前默认无条件信任任意 TCP 对端发来的 `X-Forwarded-For`、`X-Real-IP` 与 RFC 7239 `Forwarded` 请求头；即便管理员显式设置了 `_MINIO_API_XFF_HEADER=off`，该函数也只是跳过了 `X-Forwarded-For`，随后立刻落入并无条件采信客户端伪造的 `X-Real-IP` 与 `Forwarded`。

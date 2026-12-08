@@ -4,7 +4,7 @@ linkTitle: "SN-2026-021 · 服务账号策略丢失"
 date: 2026-11-10
 author: "冯若航"
 description: "UpdateServiceAccount 将请求中未携带或为 null 的 newPolicy 与显式传入的空策略文档合并为同一分支，导致服务账号在执行禁用/启用状态切换、轮换密钥、改名、改描述或修改过期时间后丢失内联限制策略，直接回退为继承父用户的完整权限。"
-tags: [安全, IAM, Service Account, Access Control, Site Replication, SILO]
+tags: [IAM, 复制]
 weight: 1
 draft: false
 url: "/zh/blog/security/20261110-svcacct-inline-policy-preservation/"

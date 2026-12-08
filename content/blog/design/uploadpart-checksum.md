@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   SILO required every part in a checksum-enabled multipart upload to carry a per-part checksum. That rejected ordinary UploadPart requests that omitted an optional header and made UploadPartCopy unusable. This record covers discovery, AWS and AIStor research, rejected designs, the one-pass plaintext solution, the compatibility-baseline blocker, design review, and the consistency contract for follow-up repairs.
-tags: [Design, S3, Compatibility, Checksum]
+tags: [Checksum, S3 API]
 weight: 30
 draft: false
 url: "/blog/design/uploadpart-checksum/"

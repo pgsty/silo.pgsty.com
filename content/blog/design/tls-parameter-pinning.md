@@ -9,7 +9,7 @@ summary: >
   curve list prevented GODEBUG=tlsmlkem=0 from taking effect, what the 20260916
   repair covers, and the remediation options when a TLS-inspecting middlebox
   resets connections over new post-quantum identifiers.
-tags: [Design, TLS, OIDC, Operations, Compatibility]
+tags: [TLS, IAM]
 weight: 5
 draft: false
 url: "/blog/design/tls-parameter-pinning/"

@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   MINIO_CONFIG_ENV_FILE 由 SILO 直接解析，而非交由 shell 执行。使用 shell 标识符规则校验键名会误拒 my-hook 等合法命名配置目标。本文定义兼容的键名语法、空白与引号规则、失败行为以及 #65 热重启陷阱。
-tags: [设计, 配置, 兼容性, 运维]
+tags: [配置与通知]
 weight: 16
 draft: false
 url: "/zh/blog/design/config-env-file/"

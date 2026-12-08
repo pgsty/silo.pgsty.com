@@ -4,7 +4,7 @@ linkTitle: "SN-2026-024 · Attributes & ZIP AuthZ"
 date: 2026-11-11
 author: "Ruohang Feng"
 description: "GetObjectAttributes and the S3 ZIP extraction extension (x-minio-extract: true) evaluated IAM policies before reading stored object tags, listed archive members using only s3:ListBucket without s3:GetObject, and wrote generated ZIP indexes back to object metadata during read requests."
-tags: [Security, S3, Authorization, Tagging, Archive, SILO]
+tags: [IAM, S3 API]
 weight: 1
 draft: false
 url: "/blog/security/20261111-attributes-and-archive-tag-authz/"

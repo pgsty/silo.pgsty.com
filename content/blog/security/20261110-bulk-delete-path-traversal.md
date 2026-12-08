@@ -4,7 +4,7 @@ linkTitle: "SN-2026-020 · Bulk Delete Traversal"
 date: 2026-11-10
 author: "Ruohang Feng"
 description: "On single-pool deployments, S3 DeleteObjects recorded ObjectNameInvalid for '..' keys but still dispatched them to local drives and cleared the error on completion, enabling cross-bucket version deletion, COMPLIANCE Object Lock bypass, and .minio.sys delete markers."
-tags: [Security, S3, Path Containment, Object Lock, WORM, SILO]
+tags: [Object Lock, S3 API]
 weight: 1
 draft: false
 url: "/blog/security/20261110-bulk-delete-path-traversal/"

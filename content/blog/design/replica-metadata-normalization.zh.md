@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   PR #194（修复 4fcdf37ce）的决策记录：可信复制 COPY 经由宽松路径重新提取原始请求元数据，使仅传输用的 aws-chunked 编码与 GHSA 脱敏的用户元数据回流到已存储对象中。涵盖期望的编码映射、Snowball 行为变化、为何升级不会修复存量对象，以及存量元数据修复提案的状态。
-tags: [设计, 复制, S3, 评审]
+tags: [复制, S3 API]
 weight: 9
 draft: false
 url: "/zh/blog/design/replica-metadata-normalization/"

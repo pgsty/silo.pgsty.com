@@ -6,7 +6,7 @@ lastmod: 2026-11-11
 author: "PGSTY SILO Maintainers"
 summary: >
   Why upstream pool decommissioning misses child keys hidden behind a parent object, strands already-migrated versions when a sibling version is concurrently deleted, and relies on quorum listing for its final empty check—and how bounded physical-progress rescans with erasure-quorum offline drive tolerance solve all three.
-tags: [Design, Multi-Pool, Decommission, Rebalance, Erasure Coding]
+tags: [Multi-Pool, Erasure Coding]
 weight: 10
 draft: false
 url: "/blog/design/pool-decommission-physical-progress/"

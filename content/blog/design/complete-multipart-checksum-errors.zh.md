@@ -6,7 +6,7 @@ lastmod: 2026-10-19
 author: "冯若航"
 summary: >
   CompleteMultipartUpload 依据已存储的校验和类型执行校验并返回操作专用错误。Server 20260903 已拒绝 CRC64NVME 与 COMPOSITE 组合；流式校验和后续修复随 Server 20260916 发布。
-tags: [设计, S3, 兼容性, 校验和]
+tags: [校验和, S3 API]
 weight: 31
 draft: false
 url: "/zh/blog/design/complete-multipart-checksum-errors/"

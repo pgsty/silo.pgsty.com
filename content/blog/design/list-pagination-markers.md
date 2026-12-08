@@ -4,7 +4,7 @@ linkTitle: "S3 listing pagination"
 date: 2026-12-05
 author: "PGSTY SILO Maintainers"
 description: "Why ListObjectsV2 start-after, ListObjectsV1 marker, max-keys=1, and folder-marker collisions could end listings prematurely, and how SILO PR #376 restores exact pagination."
-tags: [Design, S3, Listing, Pagination, SILO]
+tags: [Listing, S3 API]
 weight: 10
 url: "/blog/design/list-pagination-markers/"
 ---

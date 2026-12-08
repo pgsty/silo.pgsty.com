@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   A maintainer review of three storage-pool migration reports: mixed erasure-code layouts, tier free versions, and lifecycle expiry ordering. It records root causes, minimum safe fixes, evidence, and merge order.
-tags: [Design, Storage Pools, Lifecycle, Compatibility]
+tags: [Multi-Pool, Lifecycle]
 weight: 10
 draft: false
 url: "/blog/design/pool-migration-integrity-review/"

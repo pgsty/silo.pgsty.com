@@ -5,7 +5,7 @@ date: 2026-09-16
 lastmod: 2026-11-10
 author: "Ruohang Feng"
 summary: "Select one logical object under a shared lock before evaluating conditions or merging tags and Object Lock state."
-tags: [Design, S3, Operations]
+tags: [Multi-Pool, Erasure Coding]
 weight: 7
 draft: false
 url: "/blog/design/multi-pool-object-consistency/"

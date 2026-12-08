@@ -5,7 +5,7 @@ date: 2026-09-16
 lastmod: 2026-11-10
 author: "冯若航"
 summary: "先在共享锁下选择一个逻辑对象，再判断条件或合并标签和 Object Lock 状态。"
-tags: [Design, S3, Operations]
+tags: [多存储池, 纠删码]
 weight: 7
 draft: false
 url: "/zh/blog/design/multi-pool-object-consistency/"

@@ -4,7 +4,7 @@ linkTitle: "Multi-pool config consistency"
 date: 2026-12-05
 author: "PGSTY SILO Maintainers"
 description: "Why multi-pool reads and rewrites in .minio.sys need pre-quorum per-drive absence proofs, newest-pool rewrite placement, and strict decommissioning isolation."
-tags: [Design, Storage, Multi-Pool, Consistency, SILO]
+tags: [Multi-Pool, Configuration]
 weight: 10
 url: "/blog/design/multi-pool-config-consistency/"
 ---

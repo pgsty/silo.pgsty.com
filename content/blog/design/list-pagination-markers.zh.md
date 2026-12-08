@@ -4,7 +4,7 @@ linkTitle: "S3 列表分页修复"
 date: 2026-12-05
 author: "PGSTY SILO 维护团队"
 description: "解析 ListObjectsV2 start-after、ListObjectsV1 marker、max-keys=1 与目录对象同名冲突为何会提前结束列表，以及 SILO PR #376 如何恢复精确分页。"
-tags: [设计, S3, 列表, 分页, SILO]
+tags: [对象列举, S3 API]
 weight: 10
 url: "/zh/blog/design/list-pagination-markers/"
 ---

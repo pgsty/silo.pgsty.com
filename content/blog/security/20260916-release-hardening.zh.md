@@ -4,7 +4,7 @@ linkTitle: "九月安全修复"
 date: 2026-09-16
 author: "冯若航"
 description: "SN-2026-012 至 SN-2026-014，分别注明 Server 源码与 Console 发布边界。"
-tags: [安全, SigV4, IAM, Console]
+tags: [SigV4, IAM]
 weight: 1
 url: "/zh/blog/security/20260916-release-hardening/"
 ---

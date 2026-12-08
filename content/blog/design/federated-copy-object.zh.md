@@ -6,7 +6,7 @@ lastmod: 2026-09-17
 author: "冯若航"
 summary: >
   Server 20260916（PR #157、#159、#163、#177、#179）修复了旧版 etcd 存储桶联邦 CopyObject 路径：转发源对象逻辑字节、保持目标端加密与 Object Lock 规则、校验整对象校验和，并返回目标端实际提交的版本身份。
-tags: [设计, S3, 运维]
+tags: [S3 API, 多存储池]
 weight: 7
 draft: false
 url: "/zh/blog/design/federated-copy-object/"

@@ -4,7 +4,7 @@ linkTitle: "SN-2026-023 · Unsigned-Trailer Replay"
 date: 2026-11-11
 author: "Ruohang Feng"
 description: "Header-authenticated STREAMING-UNSIGNED-PAYLOAD-TRAILER uploads skipped the 15-minute X-Amz-Date clock-skew check, leaving captured upload headers replayable indefinitely with arbitrary same-length bodies, and omitted s3:signatureversion and s3:authType during policy evaluation."
-tags: [Security, S3, SigV4, Streaming, Authentication, SILO]
+tags: [SigV4]
 weight: 1
 draft: false
 url: "/blog/security/20261111-streaming-unsigned-trailer-replay/"

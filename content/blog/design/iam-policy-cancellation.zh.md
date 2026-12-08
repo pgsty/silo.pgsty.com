@@ -5,7 +5,7 @@ date: 2026-10-23
 lastmod: 2026-11-10
 author: "冯若航"
 summary: "解析慢速策略列表为何阻塞普通 S3 鉴权、取消信号如何在到达 KES 前丢失，以及贯通 Context 时为何必须将 etcd 读取超时与后续解密预算解耦。"
-tags: [Design, IAM, KMS, S3, Review]
+tags: [IAM, 加密]
 weight: 8
 draft: false
 url: "/zh/blog/design/iam-policy-cancellation/"

@@ -5,7 +5,7 @@ date: 2026-08-03
 author: "[冯若航](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "解析 CompleteMultipartUpload 为何会接受升序中的重复分片号、sort.SliceIsSorted 为何漏掉 [1, 1]，以及 Server 20260804 的修复方案。"
 url: "/zh/blog/security/duplicate-part-numbers/"
-tags: ["S3", "Multipart Upload", "Correctness", "SILO"]
+tags: [S3 API, 校验和]
 ---
 
 在 S3 API 的 `CompleteMultipartUpload` 请求中，协议要求完成清单 XML 中的分片号（`PartNumber`）必须严格递增。直到 Server `20260725` 为止，SILO 一直使用 `sort.SliceIsSorted` 配合严格小于号 `<` 来校验这一不变量——但这套写法实际上校验的是“非递减序”，会放行 `[1, 1]` 这类包含相邻重复分片号的列表，导致同一个底层分片在最终对象中被重复拼接。[Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z)（[`pgsty/silo#49`](https://github.com/pgsty/silo/issues/49)）将其替换为显式的相邻元素比较（`Parts[i-1].PartNumber >= Parts[i].PartNumber`），并顺带修复了突变测试中发现的 `ReadParts` 空切片 panic（`2602177ef`）。

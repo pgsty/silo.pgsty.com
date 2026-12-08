@@ -7,7 +7,7 @@ author: Ruohang Feng
 description: "From MinIO's final public release on 2025-10-15 to SILO 20261026: 376 days, 604 commits, 7 CVEs, 18 security boundary hardenings, S3 protocol and checksum repairs, replication and multi-pool storage fixes, and a restored administration console and CLI."
 summary: >
   From MinIO's final public release on 2025-10-15 to SILO 20261026: 376 days and 604 commits. Here is the engineering ledger of what SILO actually changed across security boundaries, S3 protocol and checksums, replication and lifecycle, storage write/rollback and multi-pool safety, Console and mcli, and operational delivery—plus the boundaries that remain unchanged.
-tags: [post, minio, silo]
+tags: [Open Source]
 weight: 5
 url: "/blog/post/silo-one-year/"
 ---

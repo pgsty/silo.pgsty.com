@@ -5,7 +5,7 @@ date: 2026-09-16
 lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: "Raw ciphertext, logical multipart sizes, retransmission and compression exclusions form one replica contract."
-tags: [Design, S3, Operations]
+tags: [Encryption, Replication]
 weight: 7
 draft: false
 url: "/blog/design/ssec-replica-integrity/"

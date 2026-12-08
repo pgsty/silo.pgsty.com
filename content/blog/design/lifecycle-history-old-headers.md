@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why lifecycle expiry of data written by a MinIO release before 2024-04-28 is refused for good once some drives of its erasure set were replaced, and why taking two release-dependent header fields out of the revision key is the minimum complete repair.
-tags: [Design, Lifecycle, Erasure Coding, Compatibility]
+tags: [Lifecycle, Erasure Coding]
 weight: 10
 draft: false
 url: "/blog/design/lifecycle-history-old-headers/"

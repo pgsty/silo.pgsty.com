@@ -5,7 +5,7 @@ date: 2026-09-16
 lastmod: 2026-11-10
 author: "冯若航"
 summary: "保留期、legal hold 及其删除在副本写入和跨池处理中都是独立排序的状态。"
-tags: [Design, S3, Operations]
+tags: [对象锁, 复制]
 weight: 7
 draft: false
 url: "/zh/blog/design/object-lock-replication-ordering/"

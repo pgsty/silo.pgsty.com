@@ -6,7 +6,7 @@ lastmod: 2026-10-19
 author: "冯若航"
 summary: >
   PR #233 修复旧版 xl.meta 头部与命名空间扫描响应在结构体复用时的字段残留。本文记录触发条件、故障表现、局部清零方案、确定性回归测试、分布式扫描验证与运维指引。
-tags: [设计, 可靠性, 存储, 扫描器]
+tags: [纠删码]
 weight: 95
 draft: false
 url: "/zh/blog/design/stale-metadata-reuse/"

@@ -6,7 +6,7 @@ lastmod: 2026-11-11
 author: "PGSTY SILO Maintainers"
 summary: >
   Why copying a historical version of an object onto its own key failed with 404 NoSuchVersion across server pools, why placement and rewrite decisions must run before encryption and compression transforms, and why pooled copy rewrites must forward IndexCB for multi-block S2 ranged reads.
-tags: [Design, Multi-Pool, CopyObject, Encryption, Compression]
+tags: [Multi-Pool, S3 API]
 weight: 10
 draft: false
 url: "/blog/design/multi-pool-copy-placement/"

@@ -6,7 +6,7 @@ lastmod: 2026-09-03
 author: "冯若航"
 summary: >
   MCLI 可以在不修改数据的前提下，将 S3 已存 checksum 与对象逻辑字节重新比对。随 mcli 20260903（PR #8、PR #13、#5）发布，本文定义候选选择、结果分类、报告、退出码，以及管道和 CI 所依赖的 non-TTY 输出契约。
-tags: [设计, S3, 兼容性, Checksum, mcli]
+tags: [校验和, 命令行]
 weight: 28
 draft: false
 url: "/zh/blog/design/checksum-verify/"

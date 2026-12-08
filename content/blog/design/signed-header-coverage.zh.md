@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   仅授权写入单个对象的预签名或普通签名 PUT 请求，此前可被转化为读取签名密钥可访问的任意对象的服务端复制——原因在于 SigV4 验签只正向遍历签名头列表，未反向检查实际收到的 x-amz-* 请求头，而路由层又仅凭未签名的 x-amz-copy-source 头将请求分发至 CopyObject。本文记录 SILO 的未签名头拒绝边界、载荷哈希豁免与可信签名年龄计算、PutObjectTagging 注入时序调整、跨签名模式的适用范围与验证证据。
-tags: [设计, 安全, SigV4, CopyObject, Presigned, 兼容性]
+tags: [SigV4, S3 API]
 weight: 6
 draft: false
 url: "/zh/blog/design/signed-header-coverage/"

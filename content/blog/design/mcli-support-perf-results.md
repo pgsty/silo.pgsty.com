@@ -4,7 +4,7 @@ linkTitle: "mcli performance test results"
 date: 2026-12-01
 lastmod: 2026-12-05
 description: "Implemented design and acceptance results for mcli benchmark status, partial measurements, upload timing, cancellation and local archives."
-tags: [Design, mcli]
+tags: [CLI]
 weight: 10
 draft: false
 url: "/blog/design/mcli-support-perf-results/"

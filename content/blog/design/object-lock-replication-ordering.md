@@ -5,7 +5,7 @@ date: 2026-09-16
 lastmod: 2026-11-10
 author: "Ruohang Feng"
 summary: "Retention, legal hold and their removals are independently ordered state across replica writes and pools."
-tags: [Design, S3, Operations]
+tags: [Object Lock, Replication]
 weight: 7
 draft: false
 url: "/blog/design/object-lock-replication-ordering/"

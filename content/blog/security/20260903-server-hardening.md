@@ -4,7 +4,7 @@ linkTitle: "20260903 · SN-006–010"
 date: 2026-09-03
 author: "Ruohang Feng"
 description: "Five inherited server authorization and encryption findings fixed by SILO 20260903: SSE-C key authentication, replication-header trust, admin status authorization, and explicit-version deletion."
-tags: [Security, S3, SSE-C, Replication, IAM]
+tags: [Encryption, Replication]
 weight: 8
 draft: false
 url: "/blog/security/20260903-server-hardening/"

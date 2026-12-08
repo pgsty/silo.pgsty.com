@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   CompleteMultipartUpload now returns the stored ChecksumType in its XML response body. Included in Server 20260903 alongside UploadPart and completion validation repairs.
-tags: [Design, S3, Compatibility, Checksum]
+tags: [Checksum, S3 API]
 weight: 20
 draft: false
 url: "/blog/design/complete-multipart-checksum-type/"

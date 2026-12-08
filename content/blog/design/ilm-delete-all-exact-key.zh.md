@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释生命周期或批量过期对一个 key 执行"删除全部版本"时，为何会连带删除名字位于该 key 之下的所有对象，以及为什么在对象锁内复核后、按版本 ID 清除该 key 自身的版本，是最小而完整的修复。
-tags: [Design, Lifecycle, Batch Expiration, Data Safety]
+tags: [生命周期]
 weight: 10
 draft: false
 url: "/zh/blog/design/ilm-delete-all-exact-key/"

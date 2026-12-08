@@ -4,7 +4,7 @@ linkTitle: "SN-2026-002 · Internode Path Containment"
 date: 2026-08-02
 author: "Ruohang Feng"
 description: "SN-2026-002 audits all four internode protocol surfaces after CVE-2026-42600, closing twelve inherited path-traversal, volume-root alias, divide-by-zero, and unbounded allocation defects while documenting four regressions caught before release."
-tags: [Security, Path Containment]
+tags: [Erasure Coding]
 weight: 90
 draft: false
 url: "/blog/security/internode-path-containment/"

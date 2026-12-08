@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why an object with two readable erasure-code layouts can disappear from decommission and rebalance listings, and why the narrow recount in PR #262 is the minimum safe repair.
-tags: [Design, Storage Pools, Erasure Coding, Migration]
+tags: [Multi-Pool, Listing]
 weight: 11
 draft: false
 url: "/blog/design/mixed-ec-migration-listing/"

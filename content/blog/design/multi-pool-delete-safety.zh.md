@@ -5,7 +5,7 @@ date: 2026-10-24
 lastmod: 2026-11-10
 author: "冯若航"
 summary: "记录 PR #257 的问题成因、预检查之后的故障窗口、分阶段删除与重试修复，以及最终合并版本的性能代价、兼容性和验证边界。"
-tags: [Design, S3, Storage, Performance]
+tags: [多存储池, S3 API]
 weight: 11
 draft: false
 url: "/zh/blog/design/multi-pool-delete-safety/"

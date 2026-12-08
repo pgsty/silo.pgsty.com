@@ -5,7 +5,7 @@ date: 2026-10-23
 lastmod: 2026-11-10
 author: "Ruohang Feng"
 summary: "Why a slow policy list blocked ordinary S3 authentication, how request cancellation was lost before reaching KES, and why fixing context propagation required separating etcd read timeouts from decryption budgets."
-tags: [Design, IAM, KMS, S3, Review]
+tags: [IAM, Encryption]
 weight: 8
 draft: false
 url: "/blog/design/iam-policy-cancellation/"

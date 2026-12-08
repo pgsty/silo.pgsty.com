@@ -4,7 +4,7 @@ linkTitle: "SN-2026-011：修复与发布状态"
 date: 2026-09-13
 author: "Vonng"
 description: "SN-2026-011 签名头校验修复（123325430），已随 Server 20260916 正式发布。"
-tags: [Security, silo]
+tags: [SigV4]
 weight: 1
 url: "/zh/blog/security/20260913-signed-header-status/"
 ---

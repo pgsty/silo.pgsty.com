@@ -11,7 +11,7 @@ summary: >
   server. Covers the two timeout classes, the configuration matrix, how
   HTTP/1, HTTP/2, and TLS behave across phases, and why the rejected
   alternatives would have killed long uploads.
-tags: [Design, HTTP, S3, Review]
+tags: [TLS, S3 API]
 weight: 10
 draft: false
 url: "/blog/design/request-header-timeouts/"

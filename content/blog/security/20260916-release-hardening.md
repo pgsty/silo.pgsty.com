@@ -4,7 +4,7 @@ linkTitle: "September security repairs"
 date: 2026-09-16
 author: "Vonng"
 description: "SN-2026-012 through SN-2026-014, with distinct Server source and Console release boundaries."
-tags: [Security, SigV4, IAM, Console]
+tags: [SigV4, IAM]
 weight: 1
 url: "/blog/security/20260916-release-hardening/"
 ---

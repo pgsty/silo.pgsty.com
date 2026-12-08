@@ -5,7 +5,6 @@ description: PGSTY SILO 的架构设计、S3 兼容性契约、复制不变量�
 weight: 40
 icon: fa-solid fa-pen-ruler
 sidebar_expanded: true
-module: [BLOG]
 blog_index: list
 cascade:
   images: [/images/blog/silo-design.webp]

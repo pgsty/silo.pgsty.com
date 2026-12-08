@@ -6,7 +6,7 @@ lastmod: 2026-11-11
 author: "PGSTY SILO Maintainers"
 summary: >
   为什么自上游 MinIO 在 2023 年引入 keyrotate 批处理以来，SSE-KMS 批量密钥轮换在每个对象上都会静默丢失 encryption.context；为什么仅将 Validate() 改为指针接收者仍会在重试与重启时失效；以及为什么必须在生成 KMS 密钥前拦截非法 UTF-8 字节。
-tags: [设计, 批处理, KMS, 加密, 可靠性]
+tags: [加密, 多存储池]
 weight: 10
 draft: false
 url: "/zh/blog/design/batch-keyrotate-kms-context/"

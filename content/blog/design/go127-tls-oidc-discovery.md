@@ -9,7 +9,7 @@ summary: >
   OIDC discovery failures by connection phase, and which health endpoint
   reports an offline identity provider. Distilled from the investigation of
   issue #154 and verified with synthetic experiments.
-tags: [Design, TLS, OIDC, Operations]
+tags: [TLS, IAM]
 weight: 11
 draft: false
 url: "/blog/design/go127-tls-oidc-discovery/"

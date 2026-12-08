@@ -5,7 +5,7 @@ date: 2026-08-04
 author: "[Ruohang Feng](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "How unregistered notification KVS keys broke config validation, knocked out active targets, and echoed secret values in error messages (SN-2026-019)."
 url: "/blog/security/notify-keyspace-registration/"
-tags: ["Security", "Notifications", "Configuration", "NATS", "AMQP", "PostgreSQL", "MySQL", "SILO"]
+tags: [Configuration]
 ---
 
 **`SN-2026-019`** covers a class of notification configuration defects fixed in [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z) (`162ded343`, [`pgsty/silo#39`](https://github.com/pgsty/silo/issues/39)): notification parser and legacy-migration paths read or wrote KVS configuration keys that were missing from `Default*KVS`, while `CheckValidKeys` echoed raw key values in validation errors and `FetchEnabledTargets` aborted all active notification targets on the first validation failure. In [Server 20260903](/blog/design/notify-url/) (`f1ba68358`), the discrete PostgreSQL and MySQL host/credential keys uncovered by our AST audit were retired in favor of `connection_string` and `dsn_string`.

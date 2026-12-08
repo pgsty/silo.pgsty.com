@@ -6,7 +6,7 @@ lastmod: 2026-11-11
 author: "PGSTY SILO Maintainers"
 summary: >
   Why SSE-KMS batch key rotation silently dropped encryption.context on every object since upstream MinIO introduced keyrotate in 2023, why changing Validate() to a pointer receiver would still fail across retries and restarts, and why invalid UTF-8 must be rejected before sealing KMS keys.
-tags: [Design, Batch, KMS, Encryption, Reliability]
+tags: [Encryption, Multi-Pool]
 weight: 10
 draft: false
 url: "/blog/design/batch-keyrotate-kms-context/"

@@ -5,7 +5,7 @@ date: 2026-12-03
 author: "PGSTY SILO 维护团队"
 summary: "迁移后，一个有分歧的对象可以阻塞整个前缀的列举。本文说明哪些证据足以重建内容，以及如何在写回失败时保住剩余分片。"
 description: "说明 SILO 如何在两次部分写入造成分片分歧后先核实完整内容再发布修复，同时保持前缀列举异常可见。"
-tags: [设计, 对象修复, 迁移, 纠删码]
+tags: [纠删码]
 weight: 10
 url: "/zh/blog/design/split-overwrite-heal/"
 ---

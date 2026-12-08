@@ -5,7 +5,7 @@ date: 2026-12-03
 author: "PGSTY SILO Maintainers"
 summary: "How SILO can verify and recover an object across two write timestamps while preserving its source shards and the accuracy of prefix listings."
 description: "How SILO verifies and recovers an object split across two partial writes while preserving source shards and prefix-listing accuracy."
-tags: [Design, Healing, Migration, Erasure Coding]
+tags: [Erasure Coding]
 weight: 10
 url: "/blog/design/split-overwrite-heal/"
 ---

@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释原生恢复为何在整个 tier 下载期间持有对象锁，#281 的第一版修复为何还会让失败的普通上传卡住，以及在锁外暂存、再做一次短暂且经过核验的提交，如何取代私有 upload。
-tags: [设计, 分层存储, 锁, 可用性]
+tags: [生命周期, 纠删码]
 weight: 10
 draft: false
 url: "/zh/blog/design/native-restore-two-phase/"

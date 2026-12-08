@@ -5,7 +5,7 @@ date: 2026-10-23
 lastmod: 2026-11-09
 author: "冯若航"
 summary: "为什么 mcli 需要按 alias 保存可选区域，为什么客户端缓存必须区分最终区域，以及如何保留正常升级行为而不承诺无损降级。"
-tags: [设计, mcli, S3, 兼容性]
+tags: [命令行, S3 API]
 weight: 8
 draft: false
 url: "/zh/blog/design/alias-region/"

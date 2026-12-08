@@ -4,7 +4,7 @@ linkTitle: "mcli 测速结果"
 date: 2026-12-01
 lastmod: 2026-12-05
 description: "记录 mcli 测速的实现与验收结果，说明退出码、部分测量、上传计时、取消与本地归档。"
-tags: [Design, mcli]
+tags: [命令行]
 weight: 10
 draft: false
 url: "/zh/blog/design/mcli-support-perf-results/"

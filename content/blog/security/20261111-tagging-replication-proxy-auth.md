@@ -4,7 +4,7 @@ linkTitle: "SN-2026-022 · Tagging Proxy Auth"
 date: 2026-11-11
 author: "Ruohang Feng"
 description: "Active-active replication proxied S3 DeleteObjectTagging before authenticating the caller and proxied PutObjectTagging, GetObjectTagging, and DeleteObjectTagging without evaluating stored remote replica tags against IAM s3:ExistingObjectTag conditions."
-tags: [Security, S3, Replication, Tagging, IAM, SILO]
+tags: [Replication, IAM]
 weight: 1
 draft: false
 url: "/blog/security/20261111-tagging-replication-proxy-auth/"

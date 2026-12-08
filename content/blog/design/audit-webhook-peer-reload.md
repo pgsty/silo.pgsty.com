@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why a runtime change to audit_webhook leaves every server except the one that served it with a webhook target whose worker has already exited, which other subsystems share the defect, and why building logger targets on the server context is the minimum complete repair.
-tags: [Design, Audit, Logging, Configuration, Operations]
+tags: [Configuration]
 weight: 10
 draft: false
 url: "/blog/design/audit-webhook-peer-reload/"

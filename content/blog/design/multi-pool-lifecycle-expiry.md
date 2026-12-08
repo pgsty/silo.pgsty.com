@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why lifecycle rules evaluated on the versions of one pool hide, delete, or resurrect versions stored in another pool, and why a recheck on the merged version list under the object lock is the minimum complete repair.
-tags: [Design, Lifecycle, Storage Pools, Data Safety]
+tags: [Multi-Pool, Lifecycle]
 weight: 10
 draft: false
 url: "/blog/design/multi-pool-lifecycle-expiry/"

@@ -6,7 +6,7 @@ lastmod: 2026-09-17
 author: "冯若航"
 summary: >
   SILO #77（随 Server 20260916 发布，PR #180）的研究与设计记录：为什么来源时间、删除墓碑记录和整桶锁缺一不可，六类配置如何处理重复与乱序，为什么滚动升级需要默认关闭的开关，以及备选方案的取舍依据。
-tags: [设计, 复制, S3]
+tags: [复制, 配置与通知]
 weight: 6
 draft: false
 url: "/zh/blog/design/bucket-metadata-convergence/"

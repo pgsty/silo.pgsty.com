@@ -6,7 +6,7 @@ lastmod: 2026-11-11
 author: "PGSTY SILO Maintainers"
 summary: >
   Why holding SiteReplicationSys.RLock() across IAM healing, bucket healing, status collection, and peer hooks deadlocks permanently under Go's sync.RWMutex once a configuration writer queues, and why leaf-only state snapshots are the minimal complete repair.
-tags: [Design, Site Replication, Concurrency, Availability]
+tags: [Replication]
 weight: 10
 draft: false
 url: "/blog/design/site-replication-lock-snapshots/"

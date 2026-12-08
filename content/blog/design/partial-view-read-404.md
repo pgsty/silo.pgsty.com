@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why a node that reaches only some drives of an erasure set can answer 404 NoSuchKey for an object that exists, and why mapping inconsistent metadata to "not found" only when every drive answered is the minimum complete repair.
-tags: [Design, Erasure Coding, Availability, S3 Compatibility]
+tags: [Erasure Coding, S3 API]
 weight: 10
 draft: false
 url: "/blog/design/partial-view-read-404/"

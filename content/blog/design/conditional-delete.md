@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   Single-object If-Match DELETE evaluates the addressed version once under the outer multi-pool lock before mutating storage. Batch DeleteObjects ETags, extra GetObject checks, and recursive prefix guards remain outside this contract.
-tags: [Design, S3, Compatibility, DELETE]
+tags: [S3 API, Multi-Pool]
 weight: 10
 draft: false
 url: "/blog/design/conditional-delete/"

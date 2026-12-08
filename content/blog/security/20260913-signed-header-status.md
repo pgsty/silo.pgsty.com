@@ -4,7 +4,7 @@ linkTitle: "SN-2026-011: Fix and Release Status"
 date: 2026-09-13
 author: "Vonng"
 description: "Signed-header verification fix (123325430) for SN-2026-011, shipped in Server 20260916."
-tags: [Security, silo]
+tags: [SigV4]
 weight: 1
 url: "/blog/security/20260913-signed-header-status/"
 ---

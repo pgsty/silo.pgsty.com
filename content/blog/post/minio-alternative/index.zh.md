@@ -4,7 +4,7 @@ date: 2025-12-08
 author: 冯若航
 summary: >
   MinIO进入维护模式，有什么替代品？Ceph、RustFS、SeaweedFS、Garage各有各的问题。老冯把这些方案都打好了包挨个试了一遍，总结一句话：没有完美替代。
-tags: [post, minio]
+tags: [开源维护]
 weight: 30
 url: "/zh/blog/post/minio-alternative/"
 aliases:

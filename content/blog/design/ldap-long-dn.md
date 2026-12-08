@@ -5,7 +5,7 @@ date: 2026-10-23
 lastmod: 2026-11-10
 author: "Ruohang Feng"
 summary: "Why LDAP DN normalization exposed an IAM filename limit, how parent-revision reads turned it into a login regression, and why the fix classifies only impossible ASCII path components as absent."
-tags: [Design, LDAP, IAM, Operations]
+tags: [IAM]
 weight: 8
 draft: false
 url: "/blog/design/ldap-long-dn/"

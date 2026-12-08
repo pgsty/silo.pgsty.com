@@ -6,7 +6,7 @@ lastmod: 2026-10-18
 author: "Ruohang Feng"
 summary: >
   The pre-release engineering review of every server change after 20260806: confirmed defects, fixes, complexity tradeoffs, validation evidence, explicit deferrals, and release gates. Includes the #116 restart-and-readback verification method.
-tags: [Design, Review, Security, Compatibility, Release]
+tags: [Open Source, Replication]
 weight: 8
 draft: false
 url: "/blog/design/server-release-readiness/"

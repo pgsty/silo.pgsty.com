@@ -6,7 +6,7 @@ lastmod: 2026-09-17
 author: "Ruohang Feng"
 summary: >
   The engineering and design record for SILO #77 (shipped in Server 20260916, PR #180): why source timestamps, deletion tombstones, and the whole-bucket metadata lock are all required; how six configuration types handle duplicates and reordering; why rollout requires a default-off switch; and which alternatives were rejected.
-tags: [Design, Replication, S3]
+tags: [Replication, Configuration]
 weight: 6
 draft: false
 url: "/blog/design/bucket-metadata-convergence/"

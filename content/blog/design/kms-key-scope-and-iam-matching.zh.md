@@ -4,7 +4,7 @@ linkTitle: "KMS 密钥范围与 IAM 匹配"
 date: 2026-12-05
 author: "PGSTY SILO 维护团队"
 description: "说明 silo-pkg v3.17.3 与 SILO 服务端如何按字面密钥名强制 KMS 资源鉴权、拦截无前缀通配资源、在 admin:* 与 NotAction 语句中隔离 S3、S3 Tables 与 KMS 资源命名空间、在不削弱 SN-2026-004 的前提下修正 IAM 桶资源匹配，并将 SSE-KMS 上传条件绑定到实际加密字段。"
-tags: [设计, 安全, IAM, KMS, 加密, SILO]
+tags: [加密, IAM]
 weight: 10
 url: "/zh/blog/design/kms-key-scope-and-iam-matching/"
 ---

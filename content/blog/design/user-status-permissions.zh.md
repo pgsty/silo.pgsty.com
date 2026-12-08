@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   用户与组状态管理端点过去即使处理禁用请求，也固定检查各自的启用权限。本文记录最小权限缺陷、SILO 按目标状态严格选权的设计、PR #73 的用户状态修复、后续组状态修复、四向 IAM 矩阵测试与策略迁移指引。
-tags: [设计, IAM, 安全, 兼容性]
+tags: [IAM]
 weight: 15
 draft: false
 url: "/zh/blog/design/user-status-permissions/"

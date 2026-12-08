@@ -8,7 +8,7 @@ summary: >
   Enforcing self-service policy decisions, preventing session credentials from
   escaping their restrictions, protecting root credentials, and preserving
   empty-policy and damaged-key cleanup behavior with a small handler-level repair.
-tags: [Design, IAM, Security, Compatibility]
+tags: [IAM]
 weight: 16
 draft: false
 url: "/blog/design/iam-admin-authorization/"

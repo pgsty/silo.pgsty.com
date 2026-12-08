@@ -5,7 +5,7 @@ date: 2026-09-16
 lastmod: 2026-11-10
 author: "Ruohang Feng"
 summary: "Persistent deletion revisions, signed parent boundaries, safe replay, coordinated upgrades and the limits of IAM recovery."
-tags: [Design, S3, Operations]
+tags: [IAM]
 weight: 7
 draft: false
 url: "/blog/design/iam-revocations/"

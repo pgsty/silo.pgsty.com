@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释运行时修改 audit_webhook 后，为什么除了处理该请求的服务器以外，其他每台服务器上的 Webhook 目标一创建，worker 就已经退出；哪些子系统有同样的缺陷；以及为什么用服务器进程上下文构建日志目标，是最小而完整的修复。
-tags: [设计, 审计, 日志, 配置, 运维]
+tags: [配置与通知]
 weight: 10
 draft: false
 url: "/zh/blog/design/audit-webhook-peer-reload/"

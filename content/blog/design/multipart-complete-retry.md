@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why a CompleteMultipartUpload that misses write quorum can destroy the upload on the drives where its rename succeeded, leaving it stuck until stale-upload cleanup, and why the repair is deferred past SILO Server 20261109 until storage operations can be fenced.
-tags: [Design, Multipart, Erasure Coding, S3 Compatibility]
+tags: [S3 API, Erasure Coding]
 weight: 10
 draft: false
 url: "/blog/design/multipart-complete-retry/"

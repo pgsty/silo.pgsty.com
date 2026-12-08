@@ -5,7 +5,7 @@ date: 2026-10-18
 lastmod: 2026-10-19
 author: "SILO"
 description: "SN-2026-015/016 delivery, SN-2026-017 Admin authorization, dependency updates and the concrete upgrade impact of Server 20261018."
-tags: [Security, IAM, Object Lock, silo]
+tags: [Object Lock, IAM]
 weight: 1
 url: "/blog/security/20261018-release-hardening/"
 ---

@@ -4,7 +4,7 @@ linkTitle: "20260903 · SN-006–010"
 date: 2026-09-03
 author: "冯若航"
 description: "SILO 20260903 修复的五项继承服务端授权与加密问题：SSE-C 密钥认证、复制 header 信任、管理状态授权与显式版本删除。"
-tags: [安全, S3, SSE-C, Replication, IAM]
+tags: [加密, 复制]
 weight: 8
 draft: false
 url: "/zh/blog/security/20260903-server-hardening/"

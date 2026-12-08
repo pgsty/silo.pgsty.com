@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释 SILO 为什么增加十种 UI 语言、如何组织注册表和维护分级，以及逐语言压缩、静态全量加载在体积、缓存与实现成本之间的取舍。
-tags: [Design, Console, Internationalization]
+tags: [管理界面]
 weight: 10
 draft: false
 url: "/zh/blog/design/console-languages/"

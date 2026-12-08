@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why a lifecycle or batch "delete all versions" of one key also deletes every object stored under that key's name, and why purging the key's own versions by ID, under the object lock and after a recheck, is the minimum complete repair.
-tags: [Design, Lifecycle, Batch Expiration, Data Safety]
+tags: [Lifecycle]
 weight: 10
 draft: false
 url: "/blog/design/ilm-delete-all-exact-key/"

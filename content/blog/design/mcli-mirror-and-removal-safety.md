@@ -4,7 +4,7 @@ linkTitle: "mcli removal & mirror safety"
 date: 2026-12-05
 author: "PGSTY SILO Maintainers"
 description: "Engineering contract behind mcli 20261207's non-recursive plain rb with all-target preflight, recursive rm WORM failure preservation, full-plan mirror --remove reconciliation, staged local downloads, and atomic local replacement boundaries."
-tags: [Design, mcli, Mirror, Safety, Storage]
+tags: [CLI, Object Lock]
 weight: 10
 url: "/blog/design/mcli-mirror-and-removal-safety/"
 ---

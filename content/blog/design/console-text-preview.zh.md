@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   SILO Console 安全文本预览设计：以严格 UTF-8 解码与 1 MiB 硬上限预览小型日志、纯文本、JSON 和 XML，绝不将对象内容作为同源可执行文档加载。
-tags: [设计, Console, 预览, 安全]
+tags: [管理界面]
 weight: 10
 draft: false
 url: "/zh/blog/design/console-text-preview/"

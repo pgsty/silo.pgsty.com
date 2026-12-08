@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释同一个对象存在两种可读纠删码布局时，为何会从 decommission 与 rebalance 列表中消失，以及 PR #262 为何是最小且安全的修复。
-tags: [设计, 存储池, 纠删码, 迁移]
+tags: [多存储池, 对象列举]
 weight: 11
 draft: false
 url: "/zh/blog/design/mixed-ec-migration-listing/"

@@ -7,7 +7,7 @@ author: "SILO"
 summary: >
   通过 Handler 层局部修补落实自管理授权，阻止受限会话凭据越权，保护 root 凭据，
   同时保留空策略兼容性和损坏密钥的清理能力；记录授权契约、性能开销、被否决方案与回归验证。
-tags: [Design, IAM, Security, Compatibility]
+tags: [IAM]
 weight: 16
 draft: false
 url: "/zh/blog/design/iam-admin-authorization/"

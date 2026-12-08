@@ -4,7 +4,7 @@ linkTitle: "SN-2026-020 · 批量删除跨桶穿越"
 date: 2026-11-10
 author: "冯若航"
 description: "单存储池部署下，S3 DeleteObjects 检出含 '..' 的非法对象名并记录 ObjectNameInvalid 后仍将条目下发至本地磁盘，并在磁盘操作完成后将错误清零，导致跨桶版本删除、COMPLIANCE 对象锁绕过及 .minio.sys 元数据删除标记写入。"
-tags: [安全, S3, Path Containment, Object Lock, WORM, SILO]
+tags: [对象锁, S3 API]
 weight: 1
 draft: false
 url: "/zh/blog/security/20261110-bulk-delete-path-traversal/"

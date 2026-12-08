@@ -6,7 +6,7 @@ lastmod: 2026-09-17
 author: "Ruohang Feng"
 summary: >
   Shipped in Server 20260916 (PR #157, #159, #163, #177, #179), legacy etcd federated CopyObject forwards logical source bytes, preserves destination encryption defaults and Object Lock headers, validates full-object checksums, and returns the exact committed write identity.
-tags: [Design, S3, Operations]
+tags: [S3 API, Multi-Pool]
 weight: 7
 draft: false
 url: "/blog/design/federated-copy-object/"

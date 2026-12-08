@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why SILO adds ten UI languages, how the registry and maintenance tiers work, and why per-language compression with eager loading balances size, caching and implementation cost.
-tags: [Design, Console, Internationalization]
+tags: [Web UI]
 weight: 10
 draft: false
 url: "/blog/design/console-languages/"

@@ -6,7 +6,7 @@ lastmod: 2026-09-17
 author: "冯若航"
 summary: >
   Go 1.27 为什么改变 TLS 1.3 ClientHello、SILO 继承的显式曲线清单为何令 GODEBUG=tlsmlkem=0 失效、20260916 修复的覆盖范围，以及当中间设备因新增的后量子签名算法编号重置连接时的排查与处置方案。
-tags: [设计, TLS, OIDC, 运维, 兼容性]
+tags: [TLS, IAM]
 weight: 5
 draft: false
 url: "/zh/blog/design/tls-parameter-pinning/"

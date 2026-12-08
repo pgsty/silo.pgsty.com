@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   CopyObject 支持用一把 SSE-C 密钥读取源对象，再用另一把密钥写入目标对象。SILO 正确使用目标密钥加密保存了目标校验和，却在生成响应时误用源密钥解密，导致校验和字段静默缺失。
-tags: [设计, S3, SSE-C, Checksum, 兼容性]
+tags: [加密, 校验和]
 weight: 17
 draft: false
 url: "/zh/blog/design/copyobject-ssec-checksum-response/"

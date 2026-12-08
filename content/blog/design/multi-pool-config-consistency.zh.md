@@ -4,7 +4,7 @@ linkTitle: "多池配置一致性"
 date: 2026-12-05
 author: "PGSTY SILO 维护团队"
 description: "说明多存储池下 .minio.sys 内部配置的读取与重写为何必须在仲裁前按盘证明缺失、按最新活跃池定向重写，并严格隔离退役存储池。"
-tags: [设计, 存储, 多存储池, 一致性, SILO]
+tags: [多存储池, 配置与通知]
 weight: 10
 url: "/zh/blog/design/multi-pool-config-consistency/"
 ---

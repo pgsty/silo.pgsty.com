@@ -5,7 +5,7 @@ date: 2026-10-18
 lastmod: 2026-10-19
 author: "SILO"
 description: "SN-2026-015/016 交付边界、SN-2026-017 管理授权、依赖更新及 Server 20261018 的具体升级影响。"
-tags: [安全, IAM, Object Lock, silo]
+tags: [对象锁, IAM]
 weight: 1
 url: "/zh/blog/security/20261018-release-hardening/"
 ---

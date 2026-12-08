@@ -6,7 +6,7 @@ lastmod: 2026-10-26
 author: "Ruohang Feng"
 summary: >
   PR #255 restores the FULL_OBJECT checksum type when replicating multipart CRC objects. This note documents the BadDigest failure chain, the upstream regression, why a three-line guard also repairs CopyObject replication, and the verification and upgrade guidance.
-tags: [Design, Replication, S3, Checksum]
+tags: [Replication, Checksum]
 weight: 8
 draft: false
 url: "/blog/design/replication-full-object-checksum/"

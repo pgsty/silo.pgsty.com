@@ -5,7 +5,6 @@ description: Architecture notes, S3 compatibility contracts, replication invaria
 weight: 40
 icon: fa-solid fa-pen-ruler
 sidebar_expanded: true
-module: [BLOG]
 blog_index: list
 cascade:
   images: [/images/blog/silo-design.webp]

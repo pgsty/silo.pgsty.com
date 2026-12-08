@@ -4,7 +4,7 @@ linkTitle: "SN-2026-025 · IAM Import & Console Policy"
 date: 2026-11-11
 author: "Ruohang Feng"
 description: "Importing an IAM archive via ImportIAM silently re-enabled every disabled service account and user group; meanwhile, editing an inherited-policy service account in Console froze a static copy of its parent user's policy onto the key."
-tags: [Security, IAM, Service Account, Console, Access Control, SILO]
+tags: [IAM, Web UI]
 weight: 1
 draft: false
 url: "/blog/security/20261111-iam-import-status-and-console-policy/"

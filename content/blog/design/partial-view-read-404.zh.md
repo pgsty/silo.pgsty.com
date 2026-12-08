@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   只能连上纠删集部分盘的节点，为什么会对一个存在的对象返回 404 NoSuchKey；以及为什么只在所有盘都应答时才把元数据不一致判为“不存在”，就是最小而完整的修复。
-tags: [设计, 纠删码, 可用性, S3 兼容性]
+tags: [纠删码, S3 API]
 weight: 10
 draft: false
 url: "/zh/blog/design/partial-view-read-404/"

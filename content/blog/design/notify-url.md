@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   SILO retains PostgreSQL and MySQL notification targets while standardizing their configuration on complete connection strings. Pre-KV discrete database fields are an unsupported migration input and abort server startup with an explicit error instead of silently disabling every bucket notification.
-tags: [Design, Notification, Compatibility]
+tags: [Configuration]
 weight: 10
 draft: false
 url: "/blog/design/notify-url/"

@@ -6,7 +6,7 @@ lastmod: 2026-11-11
 author: "PGSTY SILO Maintainers"
 summary: >
   为什么将多存储池桶中的历史版本复制回同一键名会报 404 NoSuchVersion，为什么放置与重写判定必须在加密和压缩流水线之前完成，以及跨池重写如何保留 S2 多分块压缩寻址索引。
-tags: [设计, 多存储池, CopyObject, 加密, 压缩]
+tags: [多存储池, S3 API]
 weight: 10
 draft: false
 url: "/zh/blog/design/multi-pool-copy-placement/"

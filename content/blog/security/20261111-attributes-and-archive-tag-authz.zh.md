@@ -4,7 +4,7 @@ linkTitle: "SN-2026-024 · 对象属性与归档鉴权"
 date: 2026-11-11
 author: "冯若航"
 description: "GetObjectAttributes 与 S3 ZIP 在线读取扩展（x-minio-extract: true）在读取持久化对象标签前即完成策略鉴权，且归档内部目录列举仅校验 s3:ListBucket 而未校验 s3:GetObject，同时在只读请求中向对象元数据写回索引。"
-tags: [安全, S3, Authorization, Tagging, Archive, SILO]
+tags: [IAM, S3 API]
 weight: 1
 draft: false
 url: "/zh/blog/security/20261111-attributes-and-archive-tag-authz/"

@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   A pre-authentication CORS lookup turned arbitrary URL path segments into metadata I/O and cache entries, while a client-controlled replication marker acquired privileges across SSE-C reads, source timestamps, checksums, Object Lock, events, and deletes. This note defines SILO's resident-only CORS hot path, two-level replication trust model, and post-signature sanitization boundary.
-tags: [Design, Security, CORS, Replication, SSE-C, Compatibility]
+tags: [Replication, Encryption]
 weight: 12
 draft: false
 url: "/blog/design/cors-replication-trust/"

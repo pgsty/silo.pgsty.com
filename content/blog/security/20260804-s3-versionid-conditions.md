@@ -5,7 +5,7 @@ date: 2026-08-04
 author: "[Ruohang Feng](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "Why Null conditions on s3:versionid were inverted, how fixing only getConditionValues opened a DeleteObjects XML bypass, and how SN-2026-003 and SN-2026-005 harden IAM policy evaluation."
 url: "/blog/security/s3-versionid-conditions/"
-tags: ["Security", "IAM", "S3", "Versioning", "Bucket Policy", "SILO"]
+tags: [IAM, S3 API]
 ---
 
 **`SN-2026-003`** and **`SN-2026-005`** cover a set of S3 IAM policy evaluation fixes shipped in [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z) (`744a9dcd7`, `2f55347f7`, `eee05a17c`, and [silo-pkg `v3.12.0`](https://github.com/pgsty/silo-pkg/releases/tag/v3.12.0) commit `2b087a1`; [`pgsty/silo#40`](https://github.com/pgsty/silo/issues/40), [`pgsty/silo#53`](https://github.com/pgsty/silo/issues/53)):

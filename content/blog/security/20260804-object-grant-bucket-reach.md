@@ -5,7 +5,7 @@ date: 2026-08-04
 author: "[Ruohang Feng](https://vonng.com) ([`@Vonng`](https://github.com/Vonng))"
 description: "Why arn:aws:s3:::bucket/* matched bucket-level mutations when ObjectName was empty, and how SN-2026-004 closes the escalation path."
 url: "/blog/security/object-grant-bucket-reach/"
-tags: ["Security", "IAM", "Bucket Policy", "S3", "Authorization", "SILO"]
+tags: [IAM]
 ---
 
 **`SN-2026-004`** fixes an IAM resource-matching flaw in [silo-pkg `v3.11.0`](https://github.com/pgsty/silo-pkg/releases/tag/v3.11.0) (`3c24ad1`, `1f97549`, `d8b1fa7`) and [Server 20260804](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-08-04T00-00-00Z) (`97b7d2804`; upstream reference [`minio/minio#20449`](https://github.com/minio/minio/issues/20449)): when evaluating bucket-level S3 requests (`args.ObjectName == ""`), `Statement.IsAllowed` synthesized `"bucket/"` as the target resource string, allowing object-scoped wildcard grants such as `Allow s3:* on arn:aws:s3:::bucket/*` to authorize sensitive bucket-level mutations including `s3:PutBucketPolicy` and `s3:DeleteBucket`.

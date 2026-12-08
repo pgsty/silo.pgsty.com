@@ -6,7 +6,7 @@ lastmod: 2026-10-18
 author: "冯若航"
 summary: >
   20260806 之后全部服务端变更的发布前复审记录：已确认缺陷、修复方案、复杂度取舍、验收证据、延期事项与发布门禁，并附 #116 重启与读回验证方法。
-tags: [Design, Review, Security, Compatibility, Release]
+tags: [开源维护, 复制]
 weight: 8
 draft: false
 url: "/zh/blog/design/server-release-readiness/"

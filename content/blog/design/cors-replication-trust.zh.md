@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   CORS 预鉴权查询曾将任意 URL 路径段转化为磁盘元数据读取与缓存条目，而客户端可控的复制标记请求头又能在未鉴权情况下触发 SSE-C 密文读取、源时间戳覆盖、校验和注入、对象锁豁免与事件抑制。本文记录 SILO 的纯内存驻留 CORS 热路径、两级复制信任模型与验签后清洗边界。
-tags: [设计, 安全, CORS, Replication, SSE-C, 兼容性]
+tags: [复制, 加密]
 weight: 12
 draft: false
 url: "/zh/blog/design/cors-replication-trust/"

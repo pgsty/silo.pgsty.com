@@ -6,7 +6,7 @@ lastmod: 2026-10-19
 author: "Ruohang Feng"
 summary: >
   PR #233 fixes stale fields carried over when legacy xl.meta headers and namespace-scanner responses are reused. This note documents the triggers, observed behavior, targeted field resets, deterministic regression tests, distributed scanner verification, and operator guidance.
-tags: [Design, Reliability, Storage, Scanner]
+tags: [Erasure Coding]
 weight: 95
 draft: false
 url: "/blog/design/stale-metadata-reuse/"

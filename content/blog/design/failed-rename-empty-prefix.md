@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why a write whose staged data is already gone can leave an empty object directory that later appears as a common prefix with nothing under it, and why removing empty directories on the rename failure path is the minimum complete repair.
-tags: [Design, Storage, ListObjects, Operations]
+tags: [Listing, Erasure Coding]
 weight: 10
 draft: false
 url: "/blog/design/failed-rename-empty-prefix/"

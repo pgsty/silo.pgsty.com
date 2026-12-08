@@ -4,7 +4,7 @@ linkTitle: "Version Delete Authorization"
 date: 2026-09-02T00:00:00+08:00
 author: "Ruohang Feng"
 description: "SILO now selects DeleteObject or DeleteObjectVersion from each request's effective version ID, while preserving the established least-privilege replication target policy."
-tags: [Design, Security, IAM, S3, Compatibility]
+tags: [IAM, S3 API]
 weight: 10
 draft: false
 url: "/blog/design/delete-object-version-authorization/"

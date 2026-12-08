@@ -6,7 +6,7 @@ lastmod: 2026-10-19
 author: "Ruohang Feng"
 summary: >
   The #218 / #239 design keeps ordinary listings on their fast path, confirms eligible disagreements across pools, distinguishes confirmed deletion from drive or decode failures, covers existing writer lock domains, and bounds short-conflict lock waiting.
-tags: [Design, S3, ListObjects, Performance, Review]
+tags: [Listing, Erasure Coding]
 weight: 96
 draft: false
 url: "/blog/design/listing-recovery-lock-cost/"

@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释生命周期过期与存储池迁移为何对版本桶当前对象产生不同判断、#266 修复了什么，以及 #276 如何补齐 tier 和生命周期安全边界。
-tags: [设计, 生命周期, 存储池, 复制]
+tags: [生命周期, 多存储池]
 weight: 13
 draft: false
 url: "/zh/blog/design/ilm-migration-ordering/"

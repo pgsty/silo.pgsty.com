@@ -5,7 +5,7 @@ date: 2026-10-24
 lastmod: 2026-10-24
 author: "Ruohang Feng"
 summary: "完整记录 #245 的设计、正确性修正、两轮 m3 性能测试与放弃决定：减少跨池旧副本确有价值，但不足以抵偿仍未解决的小对象覆盖性能损失。"
-tags: [Design, S3, Storage, Performance, Review]
+tags: [多存储池, S3 API]
 weight: 9
 draft: false
 url: "/zh/blog/design/overwrite-pool-affinity/"

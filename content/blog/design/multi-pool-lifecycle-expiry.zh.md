@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释生命周期规则只按单个池内的版本求值时，为何会隐藏、删除或复活另一个池中的版本，以及为什么在对象锁内按合并后的版本列表复核，是最小而完整的修复。
-tags: [设计, 生命周期, 存储池, 数据安全]
+tags: [多存储池, 生命周期]
 weight: 10
 draft: false
 url: "/zh/blog/design/multi-pool-lifecycle-expiry/"

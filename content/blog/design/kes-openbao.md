@@ -6,7 +6,7 @@ lastmod: 2026-10-26
 author: "PGSTY SILO Maintainers"
 summary: "Separate object encryption, key-service authorization and persistent root-key storage, with explicit upgrade and recovery checks."
 description: "Separate object encryption, key-service authorization and persistent root-key storage, with explicit upgrade and recovery checks."
-tags: [Design, KES, Security, Operations]
+tags: [Encryption]
 weight: 1
 draft: false
 url: "/blog/design/kes-openbao/"

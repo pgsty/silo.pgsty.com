@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   解释当前版本的恢复副本过期时，为何会隐藏对象或抹掉更早的 null 版本；为什么按精确版本定位是核心修复；以及哪些存储层和原生恢复防护必须与它一起交付。
-tags: [设计, 生命周期, 分层存储, 数据安全]
+tags: [生命周期]
 weight: 10
 draft: false
 url: "/zh/blog/design/restored-copy-expiry/"

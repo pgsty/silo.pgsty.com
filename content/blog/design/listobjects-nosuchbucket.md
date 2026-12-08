@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "Ruohang Feng"
 summary: >
   Three ListObjects shortcuts return EOF before touching storage, causing a missing bucket to appear as an empty listing. This record explains the SILO #32 / PR #37 regression, S3 compatibility value, minimal shortcut-only existence check, cluster fan-out cost, derived risks, and acceptance decision.
-tags: [Design, S3, Compatibility, ListObjects]
+tags: [Listing, S3 API]
 weight: 25
 draft: false
 url: "/blog/design/listobjects-nosuchbucket/"

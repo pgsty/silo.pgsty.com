@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO Maintainers"
 summary: >
   Why DELETE and CopyObject can fail to exclude PUT on the same key in a distributed single-pool deployment whose erasure sets do not share the same hosts, which layouts that covers, what the race does to xl.meta, and the smallest routing change that closes it.
-tags: [Design, Locking, Storage, Operations]
+tags: [Erasure Coding]
 weight: 10
 draft: false
 url: "/blog/design/single-pool-lock-domains/"

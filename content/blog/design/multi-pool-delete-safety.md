@@ -5,7 +5,7 @@ date: 2026-10-24
 lastmod: 2026-11-10
 author: "Ruohang Feng"
 summary: "Why error reporting and online-drive checks were insufficient for multi-pool deletion, how staged cleanup protects the authoritative copy, and the measured performance and compatibility costs of PR #257."
-tags: [Design, S3, Storage, Performance]
+tags: [Multi-Pool, S3 API]
 weight: 11
 draft: false
 url: "/blog/design/multi-pool-delete-safety/"

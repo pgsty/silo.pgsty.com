@@ -6,7 +6,7 @@ lastmod: 2026-11-10
 author: "PGSTY SILO 维护团队"
 summary: >
   对三个存储池迁移问题的维护者审查：混合纠删码布局、tier free version，以及生命周期过期顺序。本文记录根因、最小安全修复、验证证据与合并顺序。
-tags: [设计, 存储池, 生命周期, 兼容性]
+tags: [多存储池, 生命周期]
 weight: 10
 draft: false
 url: "/zh/blog/design/pool-migration-integrity-review/"

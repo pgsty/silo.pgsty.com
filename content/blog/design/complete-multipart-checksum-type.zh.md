@@ -6,7 +6,7 @@ lastmod: 2026-09-16
 author: "冯若航"
 summary: >
   CompleteMultipartUpload 现已在 XML 响应体中返回已存储的 ChecksumType；该修复已随 Server 20260903 发布。
-tags: [设计, S3, 兼容性, 校验和]
+tags: [校验和, S3 API]
 weight: 20
 draft: false
 url: "/zh/blog/design/complete-multipart-checksum-type/"
