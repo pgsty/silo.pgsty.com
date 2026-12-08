@@ -285,6 +285,7 @@
 .product-choice-top h2 {
   margin: 0;
   font-family: var(--font-display);
+  font-weight: var(--title-weight, 700);
   font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: 1;
   letter-spacing: -0.025em;

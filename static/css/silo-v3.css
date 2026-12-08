@@ -34,6 +34,9 @@
   --btn-font-weight: 600;
   --display-weight: 700;
   --title-weight: 700;
+  --title-tracking: 0;
+  --initial-weight: 700;
+  --eyebrow-weight: 500;
   --shadow-sm: var(--td-brand-shadow-sm);
   --shadow-md: var(--td-brand-shadow-md);
   --shadow-lg: var(--td-brand-shadow-md);
@@ -60,7 +63,9 @@
 /* Paper — warm editorial minimalism (default). */
 [data-td-preset='paper'] .landing-page {
   --display-weight: 600;
-  --title-weight: 600;
+  --title-weight: 700;
+  --title-tracking: -0.012em;
+  --eyebrow-weight: 500;
   --btn-primary-shadow: var(--td-brand-shadow-sm);
   --btn-primary-shadow-hover: var(--td-brand-shadow-sm);
 }
@@ -136,6 +141,8 @@
 [data-td-preset='ink'] .landing-page {
   --display-weight: 400;
   --title-weight: 400;
+  --initial-weight: 400;
+  --eyebrow-weight: 400;
   --btn-primary-bg: var(--td-brand-copper);
   --btn-primary-bg-hover: var(--td-preset-accent-hover, var(--td-brand-copper));
   --btn-primary-ink: var(--td-on-link);
@@ -495,7 +502,6 @@
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, var(--section-wash), transparent);
 }
-.key-metrics .section-subtitle { max-width: 820px; }
 
 .key-metrics .stats-grid { max-width: 1100px; margin: 0 auto; }
 .key-metrics .stat-item {
@@ -687,8 +693,7 @@
 /* Adoption evidence note */
 .landing-page .metrics-proof-link {
   color: var(--copper) !important;
-  font-family: var(--font-meta, var(--font-mono));
-  font-size: 0.92em;
+  font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--copper-dim);
   text-underline-offset: 0.18em;
