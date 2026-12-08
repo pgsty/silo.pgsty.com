@@ -32,7 +32,7 @@
 {{- $serverWindowsFormat := $server.windows_archive_format | default "tar.gz" -}}
 {{- $serverPublished := $server.published -}}
 {{- $serverVer := replace $server.date "-" "" -}}
-{{- $serverNotes := relLangURL (printf "release/silo-%s/" $serverVer) -}}
+{{- $serverNotes := relLangURL (printf "release/silo/%s/" $serverVer) -}}
 {{- $serverReleaseURL := $serverNotes -}}
 {{- if $serverPublished -}}
   {{- $serverReleaseURL = printf "https://github.com/pgsty/silo/releases/tag/%s" $serverTag -}}
@@ -44,7 +44,7 @@
 {{- $clientBase := printf "https://github.com/pgsty/mc/releases/download/%s" $clientTag -}}
 {{- $consoleTag := $consoleRelease.tag -}}
 {{- $consoleBuild := $consoleRelease.build -}}
-{{- $consoleNotes := relLangURL ($consoleRelease.notes | default (printf "release/console-%s/" $consoleBuild)) -}}
+{{- $consoleNotes := relLangURL ($consoleRelease.notes | default (printf "release/console/%s/" $consoleBuild)) -}}
 {{- $consoleWindowsFormat := $consoleRelease.windows_archive_format | default "zip" -}}
 {{- $consoleBase := printf "https://github.com/pgsty/silo-console/releases/download/%s" $consoleTag -}}
 {{- $kesTag := $kesRelease.tag -}}
@@ -94,7 +94,7 @@
         {{ if not $targetServer.published }}
         {{- $targetConsole := $targetServer.embedded_console | default $consoleTag -}}
         {{- $targetClientVer := replace (replace (replace ($targetServer.embedded_mcli | default $targetServer.date) "RELEASE." "") "T00-00-00Z" "") "-" "" -}}
-        <div class="security-note" role="note"><i class="fas fa-clock" aria-hidden="true"></i><span>{{ if $zh }}Server {{ replace $targetServer.date "-" "" }} 正在准备发布，目标内嵌 Console {{ $targetConsole }}、采用 mcli {{ $targetClientVer }} 与源码标签 silo-pkg {{ hugo.Data.releases.pkg.tag }}。参阅<a href="{{ relLangURL (printf "release/silo-%s/" (replace $targetServer.date "-" "")) }}">新版发布准备与升级要求</a>。下方各组件下载和安装命令仍使用当前已公开的稳定版本（Server {{ $serverVer }}、mcli {{ replace $clientRelease.date "-" "" }}、Console {{ $consoleTag }}、KES {{ replace $kesRelease.date "-" "" }}）。{{ else }}Server {{ replace $targetServer.date "-" "" }} is being prepared with target embedded Console {{ $targetConsole }}, mcli {{ $targetClientVer }}, and silo-pkg source tag {{ hugo.Data.releases.pkg.tag }}. Read the <a href="{{ relLangURL (printf "release/silo-%s/" (replace $targetServer.date "-" "")) }}">pre-release notes and upgrade requirements</a>. Downloads and installation commands below use the currently published releases (Server {{ $serverVer }}, mcli {{ replace $clientRelease.date "-" "" }}, Console {{ $consoleTag }}, and KES {{ replace $kesRelease.date "-" "" }}).{{ end }}</span></div>
+        <div class="security-note" role="note"><i class="fas fa-clock" aria-hidden="true"></i><span>{{ if $zh }}Server {{ replace $targetServer.date "-" "" }} 正在准备发布，目标内嵌 Console {{ $targetConsole }}、采用 mcli {{ $targetClientVer }} 与源码标签 silo-pkg {{ hugo.Data.releases.pkg.tag }}。参阅<a href="{{ relLangURL (printf "release/silo/%s/" (replace $targetServer.date "-" "")) }}">新版发布准备与升级要求</a>。下方各组件下载和安装命令仍使用当前已公开的稳定版本（Server {{ $serverVer }}、mcli {{ replace $clientRelease.date "-" "" }}、Console {{ $consoleTag }}、KES {{ replace $kesRelease.date "-" "" }}）。{{ else }}Server {{ replace $targetServer.date "-" "" }} is being prepared with target embedded Console {{ $targetConsole }}, mcli {{ $targetClientVer }}, and silo-pkg source tag {{ hugo.Data.releases.pkg.tag }}. Read the <a href="{{ relLangURL (printf "release/silo/%s/" (replace $targetServer.date "-" "")) }}">pre-release notes and upgrade requirements</a>. Downloads and installation commands below use the currently published releases (Server {{ $serverVer }}, mcli {{ replace $clientRelease.date "-" "" }}, Console {{ $consoleTag }}, and KES {{ replace $kesRelease.date "-" "" }}).{{ end }}</span></div>
         {{ end }}
 
         <div class="product-choice-grid" aria-label="{{ if $zh }}选择下载产品{{ else }}Choose a product{{ end }}">

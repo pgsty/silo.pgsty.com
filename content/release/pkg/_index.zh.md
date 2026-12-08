@@ -1,0 +1,23 @@
+---
+title: silo-pkg 公共包发布注记
+linkTitle: pkg
+description: SILO 共享基础库 github.com/pgsty/silo-pkg/v3 的版本发布日志、策略引擎与基础组件更新。
+weight: 30
+icon: fa-solid fa-cubes
+sidebar_expanded: true
+module: [BLOG]
+outputs:
+  - HTML
+  - RSS
+  - print
+blog_index: table
+blog_index_toggle: true
+aliases:
+  - /release/silo-pkg/
+  - /releases/pkg/
+  - /releases/silo-pkg/
+---
+
+本栏目收录 **[`pgsty/silo-pkg`](https://github.com/pgsty/silo-pkg)**（`github.com/pgsty/silo-pkg/v3`）的历次发布说明。该模块为 `silo`、`mc` 与 `silo-console` 提供统一的 IAM 与桶策略校验、S3 条件求值、ARN 解析、KMS/TLS 工具及管理原语。
+
+当前版本为 **[silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)**。各版本 Server、mcli 与 Console 所锁定的 `silo-pkg` 版本对照见[组件版本矩阵](/zh/compatibility/versions/)。

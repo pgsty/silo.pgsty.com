@@ -22,11 +22,11 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="landing-container">
         {{- /* Latest server release badge, driven by data/releases.yaml; the
-             target is that release's note under release/silo-<version>/. */ -}}
+             target is that release's note under release/silo/<version>/. */ -}}
         {{- $serverVer := replace hugo.Data.releases.server.date "-" "" -}}
         {{- $serverPublished := hugo.Data.releases.server.published -}}
         <p class="hero-news anim" style="--d:0">
-          <a class="hero-news-badge" href="{{ relLangURL (printf "release/silo-%s/" $serverVer) }}" aria-label="{{ if $zh }}SILO {{ $serverVer }}{{ if $serverPublished }} 已发布{{ else }} 发布准备{{ end }}，阅读版本说明{{ else }}SILO {{ $serverVer }} {{ if $serverPublished }}released{{ else }}release preparation{{ end }}, read the release notes{{ end }}">
+          <a class="hero-news-badge" href="{{ relLangURL (printf "release/silo/%s/" $serverVer) }}" aria-label="{{ if $zh }}SILO {{ $serverVer }}{{ if $serverPublished }} 已发布{{ else }} 发布准备{{ end }}，阅读版本说明{{ else }}SILO {{ $serverVer }} {{ if $serverPublished }}released{{ else }}release preparation{{ end }}, read the release notes{{ end }}">
             <span class="hero-news-tag">NEWS</span>
             <span class="hero-news-text">{{ $serverVer }} {{ if $serverPublished }}{{ if $zh }}已发布！{{ else }}Released!{{ end }}{{ else }}{{ if $zh }}发布准备{{ else }}Release Preparation{{ end }}{{ end }}</span>
             <i class="fas fa-arrow-right" aria-hidden="true"></i>
@@ -120,7 +120,7 @@
             <span class="stat-label">Security Notes</span>
           </a>
           <a href="{{ relLangURL "release/" }}" class="stat-item">
-            <span class="stat-value" data-count="{{ (len (.Site.GetPage "release").RegularPages) }}">{{ lang.FormatNumber 0 (len (.Site.GetPage "release").RegularPages) }}</span>
+            <span class="stat-value" data-count="{{ (len (.Site.GetPage "release").RegularPagesRecursive) }}">{{ lang.FormatNumber 0 (len (.Site.GetPage "release").RegularPagesRecursive) }}</span>
             <span class="stat-label">Release Notes</span>
           </a>
         </div>

@@ -45,12 +45,12 @@ console:
   build: 2.8.2
   windows_archive_format: zip
   source: 2e9e7c17f5efe584b9119f51d498b7284eaa2f5e
-  notes: "release/console-2.8.2/"
+  notes: "release/console/2.8.2/"
 pkg:
   tag: v3.17.3
   source: 69d06355f82ba891824278f25721edfa9e29d69f
   go_version: "1.27.4"
-  notes: release/pkg-3.17.3/
+  notes: release/pkg/3.17.3/
 kes:
   published: true
   tag: RELEASE.2026-12-07T07-00-00Z
@@ -58,19 +58,19 @@ kes:
   windows_archive_format: zip
   date: "2026-12-07"
   source: 227f3239e0d13592ab7cced8f31c8e455e38aaf9
-  notes: "release/kes-20261207/"
+  notes: "release/kes/20261207/"
   docker_tag: RELEASE.2026-12-07T07-00-00Z
 published_console:
   tag: v2.8.2
   build: 2.8.2
   windows_archive_format: zip
   source: 2e9e7c17f5efe584b9119f51d498b7284eaa2f5e
-  notes: "release/console-2.8.2/"
+  notes: "release/console/2.8.2/"
 published_kes:
   tag: RELEASE.2026-12-07T07-00-00Z
   build: 20261207070000.0.0
   windows_archive_format: zip
   date: "2026-12-07"
   source: 227f3239e0d13592ab7cced8f31c8e455e38aaf9
-  notes: "release/kes-20261207/"
+  notes: "release/kes/20261207/"
   docker_tag: RELEASE.2026-12-07T07-00-00Z
