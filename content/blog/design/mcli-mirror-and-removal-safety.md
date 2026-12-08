@@ -9,7 +9,7 @@ weight: 10
 url: "/blog/design/mcli-mirror-and-removal-safety/"
 ---
 
-**Shipped in [mcli 20261207](/release/mcli-20261207/) (`RELEASE.2026-12-07T07-00-00Z`, [PR #83](https://github.com/pgsty/mc/pull/83), [PR #87](https://github.com/pgsty/mc/pull/87), [PR #88](https://github.com/pgsty/mc/pull/88), [#90](https://github.com/pgsty/mc/issues/90), [PR #91](https://github.com/pgsty/mc/pull/91), [PR #93](https://github.com/pgsty/mc/pull/93), and [`3713ca1e`](https://github.com/pgsty/mc/commit/3713ca1e713edd143c588bc6d97167fe07b00e99)).**
+**Shipped in [mcli 20261207](/release/mc/20261207/) (`RELEASE.2026-12-07T07-00-00Z`, [PR #83](https://github.com/pgsty/mc/pull/83), [PR #87](https://github.com/pgsty/mc/pull/87), [PR #88](https://github.com/pgsty/mc/pull/88), [#90](https://github.com/pgsty/mc/issues/90), [PR #91](https://github.com/pgsty/mc/pull/91), [PR #93](https://github.com/pgsty/mc/pull/93), and [`3713ca1e`](https://github.com/pgsty/mc/commit/3713ca1e713edd143c588bc6d97167fe07b00e99)).**
 
 Four data-safety gaps across `mcli rb`, `mcli rm`, and `mcli mirror --remove` shared one theme: destructive operations either relied on stale pre-checks, aborted prematurely before draining confirmed results, or mutated backup destinations before knowing the complete source state. The December `mcli` maintenance wave establishes strict, testable safety contracts across all three commands.
 
@@ -51,4 +51,4 @@ When mirroring between S3 and local filesystems with `--remove` (or `--watch`), 
 - **Test coverage:** `cmd/rb-main_test.go` (`TestRbWithoutForceOnlyDeletesEmptyBucket`, `TestRbLocalDirectoryChangesAfterStat`, and preflight/local-alias cases in `PR #93`), `cmd/rm-regression_test.go`, `cmd/client-s3-sdk-regression_test.go`, `cmd/mirror-plan_test.go`, `cmd/mirror-local_test.go`, and `cmd/mirror_test.go`.
 - **Platform limits:** Conservative replacement refusal on BSD/Solaris and filesystems without non-clobbering rename is deliberate to prevent silent overwrite of concurrent local edits; operators on those filesystems must resolve file-to-directory type conflicts manually before re-running `mirror`. Large `--remove` reconciliation plans require writable temporary disk space (or spill cleanup on process exit).
 
-[mcli 20261207 Release Notes](/release/mcli-20261207/) · [mc PR #87](https://github.com/pgsty/mc/pull/87) · [mc PR #88](https://github.com/pgsty/mc/pull/88) · [mc #90](https://github.com/pgsty/mc/issues/90) · [mc PR #91](https://github.com/pgsty/mc/pull/91) · [mc PR #93](https://github.com/pgsty/mc/pull/93) · [mcli Compatibility](/compatibility/mcli/)
+[mcli 20261207 Release Notes](/release/mc/20261207/) · [mc PR #87](https://github.com/pgsty/mc/pull/87) · [mc PR #88](https://github.com/pgsty/mc/pull/88) · [mc #90](https://github.com/pgsty/mc/issues/90) · [mc PR #91](https://github.com/pgsty/mc/pull/91) · [mc PR #93](https://github.com/pgsty/mc/pull/93) · [mcli Compatibility](/compatibility/mcli/)

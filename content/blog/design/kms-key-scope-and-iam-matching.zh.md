@@ -9,7 +9,7 @@ weight: 10
 url: "/zh/blog/design/kms-key-scope-and-iam-matching/"
 ---
 
-**已随 [silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)（PR [#16](https://github.com/pgsty/silo-pkg/pull/16)、[#17](https://github.com/pgsty/silo-pkg/pull/17)、[`44aa961`](https://github.com/pgsty/silo-pkg/commit/44aa961)、[`69d0635`](https://github.com/pgsty/silo-pkg/commit/69d06355f82ba891824278f25721edfa9e29d69f)）与 [SILO Server 20261207](/zh/release/silo-20261207/)（[PR #381](https://github.com/pgsty/silo/pull/381) `652006993`..`dfcf66c15`、[`1dfbdd27a`](https://github.com/pgsty/silo/commit/1dfbdd27a)）正式交付。**
+**已随 [silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)（PR [#16](https://github.com/pgsty/silo-pkg/pull/16)、[#17](https://github.com/pgsty/silo-pkg/pull/17)、[`44aa961`](https://github.com/pgsty/silo-pkg/commit/44aa961)、[`69d0635`](https://github.com/pgsty/silo-pkg/commit/69d06355f82ba891824278f25721edfa9e29d69f)）与 [SILO Server 20261207](/zh/release/silo/20261207/)（[PR #381](https://github.com/pgsty/silo/pull/381) `652006993`..`dfcf66c15`、[`1dfbdd27a`](https://github.com/pgsty/silo/commit/1dfbdd27a)）正式交付。**
 
 在 2026 年 12 月发布周期中，`silo-pkg/v3/policy` 与 SILO 服务端的 S3/KMS 处理器协同加固了三条紧密关联的策略评估边界：KMS 管理操作的字面密钥级资源鉴权、IAM `Resource` / `NotResource` 对桶名的精确匹配，以及 SSE-KMS 上传条件的单一来源绑定。
 
@@ -54,4 +54,4 @@ url: "/zh/blog/design/kms-key-scope-and-iam-matching/"
 - **`silo-pkg`**：`policy/statement_bucketmutation_test.go`、KMS 密钥范围及无前缀通配／命名空间隔离测试（`44aa961`..`69d0635`）以及 `7301d03` 中的 SSE-KMS 条件测试，经 [Go CI](https://github.com/pgsty/silo-pkg/actions/runs/47717326401)、[LDAP CI](https://github.com/pgsty/silo-pkg/actions/runs/47717326344) 与 [VulnCheck](https://github.com/pgsty/silo-pkg/actions/runs/47717326435) 验证通过。
 - **`silo`**：`cmd/kms-handlers_test.go`（`TestKMSHandlersCreateKey`、`TestKMSHandlersKeyStatus`）、`cmd/bucket-policy_test.go`、签名 `POST` 非默认 KMS 密钥上传测试（`79bb4d703`、`dfcf66c15`）以及 `buildscripts/release-dependency-guard/main_test.go`。
 
-[silo-pkg v3.17.3 发布说明](/zh/release/pkg-3.17.3/) · [SILO 20261207 发布说明](/zh/release/silo-20261207/) · [SILO PR #381](https://github.com/pgsty/silo/pull/381) · [提交 `1dfbdd27a`](https://github.com/pgsty/silo/commit/1dfbdd27a) · [PBAC 访问控制参考](/zh/administration/identity-access-management/policy-based-access-control/#bucket-and-object-resources)
+[silo-pkg v3.17.3 发布说明](/zh/release/pkg/3.17.3/) · [SILO 20261207 发布说明](/zh/release/silo/20261207/) · [SILO PR #381](https://github.com/pgsty/silo/pull/381) · [提交 `1dfbdd27a`](https://github.com/pgsty/silo/commit/1dfbdd27a) · [PBAC 访问控制参考](/zh/administration/identity-access-management/policy-based-access-control/#bucket-and-object-resources)

@@ -4,14 +4,13 @@ linkTitle: "Version Delete Authorization"
 date: 2026-09-02T00:00:00+08:00
 author: "Ruohang Feng"
 description: "SILO now selects DeleteObject or DeleteObjectVersion from each request's effective version ID, while preserving the established least-privilege replication target policy."
-tags: [Release, Security, IAM, S3, Compatibility]
-weight: 9
+tags: [Design, Security, IAM, S3, Compatibility]
+weight: 10
 draft: false
-url: "/release/delete-object-version-authorization/"
-aliases: [/blog/release/delete-object-version-authorization/]
+url: "/blog/design/delete-object-version-authorization/"
 ---
 
-Starting in [Server 20260903](/release/silo-20260903/) ([pgsty/silo#104](https://github.com/pgsty/silo/pull/104), tracking [issue #58](https://github.com/pgsty/silo/issues/58)), SILO maps object-delete authorization to the operation the request actually performs:
+Starting in [Server 20260903](/release/silo/20260903/) ([pgsty/silo#104](https://github.com/pgsty/silo/pull/104), tracking [issue #58](https://github.com/pgsty/silo/issues/58)), SILO maps object-delete authorization to the operation the request actually performs:
 
 | Request                   | Required action                         |
 | ------------------------- | --------------------------------------- |

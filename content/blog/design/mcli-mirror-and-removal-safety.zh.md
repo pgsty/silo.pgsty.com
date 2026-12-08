@@ -9,7 +9,7 @@ weight: 10
 url: "/zh/blog/design/mcli-mirror-and-removal-safety/"
 ---
 
-**已随 [mcli 20261207](/zh/release/mcli-20261207/) 交付（`RELEASE.2026-12-07T07-00-00Z`，[PR #83](https://github.com/pgsty/mc/pull/83)、[PR #87](https://github.com/pgsty/mc/pull/87)、[PR #88](https://github.com/pgsty/mc/pull/88)、[#90](https://github.com/pgsty/mc/issues/90)、[PR #91](https://github.com/pgsty/mc/pull/91)、[PR #93](https://github.com/pgsty/mc/pull/93)、[`3713ca1e`](https://github.com/pgsty/mc/commit/3713ca1e713edd143c588bc6d97167fe07b00e99)）。**
+**已随 [mcli 20261207](/zh/release/mc/20261207/) 交付（`RELEASE.2026-12-07T07-00-00Z`，[PR #83](https://github.com/pgsty/mc/pull/83)、[PR #87](https://github.com/pgsty/mc/pull/87)、[PR #88](https://github.com/pgsty/mc/pull/88)、[#90](https://github.com/pgsty/mc/issues/90)、[PR #91](https://github.com/pgsty/mc/pull/91)、[PR #93](https://github.com/pgsty/mc/pull/93)、[`3713ca1e`](https://github.com/pgsty/mc/commit/3713ca1e713edd143c588bc6d97167fe07b00e99)）。**
 
 `mcli rb`、`mcli rm` 与 `mcli mirror --remove` 暴露出的四类数据安全缺口指向同一个根因：破坏性操作要么依赖过期的前置检查、要么在未排干已确认结果前提前退出、要么在尚未看清完整源端状态时就改动备份目标。2026 年 12 月的 `mcli` 维护合集为这三条命令建立了严格、可回归验证的数据保护契约。
 
@@ -51,4 +51,4 @@ url: "/zh/blog/design/mcli-mirror-and-removal-safety/"
 - **测试覆盖**：`cmd/rb-main_test.go`（`TestRbWithoutForceOnlyDeletesEmptyBucket`、`TestRbLocalDirectoryChangesAfterStat` 及 `PR #93` 预检／本地别名用例）、`cmd/rm-regression_test.go`、`cmd/client-s3-sdk-regression_test.go`、`cmd/mirror-plan_test.go`、`cmd/mirror-local_test.go` 与 `cmd/mirror_test.go`。
 - **平台限制**：BSD/Solaris 及缺乏非覆盖原子重命名的文件系统上拒绝自动执行“文件替换为目录”是有意为之的安全边界，避免静默丢失并发本地修改；此类环境需先人工处理类型冲突再重新镜像。大型 `--remove` 计划需要可用的临时磁盘空间（进程退出时清理溢出文件）。
 
-[mcli 20261207 发布说明](/zh/release/mcli-20261207/) · [mc PR #87](https://github.com/pgsty/mc/pull/87) · [mc PR #88](https://github.com/pgsty/mc/pull/88) · [mc #90](https://github.com/pgsty/mc/issues/90) · [mc PR #91](https://github.com/pgsty/mc/pull/91) · [mc PR #93](https://github.com/pgsty/mc/pull/93) · [mcli 兼容性说明](/zh/compatibility/mcli/)
+[mcli 20261207 发布说明](/zh/release/mc/20261207/) · [mc PR #87](https://github.com/pgsty/mc/pull/87) · [mc PR #88](https://github.com/pgsty/mc/pull/88) · [mc #90](https://github.com/pgsty/mc/issues/90) · [mc PR #91](https://github.com/pgsty/mc/pull/91) · [mc PR #93](https://github.com/pgsty/mc/pull/93) · [mcli 兼容性说明](/zh/compatibility/mcli/)

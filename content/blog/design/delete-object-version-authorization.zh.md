@@ -4,14 +4,13 @@ linkTitle: "版本删除授权"
 date: 2026-09-02T00:00:00+08:00
 author: "冯若航"
 description: "SILO 现在根据请求的实际 versionId 选择 DeleteObject 或 DeleteObjectVersion，同时保留既有的最小权限复制目标策略。"
-tags: [发布, 安全, IAM, S3, 兼容性]
-weight: 9
+tags: [设计, 安全, IAM, S3, 兼容性]
+weight: 10
 draft: false
-url: "/zh/release/delete-object-version-authorization/"
-aliases: [/blog/release/delete-object-version-authorization/]
+url: "/zh/blog/design/delete-object-version-authorization/"
 ---
 
-自 [Server 20260903](/zh/release/silo-20260903/) 起（[pgsty/silo#104](https://github.com/pgsty/silo/pull/104)，对应 [Issue #58](https://github.com/pgsty/silo/issues/58)），SILO 按照删除请求实际执行的操作类型选择所需权限：
+自 [Server 20260903](/zh/release/silo/20260903/) 起（[pgsty/silo#104](https://github.com/pgsty/silo/pull/104)，对应 [Issue #58](https://github.com/pgsty/silo/issues/58)），SILO 按照删除请求实际执行的操作类型选择所需权限：
 
 | 请求                  | 所需权限                    |
 | --------------------- | --------------------------- |

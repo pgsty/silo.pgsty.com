@@ -9,7 +9,7 @@ weight: 10
 url: "/blog/design/kms-key-scope-and-iam-matching/"
 ---
 
-**Shipped in [silo-pkg v3.17.3](/release/pkg-3.17.3/) (PR [#16](https://github.com/pgsty/silo-pkg/pull/16), [#17](https://github.com/pgsty/silo-pkg/pull/17), [`44aa961`](https://github.com/pgsty/silo-pkg/commit/44aa961), [`69d0635`](https://github.com/pgsty/silo-pkg/commit/69d06355f82ba891824278f25721edfa9e29d69f)) and [SILO Server 20261207](/release/silo-20261207/) ([PR #381](https://github.com/pgsty/silo/pull/381) `652006993`..`dfcf66c15`, [`1dfbdd27a`](https://github.com/pgsty/silo/commit/1dfbdd27a)).**
+**Shipped in [silo-pkg v3.17.3](/release/pkg/3.17.3/) (PR [#16](https://github.com/pgsty/silo-pkg/pull/16), [#17](https://github.com/pgsty/silo-pkg/pull/17), [`44aa961`](https://github.com/pgsty/silo-pkg/commit/44aa961), [`69d0635`](https://github.com/pgsty/silo-pkg/commit/69d06355f82ba891824278f25721edfa9e29d69f)) and [SILO Server 20261207](/release/silo/20261207/) ([PR #381](https://github.com/pgsty/silo/pull/381) `652006993`..`dfcf66c15`, [`1dfbdd27a`](https://github.com/pgsty/silo/commit/1dfbdd27a)).**
 
 Three closely related policy-evaluation boundaries in `silo-pkg/v3/policy` and SILO's S3/KMS request handlers were hardened together for the December 2026 release wave: literal key-scoped authorization for KMS management actions, bare bucket-name matching across IAM `Resource` and `NotResource`, and single-source binding for SSE-KMS upload conditions.
 
@@ -54,4 +54,4 @@ Policies often restrict uploads using `s3:x-amz-server-side-encryption` and `s3:
 - **`silo-pkg`:** `policy/statement_bucketmutation_test.go`, KMS key-scope and wildcard/namespace policy tests (`44aa961`..`69d0635`), and SSE-KMS condition tests in `7301d03`, verified by [Go CI](https://github.com/pgsty/silo-pkg/actions/runs/47717326401), [LDAP CI](https://github.com/pgsty/silo-pkg/actions/runs/47717326344), and [VulnCheck](https://github.com/pgsty/silo-pkg/actions/runs/47717326435).
 - **`silo`:** `cmd/kms-handlers_test.go` (`TestKMSHandlersCreateKey`, `TestKMSHandlersKeyStatus`), `cmd/bucket-policy_test.go`, signed `POST` form non-default KMS key tests (`79bb4d703`, `dfcf66c15`), and `buildscripts/release-dependency-guard/main_test.go`.
 
-[silo-pkg v3.17.3 Release Notes](/release/pkg-3.17.3/) · [SILO 20261207 Release Notes](/release/silo-20261207/) · [SILO PR #381](https://github.com/pgsty/silo/pull/381) · [Commit `1dfbdd27a`](https://github.com/pgsty/silo/commit/1dfbdd27a) · [PBAC Reference](/administration/identity-access-management/policy-based-access-control/#bucket-and-object-resources)
+[silo-pkg v3.17.3 Release Notes](/release/pkg/3.17.3/) · [SILO 20261207 Release Notes](/release/silo/20261207/) · [SILO PR #381](https://github.com/pgsty/silo/pull/381) · [Commit `1dfbdd27a`](https://github.com/pgsty/silo/commit/1dfbdd27a) · [PBAC Reference](/administration/identity-access-management/policy-based-access-control/#bucket-and-object-resources)

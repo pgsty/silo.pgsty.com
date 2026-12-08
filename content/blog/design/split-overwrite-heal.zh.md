@@ -10,7 +10,7 @@ weight: 10
 url: "/zh/blog/design/split-overwrite-heal/"
 ---
 
-**[SILO Server 20261207](/zh/release/silo-20261207/)**（[PR #377](https://github.com/pgsty/silo/pull/377)）更新了分裂覆盖场景下的对象修复流程，并在 [`be8f3a90d`](https://github.com/pgsty/silo/commit/be8f3a90d) 补充了桶级 dry-run 盘状态报告。11 月 12 日的发布版已经能通过定点 heal 恢复报告中的内联对象。把分片放在外置文件中后，同样的盘面布局暴露出 heal 打开来源目录的错误。#360 修复的 `CheckParts` 空响应可独立中断修复。[迁移现场 #361](https://github.com/pgsty/silo/issues/361) · [11 月 12 日发布版](/zh/release/silo-20261112/) · [PR #360](https://github.com/pgsty/silo/pull/360) · [PR #377](https://github.com/pgsty/silo/pull/377)
+**[SILO Server 20261207](/zh/release/silo/20261207/)**（[PR #377](https://github.com/pgsty/silo/pull/377)）更新了分裂覆盖场景下的对象修复流程，并在 [`be8f3a90d`](https://github.com/pgsty/silo/commit/be8f3a90d) 补充了桶级 dry-run 盘状态报告。11 月 12 日的发布版已经能通过定点 heal 恢复报告中的内联对象。把分片放在外置文件中后，同样的盘面布局暴露出 heal 打开来源目录的错误。#360 修复的 `CheckParts` 空响应可独立中断修复。[迁移现场 #361](https://github.com/pgsty/silo/issues/361) · [11 月 12 日发布版](/zh/release/silo/20261112/) · [PR #360](https://github.com/pgsty/silo/pull/360) · [PR #377](https://github.com/pgsty/silo/pull/377)
 
 ## 为什么一个键会卡住整个前缀 {#listing}
 

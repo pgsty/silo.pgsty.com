@@ -12,7 +12,7 @@ draft: false
 url: "/zh/blog/design/cors-replication-trust/"
 ---
 
-本文记录通过 [PR #101](https://github.com/pgsty/silo/pull/101)（提交 `938603458` 至 `04b097fd9`）合入 SILO、编号为 [SN-2026-008](/zh/about/security-advisories/#sn-2026-008) 并随 [Server 20260903](/zh/release/silo-20260903/) 发布的 CORS 热路径与复制请求信任边界修复。
+本文记录通过 [PR #101](https://github.com/pgsty/silo/pull/101)（提交 `938603458` 至 `04b097fd9`）合入 SILO、编号为 [SN-2026-008](/zh/about/security-advisories/#sn-2026-008) 并随 [Server 20260903](/zh/release/silo/20260903/) 发布的 CORS 热路径与复制请求信任边界修复。
 
 ## 概览 {#tldr}
 
@@ -210,4 +210,4 @@ X-Minio-Source-Replication-Request: true
 
 ## 结论 {#conclusion}
 
-该修复由 [`938603458`](https://github.com/pgsty/silo/commit/938603458d7af34ddf7d6a59b50a716e4cca13ba)（[PR #101](https://github.com/pgsty/silo/pull/101)）实现，并随 [Server 20260903](/zh/release/silo-20260903/) 发布，通过纯内存驻留 CORS 查询与鉴权后统一计算的复制信任边界，彻底消除了未认证桶元数据磁盘探测与未受信任复制请求头注入。
+该修复由 [`938603458`](https://github.com/pgsty/silo/commit/938603458d7af34ddf7d6a59b50a716e4cca13ba)（[PR #101](https://github.com/pgsty/silo/pull/101)）实现，并随 [Server 20260903](/zh/release/silo/20260903/) 发布，通过纯内存驻留 CORS 查询与鉴权后统一计算的复制信任边界，彻底消除了未认证桶元数据磁盘探测与未受信任复制请求头注入。

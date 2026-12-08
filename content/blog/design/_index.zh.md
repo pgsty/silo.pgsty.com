@@ -17,10 +17,10 @@ cascade:
 
 ## 2026 年 12 月：联合发布工程设计记录 {#december-2026-release}
 
-本节汇总随 2026 年 12 月联合发布（[SILO Server 20261207](/zh/release/silo-20261207/)、[Console 2.8.2](/zh/release/console-2.8.2/)、[mcli 20261207](/zh/release/mcli-20261207/) 与 [silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)）正式交付的核心工程设计记录：
+本节汇总随 2026 年 12 月联合发布（[SILO Server 20261207](/zh/release/silo/20261207/)、[Console 2.8.2](/zh/release/console/2.8.2/)、[mcli 20261207](/zh/release/mc/20261207/) 与 [silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)）正式交付的核心工程设计记录：
 
 - [多存储池内部配置一致性：在读取与重写前证明缺失](/zh/blog/design/multi-pool-config-consistency/)（`d156ce55b`、[PR #384](https://github.com/pgsty/silo/pull/384)、[PR #387](https://github.com/pgsty/silo/pull/387)）：为何 `.minio.sys` 的查找、条件写、正文读取与重写必须在仲裁归约前按盘证明缺失（`ceil(N/2)` 块盘明确缺失），并在最新活跃池原地重写、保证单调时间戳、隔离退役池，以及在投票节点断连时对命名空间锁等待执行有界快速失败（`#386`）。
-- [KMS 密钥级鉴权、IAM 桶资源匹配与 SSE-KMS 上传条件绑定](/zh/blog/design/kms-key-scope-and-iam-matching/)（[silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)、[PR #381](https://github.com/pgsty/silo/pull/381)、`1dfbdd27a`）：为何 KMS 密钥创建与状态路由按不做路径规整的字面名强制评估 `arn:minio:kms:::<key>` 资源、IAM 与桶策略如何拦截无前缀通配资源并隔离 `NotAction` 命名空间、桶级 `Resource`/`NotResource` 匹配如何守住 `SN-2026-004`，以及 SSE-KMS 上传条件如何绑定到显式请求头或已签名 `POST` 表单字段。
+- [KMS 密钥级鉴权、IAM 桶资源匹配与 SSE-KMS 上传条件绑定](/zh/blog/design/kms-key-scope-and-iam-matching/)（[silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)、[PR #381](https://github.com/pgsty/silo/pull/381)、`1dfbdd27a`）：为何 KMS 密钥创建与状态路由按不做路径规整的字面名强制评估 `arn:minio:kms:::<key>` 资源、IAM 与桶策略如何拦截无前缀通配资源并隔离 `NotAction` 命名空间、桶级 `Resource`/`NotResource` 匹配如何守住 `SN-2026-004`，以及 SSE-KMS 上传条件如何绑定到显式请求头或已签名 `POST` 表单字段。
 - [S3 列表分页：完整游标、目录对象冲突与精确前缀匹配](/zh/blog/design/list-pagination-markers/)（[#363](https://github.com/pgsty/silo/issues/363)、[#373](https://github.com/pgsty/silo/issues/373)、[PR #376](https://github.com/pgsty/silo/pull/376)）：冷盘游标、`max-keys=1` 目录对象同名冲突、精确前缀匹配与缓存跨块边界为何会提前结束列表，以及字节序后继开区间下界与单条前瞻如何闭合全部六条路径。
 - [覆盖写入分歧后的恢复](/zh/blog/design/split-overwrite-heal/)（[#361](https://github.com/pgsty/silo/issues/361)、[PR #360](https://github.com/pgsty/silo/pull/360)、[PR #377](https://github.com/pgsty/silo/pull/377)）：两次部分覆盖写入各留下一部分分片时，定点 heal 如何在校验完整内容与属性后再暂存并发布修复，同时保持前缀 `LIST` 异常可见。
 - [mcli 安全删除、镜像对账与本地暂存替换边界](/zh/blog/design/mcli-mirror-and-removal-safety/)（[mc#83](https://github.com/pgsty/mc/pull/83)、[mc#87](https://github.com/pgsty/mc/pull/87)、[mc#88](https://github.com/pgsty/mc/pull/88)、[mc#90](https://github.com/pgsty/mc/issues/90)、[mc#91](https://github.com/pgsty/mc/pull/91)、[mc#93](https://github.com/pgsty/mc/pull/93)）：普通 `rb` 为何采用带全目标预检与 `./<alias>` 本地路径保护的非递归删除、递归 `rm` 如何保留逐对象 WORM 失败并排干已确认删除，以及 `mirror --remove` 如何先完成完整对账并在已签名恢复锁下暂存本地下载。
@@ -28,7 +28,7 @@ cascade:
 
 ## 2026-11-11 发布前审查修复 {#november-11-pre-release-audit}
 
-本节所有服务端设计记录对应的修复均已随 [SILO Server 20261112](/zh/release/silo-20261112/)（`RELEASE.2026-11-12T00-00-00Z`）发布。
+本节所有服务端设计记录对应的修复均已随 [SILO Server 20261112](/zh/release/silo/20261112/)（`RELEASE.2026-11-12T00-00-00Z`）发布。
 
 - [站点复制 IAM 自愈：以锁内快照替代重入读锁，消除 RWMutex 永久死锁](/zh/blog/design/site-replication-lock-snapshots/)（[#341](https://github.com/pgsty/silo/issues/341)）：解释 `healIAMSystem` 在持有 `siteReplicationSys.Lock.RLock()` 期间跨越六条路径重入获取同一读锁，为何一旦遇上排队的配置写者就会触发 Go `sync.RWMutex` 永久互锁，以及先拷贝内存对端快照、释放锁后再访问底层存储为何既必要又充分。
 - [存储池退役：物理单调进度统计、纠删容错离线盘放行与损坏元数据拦截](/zh/blog/design/pool-decommission-physical-progress/)（[#334](https://github.com/pgsty/silo/issues/334)、[PR #335](https://github.com/pgsty/silo/pull/335)、[#340](https://github.com/pgsty/silo/issues/340)）：解释同名父对象（`a/b`）遮蔽子键（`a/b/c`）为何导致退役收尾卡住、并发删除同键兄弟版本为何遗留已迁出版本的源端残片，以及 `checkAfterDecomBucket` 如何在容忍纠删读仲裁范围内离线盘的同时，严守在线盘残留与损坏 `xl.meta` 元数据的安全门禁。
@@ -41,16 +41,16 @@ cascade:
 
 ## 2026-11-09 Console 多语言 {#november-9-console-languages}
 
-- [为 SILO 提供多语言支持](/zh/blog/design/console-languages/)：随 [Console 2.7.0](/zh/release/console-2.7.0/) 发布并内嵌于 [SILO Server 20261109](/zh/release/silo-20261109/) 的十语言界面（[Console 2.6.0](/zh/release/console-2.6.0/) 仅含中英文；涵盖 [#83](https://github.com/pgsty/silo-console/pull/83) 葡语贡献与 [silo#277](https://github.com/pgsty/silo/issues/277) 土耳其语需求），记录维护分级、英文回退与阿拉伯语 RTL，以及支持逐语言分包、全量加载决策的 gzip 和缓存实测。
+- [为 SILO 提供多语言支持](/zh/blog/design/console-languages/)：随 [Console 2.7.0](/zh/release/console/2.7.0/) 发布并内嵌于 [SILO Server 20261109](/zh/release/silo/20261109/) 的十语言界面（[Console 2.6.0](/zh/release/console/2.6.0/) 仅含中英文；涵盖 [#83](https://github.com/pgsty/silo-console/pull/83) 葡语贡献与 [silo#277](https://github.com/pgsty/silo/issues/277) 土耳其语需求），记录维护分级、英文回退与阿拉伯语 RTL，以及支持逐语言分包、全量加载决策的 gzip 和缓存实测。
 
 ## 2026-11-06 发布验收中发现 {#november-6-found-in-release}
 
-- [局部视图不能把存在的对象报成不存在](/zh/blog/design/partial-view-read-404/)（已随 [SILO Server 20261109](/zh/release/silo-20261109/) 发布）：只能连上部分盘的节点，为什么会对存在的对象返回 404，以及为什么判定“不存在”必须要求每块盘都应答。
-- [Multipart 提交失败可能让上传卡死](/zh/blog/design/multipart-complete-retry/)（推迟至 [SILO Server 20261109](/zh/release/silo-20261109/) 之后）：未达到写 quorum 的提交为什么会让上传一直卡到过期清理，以及为什么修复推迟至 `SILO Server 20261109` 之后的版本与存储 RPC fencing 一并交付。
+- [局部视图不能把存在的对象报成不存在](/zh/blog/design/partial-view-read-404/)（已随 [SILO Server 20261109](/zh/release/silo/20261109/) 发布）：只能连上部分盘的节点，为什么会对存在的对象返回 404，以及为什么判定“不存在”必须要求每块盘都应答。
+- [Multipart 提交失败可能让上传卡死](/zh/blog/design/multipart-complete-retry/)（推迟至 [SILO Server 20261109](/zh/release/silo/20261109/) 之后）：未达到写 quorum 的提交为什么会让上传一直卡到过期清理，以及为什么修复推迟至 `SILO Server 20261109` 之后的版本与存储 RPC fencing 一并交付。
 
 ## 2026-11-04 发布阻塞的生命周期修复 {#november-4-release-blocking-lifecycle}
 
-本节所有服务端设计记录对应的修复已随 [SILO Server 20261109](/zh/release/silo-20261109/) 发布；Console 配额校验修复已随独立版 [Console 2.6.0](/zh/release/console-2.6.0/) 与 [Console 2.7.0](/zh/release/console-2.7.0/) 发布，并内嵌于 [SILO Server 20261109](/zh/release/silo-20261109/)。
+本节所有服务端设计记录对应的修复已随 [SILO Server 20261109](/zh/release/silo/20261109/) 发布；Console 配额校验修复已随独立版 [Console 2.6.0](/zh/release/console/2.6.0/) 与 [Console 2.7.0](/zh/release/console/2.7.0/) 发布，并内嵌于 [SILO Server 20261109](/zh/release/silo/20261109/)。
 
 - [多池生命周期过期：按整个对象决策](/zh/blog/design/multi-pool-lifecycle-expiry/)（[#278](https://github.com/pgsty/silo/issues/278)、[#279](https://github.com/pgsty/silo/pull/279)）：解释只按单个池内版本做出的过期判断，为何会隐藏、删除或复活另一个池中的版本，以及为什么在对象锁内按合并版本列表复核是最小而完整的修复。
 - [恢复副本：过期的是副本，不是对象](/zh/blog/design/restored-copy-expiry/)（[#281](https://github.com/pgsty/silo/issues/281)、[#282](https://github.com/pgsty/silo/pull/282)）：解释当前版本的恢复副本过期为何会隐藏对象或抹掉更早的 null 版本，以及哪些存储层与原生恢复防护要与精确版本修复一起交付。
@@ -59,12 +59,12 @@ cascade:
 - [失败写入与幽灵空前缀](/zh/blog/design/failed-rename-empty-prefix/)（[#285](https://github.com/pgsty/silo/issues/285)、[#286](https://github.com/pgsty/silo/pull/286)）：解释暂存数据在远端 rename 之前消失的写入，为何会留下空对象目录并在之后被列为空前缀，以及为什么在两条 rename 失败路径上清理它就足够。
 - [Heal 演练不能删除数据](/zh/blog/design/heal-dry-run-safety/)（源自 [#280](https://github.com/pgsty/silo/pull/280)）：解释 heal 演练为何会删掉 dangling 对象最后的元数据副本，并在远端节点上执行真实的桶 heal，以及为什么提前返回加上把演练标志传给 peer 能同时关闭这两条路径。
 - [生命周期"删除全部版本"只能作用于一个 key](/zh/blog/design/ilm-delete-all-exact-key/)（在审查 [#278](https://github.com/pgsty/silo/issues/278) 修复时发现）：解释 ExpiredObjectAllVersions、DelMarkerExpiration 和批量过期的默认 purge 为何会删除过期 key 名下的所有其他 key，以及为什么在复核后按版本 ID 只清理该 key 自身的版本，是最小而安全的修复。
-- [Console 的桶配额：列表显示与数值校验](/zh/blog/design/console-quota-numeric-validation/)（[silo-console#72](https://github.com/pgsty/silo-console/issues/72)、[silo-console#73](https://github.com/pgsty/silo-console/issues/73)）：解释 Console 设置的配额为何在桶列表中显示为"-"、创建桶时为何会把超大配额变成 1 字节、两者的来源，以及随独立版 [Console 2.6.0](/zh/release/console-2.6.0/) 与 [Console 2.7.0](/zh/release/console-2.7.0/) 发布并内嵌于 [SILO Server 20261109](/zh/release/silo-20261109/) 的修复范围。
+- [Console 的桶配额：列表显示与数值校验](/zh/blog/design/console-quota-numeric-validation/)（[silo-console#72](https://github.com/pgsty/silo-console/issues/72)、[silo-console#73](https://github.com/pgsty/silo-console/issues/73)）：解释 Console 设置的配额为何在桶列表中显示为"-"、创建桶时为何会把超大配额变成 1 字节、两者的来源，以及随独立版 [Console 2.6.0](/zh/release/console/2.6.0/) 与 [Console 2.7.0](/zh/release/console/2.7.0/) 发布并内嵌于 [SILO Server 20261109](/zh/release/silo/20261109/) 的修复范围。
 - [大型单池集群的锁域](/zh/blog/design/single-pool-lock-domains/)：解释在 18 台及以上主机的单池集群中，DELETE 与 CopyObject 为何无法与同一 key 上的 PUT 互斥，哪些布局受影响，以及关闭它的路由改动。
 
 ## 2026-11-01 存储池迁移完整性审查 {#november-1-pool-migration-integrity}
 
-本节所有存储池迁移与分层清理修复已随 [SILO Server 20261109](/zh/release/silo-20261109/) 发布。
+本节所有存储池迁移与分层清理修复已随 [SILO Server 20261109](/zh/release/silo/20261109/) 发布。
 
 - [存储池迁移完整性审查：#261、#263 与 #265](/zh/blog/design/pool-migration-integrity-review/)：维护者对三个问题及其修复的审查，记录 #266 的贡献合并、#276 的维护者后续修复、验证证据与合并顺序。
 - [混合 EC 布局与迁移列表](/zh/blog/design/mixed-ec-migration-listing/)（[#261](https://github.com/pgsty/silo/issues/261)、[#262](https://github.com/pgsty/silo/pull/262)）：解释一次未完成的降级覆写为何会让可读对象从 decommission/rebalance 列表中消失，以及 #262 为何以最小范围解决问题。
@@ -92,7 +92,7 @@ cascade:
 
 ## Server 20261018 核心设计记录 {#server-20261018-key-design-notes}
 
-围绕 [Server 20261018 正式版](/zh/release/silo-20261018/)的核心架构改动，请参阅：
+围绕 [Server 20261018 正式版](/zh/release/silo/20261018/)的核心架构改动，请参阅：
 
 - [Object Lock 治理保留期与覆写防护](/zh/blog/design/governance-retention-bypass-repair/)（`SN-2026-015`、`SN-2026-016`）
 - [IAM Admin 凭据授权边界](/zh/blog/design/iam-admin-authorization/)（`SN-2026-017`）

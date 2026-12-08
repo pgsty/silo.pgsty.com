@@ -12,7 +12,7 @@ url: "/blog/design/mcli-support-perf-results/"
 
 ## Implementation and original failures {#evidence}
 
-This design describes the `support perf` implementation merged in [pgsty/mc#87](https://github.com/pgsty/mc/pull/87) and shipped in [mcli 20261207](/release/mcli-20261207/) (`RELEASE.2026-12-07T07-00-00Z`). The initial implementation used `madmin-go/v3 v3.0.110` and was tested against SILO 20261112. The benchmark handlers reviewed for that work match the public source at `cbe1603b2`. [SILO benchmark handlers](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [Command behavior and exit status](/reference/minio-mc/mc-support-perf/#results)
+This design describes the `support perf` implementation merged in [pgsty/mc#87](https://github.com/pgsty/mc/pull/87) and shipped in [mcli 20261207](/release/mc/20261207/) (`RELEASE.2026-12-07T07-00-00Z`). The initial implementation used `madmin-go/v3 v3.0.110` and was tested against SILO 20261112. The benchmark handlers reviewed for that work match the public source at `cbe1603b2`. [SILO benchmark handlers](https://github.com/pgsty/silo/blob/cbe1603b2ccdacded04aacd08b7712bbed050d97/cmd/admin-handlers.go) · [Command behavior and exit status](/reference/minio-mc/mc-support-perf/#results)
 
 Before the repair, an explicit `perf net` in JSON mode on standalone SILO printed `{}` and exited 0. The published mcli 20261112 gives that result for a 501 `NotImplemented` response. An early patch corrected that case, but its all-denied test checked only network, drive and object errors and overlooked the client upload.
 

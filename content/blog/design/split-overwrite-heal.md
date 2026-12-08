@@ -10,7 +10,7 @@ weight: 10
 url: "/blog/design/split-overwrite-heal/"
 ---
 
-**[SILO Server 20261207](/release/silo-20261207/)** ([PR #377](https://github.com/pgsty/silo/pull/377)) updates object healing for split overwrites, with follow-up bucket dry-run drive-state reporting in [`be8f3a90d`](https://github.com/pgsty/silo/commit/be8f3a90d). On the November 12 release, a targeted heal could already recover the reported inline object. An external object with the same layout exposed a separate error in how heal opened surviving parts. The empty `CheckParts` response fixed by #360 can interrupt healing independently. [Migration report #361](https://github.com/pgsty/silo/issues/361) · [November 12 release](/release/silo-20261112/) · [PR #360](https://github.com/pgsty/silo/pull/360) · [PR #377](https://github.com/pgsty/silo/pull/377)
+**[SILO Server 20261207](/release/silo/20261207/)** ([PR #377](https://github.com/pgsty/silo/pull/377)) updates object healing for split overwrites, with follow-up bucket dry-run drive-state reporting in [`be8f3a90d`](https://github.com/pgsty/silo/commit/be8f3a90d). On the November 12 release, a targeted heal could already recover the reported inline object. An external object with the same layout exposed a separate error in how heal opened surviving parts. The empty `CheckParts` response fixed by #360 can interrupt healing independently. [Migration report #361](https://github.com/pgsty/silo/issues/361) · [November 12 release](/release/silo/20261112/) · [PR #360](https://github.com/pgsty/silo/pull/360) · [PR #377](https://github.com/pgsty/silo/pull/377)
 
 ## Why a prefix stalls {#listing}
 

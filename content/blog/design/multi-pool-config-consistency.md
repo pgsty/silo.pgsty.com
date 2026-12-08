@@ -9,7 +9,7 @@ weight: 10
 url: "/blog/design/multi-pool-config-consistency/"
 ---
 
-**Shipped in [SILO Server 20261207](/release/silo-20261207/) ([`d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b), [PR #384](https://github.com/pgsty/silo/pull/384) [`02abeb806`](https://github.com/pgsty/silo/commit/02abeb806), and [PR #387](https://github.com/pgsty/silo/pull/387) [`84fd5f8ad`](https://github.com/pgsty/silo/commit/84fd5f8ad)).**
+**Shipped in [SILO Server 20261207](/release/silo/20261207/) ([`d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b), [PR #384](https://github.com/pgsty/silo/pull/384) [`02abeb806`](https://github.com/pgsty/silo/commit/02abeb806), and [PR #387](https://github.com/pgsty/silo/pull/387) [`84fd5f8ad`](https://github.com/pgsty/silo/commit/84fd5f8ad)).**
 
 Internal cluster metadata — IAM records, bucket configurations, replication state, and usage caches — is stored as objects inside the `.minio.sys` metadata bucket across the same erasure pools that hold user data. In multi-pool deployments, a configuration key can reside on one pool while other pools hold either nothing or an older copy left by an earlier write or pool migration. When a read or rewrite misclassifies an unreachable or corrupt pool as empty, SILO can silently reset configuration to defaults or create split copies across pools.
 
@@ -70,4 +70,4 @@ Multi-pool `.minio.sys` namespace locks remain anchored on Pool 0 (`erasureServe
 
 `cmd/erasure-server-pool-config-edge_test.go`, `cmd/erasure-server-pool-config-rewrite_test.go`, and the `dsync` lock-quorum suites in [PR #387](https://github.com/pgsty/silo/pull/387) cover 25+ targeted scenarios, including `TestConfigCorruptHoldersAreNotAbsence`, `TestSinglePoolConfigAbsenceProof`, `TestConfigOfflineHoldersAreNotAbsence`, `TestConfigPrechecksProveAbsence`, `TestConfigBodyReadFailureIsNotAbsence`, `TestConfigAbsenceNeedsNoSecondRead`, `TestConfigTieKeepsServedCopy`, `TestConfigRewriteSortsAfterReplacedCopy`, `TestConfigRewriteSortsAfterSuspendedCopy`, `TestConfigMoveRetiresOlderCopies`, `TestConfigWriteWithPoolDown`, `TestConfigDeleteAcrossPools`, `TestConfigDeleteLeftoverIsAbsence`, and `TestConfigMoveCacheNameIsExact`.
 
-[PR #384](https://github.com/pgsty/silo/pull/384) · [PR #387](https://github.com/pgsty/silo/pull/387) · [Issue #386](https://github.com/pgsty/silo/issues/386) · [SILO 20261207 Release Notes](/release/silo-20261207/)
+[PR #384](https://github.com/pgsty/silo/pull/384) · [PR #387](https://github.com/pgsty/silo/pull/387) · [Issue #386](https://github.com/pgsty/silo/issues/386) · [SILO 20261207 Release Notes](/release/silo/20261207/)

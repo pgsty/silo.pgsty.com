@@ -9,7 +9,7 @@ weight: 10
 url: "/zh/blog/design/multi-pool-config-consistency/"
 ---
 
-**已随 [SILO Server 20261207](/zh/release/silo-20261207/) 正式发布（[`d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b)、[PR #384](https://github.com/pgsty/silo/pull/384) [`02abeb806`](https://github.com/pgsty/silo/commit/02abeb806) 与 [PR #387](https://github.com/pgsty/silo/pull/387) [`84fd5f8ad`](https://github.com/pgsty/silo/commit/84fd5f8ad)）。**
+**已随 [SILO Server 20261207](/zh/release/silo/20261207/) 正式发布（[`d156ce55b`](https://github.com/pgsty/silo/commit/d156ce55b)、[PR #384](https://github.com/pgsty/silo/pull/384) [`02abeb806`](https://github.com/pgsty/silo/commit/02abeb806) 与 [PR #387](https://github.com/pgsty/silo/pull/387) [`84fd5f8ad`](https://github.com/pgsty/silo/commit/84fd5f8ad)）。**
 
 集群内部元数据（IAM 记录、存储桶配置、复制状态与用量缓存等）以对象形式保存在 `.minio.sys` 元数据桶中，分布在承载业务数据的同一组纠删码存储池里。在多存储池部署中，同一个配置键可能位于某个存储池，而其他存储池要么没有副本，要么残留历史写入或池迁移留下的旧副本。一旦读取或重写把失联或元数据损坏的存储池误判为“空”，SILO 就可能静默回退到默认配置，或在多个池间分裂出冲突副本。
 
@@ -70,4 +70,4 @@ url: "/zh/blog/design/multi-pool-config-consistency/"
 
 `cmd/erasure-server-pool-config-edge_test.go`、`cmd/erasure-server-pool-config-rewrite_test.go` 以及 [PR #387](https://github.com/pgsty/silo/pull/387) 的 `dsync` 锁仲裁测试覆盖了 25+ 项边界场景，包括 `TestConfigCorruptHoldersAreNotAbsence`、`TestSinglePoolConfigAbsenceProof`、`TestConfigOfflineHoldersAreNotAbsence`、`TestConfigPrechecksProveAbsence`、`TestConfigBodyReadFailureIsNotAbsence`、`TestConfigAbsenceNeedsNoSecondRead`、`TestConfigTieKeepsServedCopy`、`TestConfigRewriteSortsAfterReplacedCopy`、`TestConfigRewriteSortsAfterSuspendedCopy`、`TestConfigMoveRetiresOlderCopies`、`TestConfigWriteWithPoolDown`、`TestConfigDeleteAcrossPools`、`TestConfigDeleteLeftoverIsAbsence` 与 `TestConfigMoveCacheNameIsExact`。
 
-[PR #384](https://github.com/pgsty/silo/pull/384) · [PR #387](https://github.com/pgsty/silo/pull/387) · [Issue #386](https://github.com/pgsty/silo/issues/386) · [SILO 20261207 发布说明](/zh/release/silo-20261207/)
+[PR #384](https://github.com/pgsty/silo/pull/384) · [PR #387](https://github.com/pgsty/silo/pull/387) · [Issue #386](https://github.com/pgsty/silo/issues/386) · [SILO 20261207 发布说明](/zh/release/silo/20261207/)
