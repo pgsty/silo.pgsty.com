@@ -74,7 +74,7 @@ mc mb ~/mydata/mydir
 
 Directs [`mc mb`](#command-mc.mb) to do nothing if the bucket or directory already exists.
 
-In [SILO 20261207](/release/silo-20261207/) and later (commit [`0c28e14a8`](https://github.com/pgsty/silo/commit/0c28e14a8), [PR #375](https://github.com/pgsty/silo/pull/375)), a retry of `mcli mb --with-lock --ignore-existing` against an existing local bucket checks the stored protection settings.
+In [SILO 20261207](/release/silo/20261207/) and later (commit [`0c28e14a8`](https://github.com/pgsty/silo/commit/0c28e14a8), [PR #375](https://github.com/pgsty/silo/pull/375)), a retry of `mcli mb --with-lock --ignore-existing` against an existing local bucket checks the stored protection settings.
 
 - `409 BucketAlreadyOwnedByYou` means Object Lock and full-bucket versioning are enabled. `mcli` exits successfully.
 - `409 InvalidBucketState` indicates missing or inconsistent protection settings. `mcli` exits with an error. Before using the bucket for backups, [verify its settings](/administration/object-management/object-retention/#verify-bucket-protection).

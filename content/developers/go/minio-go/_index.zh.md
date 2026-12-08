@@ -8,7 +8,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**SILO 20261207 配套 SDK：** [SILO 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）、[Console v2.8.2](/zh/release/console-2.8.2/)、[mcli 20261207](/zh/release/mcli-20261207/) 与 [silo-pkg v3.17.3](/zh/release/pkg-3.17.3/) 统一采用 Go `1.27.4`（修复 `GO-2026-6859`）构建，并锁定上游 `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`（基于上游提交 `e5ff8843d678` 的 Go 伪版本）。该提交校验流式 `Core` 对象与分段上传的声明长度、在背压下向调用方传递 `ListIncompleteUploads` 终态错误，并保留此前的分片短流截断、`ReadAt`/seek 边界与批量删除修复；并行 GET/Compose 仍默认关闭，需显式开启。详见[组件版本矩阵](/zh/compatibility/versions/)与 [silo-pkg 3.17.3 发布说明](/zh/release/pkg-3.17.3/)。
+**SILO 20261207 配套 SDK：** [SILO 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`）、[Console v2.8.2](/zh/release/console/2.8.2/)、[mcli 20261207](/zh/release/mc/20261207/) 与 [silo-pkg v3.17.3](/zh/release/pkg/3.17.3/) 统一采用 Go `1.27.4`（修复 `GO-2026-6859`）构建，并锁定上游 `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`（基于上游提交 `e5ff8843d678` 的 Go 伪版本）。该提交校验流式 `Core` 对象与分段上传的声明长度、在背压下向调用方传递 `ListIncompleteUploads` 终态错误，并保留此前的分片短流截断、`ReadAt`/seek 边界与批量删除修复；并行 GET/Compose 仍默认关闭，需显式开启。详见[组件版本矩阵](/zh/compatibility/versions/)与 [silo-pkg 3.17.3 发布说明](/zh/release/pkg/3.17.3/)。
 
 ## MinIO Go SDK {#go-sdk}
 

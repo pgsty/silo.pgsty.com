@@ -11,12 +11,12 @@ upstream_modified: true
 
 ## 内嵌与独立 Console（SILO 20261207 / Console v2.8.2） {#embedded-compatibility}
 
-[SILO 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）内嵌 [Console v2.8.2](/zh/release/console-2.8.2/)；独立部署使用镜像 `docker.io/pgsty/silo-console:v2.8.2`。单独更新独立部署的 Console 二进制或容器镜像**不会**替换旧版 `silo` 服务端二进制内嵌的 Console。
+[SILO 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`）内嵌 [Console v2.8.2](/zh/release/console/2.8.2/)；独立部署使用镜像 `docker.io/pgsty/silo-console:v2.8.2`。单独更新独立部署的 Console 二进制或容器镜像**不会**替换旧版 `silo` 服务端二进制内嵌的 Console。
 
 Console `v2.8.2` 包含以下运行与运维能力：
 
 - **Go 1.27.4 与入站 HTTPS TLS 密钥交换组：** 基于 Go `1.27.4` 构建（修复 `GO-2026-6859`），入站 HTTPS 监听器遵循 Go 默认 TLS 密钥交换组，不再将 `CurvePreferences` 固定为 `CurveP256`（[`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)）。
-- **IAM 与 KMS 策略对齐：** 升级 [`silo-pkg v3.17.3`](/zh/release/pkg-3.17.3/)，对齐 KMS 密钥 ARN 字面校验（`arn:minio:kms:::<key-pattern>`）、SSE-KMS 密钥 ID 规范化以及桶级裸桶 `Resource`/`NotResource` 匹配。
+- **IAM 与 KMS 策略对齐：** 升级 [`silo-pkg v3.17.3`](/zh/release/pkg/3.17.3/)，对齐 KMS 密钥 ARN 字面校验（`arn:minio:kms:::<key-pattern>`）、SSE-KMS 密钥 ID 规范化以及桶级裸桶 `Resource`/`NotResource` 匹配。
 - **存储桶表格与弹窗可靠性：** 按实际渲染容器宽度（`ResizeObserver`）动态计算**存储桶**列表列宽并保持滚动条对称留白（[`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)），同时修复按 `Escape` 关闭上一弹窗后立即打开新弹窗时实例被提前清理的问题。
 - **十种界面语言与文档路由（自 `v2.7.0` 起）：** 登录页菜单与命令面板提供十种界面语言（含阿拉伯语从右向左布局，详见[设计记录](/zh/blog/design/console-languages/)）；简体中文界面打开 `/zh/` 中文文档，其余界面语言打开英文文档。
 - **API 文档与普通 HTTP 浏览器操作（自 `v2.7.0` 起）：** 在 `/api/v1/docs` 提供基于 Redoc 3 的 API 文档（`/swagger.json` 直接路由至后端 API），在普通 HTTP（`http://<ip>:9001`）下支持**计算文件夹大小**与复制 SSE-C 解密密钥，并对畸形或截断的分段上传返回 HTTP `400`。
@@ -59,7 +59,7 @@ Server 的 S3 策略保持不变。设置 `none`/`off` 时，S3 也会忽略内�
 ## 对象分享 {#object-sharing}
 
 > [!NOTE]
-> **Console v2.4.1：** [#56](https://github.com/pgsty/silo-console/pull/56) 实现了以下请求边界，并随 [v2.4.1](/zh/release/console-2.4.1/) 发布。[Server #209](https://github.com/pgsty/silo/pull/209) 接入了对应的内嵌行为。详见[组件说明](/zh/compatibility/versions/#console-sharing)。
+> **Console v2.4.1：** [#56](https://github.com/pgsty/silo-console/pull/56) 实现了以下请求边界，并随 [v2.4.1](/zh/release/console/2.4.1/) 发布。[Server #209](https://github.com/pgsty/silo/pull/209) 接入了对应的内嵌行为。详见[组件说明](/zh/compatibility/versions/#console-sharing)。
 
 该修复无需新增配置，请求限制始终执行，正常分享继续可用。`CONSOLE_SHARE_MINIO_URL` 仍只选择生成的链接格式。匿名代理仅允许下载对象内容的 GET 请求：
 

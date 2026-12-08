@@ -21,7 +21,7 @@ upstream_modified: true
 >
 > 删除存储桶会永久删除其配置。使用 `--force` 时，mcli 还会尝试删除桶内数据，包括所有[对象版本](/zh/administration/object-management/object-versioning/#minio-bucket-versioning)。桶配置包括 [生命周期管理](/zh/administration/object-management/object-lifecycle-management/#minio-lifecycle-management) 或 [复制](/zh/administration/bucket-replication/#minio-bucket-replication-serverside)。
 
-在 [mcli 20261207](/zh/release/mcli-20261207/)（[`pgsty/mc#87`](https://github.com/pgsty/mc/pull/87)、[`pgsty/mc#93`](https://github.com/pgsty/mc/pull/93)、`3713ca1e`）中，`mcli rb` 会先对全部目标参数一次性完成客户端预检解析，再请求 SILO 直接删除空桶或请求文件系统直接删除空目录，不再预先列举目标内容。已有的对象版本、删除标记或并发写入均会使后端拒绝删除并保留数据（此前的 `mcli 20261112` 会先列举目标，且可能在成功删除本地目录后仍报告 `ENOENT` 并退出 1）。S3 目标须明确指定存储桶（含 `tenant:bucket`）或站点根；S3 对象／前缀路径（`alias/bucket/prefix`）、空缺或点段桶名、上溯至 `/` 的路径以及本地文件系统根目录即使传入 `--force --dangerous` 也会在预检阶段无条件拒绝。
+在 [mcli 20261207](/zh/release/mc/20261207/)（[`pgsty/mc#87`](https://github.com/pgsty/mc/pull/87)、[`pgsty/mc#93`](https://github.com/pgsty/mc/pull/93)、`3713ca1e`）中，`mcli rb` 会先对全部目标参数一次性完成客户端预检解析，再请求 SILO 直接删除空桶或请求文件系统直接删除空目录，不再预先列举目标内容。已有的对象版本、删除标记或并发写入均会使后端拒绝删除并保留数据（此前的 `mcli 20261112` 会先列举目标，且可能在成功删除本地目录后仍报告 `ENOENT` 并退出 1）。S3 目标须明确指定存储桶（含 `tenant:bucket`）或站点根；S3 对象／前缀路径（`alias/bucket/prefix`）、空缺或点段桶名、上溯至 `/` 的路径以及本地文件系统根目录即使传入 `--force --dangerous` 也会在预检阶段无条件拒绝。
 
 {{< tabs group="example-syntax" >}}
 {{< tab label="EXAMPLE" value="example" >}}

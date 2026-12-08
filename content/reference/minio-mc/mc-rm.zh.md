@@ -25,7 +25,7 @@ upstream_modified: true
 >
 > [`mc rm`](#command-mc.rm) 支持在一条命令中删除多个对象 *或* 文件。 建议使用 [`--dry-run`](#mc.rm.-dry-run) 选项验证操作仅作用于预期的对象/文件。
 
-**递归删除错误边界（mcli 20261207）：** 自 [mcli 20261207](/zh/release/mcli-20261207/)（[`pgsty/mc#91`](https://github.com/pgsty/mc/pull/91)）起，递归 `mcli rm` 在遇到单对象 WORM/Object Lock 或权限拒绝时会记录失败对象键及版本 ID 并继续处理独立对象（命令最终返回非零退出码）；遇到请求级或传输级失败时会在边界停止后续批次及剩余存储桶，同时排空并输出已确认的删除回执，并在回执中原样保留 S3 对象键路径（包括 `.`、`..` 与连续斜杠）。详见 [mcli Mirror 与删除安全设计](/zh/blog/design/mcli-mirror-and-removal-safety/)。
+**递归删除错误边界（mcli 20261207）：** 自 [mcli 20261207](/zh/release/mc/20261207/)（[`pgsty/mc#91`](https://github.com/pgsty/mc/pull/91)）起，递归 `mcli rm` 在遇到单对象 WORM/Object Lock 或权限拒绝时会记录失败对象键及版本 ID 并继续处理独立对象（命令最终返回非零退出码）；遇到请求级或传输级失败时会在边界停止后续批次及剩余存储桶，同时排空并输出已确认的删除回执，并在回执中原样保留 S3 对象键路径（包括 `.`、`..` 与连续斜杠）。详见 [mcli Mirror 与删除安全设计](/zh/blog/design/mcli-mirror-and-removal-safety/)。
 
 {{< tabs group="tab1-tab2" >}}
 {{< tab label="示例" value="tab1" >}}
@@ -373,11 +373,11 @@ MinIO 支持在单个存储桶中保留对象的多个 [版本](/zh/administrati
 
 ### PGSTY mcli 安全与退出码（`mcli 20261109`） {#mcli-safety}
 
-在 [`mcli 20261109`](/zh/release/mcli-20261109/) 中：
+在 [`mcli 20261109`](/zh/release/mc/20261109/) 中：
 
 - `--purge` 与 [`--dry-run`](#mc.rm.-dry-run)（`--fake`）同时使用时保持只读，仅预览目标前缀而不发送 `?purge=true` `DELETE` 请求。
 - 命名空间删除保护适用于每个命令行目标与每个 [`--stdin`](#mc.rm.-stdin) 目标。多参数调用会在执行删除前预先校验全部命令行目标，避免前置存储桶或路径绕过后续站点根目标所需的 [`--dangerous`](#mc.rm.-dangerous)；`--stdin` 也会在删除每个输入目标前强制校验 `--dangerous`。
-- 批量删除会在继续删除其他独立、未受保护对象的同时，将权限错误（`mcli 20260916+`）与 WORM 保护错误（[`mcli 20261109`](/zh/release/mcli-20261109/)）保留到最终退出状态（返回退出码 `1`）。
+- 批量删除会在继续删除其他独立、未受保护对象的同时，将权限错误（`mcli 20260916+`）与 WORM 保护错误（[`mcli 20261109`](/zh/release/mc/20261109/)）保留到最终退出状态（返回退出码 `1`）。
 
 ### S3 兼容性 {#s3-compatibility}
 

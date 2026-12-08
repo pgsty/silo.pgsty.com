@@ -23,12 +23,12 @@ upstream_modified: true
 
 ## 升级前准备 {#prerequisites}
 
-**升级到 [SILO 20261207](/zh/release/silo-20261207/)：**
+**升级到 [SILO 20261207](/zh/release/silo/20261207/)：**
 
-- 遵循 [20261207 升级检查清单](/zh/release/silo-20261207/#upgrade)，核对 [KMS 密钥范围策略](/zh/administration/identity-access-management/policy-based-access-control/#kms-key-resources)（`arn:minio:kms:::<key-pattern>` 字面匹配且不做文件系统路径规整）、显式 SSE-KMS 上传请求条件、多池 `.minio.sys` 配置读写一致性与受控分布式锁法定多数（[多池配置一致性设计](/zh/blog/design/multi-pool-config-consistency/)）以及内嵌 Console `v2.8.2` 对齐。
-- 若跨 `20261112` 升级，请同时核对 [20261112 升级检查清单](/zh/release/silo-20261112/#upgrade)中的服务账号内联策略保留（`SN-2026-021`）、严格策略 JSON 校验（`silo-pkg v3.16.1+`）与显式版本 `DeleteObjects` 顺序执行。
+- 遵循 [20261207 升级检查清单](/zh/release/silo/20261207/#upgrade)，核对 [KMS 密钥范围策略](/zh/administration/identity-access-management/policy-based-access-control/#kms-key-resources)（`arn:minio:kms:::<key-pattern>` 字面匹配且不做文件系统路径规整）、显式 SSE-KMS 上传请求条件、多池 `.minio.sys` 配置读写一致性与受控分布式锁法定多数（[多池配置一致性设计](/zh/blog/design/multi-pool-config-consistency/)）以及内嵌 Console `v2.8.2` 对齐。
+- 若跨 `20261112` 升级，请同时核对 [20261112 升级检查清单](/zh/release/silo/20261112/#upgrade)中的服务账号内联策略保留（`SN-2026-021`）、严格策略 JSON 校验（`silo-pkg v3.16.1+`）与显式版本 `DeleteObjects` 顺序执行。
 
-**升级到 [SILO 20261109](/zh/release/silo-20261109/)（从 `20261109` 之前版本跨版升级时同样适用）：**
+**升级到 [SILO 20261109](/zh/release/silo/20261109/)（从 `20261109` 之前版本跨版升级时同样适用）：**
 
 - 先停止 batch 提交，排空或取消全部未完成作业（包括暂停的作业）。新作业清单和进度报告采用 20261026 不支持的格式；旧格式未完成作业在全部节点升级后需要重新提交，已完成作业保持完成。仍有新作业待执行时不要回退。按[批处理升级与回退清单](/zh/administration/batch-framework/#upgrade-20261109)核对已完成工作。
 - 单池的各纠删集不全在同一组主机上时（自动布局通常为 18 台及以上），必须排空并停止所有旧进程后再启动新版本，不能滚动升级。旧、新节点的删除和复制锁域不同。

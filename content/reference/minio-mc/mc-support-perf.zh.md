@@ -40,7 +40,7 @@ upstream_modified: true
 
 `mcli support perf ALIAS` 依次运行 `net`、`drive`、`object` 和 `client`。站点间测速需显式选择 `site-replication`。
 
-下文的结果、退出码、参数校验和客户端上传计时适用于 [mcli 20261207](/zh/release/mcli-20261207/) 及更高版本（在早期的 [mcli 20261112](/zh/release/mcli-20261112/) 中，单节点 SILO 返回 HTTP 501 时，显式运行 `mcli --json support perf net ALIAS` 可能输出 `{}` 并退出 0）。
+下文的结果、退出码、参数校验和客户端上传计时适用于 [mcli 20261207](/zh/release/mc/20261207/) 及更高版本（在早期的 [mcli 20261112](/zh/release/mc/20261112/) 中，单节点 SILO 返回 HTTP 501 时，显式运行 `mcli --json support perf net ALIAS` 可能输出 `{}` 并退出 0）。
 
 - **退出 0** 表示所有适用的测试成功，且需要保存的归档已写入。默认组合可以跳过不适用的网络或磁盘测速。
 
@@ -269,7 +269,7 @@ mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--a
 
 *Required*
 
-默认组合和单项测速都需指定目标部署的[别名](/zh/reference/minio-mc/mc-alias-set/#alias)。在 mcli 20261112 上，如果已配置名为 `client` 的别名，单写 `client` 可能运行默认组合。在 [mcli 20261207](/zh/release/mcli-20261207/) 及更高版本中，子命令缺少别名时退出 1，不发起请求。文本模式显示用法，`--json` 输出一个用法错误。如果别名与子命令同名，在别名末尾加 `/` 即可选择默认组合。例如，`mcli support perf client/` 在别名 `client` 上运行默认组合，`mcli support perf client client` 在该别名上只测上传。
+默认组合和单项测速都需指定目标部署的[别名](/zh/reference/minio-mc/mc-alias-set/#alias)。在 mcli 20261112 上，如果已配置名为 `client` 的别名，单写 `client` 可能运行默认组合。在 [mcli 20261207](/zh/release/mc/20261207/) 及更高版本中，子命令缺少别名时退出 1，不发起请求。文本模式显示用法，`--json` 输出一个用法错误。如果别名与子命令同名，在别名末尾加 `/` 即可选择默认组合。例如，`mcli support perf client/` 在别名 `client` 上运行默认组合，`mcli support perf client client` 在该别名上只测上传。
 
 ##### `--duration` {#mc.support.perf.-duration}
 
@@ -291,4 +291,4 @@ mc [GLOBAL FLAGS] support perf site-replication ALIAS [--duration DURATION] [--a
 
 ## 行为说明 {#behavior}
 
-20261109 版修正了终端中 `site-replication` 的吞吐量计算。mcli 按发送、接收各自的实际耗时计算速率，保留小数秒。例如，0.5 秒发送 1 MiB 对应 2 MiB/s。[mcli 20261109 发布说明](/zh/release/mcli-20261109/)
+20261109 版修正了终端中 `site-replication` 的吞吐量计算。mcli 按发送、接收各自的实际耗时计算速率，保留小数秒。例如，0.5 秒发送 1 MiB 对应 2 MiB/s。[mcli 20261109 发布说明](/zh/release/mc/20261109/)

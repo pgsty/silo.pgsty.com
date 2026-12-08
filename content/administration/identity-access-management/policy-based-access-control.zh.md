@@ -197,11 +197,11 @@ MinIO 策略文档使用与 [AWS IAM Policy](https://docs.aws.amazon.com/IAM/lat
 >
 > 早期版本也会通过对象模式授权这些动作，因为桶级请求被拿去与字符串 `mybucket/` 匹配，而 `mybucket/*` 同样命中它。那是一种过度授予，参见上游 [minio/minio#20449](https://github.com/minio/minio/issues/20449)。在调整策略期间，可将 [`MINIO_API_LEGACY_BUCKET_RESOURCE_MATCH`](/zh/reference/minio-server/settings/core/#envvar.MINIO_API_LEGACY_BUCKET_RESOURCE_MATCH) 设为 `on` 恢复此前的行为。
 
-其余行为一律不变。`ListBucket`、`GetBucketLocation`、各类存储桶配置 **读取** 以及 `CreateBucket` 仍然可以通过对象模式获得授权，因此按这种写法配置的列举与供应流程照常工作。`Deny` 语句与 `NotResource` 排除的匹配方式一如既往，所以任何写在 `mybucket/*` 上的限制都不会被削弱。在 [silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)（[`pgsty/silo-pkg#17`](https://github.com/pgsty/silo-pkg/pull/17)）与 [SILO 20261207](/zh/release/silo-20261207/) 中，桶级 `Resource` 与 `NotResource` 匹配在保留 `SN-2026-004` 边界的前提下统一处理裸桶 ARN（`arn:aws:s3:::mybucket`）：`Allow` 配合 `NotResource` 需同时覆盖 `"bucket/"` 与 `"bucket"` 才放行，`Deny` 配合 `NotResource` 则绝不放宽限制。内置的 `readwrite`、`readonly`、`writeonly`、`diagnostics` 策略使用 `arn:aws:s3:::*`，不受影响。
+其余行为一律不变。`ListBucket`、`GetBucketLocation`、各类存储桶配置 **读取** 以及 `CreateBucket` 仍然可以通过对象模式获得授权，因此按这种写法配置的列举与供应流程照常工作。`Deny` 语句与 `NotResource` 排除的匹配方式一如既往，所以任何写在 `mybucket/*` 上的限制都不会被削弱。在 [silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)（[`pgsty/silo-pkg#17`](https://github.com/pgsty/silo-pkg/pull/17)）与 [SILO 20261207](/zh/release/silo/20261207/) 中，桶级 `Resource` 与 `NotResource` 匹配在保留 `SN-2026-004` 边界的前提下统一处理裸桶 ARN（`arn:aws:s3:::mybucket`）：`Allow` 配合 `NotResource` 需同时覆盖 `"bucket/"` 与 `"bucket"` 才放行，`Deny` 配合 `NotResource` 则绝不放宽限制。内置的 `readwrite`、`readonly`、`writeonly`、`diagnostics` 策略使用 `arn:aws:s3:::*`，不受影响。
 
 ### KMS 密钥资源与 SSE-KMS 条件 {#kms-key-resources}
 
-在 [silo-pkg v3.17.3](/zh/release/pkg-3.17.3/)（`44aa961`、`8258c0c`、`69d0635`）与 [SILO 20261207](/zh/release/silo-20261207/)（`1dfbdd27a`、[`PR #381`](https://github.com/pgsty/silo/pull/381)）中：
+在 [silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)（`44aa961`、`8258c0c`、`69d0635`）与 [SILO 20261207](/zh/release/silo/20261207/)（`1dfbdd27a`、[`PR #381`](https://github.com/pgsty/silo/pull/381)）中：
 
 - **KMS 密钥字面范围（`arn:minio:kms:::<key>`）：** 授予 `kms:CreateKey` 或 `kms:KeyStatus`（以及旧版 `admin:KMSCreateKey` / `admin:KMSKeyStatus`）的策略必须将 `Resource` 指定为 `arn:minio:kms:::<key-pattern>`（例如 `arn:minio:kms:::my-key`、`arn:minio:kms:::team-*` 或 `arn:minio:kms:::*`）或 `*`。KMS 密钥名按字面值匹配而不做文件系统路径规整（`team-a/`、`./team-a`、`other/../team-a` 不会匹配 `team-a`），且 KMS 密钥资源拒绝 `/`、裸 `arn:minio:kms:::` 以及混用 `Resource` + `NotResource` 的语句。
 - **无前缀通配资源严格拦截与 `NotAction` 命名空间隔离：** 策略写入（IAM、`BucketPolicy.ValidateStrict` 及批处理作业鉴权）严格拒绝有歧义的无前缀星号资源（如 `*-prod` 或重复星号 `***`），包含此类条目的存量策略保持可加载并保守求值（`Allow` 不授权，`Deny` 继续生效）；`NotAction` 语句保持 S3、S3 Tables 与 KMS 资源命名空间隔离，且存储桶策略拒绝非 S3 `NotAction` 条目。
@@ -875,7 +875,7 @@ s3:ExistingObjectTag/<key>
 
 作为 MinIO 服务器端复制的一部分，在同步 [删除操作](/zh/administration/object-management/object-delete/#minio-object-delete) 时需要此权限。
 
-自 [SILO 20261109](/zh/release/silo-20261109/)（`7e9ee6bef`）起，复制删除会严格遵守目标对象版本上的 Object Lock 法律保留（legal hold）与保留期（retention）。源端绕过 `GOVERNANCE` 保留期执行的物理版本删除不会在目标端绕过仍在生效的保留期，受保护的目标副本会拒绝复制删除，源端将持续重试直至目标端保护到期或解除。
+自 [SILO 20261109](/zh/release/silo/20261109/)（`7e9ee6bef`）起，复制删除会严格遵守目标对象版本上的 Object Lock 法律保留（legal hold）与保留期（retention）。源端绕过 `GOVERNANCE` 保留期执行的物理版本删除不会在目标端绕过仍在生效的保留期，受保护的目标副本会拒绝复制删除，源端将持续重试直至目标端保护到期或解除。
 
 支持以下附加 [condition keys](#minio-policy-conditions)：
 
@@ -1415,7 +1415,7 @@ SILO 配合 Console v2.4.1 与 pkg v3.14.1 后，修改自己的密码检查此�
 
 允许用户启动批处理作业运行。
 
-自 [SILO 20261109](/zh/release/silo-20261109/)（[#310](https://github.com/pgsty/silo/issues/310)）起，批处理 `expire` 与 `keyrotate` 作业会绑定已认证提交者的身份，并在整个执行期间持续校验该提交者在本地具备相应的 S3 数据操作权限，同时保留受 Object Lock 保护的版本。提交者凭证被吊销或禁用会终止作业；临时 IAM 或外部授权服务中断则会使作业暂停并在受限范围内重试。批处理鉴权会跳过策略映射中仍引用的已删除策略，仅当命中的 `Deny` 语句依赖后台执行时不存在的请求期上下文时才拒绝作业，并且在保持提交者凭证有效的元数据编辑与 LDAP 组成员刷新后继续正常运行（[#318](https://github.com/pgsty/silo/issues/318)–[#320](https://github.com/pgsty/silo/issues/320)）。
+自 [SILO 20261109](/zh/release/silo/20261109/)（[#310](https://github.com/pgsty/silo/issues/310)）起，批处理 `expire` 与 `keyrotate` 作业会绑定已认证提交者的身份，并在整个执行期间持续校验该提交者在本地具备相应的 S3 数据操作权限，同时保留受 Object Lock 保护的版本。提交者凭证被吊销或禁用会终止作业；临时 IAM 或外部授权服务中断则会使作业暂停并在受限范围内重试。批处理鉴权会跳过策略映射中仍引用的已删除策略，仅当命中的 `Deny` 语句依赖后台执行时不存在的请求期上下文时才拒绝作业，并且在保持提交者凭证有效的元数据编辑与 LDAP 组成员刷新后继续正常运行（[#318](https://github.com/pgsty/silo/issues/318)–[#320](https://github.com/pgsty/silo/issues/320)）。
 
 <a id="policy-action.admin:CancelBatchJob"></a>
 

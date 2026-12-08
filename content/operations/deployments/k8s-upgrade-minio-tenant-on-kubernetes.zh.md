@@ -6,13 +6,13 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [SILO Server 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261207 发布说明](/zh/release/silo-20261207/#upgrade)，`helm/silo` `7.3.0` 配置说明见 [SILO 20261207 Helm 说明](/zh/release/silo-20261207/#helm)。
+**版本说明：** 本页命令与输出示例以 [SILO Server 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261207 发布说明](/zh/release/silo/20261207/#upgrade)，`helm/silo` `7.3.0` 配置说明见 [SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)。
 
 <a id="minio-tenant" data-td-print-local></a>
 <a id="upgrade-a-minio-tenant"></a>
 <a id="minio-k8s-upgrade-minio-tenant"></a>
 
-以下步骤说明如何使用 Kustomize 或 Helm 升级单个 Silo Tenant，并涵盖独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) 的升级要点（[SILO 20261207 Helm 说明](/zh/release/silo-20261207/#helm)）。请先在非生产集群中测试确切的服务端镜像、Operator/Chart 版本与回滚流程。
+以下步骤说明如何使用 Kustomize 或 Helm 升级单个 Silo Tenant，并涵盖独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) 的升级要点（[SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)）。请先在非生产集群中测试确切的服务端镜像、Operator/Chart 版本与回滚流程。
 
 > [!CAUTION]
 > 服务端镜像必须保持为 `pgsty/silo`，并仅使用 [Silo 下载页](/zh/download/#server) 已发布的标签或摘要。上游 Tenant 默认值使用 MinIO 镜像。SILO 已禁用原地自更新；`MINIO_UPDATE=off` 不会重新启用它。请通过更新 Tenant 或 StatefulSet 的镜像版本执行升级。
@@ -26,7 +26,7 @@ upstream_modified: true
 
 ## 升级到 20261207 之前 {#prerequisites}
 
-将任何 Kubernetes Tenant 或独立 `helm/silo` 部署升级到 [SILO 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）之前，请完成以下六项检查（从 `20261109` 或 `20261112` 之前版本跨版升级时继续适用既有边界要求）：
+将任何 Kubernetes Tenant 或独立 `helm/silo` 部署升级到 [SILO 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`）之前，请完成以下六项检查（从 `20261109` 或 `20261112` 之前版本跨版升级时继续适用既有边界要求）：
 
 1. **18 Pod 及以上单池布局必须排空停机重启。** 若单个存储池内的各纠删集不全共享同一组 Pod/主机（自动布局下通常为 18 个及以上 Pod），从 `20261109` 之前版本升级时必须采用排空全停重启（先将 StatefulSet 缩容至 `0` 并确认全部旧 Pod 终止，再启动 `20261207` Pod），**切勿**跨该边界直接执行 StatefulSet 滚动更新，因为旧版与新版的单池删除和复制锁域（[#298](https://github.com/pgsty/silo/issues/298)）在跨纠删集时无法互斥。
 2. **混合版本期间暂停归档恢复请求。** 只要仍有对端 Pod 运行旧版本或不可达，已升级的 Pod 会对 `POST ?restore` 返回 `503 Service Unavailable`。请暂停发起新的恢复请求，直至全部 Pod 升级到 `20261207`。完整的多池生命周期保护、S3 批量删除 Object Lock 保护、`.minio.sys` 配置读写一致性与分布式锁法定多数保护同样要求所有服务 Pod 完成升级。
@@ -200,7 +200,7 @@ tenant.minio.min.io/my-tenant configured
      CHART_NAME minio-operator/tenant
    ```
 
-   对于不使用 MinIO Operator 的独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) 部署，Chart `7.3.0` 默认将 `image.tag` 与 `mcImage.tag` 设为 `RELEASE.2026-12-07T07-00-00Z`，并提供可选的启动/就绪/存活探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261207 Helm 说明](/zh/release/silo-20261207/#helm)）。若执行 `helm upgrade --reuse-values`，请显式传入 `--set image.tag=RELEASE.2026-12-07T07-00-00Z`，避免 Helm 继续保留旧镜像标签。
+   对于不使用 MinIO Operator 的独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) 部署，Chart `7.3.0` 默认将 `image.tag` 与 `mcImage.tag` 设为 `RELEASE.2026-12-07T07-00-00Z`，并提供可选的启动/就绪/存活探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)）。若执行 `helm upgrade --reuse-values`，请显式传入 `--set image.tag=RELEASE.2026-12-07T07-00-00Z`，避免 Helm 继续保留旧镜像标签。
 
    命令成功执行后，`REVISION` 值会递增。
 5. 验证 Tenant 升级

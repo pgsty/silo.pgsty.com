@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [SILO Server 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261207 发布说明](/zh/release/silo-20261207/#upgrade)，`helm/silo` `7.3.0` 配置说明见 [SILO 20261207 Helm 说明](/zh/release/silo-20261207/#helm)。
+**版本说明：** 本页命令与输出示例以 [SILO Server 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261207 发布说明](/zh/release/silo/20261207/#upgrade)，`helm/silo` `7.3.0` 配置说明见 [SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)。
 
 <a id="helm-charts-minio-tenant"></a>
 <a id="deploy-a-minio-tenant-with-helm-charts"></a>
@@ -18,7 +18,7 @@ upstream_modified: true
 
 Helm 用于在 Kubernetes 集群上自动部署应用。[Helm chart](https://helm.sh/docs/topics/charts/) 将部署所需的 YAML 模板与默认配置打包在一起。以下步骤使用已归档的 MinIO Operator Tenant Helm Chart（`v7.1.1`）部署由 MinIO Operator 管理的 Tenant。
 
-本步骤要求 Kubernetes 集群中已部署有效的 [Operator](/zh/operations/deployments/kubernetes/#deploy-operator-kubernetes)；不能脱离 Operator 单独使用 MinIO Operator Tenant Chart。若需在不安装 MinIO Operator 的情况下直接部署 Kubernetes 集群，可使用 SILO 维护的独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo)，默认部署 `pgsty/silo:RELEASE.2026-12-07T07-00-00Z` 与 `pgsty/mc:RELEASE.2026-12-07T07-00-00Z`，并提供可选的启动/就绪/存活探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261207 Helm 说明](/zh/release/silo-20261207/#helm)）。
+本步骤要求 Kubernetes 集群中已部署有效的 [Operator](/zh/operations/deployments/kubernetes/#deploy-operator-kubernetes)；不能脱离 Operator 单独使用 MinIO Operator Tenant Chart。若需在不安装 MinIO Operator 的情况下直接部署 Kubernetes 集群，可使用 SILO 维护的独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo)，默认部署 `pgsty/silo:RELEASE.2026-12-07T07-00-00Z` 与 `pgsty/mc:RELEASE.2026-12-07T07-00-00Z`，并提供可选的启动/就绪/存活探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)）。
 
 > [!WARNING]
 > **重要**

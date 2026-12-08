@@ -6,14 +6,14 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [SILO Server 20261207](/zh/release/silo-20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261207 发布说明](/zh/release/silo-20261207/#upgrade)，`helm/silo` `7.3.0` 配置说明见 [SILO 20261207 Helm 说明](/zh/release/silo-20261207/#helm)。
+**版本说明：** 本页命令与输出示例以 [SILO Server 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261207 发布说明](/zh/release/silo/20261207/#upgrade)，`helm/silo` `7.3.0` 配置说明见 [SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)。
 
 <a id="minio-tenant" data-td-print-local></a>
 <a id="deploy-a-minio-tenant"></a>
 <a id="deploy-minio-tenant-redhat-openshift"></a>
 <a id="minio-k8s-deploy-minio-tenant"></a>
 
-本步骤说明如何使用 MinIO Operator v7.1.1 管理运行 Silo 服务端镜像的 Tenant。上游 Operator 仓库已于 2026-03-20 归档并设为只读，因此这是一份冻结的兼容基线，而不是仍在维护的 Operator 路径。`MinIO Operator`、`Tenant`、`minio.min.io` API 组以及 CRD 字段名属于上游 Kubernetes 契约，因此保留原名。若需在不依赖 MinIO Operator 的情况下在 Kubernetes 上直接部署，可使用 SILO 维护的独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo)，默认部署 SILO 与 `mcli` `RELEASE.2026-12-07T07-00-00Z`，并提供可选探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261207 Helm 说明](/zh/release/silo-20261207/#helm)）。
+本步骤说明如何使用 MinIO Operator v7.1.1 管理运行 Silo 服务端镜像的 Tenant。上游 Operator 仓库已于 2026-03-20 归档并设为只读，因此这是一份冻结的兼容基线，而不是仍在维护的 Operator 路径。`MinIO Operator`、`Tenant`、`minio.min.io` API 组以及 CRD 字段名属于上游 Kubernetes 契约，因此保留原名。若需在不依赖 MinIO Operator 的情况下在 Kubernetes 上直接部署，可使用 SILO 维护的独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo)，默认部署 SILO 与 `mcli` `RELEASE.2026-12-07T07-00-00Z`，并提供可选探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)）。
 
 下文验证过的基线会创建一个四服务端 Tenant。单节点拓扑适合本地测试，但其生产故障模型与存储布局不在本文档覆盖范围内。
 

@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and illustrative output illustrate [SILO Server 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`). See [downloads](/download/), the [20261207 upgrade requirements](/release/silo-20261207/#upgrade), and `helm/silo` `7.3.0` notes in [SILO 20261207](/release/silo-20261207/#helm).
+**Version scope:** commands and illustrative output illustrate [SILO Server 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`). See [downloads](/download/), the [20261207 upgrade requirements](/release/silo/20261207/#upgrade), and `helm/silo` `7.3.0` notes in [SILO 20261207](/release/silo/20261207/#helm).
 
 <a id="deploy-a-minio-tenant-with-helm-charts"></a>
 <a id="deploy-tenant-helm"></a>
@@ -15,7 +15,7 @@ upstream_modified: true
 
 Helm automates application deployment on Kubernetes clusters. A [Helm chart](https://helm.sh/docs/topics/charts/) packages YAML templates and default values for a deployment. The following procedure uses the archived MinIO Operator Tenant Helm chart (`v7.1.1`) to deploy a Tenant managed by the MinIO Operator.
 
-This procedure requires an existing [Operator](/operations/deployments/kubernetes/#deploy-operator-kubernetes) deployment in the Kubernetes cluster. You cannot use the MinIO Operator Tenant chart to deploy a Tenant without the Operator. For standalone Kubernetes deployments without the MinIO Operator, SILO ships the maintained [`helm/silo` chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo), which deploys `pgsty/silo:RELEASE.2026-12-07T07-00-00Z` and `pgsty/mc:RELEASE.2026-12-07T07-00-00Z` by default and includes optional startup/readiness/liveness probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20261207 Helm notes](/release/silo-20261207/#helm)).
+This procedure requires an existing [Operator](/operations/deployments/kubernetes/#deploy-operator-kubernetes) deployment in the Kubernetes cluster. You cannot use the MinIO Operator Tenant chart to deploy a Tenant without the Operator. For standalone Kubernetes deployments without the MinIO Operator, SILO ships the maintained [`helm/silo` chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo), which deploys `pgsty/silo:RELEASE.2026-12-07T07-00-00Z` and `pgsty/mc:RELEASE.2026-12-07T07-00-00Z` by default and includes optional startup/readiness/liveness probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20261207 Helm notes](/release/silo/20261207/#helm)).
 
 > [!WARNING]
 > **Important**

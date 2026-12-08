@@ -9,7 +9,7 @@ upstream_modified: true
 > [!NOTE]
 > **自 mcli 20260916 起：** 逐对象权限错误会报告并继续处理后续对象；有限 mirror 任务只要有失败就返回 1。包括源不可读、目标写入拒绝及本地目标删除失败；这些权限错误不要求 `--skip-errors`。watch 模式的列举/监听失败保留原有重试行为。失败任务不再输出普通成功结束统计，显式 `--summary` JSON 的 `status` 为 `failure`。文本错误位于 stderr；检查退出码，不要把进度计数当作完成证明。[版本说明](/zh/compatibility/mcli/#current-release)。
 >
-> **[mcli 20261207](/zh/release/mcli-20261207/) 新增：** 支持将源端空目录镜像至 S3 目标（`pgsty/mc#83`）；有限 `mirror --remove` 改为基于完整差异计划执行清理且不在局部删除失败时提前中断，正确处理受保留期保护的 S3 版本，并修复 Unicode 归一化与本地原子替换路径（`pgsty/mc#88`）；普通本地下载统一在带签名的 `restore-target` 锁下暂存写入，重试时回收仅复制遗留备份并拒绝无签名空壳，且在删除备份前重检目标身份（`LocalID`，`pgsty/mc#90`）。详见 [mcli Mirror 与删除安全设计](/zh/blog/design/mcli-mirror-and-removal-safety/)。
+> **[mcli 20261207](/zh/release/mc/20261207/) 新增：** 支持将源端空目录镜像至 S3 目标（`pgsty/mc#83`）；有限 `mirror --remove` 改为基于完整差异计划执行清理且不在局部删除失败时提前中断，正确处理受保留期保护的 S3 版本，并修复 Unicode 归一化与本地原子替换路径（`pgsty/mc#88`）；普通本地下载统一在带签名的 `restore-target` 锁下暂存写入，重试时回收仅复制遗留备份并拒绝无签名空壳，且在删除备份前重检目标身份（`LocalID`，`pgsty/mc#90`）。详见 [mcli Mirror 与删除安全设计](/zh/blog/design/mcli-mirror-and-removal-safety/)。
 
 <a id="mc-mirror"></a>
 
@@ -157,7 +157,7 @@ mc mirror --active-active siteB siteA
 
 *Optional*
 
-为镜像对象添加自定义元数据。将键值对指定为 `KEY=VALUE\;`。例如：`--attr key1=value1\;key2=value2\;key3=value3`。在 [`mcli 20261109`](/zh/release/mcli-20261109/)（[pgsty/mc#76](https://github.com/pgsty/mc/pull/76)）中，`mc mirror` 会忽略尾部或连续 `;` 分隔符产生的空元数据项，不会因此导致镜像操作失败。
+为镜像对象添加自定义元数据。将键值对指定为 `KEY=VALUE\;`。例如：`--attr key1=value1\;key2=value2\;key3=value3`。在 [`mcli 20261109`](/zh/release/mc/20261109/)（[pgsty/mc#76](https://github.com/pgsty/mc/pull/76)）中，`mc mirror` 会忽略尾部或连续 `;` 分隔符产生的空元数据项，不会因此导致镜像操作失败。
 
 ##### `--checksum` {#mc.mirror.-checksum}
 
@@ -456,7 +456,7 @@ mc mirror --active-active siteB siteA
 
 删除 Target 上 Source 中不存在的对象。
 
-单次同步对象内容时，[mcli 20261207](/zh/release/mcli-20261207/) 会先完成本轮源端和目标端的列举，再执行删除计划。远端清单不完整时，客户端会停止本次比较中待处理的删除。使用 `--skip-errors` 时，无法读取的本地子目录会保留对应备份，其他条目仍可复制或删除。若排除项使仅存在于目标端的桶得以保留，客户端会在删除当前对象前读取桶的版本控制设置。若桶已启用或已暂停版本控制，客户端会拒绝可能导致 null 版本丢失的删除操作。若桶从未启用版本控制，符合删除条件的对象会被永久删除。请在运行期间保持桶的版本控制设置稳定。若某个桶仅存在于目标端且符合整桶清理条件，对象锁定可能在部分可删除版本已被清理后阻止操作完成。重试前请检查退出码和剩余版本。[mcli mirror 变更](https://github.com/pgsty/mc/pull/88)
+单次同步对象内容时，[mcli 20261207](/zh/release/mc/20261207/) 会先完成本轮源端和目标端的列举，再执行删除计划。远端清单不完整时，客户端会停止本次比较中待处理的删除。使用 `--skip-errors` 时，无法读取的本地子目录会保留对应备份，其他条目仍可复制或删除。若排除项使仅存在于目标端的桶得以保留，客户端会在删除当前对象前读取桶的版本控制设置。若桶已启用或已暂停版本控制，客户端会拒绝可能导致 null 版本丢失的删除操作。若桶从未启用版本控制，符合删除条件的对象会被永久删除。请在运行期间保持桶的版本控制设置稳定。若某个桶仅存在于目标端且符合整桶清理条件，对象锁定可能在部分可删除版本已被清理后阻止操作完成。重试前请检查退出码和剩余版本。[mcli mirror 变更](https://github.com/pgsty/mc/pull/88)
 
 下载到本地文件系统时，`mcli 20261207` 会在带签名的 `restore-target` 锁下暂存普通本地下载写入（`pgsty/mc#90`、`3713ca1e`：在 NFS 上先以读写方式打开暂存标记再申请排他 `flock`；底层不支持 `flock` 时通过 `v2-nolock` 记录主机名与 PID，以便重试时回收未接管原文件的同机中断下载；拒绝无签名空壳并在删除备份前重检 `LocalID`）；若一个非空 S3 对象的键以 `/` 结尾，客户端会报告冲突并保留本地备份。用含有条目的目录替换文件时，文件系统必须支持在目标名称已被占用时拒绝重命名，以保护并发保存的文件。在 FreeBSD、NetBSD、OpenBSD、Solaris 及缺少该操作的文件系统上，客户端会报错并将原文件保留在原处。
 
@@ -542,7 +542,7 @@ mc mirror --active-active siteB siteA
 
 操作后，Source 上存在对象 A 和 D。 Target 上存在对象 A、C、D。
 
-在 [mcli 20261207](/zh/release/mcli-20261207/)（`3713ca1e`）中，`--watch` 会传播已选中源对象的删除，同时即使未传入 `--remove` 也会保护被排除的目标端对象，并在处理监听事件前强制完成基线列举屏障与名称冲突检查、串行化针对同一本地目标路径的连续快速改写，以及修复 macOS 符号链接监听根目录解析。
+在 [mcli 20261207](/zh/release/mc/20261207/)（`3713ca1e`）中，`--watch` 会传播已选中源对象的删除，同时即使未传入 `--remove` 也会保护被排除的目标端对象，并在处理监听事件前强制完成基线列举屏障与名称冲突检查、串行化针对同一本地目标路径的连续快速改写，以及修复 macOS 符号链接监听根目录解析。
 
 <a id="id8" data-td-print-local></a>
 

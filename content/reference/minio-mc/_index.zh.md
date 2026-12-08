@@ -18,7 +18,7 @@ Pigsty 维护的客户端在独立归档与 Linux 软件包中以 **`mcli`** 发
 
 Silo 项目无法保证它与每一种其他 S3 兼容服务的行为，因为各家实现存在差异。在将其他服务视为兼容对象前，请先测试工作负载依赖的操作。
 
-当前可下载 [mcli 20261207](/zh/release/mcli-20261207/)（`RELEASE.2026-12-07T07-00-00Z`，软件包版本 `20261207070000.0.0`）的安装包与容器镜像，基于 Go 1.27.4（`GO-2026-6859`）、`silo-pkg` [v3.17.3](/zh/release/pkg-3.17.3/) 与上游 SDK `v7.4.2-0.20261201125331-e5ff8843d678` 构建。完整行为变化见[兼容性注记](/zh/compatibility/mcli/#current-release)，Server/Console 版本边界见[组件矩阵](/zh/compatibility/versions/)。
+当前可下载 [mcli 20261207](/zh/release/mc/20261207/)（`RELEASE.2026-12-07T07-00-00Z`，软件包版本 `20261207070000.0.0`）的安装包与容器镜像，基于 Go 1.27.4（`GO-2026-6859`）、`silo-pkg` [v3.17.3](/zh/release/pkg/3.17.3/) 与上游 SDK `v7.4.2-0.20261201125331-e5ff8843d678` 构建。完整行为变化见[兼容性注记](/zh/compatibility/mcli/#current-release)，Server/Console 版本边界见[组件矩阵](/zh/compatibility/versions/)。
 
 [`mc`](#command-mc) 的语法如下：
 
@@ -56,7 +56,7 @@ mc [GLOBALFLAGS] COMMAND --help
 
 独立归档与 Linux 软件包安装的命令名是 **`mcli`**，容器与源码构建则保留 **`mc`**。两者是同一个客户端的别名；本文档示例使用 `mc`，若主机上安装的是 `mcli`，请直接替换命令名。
 
-直接运行已发布的多架构容器镜像（[mcli 20261112](/zh/release/mcli-20261112/) 延续自 `20261109` 起预创建的粘滞可写 `/.mc` 目录，便于非 root UID 初始化配置）：
+直接运行已发布的多架构容器镜像（[mcli 20261112](/zh/release/mc/20261112/) 延续自 `20261109` 起预创建的粘滞可写 `/.mc` 目录，便于非 root UID 初始化配置）：
 
 ```shell
 docker pull pgsty/mc:RELEASE.2026-11-12T00-00-00Z

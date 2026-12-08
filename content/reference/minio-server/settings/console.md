@@ -11,12 +11,12 @@ upstream_modified: true
 
 ## Embedded and standalone Console (SILO 20261207 / Console v2.8.2) {#embedded-compatibility}
 
-[SILO 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`) embeds [Console v2.8.2](/release/console-2.8.2/). Standalone deployments use `docker.io/pgsty/silo-console:v2.8.2`. Updating a standalone Console binary or container does **not** replace the Console embedded inside an older `silo` server binary.
+[SILO 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`) embeds [Console v2.8.2](/release/console/2.8.2/). Standalone deployments use `docker.io/pgsty/silo-console:v2.8.2`. Updating a standalone Console binary or container does **not** replace the Console embedded inside an older `silo` server binary.
 
 Console `v2.8.2` includes the following runtime and operational capabilities:
 
 - **Go 1.27.4 & inbound HTTPS TLS groups:** Built with Go `1.27.4` (`GO-2026-6859`), and the inbound HTTPS listener honors Go's default TLS key exchange groups instead of restricting `CurvePreferences` to `CurveP256` ([`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)).
-- **IAM & KMS policy alignment:** Adopts [`silo-pkg v3.17.3`](/release/pkg-3.17.3/) for literal KMS key-ARN validation (`arn:minio:kms:::<key-pattern>`), SSE-KMS key-ID normalization, and consistent bare-bucket `Resource`/`NotResource` matching.
+- **IAM & KMS policy alignment:** Adopts [`silo-pkg v3.17.3`](/release/pkg/3.17.3/) for literal KMS key-ARN validation (`arn:minio:kms:::<key-pattern>`), SSE-KMS key-ID normalization, and consistent bare-bucket `Resource`/`NotResource` matching.
 - **Buckets table & modal reliability:** Sizes **Buckets** table columns from the rendered table container width (`ResizeObserver`) with symmetric scrollbar gutters ([`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)), and preserves the opening modal dialog across immediate `Escape` dismissal of a previous dialog.
 - **Ten UI languages and locale routing (since `v2.7.0`):** Offers ten languages (including Arabic right-to-left layout) in the login menu and command palette ([design record](/blog/design/console-languages/)). Simplified Chinese UI links open `/zh/` documentation; other UI languages open English documentation.
 - **API documentation & plain-HTTP actions (since `v2.7.0`):** Serves Redoc 3 documentation at `/api/v1/docs` (routing `/swagger.json` directly to the backend API), enables **Calculate folder sizes** and SSE-C decryption-key copy over plain HTTP (`http://<ip>:9001`), and rejects malformed or truncated multipart uploads with HTTP `400`.
@@ -59,7 +59,7 @@ Values must be integers from 1 to 1048576. Each anonymous cap must be strictly b
 ## Object sharing {#object-sharing}
 
 > [!NOTE]
-> **Console v2.4.1:** [#56](https://github.com/pgsty/silo-console/pull/56) implements the boundary below, released in [v2.4.1](/release/console-2.4.1/). [Server #209](https://github.com/pgsty/silo/pull/209) integrates the corresponding embedded behavior. See the [component notes](/compatibility/versions/#console-sharing).
+> **Console v2.4.1:** [#56](https://github.com/pgsty/silo-console/pull/56) implements the boundary below, released in [v2.4.1](/release/console/2.4.1/). [Server #209](https://github.com/pgsty/silo/pull/209) integrates the corresponding embedded behavior. See the [component notes](/compatibility/versions/#console-sharing).
 
 The fix requires no new setting. Its request restrictions always apply, and normal sharing remains available. `CONSOLE_SHARE_MINIO_URL` continues to select only the generated link format. The anonymous proxy is limited to object-content GET requests:
 

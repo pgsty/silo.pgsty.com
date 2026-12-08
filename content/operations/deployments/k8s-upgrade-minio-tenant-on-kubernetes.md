@@ -6,12 +6,12 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and illustrative output illustrate [SILO Server 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`). See [downloads](/download/), the [20261207 upgrade requirements](/release/silo-20261207/#upgrade), and `helm/silo` `7.3.0` notes in [SILO 20261207](/release/silo-20261207/#helm).
+**Version scope:** commands and illustrative output illustrate [SILO Server 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`). See [downloads](/download/), the [20261207 upgrade requirements](/release/silo/20261207/#upgrade), and `helm/silo` `7.3.0` notes in [SILO 20261207](/release/silo/20261207/#helm).
 
 <a id="upgrade-a-minio-tenant"></a>
 <a id="minio-k8s-upgrade-minio-tenant"></a>
 
-The following procedures upgrade a single Silo Tenant using either Kustomize or Helm, and also cover standalone [`helm/silo` chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) upgrades ([SILO 20261207 Helm notes](/release/silo-20261207/#helm)). Test the exact server image, Operator/chart version, and rollback procedure in a non-production cluster first.
+The following procedures upgrade a single Silo Tenant using either Kustomize or Helm, and also cover standalone [`helm/silo` chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) upgrades ([SILO 20261207 Helm notes](/release/silo/20261207/#helm)). Test the exact server image, Operator/chart version, and rollback procedure in a non-production cluster first.
 
 > [!CAUTION]
 > Keep the server image on `pgsty/silo` and use only a tag or digest published on the [Silo download page](/download/#server). The upstream Tenant defaults use a MinIO image. SILO disables in-place self-update; `MINIO_UPDATE=off` does not re-enable it. Upgrade by changing the Tenant or StatefulSet image version.
@@ -25,7 +25,7 @@ Review historical upstream migration requirements when upgrading very old deploy
 
 ## Before You Upgrade to 20261207 {#prerequisites}
 
-Complete the following checks before upgrading any Kubernetes Tenant or standalone `helm/silo` release to [SILO 20261207](/release/silo-20261207/) (`RELEASE.2026-12-07T07-00-00Z`), including the rollout boundaries introduced in `20261109` and `20261112` when upgrading from earlier builds:
+Complete the following checks before upgrading any Kubernetes Tenant or standalone `helm/silo` release to [SILO 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`), including the rollout boundaries introduced in `20261109` and `20261112` when upgrading from earlier builds:
 
 1. **Use a stop-all restart for 18+-pod single-pool layouts.** A single pool whose erasure sets do not all share the same pods/hosts (18 or more pods with automatic layout) requires a drained stop-all restart when upgrading from pre-`20261109` builds—scale the StatefulSet to `0` and confirm all old pods terminate before starting `20261207` pods. Do **not** run a rolling StatefulSet update across that boundary, because pre-`20261109` and newer single-pool delete and copy lock domains ([#298](https://github.com/pgsty/silo/issues/298)) do not exclude each other across sets.
 2. **Pause tier restores during mixed versions.** Upgraded pods return `503 Service Unavailable` to `POST ?restore` while any peer runs an older version or is unreachable. Pause new restore requests until all pods run `20261207`. Full multi-pool lifecycle, S3 bulk-delete Object Lock, `.minio.sys` config consistency, and distributed lock quorum protections also require every serving pod to run `20261207`.
@@ -197,7 +197,7 @@ If you deployed the Tenant using Kustomize, use the [Upgrade a Tenant using Kust
      CHART_NAME minio-operator/tenant
    ```
 
-   For standalone [`helm/silo` chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) deployments (without MinIO Operator), chart `7.3.0` sets `image.tag` and `mcImage.tag` to `RELEASE.2026-12-07T07-00-00Z` by default and includes optional startup/readiness/liveness probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20261207 Helm notes](/release/silo-20261207/#helm)). When running `helm upgrade --reuse-values`, explicitly pass `--set image.tag=RELEASE.2026-12-07T07-00-00Z` so Helm does not retain the previously stored tag.
+   For standalone [`helm/silo` chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) deployments (without MinIO Operator), chart `7.3.0` sets `image.tag` and `mcImage.tag` to `RELEASE.2026-12-07T07-00-00Z` by default and includes optional startup/readiness/liveness probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20261207 Helm notes](/release/silo/20261207/#helm)). When running `helm upgrade --reuse-values`, explicitly pass `--set image.tag=RELEASE.2026-12-07T07-00-00Z` so Helm does not retain the previously stored tag.
 
    The command returns success and increments `REVISION`.
 5. Validate the Tenant Upgrade

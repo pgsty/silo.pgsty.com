@@ -9,7 +9,7 @@ upstream_modified: true
 > [!NOTE]
 > **Since mcli 20260916:** Per-object permission errors are reported while later objects continue; a finite mirror with failures exits 1. This includes unreadable sources, rejected destination writes and failed local destination removals. `--skip-errors` is not required for these permission errors. In watch mode, listing/watcher failures retain their existing retry behavior. Failed jobs suppress normal success statistics; explicit `--summary` JSON has `status: failure`. Text errors go to stderr; check the exit code, not progress counters. [Release behavior](/compatibility/mcli/#current-release).
 >
-> **In [mcli 20261207](/release/mcli-20261207/):** Empty source directories mirror to S3 targets (`pgsty/mc#83`); finite `mirror --remove` reconciles against the full diff plan without aborting early on partial removal errors, preserves retained S3 versions cleanly, and fixes Unicode-normalized and local atomic replacement paths (`pgsty/mc#88`); and ordinary local downloads stage writes under a signed `restore-target` lock, reclaim copy-only leftover backups on retry while refusing unsigned shells, and recheck destination identity (`LocalID`) before deleting backups (`pgsty/mc#90`). See [mcli Mirror & Removal Safety](/blog/design/mcli-mirror-and-removal-safety/).
+> **In [mcli 20261207](/release/mc/20261207/):** Empty source directories mirror to S3 targets (`pgsty/mc#83`); finite `mirror --remove` reconciles against the full diff plan without aborting early on partial removal errors, preserves retained S3 versions cleanly, and fixes Unicode-normalized and local atomic replacement paths (`pgsty/mc#88`); and ordinary local downloads stage writes under a signed `restore-target` lock, reclaim copy-only leftover backups on retry while refusing unsigned shells, and recheck destination identity (`LocalID`) before deleting backups (`pgsty/mc#90`). See [mcli Mirror & Removal Safety](/blog/design/mcli-mirror-and-removal-safety/).
 
 
 <a id="mc-mirror"></a>
@@ -154,7 +154,7 @@ mc mirror --active-active siteB siteA
 
 *Optional*
 
-Add custom metadata for mirrored objects. Specify key-value pairs as `KEY=VALUE\;`. For example, `--attr key1=value1\;key2=value2\;key3=value3`. In [`mcli 20261109`](/release/mcli-20261109/) ([pgsty/mc#76](https://github.com/pgsty/mc/pull/76)), `mc mirror` ignores empty metadata entries from trailing or repeated `;` separators instead of failing the mirror operation.
+Add custom metadata for mirrored objects. Specify key-value pairs as `KEY=VALUE\;`. For example, `--attr key1=value1\;key2=value2\;key3=value3`. In [`mcli 20261109`](/release/mc/20261109/) ([pgsty/mc#76](https://github.com/pgsty/mc/pull/76)), `mc mirror` ignores empty metadata entries from trailing or repeated `;` separators instead of failing the mirror operation.
 
 ##### `--checksum` {#mc.mirror.-checksum}
 
@@ -452,7 +452,7 @@ Defaults to `"us-east-1"`.
 
 Removes object(s) on the Target that do not exist on the Source.
 
-For a one-shot sync of object contents, [mcli 20261207](/release/mcli-20261207/) waits for the source and target listings for that pass to finish before applying its removal plan. An incomplete remote listing stops pending removals for that comparison. With `--skip-errors`, an unreadable local subtree keeps its backup while unrelated entries can still be copied or removed. When an exclusion keeps a target-only bucket, the client reads its versioning settings before deleting a current key. If versioning is enabled or suspended, the client refuses a removal that could destroy a null version. In a bucket that has never had versioning enabled, it permanently deletes eligible objects. Keep the bucket’s versioning settings stable during the run. When an entire target-only bucket is eligible for removal, Object Lock can stop the purge after eligible versions have already been removed. Check the exit status and inspect the remaining versions before retrying. [mcli mirror changes](https://github.com/pgsty/mc/pull/88)
+For a one-shot sync of object contents, [mcli 20261207](/release/mc/20261207/) waits for the source and target listings for that pass to finish before applying its removal plan. An incomplete remote listing stops pending removals for that comparison. With `--skip-errors`, an unreadable local subtree keeps its backup while unrelated entries can still be copied or removed. When an exclusion keeps a target-only bucket, the client reads its versioning settings before deleting a current key. If versioning is enabled or suspended, the client refuses a removal that could destroy a null version. In a bucket that has never had versioning enabled, it permanently deletes eligible objects. Keep the bucket’s versioning settings stable during the run. When an entire target-only bucket is eligible for removal, Object Lock can stop the purge after eligible versions have already been removed. Check the exit status and inspect the remaining versions before retrying. [mcli mirror changes](https://github.com/pgsty/mc/pull/88)
 
 For a local destination, `mcli 20261207` stages ordinary local downloads under a signed `restore-target` lock (`pgsty/mc#90`, `3713ca1e`, opening stage markers read-write before acquiring exclusive `flock` on NFS, recording hostname and PID under `v2-nolock` when `flock` is unsupported so interrupted same-host lockless downloads without an `"original"` backup are reclaimed on retry, refusing unsigned shells, and rechecking `LocalID` before deleting backups) and reports a conflict if a nonempty S3 object has a key ending in `/`, keeping the local backup. Replacing a file with a populated directory requires the filesystem to support a rename that refuses to overwrite a concurrent save. On FreeBSD, NetBSD, OpenBSD, Solaris, and filesystems without this operation, the client reports an error and leaves the original file in place.
 
@@ -538,7 +538,7 @@ A client writes object D to Source and removes object B.
 
 After the operation, objects A and D exist on the Source. Objects A, C, and D exist on the Target.
 
-In [mcli 20261207](/release/mcli-20261207/) (`3713ca1e`), `--watch` propagates deletions of selected source objects while protecting excluded destination objects even when `--remove` is omitted, enforces baseline listing barriers and name-collision checks before applying watch events, serializes rapid local destination overwrites so the latest write wins cleanly, and resolves symlinked watch roots on macOS.
+In [mcli 20261207](/release/mc/20261207/) (`3713ca1e`), `--watch` propagates deletions of selected source objects while protecting excluded destination objects even when `--remove` is omitted, enforces baseline listing barriers and name-collision checks before applying watch events, serializes rapid local destination overwrites so the latest write wins cleanly, and resolves symlinked watch roots on macOS.
 
 ### Global Flags {#global-flags}
 
