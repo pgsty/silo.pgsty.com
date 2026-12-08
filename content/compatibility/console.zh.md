@@ -142,7 +142,7 @@ Linux 软件包使用 `/etc/silo-console/certs` 作为证书目录；重启前�
 
 - [Silo 服务器兼容性](/zh/compatibility/server/) —— 本控制台所管理的服务器
 - [MCLI 客户端兼容性](/zh/compatibility/mcli/) —— 命令行客户端
-- [Console 发布说明](/zh/tags/console/) 与 [`CHANGELOG.md`](https://github.com/pgsty/silo-console/blob/main/CHANGELOG.md)
+- [Console 发布说明](/zh/release/console/) 与 [`CHANGELOG.md`](https://github.com/pgsty/silo-console/blob/main/CHANGELOG.md)
 
 [v2.1.1]: https://github.com/pgsty/silo-console/releases/tag/v2.1.1
 [v2.2.1]: https://github.com/pgsty/silo-console/releases/tag/v2.2.1

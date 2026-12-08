@@ -65,3 +65,7 @@
 .td-content img[style*="max-width: 800px"] {
   max-width: min(100%, 800px) !important;
 }
+
+.td-blog-table td.td-blog-table__tags:empty {
+  display: none;
+}

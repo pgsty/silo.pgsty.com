@@ -8,13 +8,13 @@ icon: fa-solid fa-tags
 sidebar_root_for: self
 sidebar_root_link_self: true
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
   - print
 blog_index: table
 blog_index_toggle: true
+toc_taxonomies: false
 cascade:
   type: blog
   images: [/images/blog/silo-release.webp]
@@ -22,12 +22,14 @@ cascade:
     - HTML
     - print
   params:
+    toc_taxonomies: false
     sidebar_menu_foldable: true
     sidebar_menu_compact: false
     sidebar_expand_levels: 3
 aliases:
   - /releases/
   - /blog/release/
+  - /tags/release/
 ---
 
 | Section                          | Component & repository                      | Latest release                           | Scope                                                                    |

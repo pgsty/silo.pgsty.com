@@ -151,7 +151,7 @@ setting. See the [v2.4.1 release notes](/release/console/2.4.1/).
 
 - [Silo server compatibility](/compatibility/server/) — the server this console administers
 - [MCLI client compatibility](/compatibility/mcli/) — the command-line client
-- [Console release notes](/tags/console/) and [`CHANGELOG.md`](https://github.com/pgsty/silo-console/blob/main/CHANGELOG.md)
+- [Console release notes](/release/console/) and [`CHANGELOG.md`](https://github.com/pgsty/silo-console/blob/main/CHANGELOG.md)
 
 [v2.1.1]: https://github.com/pgsty/silo-console/releases/tag/v2.1.1
 [v2.2.1]: https://github.com/pgsty/silo-console/releases/tag/v2.2.1

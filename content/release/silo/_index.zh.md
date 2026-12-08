@@ -5,7 +5,6 @@ description: SILO 对象存储服务端（pgsty/silo）的版本发布日志、�
 weight: 10
 icon: fa-solid fa-server
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
@@ -14,6 +13,7 @@ blog_index: table
 blog_index_toggle: true
 aliases:
   - /releases/silo/
+  - /tags/silo/
 ---
 
 本栏目收录 **SILO Server**（[`pgsty/silo`](https://github.com/pgsty/silo)）历次正式发布说明，涵盖 `silo` 二进制、RPM/DEB/APK 系统包、`docker.io/pgsty/silo` 标准与 distroless 容器镜像、内嵌管理控制台以及独立维护的 `helm/silo` Kubernetes Chart。

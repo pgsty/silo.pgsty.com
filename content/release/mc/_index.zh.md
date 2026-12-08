@@ -5,7 +5,6 @@ description: SILO 命令行管理客户端（pgsty/mc，独立制品名 mcli）�
 weight: 20
 icon: fa-solid fa-terminal
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
@@ -16,6 +15,8 @@ aliases:
   - /release/mcli/
   - /releases/mcli/
   - /releases/mc/
+  - /tags/mcli/
+  - /tags/mc/
 ---
 
 本栏目收录维护版 S3 与集群管理命令行客户端（[`pgsty/mc`](https://github.com/pgsty/mc)）的历次发布说明。独立归档与 Linux 软件包使用 `mcli` 命令名，容器镜像 `docker.io/pgsty/mc` 保留 `mc` 入口点，标准服务端镜像 `docker.io/pgsty/silo` 同时内置该客户端。

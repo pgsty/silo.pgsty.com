@@ -5,7 +5,6 @@ description: 可选外部密钥加密服务 PGSTY KES（pgsty/kes）的版本发
 weight: 40
 icon: fa-solid fa-key
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
@@ -14,6 +13,7 @@ blog_index: table
 blog_index_toggle: true
 aliases:
   - /releases/kes/
+  - /tags/kes/
 ---
 
 本栏目收录独立维护版 **PGSTY KES**（[`pgsty/kes`](https://github.com/pgsty/kes)）的发布说明。KES 作为可选外部密钥加密服务，为 SILO 服务端加密（SSE-KMS）对接 OpenBao KV v2 及各类云端密钥存储，提供二进制、RPM/DEB/APK 系统包与 `docker.io/pgsty/kes` 容器镜像（不内嵌于 SILO Server）。

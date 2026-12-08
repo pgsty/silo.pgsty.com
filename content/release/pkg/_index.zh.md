@@ -5,7 +5,6 @@ description: SILO 共享基础库 github.com/pgsty/silo-pkg/v3 的版本发布�
 weight: 30
 icon: fa-solid fa-cubes
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
@@ -16,6 +15,8 @@ aliases:
   - /release/silo-pkg/
   - /releases/pkg/
   - /releases/silo-pkg/
+  - /tags/pkg/
+  - /tags/silo-pkg/
 ---
 
 本栏目收录 **[`pgsty/silo-pkg`](https://github.com/pgsty/silo-pkg)**（`github.com/pgsty/silo-pkg/v3`）的历次发布说明。该模块为 `silo`、`mc` 与 `silo-console` 提供统一的 IAM 与桶策略校验、S3 条件求值、ARN 解析、KMS/TLS 工具及管理原语。

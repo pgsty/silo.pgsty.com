@@ -5,7 +5,6 @@ description: Release notes and key-store integration updates for the optional ex
 weight: 40
 icon: fa-solid fa-key
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
@@ -14,6 +13,7 @@ blog_index: table
 blog_index_toggle: true
 aliases:
   - /releases/kes/
+  - /tags/kes/
 ---
 
 This section tracks standalone releases of **PGSTY KES** ([`pgsty/kes`](https://github.com/pgsty/kes)), the optional external Key Encryption Service connecting SILO server-side encryption (SSE-KMS) to external key stores such as OpenBao KV v2 and cloud secret managers, delivered via binaries, RPM/DEB/APK packages, and `docker.io/pgsty/kes`.

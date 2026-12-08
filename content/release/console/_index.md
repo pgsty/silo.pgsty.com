@@ -5,7 +5,6 @@ description: Release notes, UI and administration updates, and artifact records 
 weight: 50
 icon: fa-solid fa-desktop
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
@@ -16,6 +15,7 @@ aliases:
   - /release/silo-console/
   - /releases/console/
   - /releases/silo-console/
+  - /tags/console/
 ---
 
 This section tracks releases of **SILO Console** ([`pgsty/silo-console`](https://github.com/pgsty/silo-console)), the full web administration UI restored for SILO — shipped both embedded inside SILO Server and standalone as `silo-console` binaries, RPM/DEB/APK packages, and `docker.io/pgsty/silo-console`.

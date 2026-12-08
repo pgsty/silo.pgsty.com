@@ -5,7 +5,6 @@ description: Release notes, upgrade requirements, and artifact records for the S
 weight: 10
 icon: fa-solid fa-server
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
@@ -14,6 +13,7 @@ blog_index: table
 blog_index_toggle: true
 aliases:
   - /releases/silo/
+  - /tags/silo/
 ---
 
 This section tracks every public release of **SILO Server** ([`pgsty/silo`](https://github.com/pgsty/silo)), including the `silo` binary, RPM/DEB/APK packages, `docker.io/pgsty/silo` standard and distroless container images, embedded Console, and the standalone `helm/silo` Kubernetes chart.

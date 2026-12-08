@@ -5,7 +5,6 @@ description: Release notes, CLI compatibility updates, and artifact records for 
 weight: 20
 icon: fa-solid fa-terminal
 sidebar_expanded: true
-module: [BLOG]
 outputs:
   - HTML
   - RSS
@@ -16,6 +15,8 @@ aliases:
   - /release/mcli/
   - /releases/mcli/
   - /releases/mc/
+  - /tags/mcli/
+  - /tags/mc/
 ---
 
 This section tracks releases of the maintained S3 and cluster administration client ([`pgsty/mc`](https://github.com/pgsty/mc)), distributed as `mcli` in standalone archives and Linux packages, as `docker.io/pgsty/mc` (preserving the `mc` entrypoint), and bundled inside the standard `docker.io/pgsty/silo` server image.
