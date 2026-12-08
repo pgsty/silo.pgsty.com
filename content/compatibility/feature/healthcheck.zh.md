@@ -9,7 +9,7 @@ icon: fa-solid fa-heart-pulse
 ---
 
 > [!NOTE]
-> **状态**：P1–P4 四个阶段已全部交付。P1（`silo healthcheck` 子命令，`2ff594f4b`）、P2（distroless 镜像 + CI 门禁，`4c34d2309`，并在 **SILO Server 20261109** 的 [#295](https://github.com/pgsty/silo/pull/295) 中对齐 UBI CA 信任库）、P3（`helm/silo` chart `7.3.0` 中的可选 Kubernetes `startupProbe`/`livenessProbe`/`readinessProbe` Pod 探针模板，[#372](https://github.com/pgsty/silo/pull/372) / [#288](https://github.com/pgsty/silo/pull/288)，随 **[SILO Server 20261207](/zh/release/silo-20261207/#helm)** 发布）与 P4（[健康检查探针指南](/zh/operations/monitoring/healthcheck-probe/)及 [`e21b1c3a7`](https://github.com/pgsty/silo/commit/e21b1c3a7) 中的 `ready` 探针说明）均已完成 · **决策日期**：2026-08-06 · **归属**：[`pgsty/silo`](https://github.com/pgsty/silo)（命令、镜像、Helm chart）与本站（文档）
+> **状态**：P1–P4 四个阶段已全部交付。P1（`silo healthcheck` 子命令，`2ff594f4b`）、P2（distroless 镜像 + CI 门禁，`4c34d2309`，并在 **SILO Server 20261109** 的 [#295](https://github.com/pgsty/silo/pull/295) 中对齐 UBI CA 信任库）、P3（`helm/silo` chart `7.3.0` 中的可选 Kubernetes `startupProbe`/`livenessProbe`/`readinessProbe` Pod 探针模板，[#372](https://github.com/pgsty/silo/pull/372) / [#288](https://github.com/pgsty/silo/pull/288)，随 **[SILO Server 20261207](/zh/release/silo/20261207/#helm)** 发布）与 P4（[健康检查探针指南](/zh/operations/monitoring/healthcheck-probe/)及 [`e21b1c3a7`](https://github.com/pgsty/silo/commit/e21b1c3a7) 中的 `ready` 探针说明）均已完成 · **决策日期**：2026-08-06 · **归属**：[`pgsty/silo`](https://github.com/pgsty/silo)（命令、镜像、Helm chart）与本站（文档）
 
 Silo 将新增一个原生的 `silo healthcheck` 子命令，并在现有容器镜像之外发布一个新的 **Distroless** 镜像变体——里面真正要紧的文件只有一个：`silo` 二进制。本文在动手实现之前把推理过程和设计决策记录下来，让代码有一份可以对照检验的规格，也让"为什么要做成这样"永远有出处可查。
 
@@ -158,7 +158,7 @@ readinessProbe:          # 何时摘除流量：可以包含硬依赖（KMS/etcd
 
 任何这类配置旁边都应放上三条警示：`cluster` 端点永远不进探针（放进 liveness 意味着 quorum 一丢整个集群同时重启；放进 readiness 会与分布式引导互相纠缠——chart 的 headless service 设置 `publishNotReadyAddresses: true` 正是为此）；`live` 在请求队列持续饱和时会有意返回 503，所以饱和节点约 90 秒后被重启是设计使然；`scheme: HTTPS` 下 kubelet 跳过证书校验，自签部署无需任何额外配置。
 
-自 `helm/silo` **`7.3.0`**（**[SILO Server 20261207](/zh/release/silo-20261207/#helm)**，[#372](https://github.com/pgsty/silo/pull/372) / [#288](https://github.com/pgsty/silo/pull/288)）起，Silo Helm chart 在 Deployment 与 StatefulSet 模板中内置了可选启用的 `startupProbe`、`livenessProbe` 与 `readinessProbe` 配置项（默认关闭，不显式开启时不改变既有升级行为）。
+自 `helm/silo` **`7.3.0`**（**[SILO Server 20261207](/zh/release/silo/20261207/#helm)**，[#372](https://github.com/pgsty/silo/pull/372) / [#288](https://github.com/pgsty/silo/pull/288)）起，Silo Helm chart 在 Deployment 与 StatefulSet 模板中内置了可选启用的 `startupProbe`、`livenessProbe` 与 `readinessProbe` 配置项（默认关闭，不显式开启时不改变既有升级行为）。
 
 ## 落地路线 {#rollout}
 

@@ -10,16 +10,16 @@ icon: fa-solid fa-terminal
 
 `mcli` is Silo's build of the MinIO Client (`mc`). This page records where the two are interchangeable and where they differ.
 
-[`pgsty/mc`](https://github.com/pgsty/mc) forked from the upstream [`minio/mc`](https://github.com/minio/mc) at its final commit, [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88) (2025-11-06). The upstream repository was archived in July 2026 without ever cutting a release that contains that commit — so every `mcli` release is strictly newer than any official `mc` binary ever published. Documented fork releases: [20260313], [20260321], [20260417], [20260804](/release/mcli-20260804/), [20260806](/release/mcli-20260806/), [20260903](/release/mcli-20260903/), [20260913](/release/mcli-20260913/), [20260916](/release/mcli-20260916/), [20261018](/release/mcli-20261018/), [20261026](/release/silo-20261026/#mcli), [20261109](/release/mcli-20261109/), [20261112](/release/mcli-20261112/), and [20261207](/release/mcli-20261207/). Historical notes retain their own comparison baselines.
+[`pgsty/mc`](https://github.com/pgsty/mc) forked from the upstream [`minio/mc`](https://github.com/minio/mc) at its final commit, [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88) (2025-11-06). The upstream repository was archived in July 2026 without ever cutting a release that contains that commit — so every `mcli` release is strictly newer than any official `mc` binary ever published. Documented fork releases: [20260313], [20260321], [20260417], [20260804](/release/mc/20260804/), [20260806](/release/mc/20260806/), [20260903](/release/mc/20260903/), [20260913](/release/mc/20260913/), [20260916](/release/mc/20260916/), [20261018](/release/mc/20261018/), [20261026](/release/silo/20261026/#mcli), [20261109](/release/mc/20261109/), [20261112](/release/mc/20261112/), and [20261207](/release/mc/20261207/). Historical notes retain their own comparison baselines.
 
 > [!TIP]
-> Current public GitHub downloads and Docker Hub `latest` correspond to [mcli 20261207](/release/mcli-20261207/) (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`).
+> Current public GitHub downloads and Docker Hub `latest` correspond to [mcli 20261207](/release/mc/20261207/) (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`).
 
 <span id="current-release"></span><span id="next-release"></span>
 
 ## Changes in 20261207 {#release-20261207}
 
-[mcli 20261207](/release/mcli-20261207/) (`RELEASE.2026-12-07T07-00-00Z`, Go `1.27.4`, [silo-pkg v3.17.3](/release/pkg-3.17.3/), upstream `minio-go` `e5ff8843d678`) is published standalone and bundled in [SILO Server 20261207](/release/silo-20261207/) alongside [Console 2.8.2](/release/console-2.8.2/). Major script and behavioral changes over `20261112`:
+[mcli 20261207](/release/mc/20261207/) (`RELEASE.2026-12-07T07-00-00Z`, Go `1.27.4`, [silo-pkg v3.17.3](/release/pkg/3.17.3/), upstream `minio-go` `e5ff8843d678`) is published standalone and bundled in [SILO Server 20261207](/release/silo/20261207/) alongside [Console 2.8.2](/release/console/2.8.2/). Major script and behavioral changes over `20261112`:
 
 - **JSON scripting and errors:** Global `--json` applies to nested commands when stdout is redirected. For record-oriented commands such as `support perf` and `ls`, read one record per line and check the process exit status. Policy exports keep multiline JSON documents, `batch generate` emits YAML, structured JSON errors preserve numeric values, and fatal errors include the failed target when available ([PR #87](https://github.com/pgsty/mc/pull/87)). Scripts can omit `--api-key` and `_MC_SUBNET_API_KEY`; both remain accepted for compatibility while local diagnostics use deployment credentials.
 - **Listings and batch monitoring:** `ls --sort=size` sorts objects largest-first per target (`#85`, `#86`, buffering one target at a time; failed pages can print sorted partial rows and exit `1`). `batch status` keeps watching when a saved running state is newer than an older terminal update, rechecks active job definitions during live streaming so canceled jobs exit cleanly, and verifies lock-skip terminal metrics against persisted status (`f76e0834`, `3713ca1e`).
@@ -29,13 +29,13 @@ icon: fa-solid fa-terminal
 
 ## Changes inherited from 20261112 {#release-20261112}
 
-[mcli 20261112](/release/mcli-20261112/) (`a37a9f054fba`, Go `1.27.4`, [silo-pkg v3.16.1](/release/pkg-3.16.1/)) accepts an explicit empty policy document, such as `{}` or `{"Statement":[]}`, with `admin user svcacct edit --policy`, `admin accesskey edit --policy`, `idp ldap accesskey edit --policy`, and `idp openid accesskey edit --policy` ([#78](https://github.com/pgsty/mc/issues/78); `admin user svcacct set` already accepted empty policy documents), and enforces strict JSON policy decoding across IAM and bucket policy commands (rejecting unknown fields, trailing payloads, empty `Principal: {}`, and unsupported `NotPrincipal`). With [SILO Server 20261112](/compatibility/server/#maintenance-20261112), an explicit empty policy removes the inline policy and returns the key to inheritance, while omitting `--policy` preserves the existing policy; account creation and named-policy writes continue to reject empty policies.
+[mcli 20261112](/release/mc/20261112/) (`a37a9f054fba`, Go `1.27.4`, [silo-pkg v3.16.1](/release/pkg/3.16.1/)) accepts an explicit empty policy document, such as `{}` or `{"Statement":[]}`, with `admin user svcacct edit --policy`, `admin accesskey edit --policy`, `idp ldap accesskey edit --policy`, and `idp openid accesskey edit --policy` ([#78](https://github.com/pgsty/mc/issues/78); `admin user svcacct set` already accepted empty policy documents), and enforces strict JSON policy decoding across IAM and bucket policy commands (rejecting unknown fields, trailing payloads, empty `Principal: {}`, and unsupported `NotPrincipal`). With [SILO Server 20261112](/compatibility/server/#maintenance-20261112), an explicit empty policy removes the inline policy and returns the key to inheritance, while omitting `--policy` preserves the existing policy; account creation and named-policy writes continue to reject empty policies.
 
-[SILO Server 20261112](/release/silo-20261112/), [Console 2.7.2](/release/console-2.7.2/), and [Console 2.7.1](/release/console-2.7.1/) adopt this release (`v0.0.0-20261111180825-a37a9f054fba`), and the classic `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` image bundles `mcli 20261112`. Changing a client binary alone does not add the reset behavior to an older Server (`20261109` or earlier).
+[SILO Server 20261112](/release/silo/20261112/), [Console 2.7.2](/release/console/2.7.2/), and [Console 2.7.1](/release/console/2.7.1/) adopt this release (`v0.0.0-20261111180825-a37a9f054fba`), and the classic `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` image bundles `mcli 20261112`. Changing a client binary alone does not add the reset behavior to an older Server (`20261109` or earlier).
 
 ## Changes inherited from 20261109 {#release-20261109}
 
-The [20261109 release notes](/release/mcli-20261109/) cover the fixes in [pgsty/mc#74](https://github.com/pgsty/mc/pull/74), [#76](https://github.com/pgsty/mc/pull/76) and [#77](https://github.com/pgsty/mc/pull/77). The source [changelog](https://github.com/pgsty/mc/blob/RELEASE.2026-11-09T00-00-00Z/CHANGELOG.md) records the complete changes. [SILO Server 20261109](/release/silo-20261109/) and [Console 2.7.0](/release/console-2.7.0/) link this release (`v0.0.0-20261109021353-e1d4cc5abfe0`), and the classic `pgsty/silo:RELEASE.2026-11-09T00-00-00Z` image bundles `mcli 20261109` with client legal notices at `/licenses/mcli` (while both classic and `-distroless` server images ship server legal notices under `/licenses/`).
+The [20261109 release notes](/release/mc/20261109/) cover the fixes in [pgsty/mc#74](https://github.com/pgsty/mc/pull/74), [#76](https://github.com/pgsty/mc/pull/76) and [#77](https://github.com/pgsty/mc/pull/77). The source [changelog](https://github.com/pgsty/mc/blob/RELEASE.2026-11-09T00-00-00Z/CHANGELOG.md) records the complete changes. [SILO Server 20261109](/release/silo/20261109/) and [Console 2.7.0](/release/console/2.7.0/) link this release (`v0.0.0-20261109021353-e1d4cc5abfe0`), and the classic `pgsty/silo:RELEASE.2026-11-09T00-00-00Z` image bundles `mcli 20261109` with client legal notices at `/licenses/mcli` (while both classic and `-distroless` server images ship server legal notices under `/licenses/`).
 
 - `cp` and `mv` continue processing independent sources after a preparation error and return nonzero overall. Later arguments can still be copied or moved; successful moves delete their sources. There is no rollback.
 - Per-object JSON start records contain cumulative prepared object counts and bytes in `totalCount` and `totalSize`. These values grow while sources are listed; they are not the final workload or a denominator for completion percentage. Check the final exit status, error records and final byte summary.
@@ -51,7 +51,7 @@ The [20261109 release notes](/release/mcli-20261109/) cover the fixes in [pgsty/
 
 Built with Go 1.27.3, silo-pkg 3.15.2, and pinned upstream SDK `320af050c445`. Since 20261018, this release fixes identity and connection-cache isolation, `admin replicate resync` JSON output and terminal states, throughput and batch IOPs counter overflow, job status polling when live metrics are absent, partial-failure exit codes, alias region configuration, and SDK multipart, read, and bulk-delete handling. Automation scripts should handle the added `pending` state and non-zero exit codes when resync mutations partially fail (querying an already failed job still exits `0`). Alias region support adds no new CLI flags, and existing configurations continue to work unchanged.
 
-The 20261026 module version is `github.com/pgsty/mc v0.0.0-20261026120214-0ceb298cdcd0`. Client upgrades require no Server protocol changes, with SILO as the maintained target. See the [complete changes](/release/silo-20261026/#mcli) and [component matrix](/compatibility/versions/).
+The 20261026 module version is `github.com/pgsty/mc v0.0.0-20261026120214-0ceb298cdcd0`. Client upgrades require no Server protocol changes, with SILO as the maintained target. See the [complete changes](/release/silo/20261026/#mcli) and [component matrix](/compatibility/versions/).
 
 ## Changes inherited from 20260916 {#release-20260916}
 
@@ -69,7 +69,7 @@ password-policy semantics are unchanged.
 
 **Automation migration:** affected failure paths that returned 0 now return 1;
 check the final exit code and error records. Configuration, aliases and `MC_*`
-variables are unchanged. See the [release notes](/release/mcli-20260916/).
+variables are unchanged. See the [release notes](/release/mc/20260916/).
 
 ## Changes inherited from 20260913 {#release-20260913}
 

@@ -1267,8 +1267,8 @@ reports:
     what: "Requested Turkish language support"
     whatZh: "提出土耳其语支持需求"
     firstContribution: "2026-11-02T13:37:56Z"
-    note: "Shipped in [Console v2.7.0](https://silo.pgsty.com/release/console-2.7.0/) and [Server 20261109](https://silo.pgsty.com/release/silo-20261109/)."
-    noteZh: "已随 [Console v2.7.0](https://silo.pgsty.com/zh/release/console-2.7.0/) 与 [Server 20261109](https://silo.pgsty.com/zh/release/silo-20261109/) 发布支持。"
+    note: "Shipped in [Console v2.7.0](https://silo.pgsty.com/release/console/2.7.0/) and [Server 20261109](https://silo.pgsty.com/release/silo/20261109/)."
+    noteZh: "已随 [Console v2.7.0](https://silo.pgsty.com/zh/release/console/2.7.0/) 与 [Server 20261109](https://silo.pgsty.com/zh/release/silo/20261109/) 发布支持。"
     activity:
       - repo: "pgsty/silo"
         issuesClosed: [277]

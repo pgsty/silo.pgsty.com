@@ -2567,7 +2567,7 @@ Closed issues: [#63](https://github.com/pgsty/silo-console/issues/63)
 
 Closed issues: [#277](https://github.com/pgsty/silo/issues/277)
 
-Shipped in [Console v2.7.0](/release/console-2.7.0/) and [Server 20261109](/release/silo-20261109/).
+Shipped in [Console v2.7.0](/release/console/2.7.0/) and [Server 20261109](/release/silo/20261109/).
 
 </div></div></details></td>
 </tr>

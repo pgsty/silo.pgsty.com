@@ -2567,7 +2567,7 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 
 已关闭 issue: [#277](https://github.com/pgsty/silo/issues/277)
 
-已随 [Console v2.7.0](/zh/release/console-2.7.0/) 与 [Server 20261109](/zh/release/silo-20261109/) 发布支持。
+已随 [Console v2.7.0](/zh/release/console/2.7.0/) 与 [Server 20261109](/zh/release/silo/20261109/) 发布支持。
 
 </div></div></details></td>
 </tr>
