@@ -61,7 +61,7 @@ icon: fa-solid fa-code-branch
 | `docker.io/pgsty/kes`                | `RELEASE.2026-10-26T00-00-00Z`                                                                  | `sha256:ea36fcdd260c606eb89e693b0949aea73b149359605273a98fcf13c8433049cd` |
 {.wide .expand}
 
-KES 不内嵌于 Server，独立维护版本节奏。[20261112 发布与升级说明](/zh/release/silo/20261112/)与 [Server 20261112 升级检查](/zh/compatibility/server/#maintenance-20261112)记录 `.minio.sys` 仲裁校验、多存储池混合版本写排空、多站点服务账号编辑冻结、严格策略 JSON 解析与逐节点 S3 就绪检查；从 `20261026` 及更早版本升级时，[20261109 升级边界](/zh/release/silo/20261109/#upgrade)继续适用。
+KES 不内嵌于 Server，独立维护版本节奏。[20261112 发布与升级说明](/zh/release/silo/20261112/)与 [Server 20261112 升级检查](/zh/compatibility/server/#maintenance-20261112)记录 `.minio.sys` 仲裁校验、多存储池切换写排空、多站点服务账号编辑冻结、严格策略 JSON 解析与逐节点 S3 就绪检查；从 `20261026` 及更早版本升级时，[20261109 升级边界](/zh/release/silo/20261109/#upgrade)继续适用。
 
 ## Server 20261109 {#server-20261109}
 

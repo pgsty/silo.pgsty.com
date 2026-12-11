@@ -38,7 +38,7 @@ icon: fa-solid fa-server
 - **IAM、严格策略 JSON 与站点复制：** IAM 命名策略、服务账号会话策略、STS `Policy` 参数与桶策略统一启用严格 JSON 解析（拒绝未知字段、尾部多余载荷及非对象输入）。更新服务账号时，策略省略或为 null 则保留 inline policy（含 `20261111` 前历史全拒绝空 `embedded-policy` 账号）；显式 `{}` 或 `{"Statement":[]}` 清除它并恢复继承；非空策略缺少 Version 时补默认值。IAM 导入及复制拒绝未知策略字段，同时保留受支持的历史策略语义；导入前先校验整个策略文件，已有 IAM 策略的落盘读取保持兼容。桶策略复制中的显式 null 仍表示删除。导入保留账号和组的禁用状态，并报告组失败；导出及复制的凭据移除派生策略声明，桶与元数据 healing、状态采集及复制 hook 均先获取站点拓扑快照并释放状态锁，再执行存储读写与对端 RPC。配套 [Console](/zh/compatibility/console/) 和 [mcli](/zh/compatibility/mcli/) 修复独立交付。
 - **SSE-KMS 加密上下文与批处理：** `PutObject`、`CopyObject`、`CreateMultipartUpload` 与浏览器表单 `POST` 上传收到空值、畸形 Base64/UTF-8/JSON、尾部多余 token 或非字符串/非 `null` 成员值的 `X-Amz-Server-Side-Encryption-Context` 请求头时，统一返回 `400 InvalidArgument`（不再返回 `500 InternalError`）。批处理[密钥轮换](/zh/administration/batch-framework-job-keyrotate/)在执行、重试与重新加载时保留配置的 KMS 上下文（更改对象密钥前拒绝非法 UTF-8），将历史 `XLV1` 对象流式重写为带明文 MD5 密封 ETag 且保留标签/过期时间的 `XLV2` 对象，并在 `SSE-S3` 转 `SSE-KMS` 时保留内部分片与分层元数据头。变量预检与当前固定版本的策略 evaluator 一致：不支持的 `${...}` 序列保持字面量，真正缺失的请求上下文仍然限制作业。这不意味着实现了 AWS 特殊变量的转义展开。
 
-从 `20261026` 及更早版本升级时，下方 20261109 升级检查继续适用；Server 20261112 不会放宽既有的锁域、混合节点 restore 或批处理清单升级要求。重启前，请先确认 `.minio.sys` 在各纠删集具备健康读仲裁；多存储池集群跨版本滚动窗口期间建议排空或暂停并发 S3 写入，使跨池锁顺序与 `null` 版本对象锁检查在全部节点一致生效。多站点混合版本窗口内避免在旧站编辑服务账号：仅修改备注也可能在旧站清除内联限制。全部站点升级后，应按明确复核过的目标策略校正账号；盲目 resync 可能传播旧站已经放宽的状态。以 `--reuse-values` 升级 Helm chart `7.0.5` 时，须显式传入 `--set image.tag=RELEASE.2026-11-12T00-00-00Z`。
+从 `20261026` 及更早版本升级时，下方 20261109 升级检查继续适用；Server 20261112 不会放宽既有的锁域、restore 或批处理清单升级要求。协调重启全部节点前，请先确认 `.minio.sys` 在各纠删集具备健康读仲裁；多存储池集群升级切换窗口内建议排空或暂停并发 S3 写入，使跨池锁顺序与 `null` 版本对象锁检查在全部节点一致生效。多站点分批切换窗口内避免在旧站编辑服务账号：仅修改备注也可能在旧站清除内联限制。全部站点升级后，应按明确复核过的目标策略校正账号；盲目 resync 可能传播旧站已经放宽的状态。以 `--reuse-values` 升级 Helm chart `7.0.5` 时，须显式传入 `--set image.tag=RELEASE.2026-11-12T00-00-00Z`。
 
 <span id="maintenance-20261025"></span>
 <span id="post-20261026"></span>
@@ -47,7 +47,7 @@ icon: fa-solid fa-server
 
 [Server 20261109 正式版](/zh/release/silo/20261109/)（`RELEASE.2026-11-09T00-00-00Z`，包版本 `20261109000000.0.0`，源码 [`d998292387cc`](https://github.com/pgsty/silo/commit/d998292387ccf1d2907749e0fb1575ef5fb93fda)）已正式发布，内嵌 Console `v2.7.0`、`mcli 20261109`、`silo-pkg v3.16.0` 并配套 Helm chart `7.0.4`（KES 保持 `20261026`）。单独升级独立 Console 或 `mcli` 不会把这些服务端修复带入旧版 Server 二进制。
 
-- **锁域迁移：** 单池各纠删集未共享完全相同主机集合时（自动布局通常为 18 台及以上主机），必须先排空并停止全部旧进程，再启动新进程；禁止跨版本滚动混跑。
+- **锁域迁移：** 单池各纠删集未共享完全相同主机集合时（自动布局通常为 18 台及以上主机），升级前必须先排空流量并确认全部旧进程完全退出后再启动新进程，避免重启交错期出现新旧锁域混跑。
 - **归档恢复与多池：** 存在旧版本或不可达对端节点时，新节点的 `POST ?restore` 返回 `503`；全部服务节点升级到 `20261109` 后才具备完整的多池生命周期过期与批量删除保护。
 - **Object Lock：** S3 `DeleteObjects` 中的物理版本删除在修改锁内复查跨池保留期与 legal hold（[`6ef3a52fc`](https://github.com/pgsty/silo/commit/6ef3a52fc)），受保护桶的大批量版本清除改为顺序执行，耗时增加；目标端复制 `DELETE` 严格遵循目的端保留期，拒绝后进入重试。
 - **Batch 格式：** 切换版本前暂停提交 batch 作业，并排空或取消未完成任务。旧格式未完成任务须在全部节点升级后重新提交；`20261026` 拒绝绑定提交者的 v2 清单与报告。见 [Batch 升级与回滚](/zh/administration/batch-framework/#upgrade-20261109)。
@@ -127,7 +127,7 @@ icon: fa-solid fa-server
 | 上游网络服务       | 已禁用                                             | 原地更新、更新轮询、callhome、SUBNET 注册与诊断上传不会联系 MinIO 服务                                                                                        |
 | 授权与安全         | 有意收紧                                           | OIDC HMAC token、不安全 LDAP 失败、伪造复制元数据、对象资源对受保护桶写操作的越权、策略输入遮蔽、歧义版本 ID 以及若干畸形节点间请求均改变行为                 |
 | 内嵌 UI 与 Go 依赖 | Console 与 MCLI 走兼容 import path，pkg 走自有路径 | Silo Console 与 MCLI 由 `replace` 选中，同时保留 `github.com/minio/console` / `github.com/minio/mc` 路径；Silo Pkg 以 `github.com/pgsty/silo-pkg/v3` 直接消费 |
-| 混合版本集群       | 此迁移边界不支持                                   | 私有 `ReadMultiple` storage-REST 操作已删除，却没有提升 storage REST v63；所有节点应作为同一构建整体升级                                                      |
+| 混合版本集群       | 不支持                                             | 分布式启动本身校验各节点二进制校验和，且私有 `ReadMultiple` storage-REST 操作已删除却未提升 storage REST v63；所有节点必须作为同一构建整体升级并同时重启      |
 {.wide .expand}
 
 ## 明确保留的兼容契约 {#same}
@@ -221,7 +221,7 @@ require github.com/pgsty/silo-pkg/v3 v3.17.3  // 自 v3.13.0 起直接消费，�
 - 要求开启更新的 `MINIO_UPDATE` 值会产生警告并被忽略。公开及节点间管理更新 handler 仍然注册，返回 `MethodNotAllowed` 或稳定的“原地更新已禁用”错误。
 - 旧 `subnet` 与 `callhome` 键仍可解析，让旧配置能够启动；注册状态恒为 false，Console 的 SUBNET 变量被清空，callhome 强制关闭，不上传诊断或许可证负载。
 - Inspect 只会用请求方提供的公钥加密，不再回退到 MinIO 内置支持公钥。帮助脚本名为 `start-silo.sh`、执行 `silo`，`cluster.info` 只出现在请求方公钥流程中。
-- 请通过包管理器、镜像滚动或编排器升级；不要把针对 Silo 的 `mc admin update` / `mcli admin update` 当作升级方案。
+- 请通过包管理器、容器镜像或编排器发布新版本并协调重启；不要把针对 Silo 的 `mc admin update` / `mcli admin update` 当作升级方案。
 
 ## 安装与部署兼容性 {#delivery}
 
@@ -453,7 +453,7 @@ API 新增、删除和行为变化需要分开理解：桶级 CORS 是[既有占
 3. **Multipart parser 防御尚未完整。** Handler 已修复顺序，但 object layer 没有独立 uniqueness 防线；XML root 验证和继承的非数字 part 错误映射未修改。
 4. **旧通知迁移仍有风险。** 按上文说明审核。
 5. **存储路径校验为词法层面。** 不解析符号链接；未独立覆盖原生 Windows 执行。
-6. **私有 API 不是稳定兼容承诺。** `ReadMultiple` 表明即便 storage REST 协议号不变，操作仍可能消失。不要跨越该边界滚动运行混合构建。
+6. **私有 API 不是稳定兼容承诺。** `ReadMultiple` 表明即便 storage REST 协议号不变，操作仍可能消失；叠加启动期二进制校验和检查，分布式集群应始终作为同一构建整体切换。
 7. **信息性 HTTP 响应的跟踪仍不完整。** response tracking 层会把 1xx 当成最终响应；Flush/隐式 200 修复没有引入该行为，也没有声称修复它。
 8. **条件删除存在明确的版本边界。** Server 20260903 忽略 `DeleteObject` 的 `If-Match`；Server 20260916 通过 #145/#178 实现该条件，并在显式指定版本时比较该版本。`DeleteObjects` 仍忽略逐项 `<ETag>`，也未额外引入 `s3:GetObject` 条件权限。详见[已实现的契约](/zh/blog/design/conditional-delete/)。
 9. **多站点删除桶配置的历史收敛限制。** 在 [PR #180](https://github.com/pgsty/silo/pull/180)（随 [Server 20260916](/zh/release/silo/20260916/) 发布）之前的版本中，在一个站点删除桶策略、SSE、标签或配额配置后，仍持有该配置的对端可能把它恢复回来（[#77](https://github.com/pgsty/silo/issues/77)）；当时只有桶级 CORS 使用带 tombstone 的寄存器。完整删除收敛要求全部节点升级并统一开启删除导出（`MINIO_SITE_REPLICATION_METADATA_TOMBSTONES`），详见[桶配置收敛设计记录](/zh/blog/design/bucket-metadata-convergence/)。
@@ -468,7 +468,7 @@ API 新增、删除和行为变化需要分开理解：桶级 CORS 是[既有占
 4. 明确决定配置目录：用 `--config-dir ~/.minio` 复用，或让“只有旧目录”回退选中它。不要意外创建空 `~/.silo`，再误以为旧配置丢失。
 5. 使用软件包时，授予 `silo:silo` 对数据、证书、secret 和日志的权限。把有意覆盖移入 `/etc/default/silo`，并理解它会覆盖 `/etc/default/minio`。
 6. 使用 Helm 时，以完整旧 values 分别渲染新旧 Chart；需要时用 `nameOverride` / `fullnameOverride` / `serviceAccount.name` 保留名称；Chart 与镜像原子切换。
-7. 删除 updater、callhome、SUBNET 注册和支持上传自动化，改用软件包/镜像/编排器滚动及自己的诊断传输渠道。
+7. 删除 updater、callhome、SUBNET 注册和支持上传自动化，改用软件包/镜像/编排器发布及自己的诊断传输渠道。
 8. 把 HMAC OIDC token 改为非对称 JWKS。分别测试 LDAP 成功、错密码、未知用户、后端故障和限流路径。
 9. 审核自定义 IAM 策略：受保护桶写操作需具备裸桶 ARN（除非启用 `MINIO_API_LEGACY_BUCKET_RESOURCE_MATCH=on`），显式版本删除需 `s3:DeleteObjectVersion`，用户/组启停动作已拆分，并核对[密码权限拆分](/zh/compatibility/password-permissions/#migration)。
 10. 设置 `MINIO_API_TRUSTED_PROXIES=none` 或精确列表，清洗三种来源地址头，并加入会转发认证请求的集群 peer。

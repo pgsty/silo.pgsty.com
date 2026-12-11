@@ -125,4 +125,4 @@ sudo systemctl mask minio.service
 - **旧 `minio.service` 停止时可能卡住。** 旧 unit 常见 `TimeoutSec=infinity`。排空流量、等候约定的优雅退出时间后仍卡住时，可由运维者执行 `sudo systemctl kill --signal=SIGKILL minio.service` 强制结束，确认旧进程退出后再启动 Silo。这会中断残余请求；不带信号参数的 `systemctl kill` 默认只是再发一次 `SIGTERM`，不能解决忽略该信号的进程。
 - **桥接期的环境链可能反咬一口。** `/etc/default/silo` 存在时 `/etc/default/minio` 仍会被读取：从 `/etc/default/silo` 删除一个变量并不等于禁用它——`/etc/default/minio` 里的旧值会重新生效。要禁用请同时从两个文件移除，或在仍携带它的文件里注释掉。
 - **保留回滚窗口。** 验证完成前保留 `minio` 软件包、unit 与二进制；已禁用的 unit 没有开销，之后可按需移除旧包。
-- **迁移后的滚动重启**：每次重启前用 `silo healthcheck --maintenance cluster` 把关；退出码 `0` 表示停掉本节点仍保有写 quorum，HTTP `412` 表示不能停。
+- **迁移后同版本的维护性滚动重启**：同一版本二进制下的日常维护可逐节点滚动重启，每次重启前用 `silo healthcheck --maintenance cluster` 把关（退出码 `0` 表示停掉本节点仍保有写 quorum，HTTP `412` 表示不能停）。后续跨版本升级仍须全集群同时（或近同时）协调重启。

@@ -142,7 +142,7 @@ enforce a new password-specific deny on an old Server.
 
 Before upgrading, export the affected user/group policy documents, review the
 cases above, and apply both denies wherever the old combined restriction must
-survive. Keep both denies throughout a rolling upgrade and any rollback window.
+survive. Keep both denies throughout the upgrade and any rollback window.
 Verify self-service password changes and other-user creation/password resets
 with the affected accounts. Complete the Server rollout and update Console
 before relying on the new independent permissions.

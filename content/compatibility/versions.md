@@ -61,7 +61,7 @@ Published binaries and their image tags are listed on the [download page](/downl
 | `docker.io/pgsty/kes`               | `RELEASE.2026-10-26T00-00-00Z`                                                                 | `sha256:ea36fcdd260c606eb89e693b0949aea73b149359605273a98fcf13c8433049cd` |
 {.wide .expand}
 
-KES is not embedded in Server and maintains an independent release cycle. [20261112 release and upgrade notes](/release/silo/20261112/) and [Server 20261112 upgrade checks](/compatibility/server/#maintenance-20261112) cover `.minio.sys` quorum verification, mixed-version multi-pool write draining, multi-site service-account edit freezes, strict policy JSON decoding, and per-node S3 readiness checks; the [20261109 upgrade boundaries](/release/silo/20261109/#upgrade) continue to apply when upgrading from `20261026` or earlier.
+KES is not embedded in Server and maintains an independent release cycle. [20261112 release and upgrade notes](/release/silo/20261112/) and [Server 20261112 upgrade checks](/compatibility/server/#maintenance-20261112) cover `.minio.sys` quorum verification, multi-pool cutover write draining, multi-site service-account edit freezes, strict policy JSON decoding, and per-node S3 readiness checks; the [20261109 upgrade boundaries](/release/silo/20261109/#upgrade) continue to apply when upgrading from `20261026` or earlier.
 
 ## Server 20261109 {#server-20261109}
 
