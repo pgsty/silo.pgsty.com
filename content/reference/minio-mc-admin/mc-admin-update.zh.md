@@ -21,7 +21,7 @@ upstream_modified: true
 > [!CAUTION]
 > **不要在 Silo 上使用默认更新路径**
 >
-> 自 `RELEASE.2026-08-06T00-00-00Z` 起，Silo 服务端禁用了原地更新器：`mc admin update ALIAS` 无法替换二进制，也不再访问上游 `dl.min.io` 发布源。仍在 `RELEASE.2026-08-04T00-00-00Z` 或更早版本的服务端在省略 `MIRROR_URL` 时会解析到该发布源并保留上游 MinIO 签名密钥，对其运行 `mc admin update` 可能把 Silo 替换成上游 MinIO 二进制。请通过软件包、镜像或编排器滚动发布新版本。
+> 自 `RELEASE.2026-08-06T00-00-00Z` 起，Silo 服务端禁用了原地更新器：`mc admin update ALIAS` 无法替换二进制，也不再访问上游 `dl.min.io` 发布源。仍在 `RELEASE.2026-08-04T00-00-00Z` 或更早版本的服务端在省略 `MIRROR_URL` 时会解析到该发布源并保留上游 MinIO 签名密钥，对其运行 `mc admin update` 可能把 Silo 替换成上游 MinIO 二进制。请通过软件包、容器镜像或编排器在全部节点安装同一新版本后统一重启。
 >
 > 请在 Silo 服务端设置 `MINIO_UPDATE=off`，并通过[下载与安装](/zh/download/#server)、可信软件仓库或手工校验的 Silo 制品升级。本页保留命令契约是为了兼容，并不表示这是推荐的 Silo 升级流程。
 
@@ -36,7 +36,7 @@ upstream_modified: true
 
 [`mc admin update`](#command-mc.admin.update) 会更新二进制并同时重启部署中的所有服务器。应用应预期短暂不可用，并重试失败或中断的请求；对象操作的原子性并不能让全量集群重启对应用不可见。
 
-请使用协调一致的升级与重启流程。除非发布说明明确声明支持混合版本，否则不要逐节点滚动替换二进制。
+升级分布式集群时，必须在所有节点安装同一目标版本并一次性同时（或近同时）协调重启；分布式部署不支持跨版本逐节点滚动升级（见[一个集群只运行一种二进制](/zh/compatibility/migration/#one-binary)）。
 
 ### 权限 {#id5}
 

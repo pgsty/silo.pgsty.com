@@ -14,7 +14,7 @@ upstream_modified: true
 >
 > If the deployment still runs an upstream MinIO release older than [`RELEASE.2024-03-30T09-41-56Z`](https://github.com/minio/minio/releases/tag/RELEASE.2024-03-30T09-41-56Z) with AD/LDAP enabled, read the upstream notes for [`RELEASE.2024-04-18T19-09-19Z`](https://github.com/minio/minio/releases/tag/RELEASE.2024-04-18T19-09-19Z) and complete its migration steps before moving to Silo. These names and links identify upstream release contracts and are intentionally retained.
 
-Upgrade Silo by installing a verified server artifact on every node and then restarting the deployment as one coordinated operation. A full-cluster restart creates a brief availability interruption. Applications should retry failed or interrupted requests; operation atomicity does not remove the need for retry handling.
+Upgrade Silo by installing the same verified server artifact on every node, then restarting all nodes simultaneously (or near-simultaneously) in one coordinated pass. Distributed bootstrap verifies peer binary checksums, so upgrading nodes one by one does not work: the first upgraded node waits in `activating` until peers run the same binary (see [One cluster, one binary](/compatibility/migration/#one-binary)). A full-cluster restart creates a brief availability interruption; applications should retry failed or interrupted requests, as operation atomicity does not remove the need for retry handling.
 
 This page covers `systemctl`-managed and manually managed bare-metal deployments. When Ansible, Terraform, containers, or another orchestrator owns the service, apply the same release, verification, and restart boundaries through that tool instead of editing its managed files by hand.
 
@@ -28,8 +28,8 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 **Upgrading to [SILO 20261109](/release/silo/20261109/) (also applies when upgrading from pre-20261109 builds):**
 
 - Stop batch submissions and drain or cancel every unfinished job, including paused jobs. New manifests and progress reports use formats unsupported by 20261026; unfinished legacy jobs need resubmission after every node upgrades, while completed jobs remain completed. Do not roll back with new jobs pending. Reconcile completed work using the [batch upgrade and rollback checklist](/administration/batch-framework/#upgrade-20261109).
-- A single pool whose erasure sets do not all share the same hosts (typically 18 or more hosts with automatic layout) requires draining and stopping every old process before starting new ones. Rolling upgrades are unsafe because old and new nodes use different lock domains for deletes and copies.
-- During a rolling upgrade, new nodes return `503` for `POST ?restore` while any peer is old or unreachable. Pause new restores until all nodes upgrade. Full multi-pool lifecycle and S3 bulk-delete protection also require all serving nodes to run the fixed version.
+- A single pool whose erasure sets do not all share the same hosts (typically 18 or more hosts with automatic layout) requires draining traffic and confirming every old process has stopped before starting any new process. Old and new nodes use different lock domains for deletes and copies, so overlapping restarts are unsafe.
+- Pause new `POST ?restore` requests until every node is upgraded and reachable; upgraded nodes return `503` while any peer is unreachable or still running an older build. Full multi-pool lifecycle and S3 bulk-delete protection also require all serving nodes to run the fixed version.
 - Preserve peer discovery during bootstrap; Kubernetes headless services must retain `publishNotReadyAddresses: true`. `ready` does not wait for storage and IAM, and `cluster` can succeed before a restarted node mounts its remote drives. Before resuming applications, write a small object through each node, then read every acknowledged object through every node and verify bytes and versions, using an overall deadline and per-request timeouts. See the [startup window and data-path checks](/operations/monitoring/healthcheck-probe/#startup-readiness-window).
 - With `helm upgrade --reuse-values`, explicitly set `image.tag` to the target release tag (for example `image.tag=RELEASE.2026-12-07T07-00-00Z`); otherwise the saved old image tag remains in use.
 
@@ -53,7 +53,7 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 ## `systemctl`-Managed Deployments {#update-systemctl-managed-minio-deployments}
 
 1. Download the same published server release for every node from [Download & Install](/download/#server), then verify its checksum.
-2. Install the package or replace the binary on every node **without restarting only part of the cluster**:
+2. Install the package or replace the binary on every node **before restarting any node** (native RPM/DEB upgrades do not restart the running service, so staging packages node by node is safe, but restarting a single upgraded node first will stall bootstrap on the binary checksum check):
 
    {{< tabs group="rpm-rhel-family-deb-debianubuntu-binary" >}}
    {{< tab label="RPM (RHEL family)" value="rpm-rhel-family" >}}
@@ -78,13 +78,13 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
    {{< /tabs >}}
 
 3. Run `silo --version` on every node. Do not proceed until every node reports the same intended release.
-4. Restart all server processes as one coordinated operation. Where the admin API is available, use:
+4. Restart all server processes simultaneously (or near-simultaneously) as one coordinated operation. Where the admin API is available, use:
 
    ```shell
    mc admin service restart ALIAS
    ```
 
-   Native packages use `silo.service`; otherwise coordinate `systemctl restart silo` across all nodes through your automation. Custom installations should use their actual unit name. Do not improvise a rolling mixed-version deployment unless the target release explicitly supports it.
+   Native packages use `silo.service`; otherwise coordinate `systemctl restart silo` across all nodes at once through your automation. Custom installations should use their actual unit name. Do not upgrade a distributed cluster one node at a time; routine node-by-node restarts apply only to maintenance of the *same* binary.
 5. Check cluster status with [`mc admin info`](/reference/minio-mc-admin/mc-admin-info/#command-mc.admin.info), and run a bounded signed S3 write and readback check through each restarted node before you resume application traffic; see [Startup Readiness Window](/operations/monitoring/healthcheck-probe/#startup-readiness-window). Then verify Console access, identity login, and any configured replication or notifications.
 6. Upgrade the client separately from [Download & Install](/download/#client). Standalone artifacts use `mcli`; source builds and the container retain `mc`.
 

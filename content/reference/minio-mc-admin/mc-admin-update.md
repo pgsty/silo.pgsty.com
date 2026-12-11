@@ -23,7 +23,7 @@ The client retains this command for other servers implementing the inherited API
 
 ### Coordinated Restart {#updates-are-non-disruptive}
 
-Install the same release across the deployment and perform a coordinated restart through the service manager. Applications should retry requests interrupted during the restart. Do not assume mixed-version rolling upgrades are supported.
+Install the same release on every node and restart all nodes simultaneously (or near-simultaneously) through the service manager or `mcli admin service restart`. Applications should retry requests interrupted during the restart. Distributed clusters do not support cross-version node-by-node rolling upgrades ([One cluster, one binary](/compatibility/migration/#one-binary)).
 
 ### Permissions {#permissions}
 

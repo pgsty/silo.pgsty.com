@@ -40,7 +40,7 @@ This page documents S3 APIs supported by MinIO Object Storage. For reference doc
 - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 - [PutObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html)
 - [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html)
-  - **SILO 20261109 (`POST ?restore`):** executes two-phase in-place restores without holding the object write lock during remote-tier download ([#284](https://github.com/pgsty/silo/issues/284), [#289](https://github.com/pgsty/silo/issues/289)). Canceled or failed restores return immediately after a `100 ms` marker-cleanup attempt and finish cleanup in the background. During mixed-version rolling upgrades, upgraded nodes return `503 ServiceUnavailable` while any peer is on an older version or unreachable.
+  - **SILO 20261109 (`POST ?restore`):** executes two-phase in-place restores without holding the object write lock during remote-tier download ([#284](https://github.com/pgsty/silo/issues/284), [#289](https://github.com/pgsty/silo/issues/289)). Canceled or failed restores return immediately after a `100 ms` marker-cleanup attempt and finish cleanup in the background. Upgraded nodes return `503 ServiceUnavailable` while any peer is unreachable or still on an older version.
 - [SelectObjectContent](https://docs.aws.amazon.com/AmazonS3/latest/API/API_SelectObjectContent.html)
 
 ### Write commit errors {#write-commit-errors}

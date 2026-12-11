@@ -42,7 +42,7 @@ upstream_modified: true
 - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 - [PutObjectTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html)
 - [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html)
-  - **SILO 20261109（`POST ?restore`）：** 采用两阶段就地恢复，从远端存储层下载期间不持有对象写锁（[#284](https://github.com/pgsty/silo/issues/284)、[#289](https://github.com/pgsty/silo/issues/289)）。恢复取消或失败时先尝试 `100 ms` 标记清理并立即返回，未完成的标记转入后台受限重试清理。混合版本滚动升级期间，只要存在旧版本或不可达对端节点，新节点对 `POST ?restore` 返回 `503 ServiceUnavailable`。
+  - **SILO 20261109（`POST ?restore`）：** 采用两阶段就地恢复，从远端存储层下载期间不持有对象写锁（[#284](https://github.com/pgsty/silo/issues/284)、[#289](https://github.com/pgsty/silo/issues/289)）。恢复取消或失败时先尝试 `100 ms` 标记清理并立即返回，未完成的标记转入后台受限重试清理。只要存在仍运行旧版本或不可达的对端节点，新节点对 `POST ?restore` 返回 `503 ServiceUnavailable`。
 - [SelectObjectContent](https://docs.aws.amazon.com/AmazonS3/latest/API/API_SelectObjectContent.html)
 
 ### 写入提交错误 {#write-commit-errors}

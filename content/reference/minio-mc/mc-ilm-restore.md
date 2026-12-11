@@ -180,7 +180,7 @@ Starting in [SILO 20261109](/release/silo/20261109/), native restore (`POST ?res
 - **In-place version restoration:** SILO restores the exact addressed version in place without changing version ordering or creating a new `HEAD` version. Multi-pool restores no longer hang or remain stuck in progress ([#289](https://github.com/pgsty/silo/issues/289)).
 - **Two-phase locking:** Phase 1 downloads and stages the remote-tier data outside the object write lock so concurrent `GET`, `HEAD`, and `PUT` requests on the key do not wait for the download. Phase 2 acquires a short object lock and validates attempt ownership and version metadata before publishing the restored copy ([#284](https://github.com/pgsty/silo/issues/284)).
 - **Fast failure cleanup:** If a restore fails or is canceled, the server returns immediately and attempts marker cleanup for `100 ms` before switching to bounded background retries, instead of waiting up to one minute for the object lock.
-- **Rolling-upgrade gate:** During a mixed-version rolling upgrade, upgraded nodes return `503 Service Unavailable` to `POST ?restore` while any peer runs an older version or is unreachable. Pause new restores until all nodes run `SILO 20261109`.
+- **All-peer capability gate:** Upgraded nodes return `503 Service Unavailable` to `POST ?restore` while any peer is unreachable or still running an older build. Pause new restores until all nodes are upgraded to `SILO 20261109+` and reachable.
 
 ### S3 Compatibility {#s3-compatibility}
 

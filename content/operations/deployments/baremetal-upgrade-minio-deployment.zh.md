@@ -15,7 +15,7 @@ upstream_modified: true
 >
 > 如果部署仍运行早于 [`RELEASE.2024-03-30T09-41-56Z`](https://github.com/minio/minio/releases/tag/RELEASE.2024-03-30T09-41-56Z) 的上游 MinIO，且启用了 AD/LDAP，请先阅读上游 [`RELEASE.2024-04-18T19-09-19Z`](https://github.com/minio/minio/releases/tag/RELEASE.2024-04-18T19-09-19Z) 的发布说明，并完成其中的迁移步骤，再切换到 Silo。这里的名称与链接用于标识上游发布契约，刻意保留不改。
 
-升级 Silo 时，应先在每个节点安装经过校验的服务端制品，再把整个部署作为一次协调操作重启。全量集群重启会造成短暂不可用；应用应重试失败或中断的请求，对象操作的原子性并不能替代重试处理。
+升级 Silo 时，应先在每个节点安装同一个经过校验的服务端制品，再一次性同时（或近同时）协调重启全部节点。分布式集群在启动引导阶段会校验各节点的二进制校验和，不支持跨版本逐台滚动升级——单独重启第一台新版本节点会因对端校验和不一致持续停留在 `activating` 状态（详见[一个集群只运行一种二进制](/zh/compatibility/migration/#one-binary)）。全量集群重启会造成短暂不可用；应用应重试失败或中断的请求，对象操作的原子性并不能替代重试处理。
 
 本页覆盖由 `systemctl` 管理和手工管理的裸机部署。若服务由 Ansible、Terraform、容器或其他编排器管理，请通过该工具落实同样的发布、校验与重启边界，不要手工修改其管理的文件。
 
@@ -31,8 +31,8 @@ upstream_modified: true
 **升级到 [SILO 20261109](/zh/release/silo/20261109/)（从 `20261109` 之前版本跨版升级时同样适用）：**
 
 - 先停止 batch 提交，排空或取消全部未完成作业（包括暂停的作业）。新作业清单和进度报告采用 20261026 不支持的格式；旧格式未完成作业在全部节点升级后需要重新提交，已完成作业保持完成。仍有新作业待执行时不要回退。按[批处理升级与回退清单](/zh/administration/batch-framework/#upgrade-20261109)核对已完成工作。
-- 单池的各纠删集不全在同一组主机上时（自动布局通常为 18 台及以上），必须排空并停止所有旧进程后再启动新版本，不能滚动升级。旧、新节点的删除和复制锁域不同。
-- 滚动升级时，只要还有旧节点或不可达节点，新节点对 `POST ?restore` 返回 `503`；暂停新恢复任务，直到全部节点升级。多池生命周期与 S3 批量删除的完整保护也需要所有服务节点都运行修复版本。
+- 单池的各纠删集不全在同一组主机上时（自动布局通常为 18 台及以上），升级前必须排空流量并确认所有旧进程全部停止后，再启动新版本；不能让新旧进程在重启交错期同时服务，因为旧、新节点的删除和复制锁域不同。
+- 升级窗口内暂停新建 `POST ?restore` 恢复任务，直至全部节点完成切换并互通；只要还有旧版本或不可达节点，新节点对 `POST ?restore` 返回 `503`。多池生命周期与 S3 批量删除的完整保护也需要所有服务节点都运行修复版本。
 - 保持节点间的启动发现机制；Kubernetes 无头服务保留 `publishNotReadyAddresses: true`。`ready` 不等待存储和 IAM，`cluster` 成功也可能早于该节点挂载远端磁盘。恢复应用前，通过每个节点写小对象，再通过每个节点读取并核对全部已确认对象的字节和版本；设置整体截止时间及单次请求超时。详见[启动窗口与数据面检查](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)。
 - 使用 `helm upgrade --reuse-values` 时显式将 `image.tag` 设为目标版本标签（例如 `image.tag=RELEASE.2026-12-07T07-00-00Z`），否则仍使用保存的旧镜像标签。
 
@@ -57,7 +57,7 @@ upstream_modified: true
 ## `systemctl` 管理的部署 {#update-systemctl-managed-minio-deployments}
 
 1. 从[下载与安装](/zh/download/#server)为每个节点下载同一个公开服务端版本，并校验其摘要。
-2. 在 **不单独重启部分集群** 的前提下，在每个节点安装软件包或替换二进制：
+2. 在 **不提前单独重启部分节点** 的前提下，在每个节点安装软件包或替换二进制（原生 RPM/DEB 升级不会自动重启服务，因此可以逐台预装同一版本软件包，但切勿只重启首台节点）：
 
    {{< tabs group="rpmrhel-debdebianubuntu-tab3" >}}
    {{< tab label="RPM（RHEL 系）" value="rpmrhel" >}}
@@ -82,13 +82,13 @@ upstream_modified: true
    {{< /tabs >}}
 
 3. 在每个节点运行 `silo --version`。只有所有节点都报告同一个预期版本时才能继续。
-4. 把所有服务端进程作为一次协调操作重启。管理 API 可用时执行：
+4. 一次性同时（或近同时）协调重启所有服务端进程。管理 API 可用时执行：
 
    ```shell
    mc admin service restart ALIAS
    ```
 
-   原生软件包使用 `silo.service`；否则通过自动化在所有节点协调执行 `systemctl restart silo`。自定义部署应使用其实际服务单元。除非目标发布明确支持混合版本，否则不要临时改成滚动升级。
+   原生软件包使用 `silo.service`；否则通过自动化在所有节点同时执行 `systemctl restart silo`。自定义部署应使用其实际服务单元。不要在分布式集群中跨版本逐台滚动重启；逐节点维护性重启仅适用于同一二进制版本。
 5. 使用 [`mc admin info`](/zh/reference/minio-mc-admin/mc-admin-info/#command-mc.admin.info) 检查集群状态，并在恢复业务流量前对每个重启节点执行有界超时的签名 S3 写入与回读校验，详见[重启后的就绪窗口](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)。随后验证控制台访问、身份登录以及已配置的复制或通知。
 6. 从[下载与安装](/zh/download/#client)单独升级客户端。独立制品使用 `mcli`，源码构建与容器保留 `mc`。
 
