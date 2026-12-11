@@ -109,7 +109,7 @@ Options A and B together, in `cmd/erasure-object.go`:
 
 - Cost: one pass over the error slice, only on error paths. No extra I/O.
 - S3: S3 promises strong read-after-write consistency, so NoSuchKey must mean the key is absent. 503 SlowDown is the transient code that SDKs retry.
-- Mixed versions: the change is local to the node serving the request. During a rolling upgrade, old nodes still answer 404 in this state, upgraded nodes answer 503. No coordination is needed.
+- Upgrade compatibility: the change is local to the request-serving read path with no storage RPC or on-disk format changes; upgrade all cluster nodes together so every endpoint returns `503` consistently on partial views.
 - Deliberate change: an unversioned object deleted while some drives were offline, read from a view that sees exactly as many stale copies as deleted ones, answers 503 instead of 404 until the node reconnects or heal runs. From that view the two histories cannot be told apart.
 - Multi-pool, reasoned from the code: a read-quorum error counts as "the object is in this pool", so a PUT no longer creates a duplicate in another pool while one node has a partial view.
 - Other operations that read through such a view now fail with 503 and retry, instead of treating the object as absent:

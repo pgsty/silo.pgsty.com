@@ -146,7 +146,7 @@ A new drive operation would remove `xl.meta` and the data directories it referen
 - It protects the children.
 - It deletes every version the drive holds, including versions written after the decision or missing from the quorum view. It still needs the recheck, and it cannot limit itself to the decided versions without taking a version list. At that point it is the existing `DeleteVersions` call.
 - To avoid the tier leak, the drive would have to write free versions itself, which duplicates what the version-delete path already does.
-- It needs a new storage call. A new flag on the existing `Delete` call would be unsafe: older nodes decode `DeleteOptions` and skip unknown fields, so during a rolling upgrade they would run the recursive delete on their drives.
+- It needs a new storage call. A new flag on the existing `Delete` call would be unsafe if an unupgraded peer ever decoded `DeleteOptions` and skipped unknown fields, running the recursive delete on its drives.
 
 Rejected: more storage code, an upgrade hazard, and it still needs Option B's logic.
 
@@ -164,7 +164,7 @@ This is the recommended option.
   - When a long list is split into several calls, the oldest versions go first and the latest version last, so a partial purge never changes the current version or exposes an older one.
 - **Multiple pools.** The same version list goes to the key's erasure set in every pool. A pool that does not hold a version answers "not found", which the bulk path accepts for a physical delete. The fan-out to every erasure set goes away.
 - **Cost.** Each drive in one set per pool does one read-modify-write of `xl.meta` and one data-directory rename per version, all under the object lock. Very long histories are split into several calls.
-- **Rolling upgrade.** The purge uses the existing `DeleteVersions` call, with no new wire field or format change.
+- **Protocol compatibility.** The purge uses the existing `DeleteVersions` call, with no new wire field or format change.
 - **The #278 check.** The merged check already reads the versions in all pools under the lock and evaluates the rule. The purge can use that list instead of a yes-or-no answer.
 
 The design review changed three points of this option; [Proposed fix](#fix) describes the result. The bulk path reorders the versions of a key and has no barrier between pools: in a two-pool probe it removed the latest delete marker while the delete of an older version failed, and a read then returned that older version. The purge therefore deletes one version at a time. A free version alone does not make tiered keys safe here: it hands the remote object to the tier cleanup, and the review showed cases where a copy in another pool, or a delete that missed its quorum, still referenced that object. Keys with transitioned versions are therefore refused. And because duplicate copies and `null` writes repeat a version ID, the purge records every copy in every pool before it deletes anything.
@@ -252,7 +252,7 @@ A tier-safe purge must not hand a remote object to the tier cleanup while any co
 - Per delete-all, the purge reads `xl.meta` of the key's set in each pool three times: for the decision, for the placement, and to check every drive. Then, for each version, every drive of each set that holds a copy does one read-modify-write of `xl.meta` and one data-directory move. Today's delete is one recursive delete on every drive of every set. Large clusters do less work; keys with long histories do more and hold the object lock longer, at most for the budget of one call.
 - Trash is purged in the background instead of immediately, so space comes back slightly later.
 - A delete-all whose decision no longer holds now does nothing, single pool included; the scanner retries it on a later pass.
-- Rolling upgrade is safe, because only existing storage calls are used. Protection is complete only once every node that executes expiries runs the fix: the node that runs an expiry decides how it deletes, so an old node in a mixed cluster still runs the recursive delete. Keep the interim mitigation until every node runs the fix.
+- Only existing storage calls are used, with no new wire field or on-disk migration. Protection is complete once every node that executes expiries runs the fix (any unupgraded node still runs the recursive delete), so upgrade all cluster nodes together and keep the interim mitigation until the cutover completes.
 - **Usage and quota.** The scanner accounts every version of a key under a delete-all at its size, queued or not, instead of as already removed. Usage, and so hard quota, drops after a fresh scan of the key's subtree once the purge succeeded; that can take up to the scanner's directory interval, not one cycle. The alerts on many versions and on large versions count the versions of a key that the scanner does not queue.
 - Rollback restores the old behavior, and neither direction needs a migration.
 
@@ -268,7 +268,7 @@ A tier-safe purge must not hand a remote object to the tier cleanup while any co
 - **Data directories are removed recursively.** Every version delete, not only delete-all, moves the version's data directory to the trash with its contents. A key named `K/<data-dir>/...`, where `<data-dir>` is the internal data-directory ID of a version of `K`, is removed with that version. The ID is not returned by the S3 API, so such a name needs internal metadata to construct. It is a separate storage-layer follow-up.
 - **Legacy-format objects are not covered.** On drives from the oldest erasure format, objects still stored as `xl.json` are deleted recursively by every version delete, not only by delete-all. We reasoned this from the code and did not probe it.
 - **The batch recheck is narrow.** Batch expiration can only confirm that the latest version is still the one it matched.
-- **Mixed versions.** See [Cost and compatibility](#cost): an old node that runs an expiry still deletes recursively.
+- **Unupgraded nodes.** See [Cost and compatibility](#cost): any node still running an older build that executes an expiry still deletes recursively.
 
 ## Operator guidance for releases before 20261109 {#operators}
 
@@ -364,7 +364,7 @@ A tier-safe purge must not hand a remote object to the tier cleanup while any co
 
 **Not run in the isolated worktree check:**
 
-- a mixed-version rolling upgrade across separate hosts.
+- mixed-version host combinations across separate machines.
 
 **Integration and release verification.** The fix was integrated for `SILO Server 20261109` on top of #278 and #281 together with the single-pool lock-domain, heal dry-run, #259, #285, and Console fixes without conflicts. Local integration runs passed the full `go test -tags kqueue,dev -p 4 ./cmd/... ./internal/...` suite and CI race-detector selections, and an adversarial review of the combined branch checked lock domains, cleanup paths, and purge against restore with executed probes and found no defects. Release commit `d998292387cc` (`RELEASE.2026-11-09T00-00-00Z`) passed Go CI (including the untagged Ubuntu `CGO_ENABLED=0 MINIO_API_REQUESTS_MAX=10000 go test ./cmd/ -count=1 -timeout 30m` gate), VulnCheck, Test Release Pipeline, and release build verification.
 

@@ -116,7 +116,7 @@ The encryption and API test suites cover:
 - **Successful `CopyObject` responses:** Checksum digest and `ChecksumType` fields that were previously omitted when copying into an SSE-C destination now appear in both the XML body and HTTP response headers.
 - **Stored objects:** No on-disk rewrite, metadata format change, or encryption format change is required; existing objects were already stored with valid destination checksum metadata.
 - **Performance:** Checksum metadata is decrypted once per `CopyObject` response instead of twice, with no extra object read or hashing pass.
-- **Rolling upgrades and rollback:** Upgraded nodes return the checksum fields immediately while older nodes may still omit them during a rolling upgrade window; stored objects remain readable across both versions.
+- **Upgrade and rollback:** Wire and on-disk formats are unchanged. Upgraded deployments return the checksum fields immediately, and stored objects remain interoperable across versions.
 
 ## Conclusion {#conclusion}
 

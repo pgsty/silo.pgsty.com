@@ -119,7 +119,7 @@ worker 在持有该尝试所指版本的池、以及对象哈希到的纠删集�
 
 - 处理 POST 的服务器询问每个对等节点，肯定的回答最多缓存十秒；只要有对等节点没有确认，就返回 `503 ServiceUnavailable`，不写入任何东西；
 - 排队中的 worker 在开始前再问一次，因为恢复排队期间某台服务器可能被换成了旧二进制；开关关闭时它清除自己的标记；
-- 无法连上的对等节点会阻止原生恢复（`errNativeRestorePeerUnreachable`，[b8ebaffd2](https://github.com/pgsty/silo/commit/b8ebaffd2)）：`503 ServiceUnavailable` 响应会单独指出不可达的服务器，与滚动升级协议不匹配（`errNativeRestoreUnsupported`）区分开，因为无法证明不可达的对等节点已经停止，它可能仍在对同一个版本运行旧的恢复。
+- 无法连上的对等节点会阻止原生恢复（`errNativeRestorePeerUnreachable`，[b8ebaffd2](https://github.com/pgsty/silo/commit/b8ebaffd2)）：`503 ServiceUnavailable` 响应会单独指出不可达的服务器，与对端协议不匹配（`errNativeRestoreUnsupported`）区分开，因为无法证明不可达的对等节点已经停止，它可能仍在对同一个版本运行旧的恢复。
 
 两阶段恢复的设计文档写的是只有 POST 检查这个开关。代码在 worker 中也会检查，本文以代码为准。
 
@@ -195,7 +195,7 @@ worker 在持有该尝试所指版本的池、以及对象哈希到的纠删集�
 | 设计第 6 轮                  | 通过，附一条小建议，已采纳：发布前的重试清除标记，发布后的重试只做收敛。                                                                                                                                                                                                                   |
 | 实现第 1、2 轮               | 第 1 轮发现三个问题，各自附测试修复：已发布修订在副本过期前后依赖时钟；tier 404 会让标记残留；废弃数据测试在没有修复时也能通过。第 2 轮通过；补充了一个 12 块盘 8+4 的写 quorum 阈值测试。                                                                                                 |
 | 发布审查（2026-11-06）       | 发现部分提交以 `null` 版本原始的空版本 ID 排入 MRF heal，而收敛路径用的是 `null`；heal 本来就把空 ID 读作 `null`，现在两条路径都排入 `null`。还发现能力门的注释仍在描述私有 upload，设计文档也写着只有 POST 检查开关。注释现在描述恢复锁、尝试栅栏和暂存提交，本文对开关的描述以代码为准。 |
-| 审查后续跟进（2026-11-07）   | 将 `errNativeRestorePeerUnreachable` 与 `errNativeRestoreUnsupported` 拆开（[b8ebaffd2](https://github.com/pgsty/silo/commit/b8ebaffd2)），对等节点不可达时，`503 ServiceUnavailable` 直接指出不可达的对等节点，而不是报告滚动升级。                                                       |
+| 审查后续跟进（2026-11-07）   | 将 `errNativeRestorePeerUnreachable` 与 `errNativeRestoreUnsupported` 拆开（[b8ebaffd2](https://github.com/pgsty/silo/commit/b8ebaffd2)），对等节点不可达时，`503 ServiceUnavailable` 直接指出不可达的对等节点，而不是报告对端协议版本不匹配。                                             |
 | 发布前清理上限（2026-11-09） | 将失败或取消恢复时的同步进行中标记清理限制为 **100 ms**，随后在多池和单集合两条路径上都交由有界的后台重试循环完成剩余重试（[`86dc6ee2e`](https://github.com/pgsty/silo/commit/86dc6ee2e)），在重新取锁且仅清除本尝试标记的同时避免长达 60 秒的锁等待阻塞。                                 |
 {.wide .expand}
 

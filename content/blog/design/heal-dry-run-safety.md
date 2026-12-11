@@ -122,7 +122,7 @@ A cheap version of the same idea works in tests. The PR's synthetic test drives 
 There are two ways to stop remote nodes from mutating during a dry run:
 
 - **Carry the flag.** Send the dry-run flag in the peer message and honor it in the remote handler. Remote nodes then take the same early return that the local node takes. The message shape, the handler, and the error reduction stay the same, and remote nodes can report their state once dry-run bucket reporting is filled in.
-- **Skip the call.** Have `S3PeerSys.HealBucket` not call remote nodes during a dry run. This also protects against older nodes during a rolling upgrade, but it gives up the remote half of any future dry-run report, and it adds a dry-run special case to the fan-out.
+- **Skip the call.** Have `S3PeerSys.HealBucket` not call remote nodes during a dry run. This also avoids invoking older peer handlers if mixed versions ever interact, but it gives up the remote half of any future dry-run report, and it adds a dry-run special case to the fan-out.
 
 We carry the flag. Before the fix, every node already behaved as if the flag were false. During an upgrade, a mixed cluster behaves no worse than today, and once every node runs the fix, the gap is closed.
 
@@ -254,10 +254,10 @@ The heal paths themselves queue no MRF entries; only the bucket-metadata load ab
 
 - No API, configuration, metric, storage-format, or dependency change. Real heals are unchanged.
 - The bucket heal peer message gains one optional key, `dry-run`. The message is a string map, and the grid codec decodes every key it receives, so a key unknown to the receiver is carried and ignored. We verified that a message with the new key round-trips through the codec and that the old handler accepts it. There is no new RPC handler and no handler version change.
-- Rolling upgrade:
-  - **A new node calling an old node.** The old node ignores the key and runs a real bucket heal, exactly as today.
-  - **An old node calling a new node.** The message has no key, the new node reads `false`, and it runs a real bucket heal, exactly as today.
-  - A dry-run bucket heal leaves bucket directories alone only after every node runs the fix. A mixed cluster is never worse than today.
+- Protocol compatibility:
+  - **A new node calling an old handler.** The old handler ignores the key and runs a real bucket heal, exactly as before.
+  - **An old node calling a new handler.** The message has no key, the new handler reads `false`, and it runs a real bucket heal, exactly as before.
+  - A dry-run bucket heal leaves bucket directories alone once every node is upgraded to `SILO Server 20261109` or later.
 - Dry-run results change as follows:
   - a dangling version is no longer deleted;
   - at set level, drives report the observed state instead of `ok`. The admin report shows this only when the error is not a not-found, because pool aggregation drops the set results when every pool answers not found;
@@ -268,7 +268,7 @@ The heal paths themselves queue no MRF entries; only the bucket-metadata load ab
 
 ## Residual limits {#limits}
 
-- **Mixed-version clusters.** Until every node runs `SILO Server 20261109` or later, a dry-run bucket heal still makes older nodes create missing or remove empty bucket directories. A dry run leaves bucket directories untouched across the cluster only after the upgrade completes.
+- **Unupgraded nodes.** Until every node runs `SILO Server 20261109` or later, any unupgraded node receiving a dry-run bucket heal would still create missing or remove empty bucket directories. A dry run leaves bucket directories untouched across the cluster once all nodes upgrade together.
 - **A site-wide dry run loads bucket metadata.** Its bucket listing fills in creation times. For a bucket whose metadata is not in the cache, that is an ordinary metadata load, the same one the server attempts at startup and in its periodic refresh, which starts 15 minutes after the previous pass ends: it can migrate legacy bucket configuration files into `.metadata.bin` and queue MRF repair of a missing `.metadata.bin` copy. No object data is touched. The server's own loads make the same changes, but with no guaranteed time by which a migration or repair completes. A dry-run listing that skips creation times would avoid the load; that is a follow-up.
 - **Format heal initializes drives before its dry-run check.** Opening the drives can create internal directories and migrate an old `format.json`. The admin heal sequence does not queue format heal in this tree, so an admin dry run does not reach it. A read-only format check would need read-only drive initialization.
 - **A dry-run bucket heal reports no drive states.** `healBucketLocal` returns before it attaches the states it observed. With the fix, this is true on every node, not only on the local one, so a dry run gives a bucket summary with no per-drive detail. Filling in the observed states before the dry-run return belongs to the reporting follow-up.
@@ -320,7 +320,7 @@ All runs used focused `go test -run` selections with `-p 2` and the `kqueue,dev`
 
 **Not run in the isolated worktree check:**
 
-- a mixed-version rolling bucket-heal dry run across separate hosts (the peer test uses a real grid connection between two managers in one test process);
+- mixed-version bucket-heal dry-run checks across separate hosts (the peer test uses a real grid connection between two managers in one test process);
 - the deferred parallel-verification tests from PR #280.
 
 **Integration and release verification.** The fix was integrated for `SILO Server 20261109` on top of #278 and #281 together with the lock-domain, #259, #285, `delete-all`, and Console fixes without conflicts. Local integration runs passed the full `go test -tags kqueue,dev -p 4 ./cmd/... ./internal/...` suite and CI race-detector selections, and an adversarial review of the combined branch checked lock domains, cleanup paths, and purge against restore with executed probes and found no defects. Release commit `d998292387cc` (`RELEASE.2026-11-09T00-00-00Z`) passed Go CI (including the untagged Ubuntu `CGO_ENABLED=0 MINIO_API_REQUESTS_MAX=10000 go test ./cmd/ -count=1 -timeout 30m` gate), VulnCheck, Test Release Pipeline, and release build verification.

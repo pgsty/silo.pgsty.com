@@ -124,7 +124,7 @@ Making the evaluator return `DeleteRestoredVersionAction` for every version woul
 
 ### Option 3: a dedicated "drop restore cache" storage call {#option-3}
 
-A separate storage operation would make it impossible to confuse cache cleanup with deletion. It would also add a new storage RPC, and rolling upgrades would have to handle nodes that do not know it. This is a reasonable long-term direction, not a release fix.
+A separate storage operation would make it impossible to confuse cache cleanup with deletion. It would also add a new storage RPC that older peers do not understand. This is a reasonable long-term direction, not a release fix.
 
 ### Option 4: guard only in the storage layer {#option-4}
 
@@ -162,7 +162,7 @@ The fix has five groups. The first is PR #282 as submitted. Groups 2 to 4 are ma
      - Without such a revision, the request fails and writes nothing.
    - *Expiry and heal use the same view.* The fresh recheck of restored-copy expiry needs its own reason: a restored-copy expiry action, a valid restore deadline that has passed, a completed transition, and no restore in progress. Before this, another lifecycle action that was due could remove a renewed cache. The recheck decides on that authoritative revision. It refuses when the drives disagree on the restore state. When decommission hits `errLifecycleRecheckRefused` for an expired restored copy, it still moves the tiered version, its tier metadata, and its restore deadline to the target pool ([`5cb91e7d7`](https://github.com/pgsty/silo/commit/5cb91e7d7)). Heal copies restore fields to an outdated drive only when a quorum holds the same fields; otherwise it waits.
    - *Bounded waits.* POST's first read takes no lock. Its lock waits are bounded.
-   - *Rolling upgrades.* Older nodes do not follow the restore lock, the attempt fence, or the staged commit. The node that serves a POST now asks every peer through an internal capability RPC, which names native restore protocol 2. Until every peer answers that it speaks it, POST answers `503 ServiceUnavailable` and writes nothing, naming the unreachable peer separately from a peer running an older release ([`b8ebaffd2`](https://github.com/pgsty/silo/commit/b8ebaffd2)). A queued worker asks again before it starts, and clears its marker when a peer does not answer.
+   - *All-peer capability gate.* Older nodes do not follow the restore lock, the attempt fence, or the staged commit. As defense in depth against an unupgraded or unreachable peer, the node that serves a POST now asks every peer through an internal capability RPC, which names native restore protocol 2. Until every peer answers that it speaks it, POST answers `503 ServiceUnavailable` and writes nothing, naming the unreachable peer separately from a peer running an older release ([`b8ebaffd2`](https://github.com/pgsty/silo/commit/b8ebaffd2)). A queued worker asks again before it starts, and clears its marker when a peer does not answer.
    - *Lock domains.* The adversarial review reproduced `DELETE` and `CopyObject` racing a restore in a distributed single-pool deployment whose erasure sets do not share hosts. That inherited split is closed by the [single-pool lock-domain fix](/blog/design/single-pool-lock-domains/), which this group depends on, and is not repeated here.
 
 ## Why it is sufficient and necessary {#sufficiency}
@@ -204,7 +204,7 @@ These changes have to ship together. Unblocking the multi-pool restore deadlock 
 - Restored copies of current versions are now removed by themselves. Restored copies that stayed because the old cleanup failed are removed on the next pass.
 - **No wait for the download.** GET, HEAD, and writes of the key no longer wait for a restore's download; only the short commit takes the object lock. [#284](https://github.com/pgsty/silo/issues/284) is fixed by the two-phase restore ([Native Restore in Two Phases](/blog/design/native-restore-two-phase/)). The commit's lock hold grows with the version's metadata and the drive count, not with the download time.
 - **Behavior changes of `POST ?restore`.**
-  - On an upgraded node, it answers `503 ServiceUnavailable` and writes nothing while any peer runs an older release or cannot be reached. Older nodes still serve their old restore path; pause new restore requests during the mixed-version window.
+  - On an upgraded node, it answers `503 ServiceUnavailable` and writes nothing while any peer runs an older release or cannot be reached. Pause new restore requests until every node is upgraded and reachable.
   - It fails without writing when the drives do not agree on the version's metadata.
   - While a restore of that version runs, it answers `409 RestoreAlreadyInProgress` within a few seconds.
   - Errors other than an invalid object state keep their usual S3 mapping instead of all becoming `InvalidObjectState`.
@@ -215,7 +215,7 @@ These changes have to ship together. Unblocking the multi-pool restore deadlock 
 
 - **Existing damage is not repaired.** Delete markers created by the old cleanup stay. They are ordinary markers and can be removed with `DELETE ?versionId=`, after confirming from the ILM audit log or bucket notifications that the marker came from a restored-copy expiry. Data already removed from a `null` version, and hidden versions already deleted by noncurrent rules, cannot be recovered by this fix.
 - **Lock domains in large single-pool deployments.** In a distributed single-pool deployment whose erasure sets do not share the same hosts, DELETE and CopyObject locked in a different lock domain from PUT, metadata updates, and restore before `SILO Server 20261109`, allowing a DELETE or copy during a restore to race with it. The [single-pool lock-domain fix](/blog/design/single-pool-lock-domains/) shipped together with this repair in `SILO Server 20261109` to close that split.
-- **Rolling upgrades.** The gate stops new restores on upgraded nodes only. A POST that an older node serves still uses the old path. Upgrade and downgrade rules are in [Native Restore in Two Phases](/blog/design/native-restore-two-phase/#upgrade).
+- **Unupgraded peers.** The capability gate stops new restores on upgraded nodes only; an unupgraded node still serves the old path. Upgrade all cluster nodes together and follow the downgrade rules in [Native Restore in Two Phases](/blog/design/native-restore-two-phase/#upgrade).
 - **Restart.** The retries that reset a failed attempt run in memory. After a restart the version stays ongoing until a later POST takes it over.
 - **Disagreeing drives.** Heal and expiry of a version wait while its drives disagree on restore fields and no quorum holds the same fields. A later POST, or the attempt's own reset, brings the drives back into agreement once enough of them answer. If the drives also disagree on other metadata, so that no revision has a quorum even without the restore fields, neither restore nor heal changes the version. It then needs a later metadata write, such as a tag update, that rewrites it on every drive. This double-fault case is reasoned from the code, not tested.
 - **Inherited and unchanged.** The sweep of temporary files can remove an in-flight part of any upload that streams for longer than the stale-upload age. Ordinary GET and HEAD can still return a stale drive's metadata when the drives agree on modification time and ETag but not on other fields. Restore decisions no longer depend on that read.
@@ -239,7 +239,7 @@ These changes have to ship together. Unblocking the multi-pool restore deadlock 
   - `TestRestoreSupersededAttempt`, `TestRestoreRecoversStrandedMarker`, and `TestRestoreRestartTakeover`;
   - `TestRestorePOSTOngoingBound`, `TestRestoreDuplicatePoolCacheStates`, and `TestRestorePOSTControls`.
 - *Expiry and heal:* `TestExpireRestoredNeedsOwnReason`, `TestExpireRestoredUsesQuorumGeneration`, and `TestRestoreHealNeedsRestoreQuorum`.
-- *Rolling upgrades:* `TestNativeRestoreCapabilityGrid` uses a real test grid with an old-style peer. `TestNativeRestoreCapabilityCache`, `TestNativeRestoreRollingUpgradeGate`, and `TestNativeRestoreCapabilityRevalidates` cover caching, reconnects and cancellation.
+- *Capability gate:* `TestNativeRestoreCapabilityGrid` uses a real test grid with an old-style peer. `TestNativeRestoreCapabilityCache`, `TestNativeRestoreRollingUpgradeGate`, and `TestNativeRestoreCapabilityRevalidates` cover caching, reconnects and cancellation.
 
 The regressions from the design rounds fail on the previous integration head and pass with the patch. Each regression from the patch review fails with only its own fix disabled and passes with it. The controls pass both ways.
 

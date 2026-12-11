@@ -201,7 +201,7 @@ X-Minio-Source-Replication-Request: true
 
 - **普通客户端：** 请求无需任何修改；不可信的内部复制请求头会被安全忽略，不再获得特权语义。
 - **批量复制（Batch Replication）：** 目标端凭据必须包含 `s3:ReplicateObject` 权限（详见[批量复制配置文档](/zh/administration/batch-framework-job-replicate/)）；缺少该权限时，接收端会将仅带标记头的写入当作普通写入处理，不再保留源端 ETag 与 `MTime`。
-- **滚动升级：** 线缆协议与磁盘格式完全不变。新节点立即执行纯内存 CORS 查询与复制信任边界。
+- **升级兼容性：** 线缆协议与磁盘格式完全不变。升级后立即执行纯内存 CORS 查询与复制信任边界。
 
 ### 后续演进 {#residual-risks}
 

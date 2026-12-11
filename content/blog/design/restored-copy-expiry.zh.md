@@ -124,7 +124,7 @@ url: "/zh/blog/design/restored-copy-expiry/"
 
 ### 方案 3：专用的"删除恢复缓存"存储调用 {#option-3}
 
-单独的存储操作能从根本上避免把清理缓存和删除混为一谈，但需要新增存储 RPC，滚动升级时还要处理不认识它的节点。这是合理的长期方向，不适合作为发布修复。
+单独的存储操作能从根本上避免把清理缓存和删除混为一谈，但需要新增存储 RPC，旧对端无法识别。这是合理的长期方向，不适合作为发布修复。
 
 ### 方案 4：只在存储层加防护 {#option-4}
 
@@ -162,7 +162,7 @@ url: "/zh/blog/design/restored-copy-expiry/"
      - 没有这样的修订时，请求失败，不写入任何东西。
    - *过期和 heal 使用同一视图。* 恢复副本过期的新鲜复核需要自己的理由：一个恢复副本过期动作、一个有效且已过的恢复期限、已完成的分层，以及没有进行中的恢复。此前，另一个到期的生命周期动作可能删掉已续期的缓存。复核依据上述权威修订做决定，磁盘对恢复状态有分歧时拒绝。下线迁移遇到过期恢复副本返回 `errLifecycleRecheckRefused` 时，仍会把该已分层版本、其层元数据和恢复期限迁移到目标池（[`5cb91e7d7`](https://github.com/pgsty/silo/commit/5cb91e7d7)）。heal 只有在多数磁盘持有相同的恢复字段时，才会把它们复制到落后的磁盘上；否则等待。
    - *有界等待。* POST 的首次读取不取锁，它的锁等待都是有界的。
-   - *滚动升级。* 旧节点不遵守恢复锁、尝试栅栏和暂存提交。处理 POST 的节点现在通过内部能力 RPC 询问每个对等节点，该 RPC 给出原生恢复的协议号 2。在每个对等节点都回答支持之前，POST 返回 `503 ServiceUnavailable`，不写入任何东西，并在错误信息中将不可达对等节点与运行旧版本的对等节点区分开并指明该节点（[`b8ebaffd2`](https://github.com/pgsty/silo/commit/b8ebaffd2)）。排队中的 worker 在开始前会再问一次，有对等节点没有回答时清除自己的标记。
+   - *全节点能力门控。* 旧节点不遵守恢复锁、尝试栅栏和暂存提交。作为防范未升级或不可达对端的纵深防御，处理 POST 的节点现在通过内部能力 RPC 询问每个对等节点，该 RPC 给出原生恢复的协议号 2。在每个对等节点都回答支持之前，POST 返回 `503 ServiceUnavailable`，不写入任何东西，并在错误信息中将不可达对等节点与运行旧版本的对等节点区分开并指明该节点（[`b8ebaffd2`](https://github.com/pgsty/silo/commit/b8ebaffd2)）。排队中的 worker 在开始前会再问一次，有对等节点没有回答时清除自己的标记。
    - *锁域。* 对抗性审查复现了：在各纠删集合不共享主机的分布式单池部署中，`DELETE` 和 `CopyObject` 会与恢复竞争。这个继承来的锁域分裂由[单池锁域修复](/zh/blog/design/single-pool-lock-domains/)关闭，本组依赖它，这里不再重复。
 
 ## 为什么方案充分且必要 {#sufficiency}
@@ -204,7 +204,7 @@ url: "/zh/blog/design/restored-copy-expiry/"
 - 当前版本的恢复副本现在只会单独被删除。此前因清理失败而残留的恢复副本，会在下一轮被删除。
 - **不再等待下载。** 该 key 的 GET、HEAD 和写入不再等待恢复的下载，只有短暂的提交才持有对象锁。[#284](https://github.com/pgsty/silo/issues/284) 由两阶段恢复修复（[两阶段原生恢复](/zh/blog/design/native-restore-two-phase/)）。提交的持锁时间随版本元数据和磁盘数增长，不随下载时间增长。
 - **`POST ?restore` 的行为变化。**
-  - 在已升级节点上，只要有对等节点运行旧版本或无法连接，它就返回 `503 ServiceUnavailable`，不写入任何东西。旧节点仍使用旧恢复路径；混合版本期间应暂停发起新的恢复请求。
+  - 在已升级节点上，只要有对等节点运行旧版本或无法连接，它就返回 `503 ServiceUnavailable`，不写入任何东西。请在全部节点完成升级且互通前暂停发起新的恢复请求。
   - 磁盘对版本元数据没有一致意见时，它失败且不写入。
   - 该版本的恢复正在进行时，它在几秒内返回 `409 RestoreAlreadyInProgress`。
   - 除对象状态无效之外的错误，按常规 S3 映射返回，而不再全部变成 `InvalidObjectState`。
@@ -215,7 +215,7 @@ url: "/zh/blog/design/restored-copy-expiry/"
 
 - **已经造成的损坏不会被修复。** 旧清理创建的删除标记会保留。它们是普通的删除标记，在通过 ILM 审计日志或桶通知确认它来自恢复副本过期后，可以用 `DELETE ?versionId=` 移除。已从 `null` 版本删掉的数据，以及已被非当前版本规则删除的隐藏版本，本修复无法找回。
 - **大规模单池部署中的锁域。** 在分布式单池部署中，如果各纠删集合不在同一组主机上，`SILO Server 20261109` 之前 DELETE 和 CopyObject 使用的锁域与 PUT、元数据更新和恢复不同，恢复期间的 DELETE 或复制可能与它竞争。[单池锁域修复](/zh/blog/design/single-pool-lock-domains/)已与本修复一并随 `SILO Server 20261109` 发布，关闭了该锁域分裂。
-- **滚动升级。** 开关只能阻止已升级节点上的新恢复；由旧节点处理的 POST 仍走旧路径。升级和降级规则见[两阶段原生恢复](/zh/blog/design/native-restore-two-phase/#upgrade)。
+- **未升级对端。** 能力门控只能阻止已升级节点上的新恢复；由旧节点处理的 POST 仍走旧路径。应统一升级全部节点，升级和降级规则见[两阶段原生恢复](/zh/blog/design/native-restore-two-phase/#upgrade)。
 - **重启。** 重置失败尝试的重试在内存中进行。重启后，版本保持进行中状态，直到之后的 POST 接管。
 - **磁盘分歧。** 磁盘对恢复字段有分歧、且没有多数磁盘持有相同字段时，该版本的 heal 和过期会等待。足够多的磁盘响应后，之后的 POST 或该尝试自己的重置会让磁盘重新一致。如果磁盘在其他元数据上也有分歧，以至于去掉恢复字段后仍没有修订达到 quorum，恢复和 heal 都不会改动该版本；它需要之后一次在所有磁盘上重写元数据的写入，例如标签更新。这种双重故障情形由代码推导得出，未经测试。
 - **继承且未改变的行为。** 临时文件清理可能删除任何 upload 中传输时间超过过期 upload 时限的进行中分段。磁盘在修改时间和 ETag 上一致、但其他字段不一致时，普通 GET 和 HEAD 仍可能返回某块过期磁盘的元数据。恢复决策不再依赖这次读取。
@@ -239,7 +239,7 @@ url: "/zh/blog/design/restored-copy-expiry/"
   - `TestRestoreSupersededAttempt`、`TestRestoreRecoversStrandedMarker` 和 `TestRestoreRestartTakeover`；
   - `TestRestorePOSTOngoingBound`、`TestRestoreDuplicatePoolCacheStates` 和 `TestRestorePOSTControls`。
 - *过期与 heal：* `TestExpireRestoredNeedsOwnReason`、`TestExpireRestoredUsesQuorumGeneration` 和 `TestRestoreHealNeedsRestoreQuorum`。
-- *滚动升级：* `TestNativeRestoreCapabilityGrid` 在真实的测试 grid 上运行，并包含一个旧式对等节点。`TestNativeRestoreCapabilityCache`、`TestNativeRestoreRollingUpgradeGate` 和 `TestNativeRestoreCapabilityRevalidates` 覆盖缓存、重连和取消。
+- *能力门控：* `TestNativeRestoreCapabilityGrid` 在真实的测试 grid 上运行，并包含一个旧式对等节点。`TestNativeRestoreCapabilityCache`、`TestNativeRestoreRollingUpgradeGate` 和 `TestNativeRestoreCapabilityRevalidates` 覆盖缓存、重连和取消。
 
 设计轮次产生的回归测试在之前的集成 head 上失败，在补丁上通过。补丁审查产生的每个回归测试，在只禁用它对应的修复时失败，启用时通过；对照用例在两种情况下都通过。
 

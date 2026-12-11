@@ -37,7 +37,7 @@ PR #376 fixes all six paths across `cmd/metacache-walk.go`, `cmd/metacache-set.g
 
 ## Operational scope and limits {#limits}
 
-- **No storage migration or flag changes:** Existing buckets, directory objects, and S3 client cursors continue to work unchanged; rolling upgrades benefit as each serving node updates.
+- **No storage migration or flag changes:** Existing buckets, directory objects, and S3 client cursors continue to work unchanged and take effect immediately after upgrading the cluster.
 - **Snapshot semantics unchanged:** Consistent with S3 and earlier SILO releases, paginated listing does not take a cross-page point-in-time snapshot across concurrent writes.
 - **Unresolved multipart listing separate:** `ListMultipartUploads` pagination limits remain tracked separately in [#79](https://github.com/pgsty/silo/issues/79) and [ListMultipartUploads design](/blog/design/list-multipart-uploads/#implementation).
 

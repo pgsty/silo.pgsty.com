@@ -131,7 +131,7 @@ The startup environment variable `MINIO_SITE_REPLICATION_METADATA_TOMBSTONES` de
 | Real deletions included in initial synchronization          | Policy only     | Policy, Tags, SSE, and Quota |
 {.wide .expand}
 
-Unupgraded peers cannot safely consume all newly exposed deletion timestamps. For example, legacy Quota heal clears the raw payload while retaining an already parsed in-memory cache value. Keeping the switch `off` by default isolates rolling upgrades from that legacy behavior.
+Unupgraded peer sites cannot safely consume all newly exposed deletion timestamps. For example, legacy Quota heal clears the raw payload while retaining an already parsed in-memory cache value. Keeping the switch `off` by default isolates multi-site cutovers from that legacy behavior.
 
 ### Coordinated Upgrade and Rollback {#coordinated-upgrade-and-rollback}
 
@@ -148,13 +148,13 @@ While the switch is `off`, hidden Tags, SSE, and Quota tombstones can cause peer
 | Retain one internal six-field ordering helper                     | All six types suffered the same arrival-time defect; one shared comparator prevents entry-point drift while preserving per-type deletion rules |
 | Keep the whole-bucket lock, persistence fields, and heal interval | Provides atomicity, durable tombstone state, and missed-event recovery without introducing an external coordination service                    |
 | Do more than replace `UTCNow` with source time                    | Replacing the timestamp alone leaves lock-external decision races, invisible deletes, equal-time ties, and initial-sync gaps unresolved        |
-| Gate newly exported tombstone times behind a switch               | Legacy receivers and legacy Quota cache handling remain unsafe during a mixed-version rolling upgrade                                          |
+| Gate newly exported tombstone times behind a switch               | Legacy receivers and legacy Quota cache handling remain unsafe while peer sites run mixed versions                                             |
 | Do not use deployment ID as a tie-breaker or add an HLC/schema    | Existing timestamps and canonical content keys suffice for deterministic convergence without changing on-disk schemas                          |
 | Do not reject all zero-time typed events                          | Legacy Tag heal omits `UpdatedAt`; accepting zero-time events with local monotonic time preserves backward wire compatibility                  |
 | Do not impose one deletion rule across all bucket metadata        | Versioning and Object Lock cannot be deleted, while Lifecycle and CORS have distinct merge and deletion structures                             |
 {.wide .expand}
 
-The production change adds 729 lines and removes 692 lines of Go (+37 net lines), replacing duplicated per-type apply and heal branches with the shared state comparator. Every retained mechanism maps to a reproduced failure mode: removing whole-record locking reopens read-modify-write races, removing canonical Policy keys reintroduces permanent status/heal mismatches on negative-set policies, and removing the rollout switch exposes unupgraded Quota caches during rolling upgrades.
+The production change adds 729 lines and removes 692 lines of Go (+37 net lines), replacing duplicated per-type apply and heal branches with the shared state comparator. Every retained mechanism maps to a reproduced failure mode: removing whole-record locking reopens read-modify-write races, removing canonical Policy keys reintroduces permanent status/heal mismatches on negative-set policies, and removing the rollout switch exposes unupgraded Quota caches during multi-site cutovers.
 
 ## Validation and Test Evidence {#validation}
 

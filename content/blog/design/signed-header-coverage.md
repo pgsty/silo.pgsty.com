@@ -94,7 +94,7 @@ Several existing unit tests constructed a signed request and then attached `x-am
 
 - **Standard clients:** unaffected. Conforming SigV4 signers include all non-exempt `x-amz-*` headers they send in `SignedHeaders`.
 - **Unsigned `x-amz-*` headers:** rejected with `AccessDenied`, matching AWS S3.
-- **Rolling upgrade:** wire and on-disk storage formats are unchanged. Upgraded nodes enforce the check immediately, while unupgraded nodes remain exposed until replaced during a rolling upgrade.
+- **Upgrade compatibility:** wire and on-disk storage formats are unchanged. Upgrade all cluster nodes together so every endpoint enforces the check immediately.
 - **Rollback:** data written under the patched version remains readable by older binaries, though rolling back reopens the confused-deputy vulnerability.
 
 ## Related Fixes and General Principle {#residual-risks}

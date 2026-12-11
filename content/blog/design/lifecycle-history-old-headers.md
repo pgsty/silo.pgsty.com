@@ -157,7 +157,7 @@ The history that `authoritativeHistory` returns carries the header of the accept
 
 - Cost: one more signature for each object version of each drive, a second encoding and a 64-bit hash of metadata the digest already reads. No extra I/O.
 - On disk: nothing changes. Old headers stay as they are.
-- Rolling upgrade: each node decides with its own code. A node that still runs 20261109 keeps refusing the affected keys; an upgraded node expires them. No coordination is needed.
+- Upgrade compatibility: the change is purely local to each node's in-memory revision calculation, with no RPC or format changes; upgrade all cluster nodes together as usual for a release cutover.
 - After the upgrade, the scanner queues the refused expiries again and they run. A deployment that was affected for some time should expect the delayed deletions to happen then.
 - Native restore: `readRestoreGeneration` took such drives for a failed restore-status write and used its fallback, a generation without restore fields. It now finds one generation directly. The expiry of a restored copy refuses a generation found by the fallback, so by the code it no longer refuses these; that expiry was not run.
 

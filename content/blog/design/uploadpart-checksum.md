@@ -294,11 +294,11 @@ git diff --check
 go run ./buildscripts/rebrand-guard
 ```
 
-## Cost, Risk, and Rolling-Upgrade Tradeoffs {#tradeoffs}
+## Cost, Risk, and Upgrade Compatibility {#tradeoffs}
 
 When a client omits a part checksum on a checksum-enabled MPU, the server hashes the plaintext stream during upload. CRC hashing adds negligible CPU overhead; SHA1 and SHA256 use more CPU, but both run inline with the existing stream read without buffering parts in memory or adding disk I/O.
 
-During a rolling upgrade, upgraded nodes accept checksum-less `UploadPart` requests while unupgraded nodes still return 400. Because the on-disk `ObjectPartInfo.Checksums` format is unchanged, written parts remain compatible across versions, and client-facing behavior converges as soon as all nodes are upgraded.
+Because the on-disk `ObjectPartInfo.Checksums` format is unchanged, written parts remain compatible across versions; once all cluster nodes upgrade together, every endpoint accepts checksum-less `UploadPart` requests consistently instead of returning `400`.
 
 ## Why Two Follow-Ups Were Split Out {#follow-ups}
 

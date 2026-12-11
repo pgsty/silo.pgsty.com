@@ -108,7 +108,7 @@ All eight CI workflows passed on PR head `86c5a92eef3d`: DCO, [six Go CI jobs](h
 
 The fix only updates field assignments during legacy header decoding and scanner response construction. Wire protocols, on-disk formats, dependencies, IAM policies, and configuration flags are unchanged, and no object rewrites or cache deletions are needed.
 
-1. **Upgrade cluster nodes to Server 20261018 or later.** Because the wire format is unchanged, nodes can be upgraded in a normal rolling fashion; see the [component matrix](/compatibility/versions/) for release-level compatibility details.
+1. **Upgrade cluster nodes to Server 20261018 or later.** The wire and on-disk formats are unchanged; install the target release on every node and restart all nodes together following the [upgrade guide](/operations/deployments/baremetal-upgrade-minio-deployment/) and [component matrix](/compatibility/versions/).
 2. **Allow background scanner cycles to converge.** Check scanner status with `mcli admin scanner status ALIAS -n 1` and verify bucket object counts and logical sizes after a full scan pass completes.
 3. **Do not manually edit metadata or caches.** Normal background scanning automatically refreshes derived usage totals without manual changes to `xl.meta` or internal cache files.
 

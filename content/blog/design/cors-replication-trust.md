@@ -201,7 +201,7 @@ Automated and black-box two-site TLS replication tests verify:
 
 - **Ordinary clients:** Unchanged; untrusted internal replication headers are ignored rather than acquiring privileged internal behavior.
 - **Batch replication:** Target credentials must include `s3:ReplicateObject` as documented in [Batch Replication](/administration/batch-framework-job-replicate/); without it, marker-only writes fall back to ordinary writes and generate fresh ETag and `MTime` values.
-- **Rolling upgrades:** Wire and on-disk formats are unchanged. Upgraded nodes enforce the resident-only CORS lookup and replication trust boundary immediately.
+- **Upgrade compatibility:** Wire and on-disk formats are unchanged. Upgraded deployments enforce the resident-only CORS lookup and replication trust boundary immediately.
 
 ### Subsequent Follow-Ups {#residual-risks}
 
