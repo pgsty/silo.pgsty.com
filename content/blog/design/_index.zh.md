@@ -12,6 +12,11 @@ cascade:
 
 设计归档记录 PGSTY SILO 的核心工程决策：缺陷根因、S3 与 IAM 协议不变量、备选方案取舍、运维边界与回归测试索引。
 
+## 2026-12-12 删除复制的完成条件 {#delete-replication}
+
+- [重复 DELETE 与待复制的删除标记](/zh/blog/design/replication-reliability/#pending-delete-marker)解释了为什么缺少目标结果的任务不能写回源端进度（[#391](https://github.com/pgsty/silo/issues/391)）。
+- [多目标删除复制何时可以清理源版本](/zh/blog/design/multi-target-delete-replication/)讨论只收到部分回执时，如何保留其他目标的待办，以及为什么跨池写入失败后仍能重试（[#400](https://github.com/pgsty/silo/issues/400)）。
+
 <span id="maintenance-candidates"></span>
 
 ## 2026 年 12 月：联合发布工程设计记录 {#december-2026-release}
