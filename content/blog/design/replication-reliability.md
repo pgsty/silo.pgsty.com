@@ -281,9 +281,9 @@ Either check alone prevents marker loss in the reported sequence. The handler ca
 
 The regression tests exercise empty tasks before and after the original creation. On both single-drive and multi-drive erasure fixtures, repeated deletes queue one creation in total. Both version listings show M as latest and V1 as historical. Both sites return 404 for ordinary reads and 200 with the original content when reading V1 by ID. The tests also cover missing clients, resync filters and successful marker purges once the client is available again.
 
-Both checks take constant time. They add no network or disk operations, locks, protocol changes or on-disk format changes. A missing client still produces `NotTracked`. Skipping an empty result adds no MRF retry. Progress depends on the original task or eligible scanning and healing work, with no fixed recovery time.
+Both checks take constant time. They add no network or disk operations, locks, protocol changes or on-disk format changes. In the #391 implementation, a missing client still produces `NotTracked`. Skipping an empty result adds no MRF retry. Progress depends on the original task or eligible scanning and healing work, with no fixed recovery time.
 
 The fix cannot restore lost markers. Two questions are tracked separately.
 
 - [#399 Ordinary deletes during a pending version purge](https://github.com/pgsty/silo/issues/399). In local tests, an ordinary delete succeeded while the latest data version awaited purge. Once the purge completed, the older version became current again.
-- [#400 Partial results across replication targets](https://github.com/pgsty/silo/issues/400). It remains to be verified whether completion at one target can erase pending work for another or allow the source to purge a version too early.
+- [#400 Multi-target delete receipts](/blog/design/multi-target-delete-replication/). Tests confirmed an early source purge when only A succeeded. The follow-up design retains B’s outstanding work and requests an MRF retry even when B is the only remaining target and its client is temporarily unavailable.

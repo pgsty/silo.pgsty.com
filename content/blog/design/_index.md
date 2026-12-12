@@ -12,6 +12,11 @@ cascade:
 
 Design records document the engineering decisions behind PGSTY SILO: root causes, S3 and IAM protocol invariants, trade-offs against rejected alternatives, operational limits, and regression coverage.
 
+## December 12, 2026 · Delete replication completion {#delete-replication}
+
+- [Repeated DELETE and a pending marker](/blog/design/replication-reliability/#pending-delete-marker) explains why a task with zero results must leave source progress intact ([#391](https://github.com/pgsty/silo/issues/391)).
+- [When can replication purge a source version?](/blog/design/multi-target-delete-replication/) explains how partial receipts preserve outstanding targets and how retries repair split writes across pools ([#400](https://github.com/pgsty/silo/issues/400)).
+
 <span id="maintenance-candidates"></span>
 
 ## December 2026: Coordinated Release Engineering Records {#december-2026-release}
