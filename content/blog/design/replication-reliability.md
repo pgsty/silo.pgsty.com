@@ -2,10 +2,10 @@
 title: "Replication Reliability: Delete Completion, MRF Visibility, and Resync Cancellation"
 linkTitle: "Replication Reliability"
 date: 2026-09-09
-lastmod: 2026-09-16
+lastmod: 2026-12-12
 author: "Ruohang Feng"
 summary: >
-  The engineering record for SILO #153, #152, and #137: classify delete-marker purges accurately, expose drops from the bounded MRF queue, and bind resync cancellation to per-run contexts. Includes Round 2 on worker-side purge classification and persisted MRF marker recovery (PR #196), and Round 3 on exact-version purges, marker healing, and stale queued creations.
+  Three rounds of fixes cover delete-marker purges, MRF drop metrics and resync cancellation. A follow-up explains how repeated deletes can remove a pending marker on the source (#391).
 tags: [Replication]
 weight: 7
 draft: false
@@ -17,6 +17,8 @@ This article records the root-cause analysis, design tradeoffs, and validation a
 - **Round 1 ([PR #162](https://github.com/pgsty/silo/pull/162), merged as [`d1105bbb`](https://github.com/pgsty/silo/commit/d1105bbb3d4a0afa33b3a4ac11b821235038ed0e)):** addresses [#153](https://github.com/pgsty/silo/issues/153), [#152](https://github.com/pgsty/silo/issues/152), and [#137](https://github.com/pgsty/silo/issues/137), covering operation classification at the HTTP handler entry, MRF drop observability, and the resync cancellation lifecycle.
 - **Round 2 ([PR #196](https://github.com/pgsty/silo/pull/196), commit [`0c61128d2`](https://github.com/pgsty/silo/commit/0c61128d2)):** repairs the replication worker's delete exits, outer status aggregation, and the persisted MRF marker-recovery path (see [Round 2](#second-round)).
 - **Round 3 (commits [`eb4f5e5b3`](https://github.com/pgsty/silo/commit/eb4f5e5b3), [`254b19ac0`](https://github.com/pgsty/silo/commit/254b19ac0), and [`358ab38fb`](https://github.com/pgsty/silo/commit/358ab38fb)):** repairs exact-version purge drive writes and quorum checks, delete-marker healing metadata retention, and pre-send revalidation for queued marker creations (see [Round 3](#third-round)).
+
+The [follow-up design for #391](#pending-delete-marker) covers repeated deletes while replication is pending. Its verification and release status are recorded separately.
 
 ## Overall Decision and the Surrounding Series {#decision}
 
@@ -255,3 +257,33 @@ Round 2 made the worker's purge exits truthful. Round 3 — commits [`eb4f5e5b3`
 Two three-site batched-recovery runs (with and without a source restart, returning one target site in two halves) converged within ~15 s and remained consistent for the rest of a 450 s test window. The stale-creation regression fails on unmodified `main` and passes with the fix on both single-drive and 16-drive erasure fixtures.
 
 Source-side revalidation under the lock cannot recall a creation request already in flight on the network or replayed by another site; closing that cross-site window requires a receiver-side persistent purge record or sequence number, tracked in [#217](https://github.com/pgsty/silo/issues/217). If all server processes crash simultaneously right after a majority-acknowledged purge, minority copies on drives that were offline during the purge can persist for up to seven scanner cycles, during which all frontends continue to serve the data version.
+
+## Repeated DELETE while a delete marker is pending {#pending-delete-marker}
+
+**Design status (2026-12-12)** The [fix](https://github.com/pgsty/silo/commit/df15f57007f116f3cc9964adbc0923f3d89d0b1a) and [additional regression tests](https://github.com/pgsty/silo/commit/e3a38c3794ed3b62c35fc355eca3f664c8816d76) for [#391](https://github.com/pgsty/silo/issues/391) were merged into the server's `main` branch. No release included the fix as of that date. Source inspection and local tests establish the failure mechanism. Its frequency in production is unknown.
+
+### Why an older version can reappear {#pending-delete-cause}
+
+With versioning and delete-marker replication enabled, an ordinary `DELETE` places a marker M above data version V1. While M is latest, `GET` and `HEAD` without a version ID must return 404. After replication, the destination should have the same M. V1 remains readable by its own version ID.
+
+A second single-object delete without `versionId` [reuses M](https://github.com/pgsty/silo/blob/d4f764d56922cc62f2a935cb04328dc46e34d162/cmd/erasure-server-pool.go#L1591-L1595). If replication is pending, that path loads the stored `PENDING` status and skips the replication decision for this request. [The old handler](https://github.com/pgsty/silo/blob/d4f764d56922cc62f2a935cb04328dc46e34d162/cmd/object-handlers.go#L3410-L3431) still queued work based on the status. [The worker collected no target results](https://github.com/pgsty/silo/blob/d4f764d56922cc62f2a935cb04328dc46e34d162/cmd/bucket-replication.go#L495-L569) and called `DeleteObject` with M's version ID and empty creation and purge states. For an ordinary nonzero UUID, [the storage layer interprets these arguments as an explicit version purge](https://github.com/pgsty/silo/blob/d4f764d56922cc62f2a935cb04328dc46e34d162/cmd/erasure-server-pool-consistency.go#L640-L662).
+
+Removing M can make V1 visible again on the source. If the original task ran first, the destination still returns 404. If the empty task ran first, the original task can find M missing and skip replication. Both sites may then expose V1. SILO inherited this scheduling behavior from [MinIO #17599](https://github.com/minio/minio/pull/17599) in its first release. [Round 3](#third-round-fix) rejects stale creations before sending them. M is still valid when the empty task checks it.
+
+### When a task may change the source {#pending-delete-fix}
+
+1. **Schedule from the current decision.** `DeleteObjectHandler` requires a nonempty `replicationDecision` and a pending creation or purge. Reusing M still returns 204 and the same version ID. The original task can proceed.
+2. **Write back only with target results.** Once all target workers finish, `replicateDelete` returns immediately if `len(rinfos.Targets) == 0`. It preserves the source version and progress and emits no replication completion event. This applies to marker creation, marker purge and data-version purge.
+
+Either check alone prevents marker loss in the reported sequence. The handler cannot protect queued tasks or tasks that lose all targets to a resync filter or missing clients. The worker alone still incurs duplicate queueing, locking and reads. Counting results preserves both prior acknowledgments and genuine failures. Explicit version deletes keep their existing storage semantics.
+
+### Verification, cost and limits {#pending-delete-limits}
+
+The regression tests exercise empty tasks before and after the original creation. On both single-drive and multi-drive erasure fixtures, repeated deletes queue one creation in total. Both version listings show M as latest and V1 as historical. Both sites return 404 for ordinary reads and 200 with the original content when reading V1 by ID. The tests also cover missing clients, resync filters and successful marker purges once the client is available again.
+
+Both checks take constant time. They add no network or disk operations, locks, protocol changes or on-disk format changes. A missing client still produces `NotTracked`. Skipping an empty result adds no MRF retry. Progress depends on the original task or eligible scanning and healing work, with no fixed recovery time.
+
+The fix cannot restore lost markers. Two questions are tracked separately.
+
+- [#399 Ordinary deletes during a pending version purge](https://github.com/pgsty/silo/issues/399). In local tests, an ordinary delete succeeded while the latest data version awaited purge. Once the purge completed, the older version became current again.
+- [#400 Partial results across replication targets](https://github.com/pgsty/silo/issues/400). It remains to be verified whether completion at one target can erase pending work for another or allow the source to purge a version too early.

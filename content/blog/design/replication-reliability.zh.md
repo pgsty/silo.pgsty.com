@@ -2,10 +2,10 @@
 title: "复制可靠性：删除完成、MRF 可见性与 resync 取消"
 linkTitle: "复制可靠性"
 date: 2026-09-09
-lastmod: 2026-09-16
+lastmod: 2026-12-12
 author: "冯若航"
 summary: >
-  SILO #153、#152、#137 的设计与实现归档：修正删除标记 purge 分类，公开有界 MRF 队列的丢弃指标，以任务专属上下文实现可靠的 resync 取消；并记录第二轮 worker 侧 purge 分类与持久 MRF 标记恢复（PR #196），以及第三轮指定版本清除、删除标记自愈与过期排队创建修复。
+  本文记录删除标记清理、MRF 丢弃指标和 resync 取消的三轮修复，并分析 #391 中重复删除如何导致源端标记丢失。
 tags: [复制]
 weight: 7
 draft: false
@@ -17,6 +17,8 @@ url: "/zh/blog/design/replication-reliability/"
 - **第一轮（[PR #162](https://github.com/pgsty/silo/pull/162)，合并为 [`d1105bbb`](https://github.com/pgsty/silo/commit/d1105bbb3d4a0afa33b3a4ac11b821235038ed0e)）：** 修复 [#153](https://github.com/pgsty/silo/issues/153)、[#152](https://github.com/pgsty/silo/issues/152) 与 [#137](https://github.com/pgsty/silo/issues/137)，分别涉及请求入口的操作分类、后台恢复队列的可观测性以及任务取消生命周期。
 - **第二轮（[PR #196](https://github.com/pgsty/silo/pull/196)，提交 [`0c61128d2`](https://github.com/pgsty/silo/commit/0c61128d2)）：** 修复复制工作协程（worker）的删除出口、外层状态聚合与持久化 MRF 标记恢复路径（见[第二轮小节](#second-round)）。
 - **第三轮（提交 [`eb4f5e5b3`](https://github.com/pgsty/silo/commit/eb4f5e5b3)、[`254b19ac0`](https://github.com/pgsty/silo/commit/254b19ac0) 与 [`358ab38fb`](https://github.com/pgsty/silo/commit/358ab38fb)）：** 修复指定版本清除（purge）的磁盘写回与仲裁语义、删除标记自愈元数据保留，以及清除后排队创建任务的过期复核（见[第三轮小节](#third-round)）。
+
+后续的 [#391 设计](#pending-delete-marker)讨论重复删除怎样影响仍在复制的标记，单独记录其验证与发布状态。
 
 ## 整体判断与系列边界 {#decision}
 
@@ -259,3 +261,33 @@ go test ./... -count=1 -timeout=30m
 在两组三站点分批故障恢复测试（涵盖源站点重启与不重启、单个目标站点分两批恢复上线）中，集群均在约 15 秒内完成收敛，并在随后 450 秒的观测窗口内保持完全一致。过期排队创建乱序复现用例在未合入修复的 `main` 分支上稳定复现失败，合入修复后在单盘与 16 盘纠删码夹具上全部通过。
 
 源端复制锁内的发送前复核无法拦截已经发往网络的数据包，也无法拦截其他站点重放的创建请求；彻底消除这一跨站点乱序窗口需要在接收端持久化清除记录或引入单调序号，已由 [#217](https://github.com/pgsty/silo/issues/217) 独立跟踪。此外，若某次清除刚达成多数派确认、所有服务端进程随即同时崩溃，此前离线磁盘上残留的少数派副本最多会保留七个后台扫描周期，在此期间所有前端读取仍一致返回正确的数据版本。
+
+## 重复 DELETE 与待复制的删除标记 {#pending-delete-marker}
+
+**设计状态（2026-12-12）**　[#391](https://github.com/pgsty/silo/issues/391) 的[修复](https://github.com/pgsty/silo/commit/df15f57007f116f3cc9964adbc0923f3d89d0b1a)和[补充回归测试](https://github.com/pgsty/silo/commit/e3a38c3794ed3b62c35fc355eca3f664c8816d76)已合入服务端 `main`，截至当日尚未随正式版发布。以下结论来自源码和本地夹具，不能据此估计生产环境的发生率。
+
+### 删除成功后，旧版本为何重新可见 {#pending-delete-cause}
+
+在启用版本控制和删除标记复制的前缀上，第一次普通 `DELETE` 在数据版本 V1 之上创建删除标记 M。只要 M 仍是最新版本，不带版本号的 `GET` 和 `HEAD` 就应返回 404。复制完成后，副本也应保留同一个 M。按原版本号仍可读取保留的 V1。
+
+如果 M 还在等待复制，第二次不带 `versionId` 的单对象删除会[复用 M](https://github.com/pgsty/silo/blob/d4f764d56922cc62f2a935cb04328dc46e34d162/cmd/erasure-server-pool.go#L1591-L1595)。它读到了持久化的 `PENDING`，却跳过了本次的复制决策。[旧处理器](https://github.com/pgsty/silo/blob/d4f764d56922cc62f2a935cb04328dc46e34d162/cmd/object-handlers.go#L3410-L3431)仍按待办状态派发任务。[后台任务没有得到任何目标结果](https://github.com/pgsty/silo/blob/d4f764d56922cc62f2a935cb04328dc46e34d162/cmd/bucket-replication.go#L495-L569)，却把 M 的版本号和空的创建、清理状态交给 `DeleteObject`。对于普通非零 UUID，[存储层会将这组参数解释为指定版本清理](https://github.com/pgsty/silo/blob/d4f764d56922cc62f2a935cb04328dc46e34d162/cmd/erasure-server-pool-consistency.go#L640-L662)。
+
+源端丢失 M 后，V1 可能重新成为默认读取结果。若原任务已完成，副本仍返回 404。若空任务先执行，原任务可能因找不到 M 而跳过。若副本也没有 M，两端就都可能读到旧数据。这个调度条件来自 [MinIO #17599](https://github.com/minio/minio/pull/17599)，SILO 自首版继承。[第三轮修复](#third-round-fix)拦截已经失效的创建任务。这里的 M 仍然有效，可以通过发送前复核。
+
+### 哪些任务可以改变源端状态 {#pending-delete-fix}
+
+1. **入队看本次决策。** `DeleteObjectHandler` 仅在 `replicationDecision` 非空且创建或清理仍待复制时调度。复用 M 仍返回 204 和同一个版本号，原任务继续执行。
+2. **写回看实际结果。** `replicateDelete` 等待所有目标处理结束。若 `len(rinfos.Targets) == 0`，直接返回，保留源端版本和进度，不发复制完成事件。标记创建、标记清理和数据版本清理都遵守这条规则。
+
+单独加任一处判断都能阻断报告中的标记丢失。只改入口无法保护已经入队、被定向重同步全部过滤或找不到目标客户端的任务。只改后台仍会重复排队、加锁和读盘。判断结果数还能保留已有的成功确认和真实失败，两者都有目标结果。合法的指定版本删除仍可使用原有存储接口。
+
+### 验证、代价与限制 {#pending-delete-limits}
+
+回归测试在原任务执行前后分别检查空任务。单盘和多盘纠删码夹具中，重复删除都只派发一次创建任务，源端与副本的版本列表均保留最新的 M 和历史 V1。两端默认读取均返回 404，按原版本号读取均返回 200 和原内容。另有测试覆盖目标客户端缺失、定向过滤，以及恢复客户端后的正常标记清理。
+
+两次判断的开销为常数，不增加网络请求、磁盘访问或锁，也不改变协议和磁盘格式。缺少客户端时仍发出 `NotTracked`，本次跳过不会额外创建 MRF 重试。后续进度取决于原任务或可用的扫描与修复机制，没有固定的恢复时限。
+
+修复无法补回已经丢失的标记。另有两个问题独立跟踪。
+
+- [#399 普通删除与在途的版本清理](https://github.com/pgsty/silo/issues/399)。本地测试中，最新数据版本正在等待清理时，普通删除返回成功。原清理完成后，旧版本重新成为最新版本。
+- [#400 多目标复制只返回部分结果](https://github.com/pgsty/silo/issues/400)。仍需验证某个目标完成时，其他目标的待办是否会丢失，以及源端是否会过早清理版本。
