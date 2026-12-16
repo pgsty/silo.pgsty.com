@@ -71,7 +71,7 @@
   width: 9px;
   height: 9px;
   border: 0;
-  background: var(--copper);
+  background: transparent;
   box-shadow:
     -340px 136px 0 -2px var(--pg),
     340px 92px 0 -2px var(--ok),
@@ -143,6 +143,10 @@
   font-size: clamp(1rem, 1.5vw, 1.16rem);
   line-height: 1.82;
   text-wrap: balance;
+}
+
+.download-hero-copy > p a {
+  white-space: nowrap;
 }
 
 .download-release-line {
@@ -616,6 +620,7 @@
 /* 没有右侧边栏的方式（Docker / Kubernetes）：正文铺满整幅 */
 .method-grid--single { grid-template-columns: minmax(0, 1fr); }
 .method-main > .security-note { margin-top: 22px; }
+.method-main > .download-code + p { margin-top: 20px; }
 
 .method-main > p,
 .method-lead,
@@ -917,6 +922,7 @@
 .asset-family > a small {
   grid-area: file;
   overflow-wrap: anywhere;
+  text-wrap: balance;
   color: var(--ink-mute);
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -965,6 +971,10 @@
   border-radius: var(--radius-md);
   background: var(--bg-elev-2);
   transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.binary-platform[id] {
+  scroll-margin-top: 84px;
 }
 
 .binary-platform.detected-platform {
@@ -1029,6 +1039,7 @@
 .binary-platform > a small {
   grid-area: file;
   overflow-wrap: anywhere;
+  text-wrap: balance;
   color: var(--ink-mute);
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -1505,6 +1516,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .method-grid--desktop .method-aside {
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .asset-family-grid,
   .binary-grid,
   .ansible-flow,
@@ -1583,7 +1599,7 @@
 
 @media (max-width: 580px) {
   .download-hero h1 {
-    font-size: clamp(2.65rem, 14vw, 4rem);
+    font-size: clamp(2.35rem, 11vw, 4rem);
   }
 
   .download-hero h1 span::after {

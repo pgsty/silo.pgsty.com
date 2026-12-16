@@ -3,7 +3,7 @@ title: "mc watch"
 url: "/zh/reference/minio-mc/mc-watch/"
 weight: 440
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-watch.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-watch"></a>
@@ -29,7 +29,7 @@ mc watch --recursive myminio/mydata
 
 ```shell
 mc [GLOBALFLAGS] watch                \
-                 [--event "string"]   \
+                 [--events "string"]   \
                  [--prefix "string"]  \
                  [--recursive]        \
                  [--suffix "string"]  \
@@ -56,7 +56,7 @@ mc [GLOBALFLAGS] watch                \
 mc watch myminio/mybucket
 ```
 
-##### `--event` {#mc.watch.-event}
+##### `--events` {#mc.watch.-event}
 
 *mc-cmd*
 
@@ -68,7 +68,7 @@ mc watch myminio/mybucket
 
 *mc-cmd*
 
-在该存储桶前缀下监视 [`--event`](#mc.watch.-event) 指定的事件。
+在该存储桶前缀下监视 [`--events`](#mc.watch.-event) 指定的事件。
 
 例如，若 [`ALIAS`](#mc.watch.ALIAS) 为 `play/mybucket`，且 [`--prefix`](#mc.watch.-prefix) 为 `photos`，则仅 `play/mybucket/photos` 中的事件会触发存储桶通知。
 
@@ -82,7 +82,7 @@ mc watch myminio/mybucket
 
 *mc-cmd*
 
-在该存储桶后缀下监视 [`--event`](#mc.watch.-event) 指定的事件。
+在该存储桶后缀下监视 [`--events`](#mc.watch.-event) 指定的事件。
 
 例如，若 [`ALIAS`](#mc.watch.ALIAS) 为 `play/mybucket`，且 [`--suffix`](#mc.watch.-suffix) 为 `.jpg`，则仅 `play/mybucket/*.jpg` 中的事件会触发存储桶通知。
 
@@ -117,6 +117,4 @@ mc watch --recursive ALIAS/PATH
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

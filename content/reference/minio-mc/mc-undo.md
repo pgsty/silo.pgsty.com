@@ -13,6 +13,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#scripting)** The client verifies the key and version in deletion receipts. Partial failures return a nonzero status. Check completed changes before retrying and use `--dry-run` to inspect the remaining actions.
+
 The [`mc undo`](#command-mc.undo) command reverses changes due to either a `PUT` or `DELETE` operation at a specified path.
 
 {{< tabs group="example-syntax" >}}
@@ -48,15 +50,11 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `TARGET` {#mc.undo.TARGET}
 
-*mc-cmd*
-
 *Required*
 
 The full path to the object or prefix where the command should run. The path must include the [ALIAS](/reference/minio-mc/mc-alias-set/#minio-mc-alias), bucket, and prefix or object name.
 
 ##### `--action` {#mc.undo.-action}
-
-*mc-cmd*
 
 *Optional*
 
@@ -80,23 +78,17 @@ Mutually exclusive with [`--last`](#mc.undo.-last).
 
 ##### `--dry-run` {#mc.undo.-dry-run}
 
-*mc-cmd*
-
 *Optional*
 
 Output the results of the command without actually performing the operations. Use this flag to test the outcome of running the command in a particular way.
 
 ##### `--force` {#mc.undo.-force}
 
-*mc-cmd*
-
 *Optional*
 
 Force a recursive operation.
 
 ##### `--last` {#mc.undo.-last}
-
-*mc-cmd*
 
 *Optional*
 
@@ -105,8 +97,6 @@ Accepts an integer value specifying the number of `PUT` and/or `DELETE` changes 
 If not specified, the command reverses one (`1`) operation. Mutually exclusive with [`--action`](#mc.undo.-action).
 
 ##### `--recursive, r` {#mc.undo.-recursive}
-
-*mc-cmd*
 
 *Optional*
 

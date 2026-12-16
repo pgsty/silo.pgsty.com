@@ -3,7 +3,7 @@ title: "mc ilm tier check"
 url: "/zh/reference/minio-mc/mc-ilm-tier-check/"
 weight: 20
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-ilm-tier-check.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-ilm-tier-check"></a>
@@ -12,6 +12,8 @@ upstream_modified: false
 <a id="command-mc.ilm.tier.check"></a>
 
 ## 描述 {#id2}
+
+**[Server 20261216](/zh/release/silo/20261216/#before-upgrade)。** 如果远端策略只允许访问固定的 `probeobject`，请允许在分层前缀下读、写和删除 `probeobject-*`。S3 和 MinIO 层复用有限数量的名称。暂停版本控制的桶在探测后可能保留 `null` 删除标记。
 
 [`mc ilm tier check`](#command-mc.ilm.tier.check) 命令用于显示某个部署上远程层的配置。
 
@@ -48,17 +50,13 @@ mc ilm tier add TARGET TIER_NAME
 
 ##### `TARGET` {#mc.ilm.tier.check.TARGET}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 已配置 MinIO 部署的 [`alias`](/zh/reference/minio-mc/mc-alias/#command-mc.alias)，且目标层存在于该部署上。
 
 ##### `TIER_NAME` {#mc.ilm.tier.check.TIER_NAME}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 要显示的现有远程层名称。
 
@@ -80,9 +78,7 @@ mc ilm tier check myminio WARM-TIER
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。
 
 ## 所需权限 {#id10}
 

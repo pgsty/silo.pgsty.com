@@ -23,10 +23,14 @@ When a condition applies, verify or adjust deployment, policies, tools or upgrad
 {{< /card >}}
 {{< /cards >}}
 
-**The current Server release is [SILO 20261207](/release/silo/20261207/).** Read the [20261207 upgrade requirements](/release/silo/20261207/#upgrade) alongside the [20261112](/release/silo/20261112/#upgrade) and [20261109](/release/silo/20261109/#upgrade) checklists for coordinated simultaneous restarts, KMS key-scoped authorization, IAM bucket matching, multi-pool `.minio.sys` consistency, service-account policy preservation, strict policy JSON decoding, lock-domain cutover, batch-record boundaries, archive restore, and S3 readiness checks. This index covers changes since the fork and identifies when each repair first shipped. The [component matrix](/compatibility/versions/) records the current stack and fixes absent from older versions.
+**[SILO 20261216](/release/silo/20261216/) is the current release.** Start with the [upgrade checklist](/release/silo/20261216/#upgrade) and [component matrix](/compatibility/versions/). If you are skipping releases, also check the requirements introduced in [20261207](/release/silo/20261207/#upgrade), [20261112](/release/silo/20261112/#upgrade) and [20261109](/release/silo/20261109/#upgrade). The sections below identify when each change first shipped.
 
-> [!TIP] Need the complete behavior diff or cluster takeover matrix?
-> See **[SILO vs. MinIO Behavior Changes](/compatibility/behavior-changes/)** for the in-place disk takeover & mixed-version rollout matrix, filtered checklists by starting version, and the complete 12-surface behavior reference from the fork baseline through `20261207`.
+> [!TIP] Upgrading from the last MinIO release or an earlier SILO?
+> The [behavior comparison](/compatibility/behavior-changes/) covers data volume handoff, full-cluster restart and rollback. Read [what changes in 20261216](/compatibility/behavior-changes/#release-20261216) alongside the 12 topic tables through 20261207.
+
+## 20261216 release changes {#maintenance-20261216}
+
+[Server 20261216](/compatibility/server/#maintenance-20261216) can list objects that previous scans missed. Check expiration and quota before starting it. Pause [mcli mirrors](/compatibility/mcli/#release-20261216) at both ends and begin again from the first page. A read can now return `503` when the latest version is uncertain. Review the [behavior changes](/compatibility/behavior-changes/#release-20261216) and [upgrade sequence](/compatibility/migration/#cutover-20261216), including [Console](/compatibility/console/#release-285) and optional [KES](/release/kes/20261216/#upgrade).
 
 ## 20261207 release changes {#maintenance-20261207}
 

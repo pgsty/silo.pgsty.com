@@ -6,98 +6,86 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and illustrative output target [Server 20261026](/release/silo/20261026/), now publicly available. See [downloads](/download/) and the [release upgrade requirements](/release/silo/20261026/#upgrade).
+This guide configures HTTPS for [SILO Server 20261216](/release/silo/20261216/) with a certificate obtained through Certbot. It uses a single server and a dedicated data directory. For existing deployments, review the [upgrade checklist](/release/silo/20261216/#upgrade) and preserve your service account, mounts and configuration.
 
 <a id="generate-let-s-encrypt-certificate-using-certbot-for-minio"></a>
 
-[![Slack](https://slack.min.io/slack?type=svg)](https://slack.min.io)
-
-[Let’s Encrypt](https://letsencrypt.org/) is a new free, automated, and open source, Certificate Authority.
-
-[Certbot](https://certbot.eff.org/) is a console based certificate generation tool for Let’s Encrypt.
-
-In this recipe, we will generate a Let’s Encypt certificate using Certbot. This certificate will then be deployed for use in the MinIO server.
-
 ## 1. Prerequisites {#prerequisites}
 
-- Install MinIO Server using the [Red Hat Linux deployment guide](https://silo.pgsty.com/operations/deployments/baremetal-deploy-minio-on-redhat-linux/#procedure).
-- Install Certbot from the [Certbot website](https://certbot.eff.org/).
+Use the `silo` binary from the [download page](/download/) or the container below. Sign in to Linux as the unprivileged account that runs SILO. Use a domain you control and run privileged certificate operations with `sudo`.
 
-## 2. Dependencies {#dependencies}
+## 2. DNS and ports {#dependencies}
 
-- Port 443 for https needs to be open and available at time of executing `certbot`.
-- Certbot needs root access while executing because only root is allowed to bind to any port below 1024.
-- We will be using our own domain `myminio.com` as an example in this recipe. Replace with your own domain under your setup.
+Replace `silo.example.com` with a DNS name pointing to the host. [Certbot standalone mode](https://eff-certbot.readthedocs.io/en/stable/using.html#standalone) needs public access to TCP port 80 for HTTP-01 validation. SILO listens on HTTPS port 9000 in these examples. Docker publishes it on host port 443.
 
-## 3. Recipe Steps {#recipe-steps}
+## 3. Configuration {#recipe-steps}
 
-### Step 1: Install Certbot {#step-1-install-certbot}
+### Step 1. Install Certbot {#step-1-install-certbot}
 
-Install Certbot by following the documentation at <https://certbot.eff.org/>.
+Follow the [Certbot instructions](https://certbot.eff.org/) for your operating system.
 
-### Step 2: Generate Let’s Encrypt cert {#step-2-generate-let-s-encrypt-cert}
+### Step 2. Request a certificate {#step-2-generate-let-s-encrypt-cert}
 
-```sh
-# certbot certonly --standalone -d myminio.com --staple-ocsp -m test@yourdomain.io --agree-tos
+Run the commands in one shell. Confirm the domain, contact address and terms when prompted.
 
+```shell
+domain=silo.example.com
+sudo certbot certonly --standalone -d "$domain"
 ```
 
-### Step 3: Verify Certificates {#step-3-verify-certificates}
+### Step 3. Confirm the certificate paths {#step-3-verify-certificates}
 
-List your certs saved in `/etc/letsencrypt/live/myminio.com` directory.
+Check the paths to the certificate chain and private key. Use the actual directory below if the certificate name has a numeric suffix.
 
-```sh
-$ ls -l /etc/letsencrypt/live/myminio.com
-total 4
-lrwxrwxrwx 1 root root  37 Aug  2 09:58 cert.pem -> ../../archive/myminio.com/cert4.pem
-lrwxrwxrwx 1 root root  38 Aug  2 09:58 chain.pem -> ../../archive/myminio.com/chain4.pem
-lrwxrwxrwx 1 root root  42 Aug  2 09:58 fullchain.pem -> ../../archive/myminio.com/fullchain4.pem
-lrwxrwxrwx 1 root root  40 Aug  2 09:58 privkey.pem -> ../../archive/myminio.com/privkey4.pem
--rw-r--r-- 1 root root 543 May 10 22:07 README
-
+```shell
+sudo certbot certificates
 ```
 
-### Step 4: Set up SSL on MinIO Server with the certificates. {#step-4-set-up-ssl-on-minio-server-with-the-certificates}
+### Step 4. Prepare a certificate directory {#step-4-set-up-ssl-on-minio-server-with-the-certificates}
 
-The certificate and key generated via Certbot needs to be placed inside user’s home directory.
+Set the certificate directory explicitly so that the container home directory does not affect certificate discovery. Keep the current directory on existing installations.
 
-```sh
-$ cp /etc/letsencrypt/live/myminio.com/fullchain.pem /home/user/.minio/certs/public.crt
-$ cp /etc/letsencrypt/live/myminio.com/privkey.pem /home/user/.minio/certs/private.key
-
+```shell
+src="/etc/letsencrypt/live/$domain"
+certs="$HOME/.silo/certs"
+install -d -m 0700 "$certs"
 ```
 
-### Step 5: Change ownership of certificates. {#step-5-change-ownership-of-certificates}
+### Step 5. Copy the files and set permissions {#step-5-change-ownership-of-certificates}
 
-```sh
-$ sudo chown user:user /home/user/.minio/certs/private.key
-$ sudo chown user:user /home/user/.minio/certs/public.crt
+SILO expects `public.crt` and `private.key`. Copy the full certificate chain and restrict the private key to the service account.
 
+```shell
+sudo install -o "$(id -u)" -g "$(id -g)" -m 0644 "$src/fullchain.pem" "$certs/public.crt"
+sudo install -o "$(id -u)" -g "$(id -g)" -m 0600 "$src/privkey.pem" "$certs/private.key"
 ```
 
-### Step 6: Start MinIO Server using HTTPS. {#step-6-start-minio-server-using-https}
+### Step 6. Start SILO {#step-6-start-minio-server-using-https}
 
-If you are not going to run MinIO with `root` privileges, you will need to give MinIO the capability of listening on ports less than 1024 using the following command:
+Set `MINIO_ROOT_USER` and `MINIO_ROOT_PASSWORD` through the deployment environment first. Choose one of the following methods. Running the binary serves `https://silo.example.com:9000`.
 
-```sh
-sudo setcap 'cap_net_bind_service=+ep' ./minio
-
+```shell
+silo server --certs-dir "$certs" --address ":9000" "$HOME/data"
 ```
 
-Now, you can start MinIO Server on port “443”.
+For Docker, mount certificates read-only, run as the service account and map host port 443 to container port 9000.
 
-```sh
-$ ./minio server --address ":443" /mnt/data
-
+```shell
+mkdir -p "$HOME/data"
+docker run -d --name silo -p 443:9000 \
+  --user "$(id -u):$(id -g)" \
+  -e MINIO_ROOT_USER -e MINIO_ROOT_PASSWORD \
+  -v "$certs:/certs:ro" -v "$HOME/data:/data" \
+  docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z \
+  server --certs-dir /certs --address ":9000" /data
 ```
 
-If you are using dockerized version of MinIO then you would need to
+### Step 7. Verify HTTPS and plan renewals {#step-7-visit-https-myminio-com-in-the-browser}
 
-```sh
-$ sudo docker run -p 443:443 -v /home/user/.minio:/root/.minio/ -v /home/user/data:/data docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z server --address ":443" /data
+From another shell, check the Docker deployment over HTTPS. Append `:9000` to the hostname for the binary. Use mcli to confirm an object write and readback as well.
 
+```shell
+curl -fsSI https://silo.example.com/minio/health/ready
 ```
 
-### Step 7: Visit [https://myminio.com](https://myminio.com) in the browser. {#step-7-visit-https-myminio-com-in-the-browser}
-
-![Letsencrypt](https://github.com/minio/cookbook/blob/master/docs/screenshots/letsencrypt-certbot-minio.jpg?raw=true)
+The copied files need updating after renewal. A [Certbot deploy hook](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates) can repeat step 5 with the original service account as owner. Check the expiry date of the certificate served by SILO after renewal.

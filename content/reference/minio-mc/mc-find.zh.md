@@ -18,6 +18,8 @@ upstream_modified: true
 
 ## 语法 {#syntax}
 
+**[mcli 20261216](/zh/release/mc/20261216/#scripting)** 深度和路径匹配相对于搜索根计算。监听模式排除只有字符串前缀相同的相邻键。脚本已收到输出时仍要检查最终退出状态。
+
 [`mc find`](#command-mc.find) 命令支持在 MinIO 部署上搜索对象。 你也可以使用该命令在文件系统上搜索文件。
 
 {{< tabs group="example-syntax" >}}
@@ -65,9 +67,7 @@ mc [GLOBALFLAGS] find                    \
 
 ##### `ALIAS` {#mc.find.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 对于 MinIO 或 S3 兼容主机上的对象，指定 [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 和完整搜索路径（例如存储桶与前缀）。 例如：
 
@@ -85,41 +85,31 @@ mc find ~/mydata/
 
 ##### `--exec` {#mc.find.-exec}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 对 [`mc find`](#command-mc.find) 返回的每个对象启动一个外部进程。 支持对输出进行 [替换格式化](#mc-find-substitution-format)。
 
 ##### `--ignore` {#mc.find.-ignore}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 排除名称匹配指定 [通配符模式](/zh/reference/minio-mc/#minio-wildcard-matching) 的对象。
 
 ##### `--larger` {#mc.find.-larger}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 匹配所有大于指定大小的对象，大小单位见 [units](#mc-find-units)。
 
 ##### `--maxdepth` {#mc.find.-maxdepth}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将目录遍历限制为指定深度。
 
 ##### `--metadata` {#mc.find.-metadata}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: mc**
@@ -136,17 +126,13 @@ mc find ~/mydata/
 
 ##### `--name` {#mc.find.-name}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 返回名称匹配指定 [通配符模式](/zh/reference/minio-mc/#minio-wildcard-matching) 的对象。
 
 ##### `--newer-than` {#mc.find.-newer-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 匹配晚于指定天数的对象。 指定 `#d#hh#mm#ss` 格式的字符串。 例如：`--older-than 1d2hh3mm4ss`
 
@@ -157,9 +143,7 @@ mc find ~/mydata/
 
 ##### `--older-than` {#mc.find.-older-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 匹配早于指定时间限制的对象。指定 `#d#hh#mm#ss` 格式的字符串。 例如：`--older-than 1d2hh3mm4ss`
 
@@ -172,33 +156,25 @@ mc find ~/mydata/
 
 ##### `--path` {#mc.find.-path}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 返回名称匹配指定 [通配符模式](/zh/reference/minio-mc/#minio-wildcard-matching) 的目录内容。
 
 ##### `--print` {#mc.find.-print}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将结果打印到 `STDOUT`。 支持对输出进行 [替换格式化](#mc-find-substitution-format)。
 
 ##### `--regex` {#mc.find.-regex}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 返回名称匹配指定 PCRE 正则表达式模式的对象 或目录内容。
 
 ##### `--tags` {#mc.find.-tags}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: mc**
@@ -215,25 +191,19 @@ mc find ~/mydata/
 
 ##### `--smaller` {#mc.find.-smaller}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 匹配所有小于指定大小的对象， 大小单位见 [units](#mc-find-units)。
 
 ##### `--versions` {#mc.find.-versions}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 在结果中包含对象的所有版本。
 
 ##### `--watch` {#mc.find.-watch}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 持续监控 [`ALIAS`](#mc.find.ALIAS)，并返回任何 匹配指定条件的新对象。
 
@@ -299,7 +269,7 @@ mc find --watch FILEPATH --name "*.EXTENSION" --exec "mc cp {} ALIAS/PATH"
 > [!NOTE]
 > **说明**
 >
-> 标签匹配仅适用于 MinIO 部署。
+> 在 SILO 上可按标签匹配。上游 MinIO 兼容性取决于服务端，其他 S3 服务未必支持此项匹配。
 
 ```shell
 mc find --tags="key=v*" ALIAS/BUCKET/
@@ -319,7 +289,7 @@ mc find --tags="key=v*" ALIAS/BUCKET/
 > [!NOTE]
 > **说明**
 >
-> 元数据匹配仅适用于 MinIO 部署。
+> 在 SILO 上可按元数据匹配。上游 MinIO 兼容性取决于服务端，其他 S3 服务未必支持此项匹配。
 
 ```shell
 mc find --json --metadata="content-type=text/csv" ALIAS/BUCKET/
@@ -380,6 +350,4 @@ mc find --json --metadata="content-type=text/csv" ALIAS/BUCKET/
 
 ### S3 兼容性 {#s3-compatibility}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

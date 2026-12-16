@@ -8,7 +8,9 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**SDK selected for SILO 20261207:** [SILO 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`), [Console v2.8.2](/release/console/2.8.2/), [mcli 20261207](/release/mc/20261207/), and [silo-pkg v3.17.3](/release/pkg/3.17.3/) build with Go `1.27.4` (`GO-2026-6859`) and pin upstream `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678` (a Go pseudo-version for upstream commit `e5ff8843d678`). This commit verifies declared upload lengths on streaming `Core` object and multipart uploads, delivers terminal `ListIncompleteUploads` errors under backpressure, and retains earlier multipart stream, `ReadAt`/seek, and batch-delete fixes; parallel GET/Compose remain opt-in. See the [component matrix](/compatibility/versions/) and [silo-pkg 3.17.3 release notes](/release/pkg/3.17.3/).
+**Go SDK for 20261216.** [SILO Server](/release/silo/20261216/), [Console 2.8.5](/release/console/2.8.5/), [mcli](/release/mc/20261216/) and [silo-pkg v3.17.5](/release/pkg/3.17.5/) select Go `1.27.5` and upstream `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`. The SDK revision is unchanged from [20261207](/compatibility/versions/#server-20261207). Applications already using this revision can keep their dependency.
+
+The SDK checks declared lengths for streaming `Core` uploads and multipart parts. It returns terminal `ListIncompleteUploads` errors even when the consumer is slow. Parallel GET and Compose remain opt-in. For server-side changes, review [conditional copies and upload retries](/release/silo/20261216/#operations).
 
 ## MinIO Go SDK {#go-sdk}
 

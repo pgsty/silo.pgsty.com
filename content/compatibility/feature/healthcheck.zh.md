@@ -1,7 +1,7 @@
 ---
 title: "原生健康检查与 Distroless 镜像"
 linkTitle: "健康检查"
-description: "设计笔记：silo 二进制为何新增 healthcheck 子命令、mc ready 为何必须退役、单二进制 Distroless 镜像如何规划。"
+description: "原生 silo healthcheck 命令、两种镜像的探测方式与 SILO 20261216 的就绪检查变化。"
 url: "/zh/compatibility/feature/healthcheck/"
 weight: 10
 type: docs
@@ -11,11 +11,11 @@ icon: fa-solid fa-heart-pulse
 > [!NOTE]
 > **状态**：P1–P4 四个阶段已全部交付。P1（`silo healthcheck` 子命令，`2ff594f4b`）、P2（distroless 镜像 + CI 门禁，`4c34d2309`，并在 **SILO Server 20261109** 的 [#295](https://github.com/pgsty/silo/pull/295) 中对齐 UBI CA 信任库）、P3（`helm/silo` chart `7.3.0` 中的可选 Kubernetes `startupProbe`/`livenessProbe`/`readinessProbe` Pod 探针模板，[#372](https://github.com/pgsty/silo/pull/372) / [#288](https://github.com/pgsty/silo/pull/288)，随 **[SILO Server 20261207](/zh/release/silo/20261207/#helm)** 发布）与 P4（[健康检查探针指南](/zh/operations/monitoring/healthcheck-probe/)及 [`e21b1c3a7`](https://github.com/pgsty/silo/commit/e21b1c3a7) 中的 `ready` 探针说明）均已完成 · **决策日期**：2026-08-06 · **归属**：[`pgsty/silo`](https://github.com/pgsty/silo)（命令、镜像、Helm chart）与本站（文档）
 
-Silo 将新增一个原生的 `silo healthcheck` 子命令，并在现有容器镜像之外发布一个新的 **Distroless** 镜像变体——里面真正要紧的文件只有一个：`silo` 二进制。本文在动手实现之前把推理过程和设计决策记录下来，让代码有一份可以对照检验的规格，也让"为什么要做成这样"永远有出处可查。
+两种镜像都提供 `silo healthcheck`。Distroless 镜像内置的 Docker 健康检查运行 `/usr/bin/silo healthcheck ready`。标准 UBI 镜像保留客户端，由部署方配置探针。20261216 新增的检查见[各版本的就绪条件](/zh/operations/monitoring/healthcheck-probe/#node-readiness)。
 
 ## 背景 {#background}
 
-今天的发布镜像（`docker.io/pgsty/silo`）基于 `ubi-micro`，装了四样活动部件：`silo` 服务端、`mcli` 客户端（带 `mc` 别名）、一个静态链接的 `curl`，以及一个 POSIX shell 入口脚本。Compose 示例用镜像内置的客户端做容器健康检查：
+标准镜像 `docker.io/pgsty/silo` 基于 UBI Micro，包含 `silo`、`mcli`（别名 `mc`）、`curl` 和 shell 入口脚本。Docker Compose 示例使用镜像内置的客户端等待集群达到仲裁条件。
 
 ```yaml
 healthcheck:
@@ -26,11 +26,11 @@ healthcheck:
 
 Distroless 镜像把这个问题逼到了台面上。没有 shell、没有 `curl`、没有 `mc`——这正是 Distroless 的定义。容器里唯一保证存在的程序就是服务端二进制本身。如果这个镜像还想拥有 Docker 层面的健康检查，就只能由这个二进制自己来提供。
 
-## `mc ready` 为何必须从探针岗位上退役 {#why}
+## 何时使用 `mc ready` 与 `silo healthcheck ready` {#why}
 
-细读 `mc` 的实现（`cmd/ready-main.go`）会发现：现在的健康检查是"碰巧能用"，不是设计出来的。四个彼此独立的缺陷：
+任务启动前等待集群可用时，可以用 `mc ready`。对单个节点做有超时限制的单次探测时，使用 `silo healthcheck ready`。选择探针时要考虑以下四点。
 
-1. **它自己永远不报告失败。**`mc ready` 是一个"等到就绪为止"的循环：每 5 秒重试一次，只在成功时以零退出码结束，连接被拒也不会跳出循环。作为 Docker healthcheck 使用时，"unhealthy" 的判定完全来自 Docker 的 `timeout` 把进程杀掉——探测语义是 SIGKILL 的副作用。
+1. **重试方式。** 别名配置正确时，`mc ready` 每五秒重试一次，直到检查成功或进程停止。用它做 Docker 健康检查需在外层设置超时。原生命令只返回一次探测的结果。
 2. **它检查的尺度是错的。**`mc ready` 请求的是 `/minio/health/cluster`——全集群写 quorum。于是每个容器的"健康"反映的都是整个集群的状态，这恰好是 Kubernetes 文档明确警告的级联失败反模式：quorum 一丢，所有节点同时被判不健康。
 3. **它有隐藏故障模式。** 它需要可写的 `~/.mc` 配置目录（只读 rootfs 或 OpenShift 任意 UID 下，服务器明明健康、探测却先失败了）；首次运行会向 stdout 打印配置创建噪音；内置的 `local` 别名硬编码为 `http://localhost:9000`——一旦启用 TLS 或改了端口就立即失效，上游用户对此公开抱怨过。
 4. **它是镜像里捆绑第二个二进制的最后一个功能性理由。**`mcli` 和钉版本的静态 `curl` 都有持续的供应链与维护成本（由于中间版本一度移除 aarch64 构建，curl 在 SILO 20261026 升级到 8.23.0 前一直停留在 v8.11.0），而这些事一个现有二进制的子命令用约 150 行代码就能做完。
@@ -93,7 +93,7 @@ FLAGS：
 
 ## 这些端点到底在做什么 {#endpoints}
 
-下表对照的是处理器源码，不是文档转述——并且修正了一个常见的误读：
+下表描述 SILO 20261207。SILO 20261216增强了 `ready` 的启动和仲裁检查，详见[按版本区分的节点就绪条件](/zh/operations/monitoring/healthcheck-probe/#node-readiness)。
 
 | 端点                         | 返回 200 的条件                                                                                        | 失败形态                                                        | 备注                                                        |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- | ----------------------------------------------------------- |

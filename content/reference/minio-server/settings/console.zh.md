@@ -9,18 +9,24 @@ upstream_modified: true
 <a id="minio-console-settings"></a>
 <a id="minio-server-envvar-console"></a>
 
-## 内嵌与独立 Console（SILO 20261207 / Console v2.8.2） {#embedded-compatibility}
+## 内嵌与独立 Console {#embedded-compatibility}
 
-[SILO 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`）内嵌 [Console v2.8.2](/zh/release/console/2.8.2/)；独立部署使用镜像 `docker.io/pgsty/silo-console:v2.8.2`。单独更新独立部署的 Console 二进制或容器镜像**不会**替换旧版 `silo` 服务端二进制内嵌的 Console。
+[Server 20261216](/zh/release/silo/20261216/#configuration) 内嵌 [Console 2.8.5](/zh/release/console/2.8.5/)。内嵌控制台可将浏览器地址与 LDAP 登录关联。独立部署沿用各自的代理配置和登录流程。[用量统计进程](/zh/release/console/2.8.5/#usage)可以在原有扫描超时内继续处理返回较慢的首批数据。无需添加环境变量。
 
-Console `v2.8.2` 包含以下运行与运维能力：
+<span id="published-20261207"></span>
 
-- **Go 1.27.4 与入站 HTTPS TLS 密钥交换组：** 基于 Go `1.27.4` 构建（修复 `GO-2026-6859`），入站 HTTPS 监听器遵循 Go 默认 TLS 密钥交换组，不再将 `CurvePreferences` 固定为 `CurveP256`（[`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)）。
-- **IAM 与 KMS 策略对齐：** 升级 [`silo-pkg v3.17.3`](/zh/release/pkg/3.17.3/)，对齐 KMS 密钥 ARN 字面校验（`arn:minio:kms:::<key-pattern>`）、SSE-KMS 密钥 ID 规范化以及桶级裸桶 `Resource`/`NotResource` 匹配。
+### 已发布的 20261216 配置 {#published-20261216}
+
+[SILO 20261216](/zh/release/silo/20261216/)（`RELEASE.2026-12-16T00-00-00Z`）内嵌 [Console v2.8.5](/zh/release/console/2.8.5/)；独立部署使用镜像 `docker.io/pgsty/silo-console:v2.8.5`。单独更新独立部署的 Console 二进制或容器镜像**不会**替换旧版 `silo` 服务端二进制内嵌的 Console。
+
+Console `v2.8.5` 包含以下运行与运维能力：
+
+- **Go 1.27.5 与入站 HTTPS TLS 密钥交换组：** 基于 Go `1.27.5` 构建（修复 `GO-2026-6859`），入站 HTTPS 监听器遵循 Go 默认 TLS 密钥交换组，不再将 `CurvePreferences` 固定为 `CurveP256`（[`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)）。
+- **IAM 与 KMS 策略对齐：** 升级 [`silo-pkg v3.17.5`](/zh/release/pkg/3.17.5/)，对齐 KMS 密钥 ARN 字面校验（`arn:minio:kms:::<key-pattern>`）、SSE-KMS 密钥 ID 规范化以及桶级裸桶 `Resource`/`NotResource` 匹配。
 - **存储桶表格与弹窗可靠性：** 按实际渲染容器宽度（`ResizeObserver`）动态计算**存储桶**列表列宽并保持滚动条对称留白（[`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)），同时修复按 `Escape` 关闭上一弹窗后立即打开新弹窗时实例被提前清理的问题。
 - **十种界面语言与文档路由（自 `v2.7.0` 起）：** 登录页菜单与命令面板提供十种界面语言（含阿拉伯语从右向左布局，详见[设计记录](/zh/blog/design/console-languages/)）；简体中文界面打开 `/zh/` 中文文档，其余界面语言打开英文文档。
 - **API 文档与普通 HTTP 浏览器操作（自 `v2.7.0` 起）：** 在 `/api/v1/docs` 提供基于 Redoc 3 的 API 文档（`/swagger.json` 直接路由至后端 API），在普通 HTTP（`http://<ip>:9001`）下支持**计算文件夹大小**与复制 SSE-C 解密密钥，并对畸形或截断的分段上传返回 HTTP `400`。
-- **独立容器与用量后台进程（自 `v2.7.0` 起）：** `docker.io/pgsty/silo-console:v2.8.2` 内置 UBI 系统根证书包（`/etc/ssl/certs/ca-certificates.crt`）与可写 `/tmp` 目录（权限 `1777`）；`console usage-worker` 支持 `--certs-dir`，且 `CONSOLE_USAGE_SCAN_TIMEOUT` 仅累计活跃列举耗时而不计入排队等待时间（详见[用量扫描](/zh/administration/console/managing-objects/#usage-scans)）。
+- **独立容器与用量后台进程（自 `v2.7.0` 起）：** `docker.io/pgsty/silo-console:v2.8.5` 内置 UBI 系统根证书包（`/etc/ssl/certs/ca-certificates.crt`）与可写 `/tmp` 目录（权限 `1777`）；`silo-console usage-worker` 支持 `--certs-dir`，且 `CONSOLE_USAGE_SCAN_TIMEOUT` 仅累计活跃列举耗时而不计入排队等待时间（详见[用量扫描](/zh/administration/console/managing-objects/#usage-scans)）。
 
 本机代理来源地址识别（[#147](https://github.com/pgsty/silo/issues/147)）与内嵌 WebSocket 连接限额（[#148](https://github.com/pgsty/silo/issues/148)）在当前 SILO 版本中按如下规则生效。
 

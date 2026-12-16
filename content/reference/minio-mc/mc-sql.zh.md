@@ -14,6 +14,8 @@ upstream_modified: true
 
 ## 语法 {#syntax}
 
+**[Server 20261216](/zh/release/silo/20261216/#imports)。** 在 JSON 文档模式下，显式使用通配符选择根数组时，按数组元素逐行返回结果。将已有查询迁移到新服务端后请核对行数。
+
 [`mc sql`](#command-mc.sql) 通过 S3 Select 查询对象内容。本文使用 `mc`；若安装的命令名为 `mcli`，请替换命令名。
 
 有关 S3 Select 的行为和限制，请参阅 [Selecting content from objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects)。
@@ -57,9 +59,7 @@ mc [GLOBALFLAGS] sql                             \
 
 ##### `ALIAS` {#mc.sql.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 要执行 SQL 查询的存储桶或对象的完整路径。 指定已配置 S3 服务的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 作为 `ALIAS` 路径前缀。 例如：
 
@@ -69,9 +69,7 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--query, -e` {#mc.sql.-query}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 在指定 [`ALIAS`](#mc.sql.ALIAS) 目录或对象上执行的 SQL 语句。 将完整 SQL 查询用双引号 `"` 包裹。
 
@@ -79,17 +77,13 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--csv-input` {#mc.sql.-csv-input}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 `.csv` 输入对象的数据格式。 指定由逗号分隔的 `key=value,...` 键值对字符串。 有效键的更多信息请参阅 [CSV 格式字段](#mc-sql-csv-format)。
 
 ##### `--compression` {#mc.sql.-compression}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 输入对象的压缩类型。 指定以下受支持值之一：
 
@@ -106,9 +100,7 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--csv-output` {#mc.sql.-csv-output}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 `.csv` 输出的数据格式。 指定由逗号分隔的 `key=value,...` 键值对字符串。 有效键的更多信息请参阅 [CSV 格式字段](#mc-sql-csv-format)。
 
@@ -116,9 +108,7 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--csv-output-header` {#mc.sql.-csv-output-header}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 `.csv` 输出文件的表头行。 将逗号分隔的字段字符串指定为 `field1,field2,...`。
 
@@ -126,9 +116,7 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--enc-c` {#mc.sql.-enc-c}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用客户端管理的密钥，通过服务端 [SSE-C 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -174,9 +162,7 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--json-input` {#mc.sql.-json-input}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 `.json` 或 `.ndjson` 输入对象的数据格式。 将 JSON 内容类型指定为 `type=<VALUE>`。 值可以是：
 
@@ -187,9 +173,7 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--json-output` {#mc.sql.-json-output}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 `.json` 输出的数据格式。 支持 `rd=value` 键，其中 `rd` 是 JSON 文档的 `RecordDelimiter`。
 
@@ -199,9 +183,7 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--recursive, r` {#mc.sql.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用 [`--query`](#mc.sql.-query) SQL 语句递归搜索指定的 [`ALIAS`](#mc.sql.ALIAS) 目录。
 

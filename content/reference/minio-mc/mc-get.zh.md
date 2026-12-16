@@ -3,7 +3,7 @@ title: "mc get"
 url: "/zh/reference/minio-mc/mc-get/"
 weight: 120
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-get.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-get"></a>
@@ -16,6 +16,8 @@ upstream_modified: false
 > RELEASE.2024-02-24T01-33-20Z
 
 ## 语法 {#id2}
+
+**[mcli 20261216](/zh/release/mc/20261216/#scripting)** 命令报告实际下载的字节数。源对象在传输期间可能变化时，请核对所选版本和最终文件大小。
 
 [`mc get`](#command-mc.get) 命令将对象从目标 S3 部署下载到本地文件系统。
 
@@ -52,25 +54,19 @@ mc [GLOBALFLAGS] get                      \
 
 ##### `SOURCE` {#mc.get.SOURCE}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 要下载对象的完整路径，包含 [alias](/zh/reference/minio-mc/mc-alias-set/#minio-mc-alias)、存储桶、prefix（如使用）和对象名。
 
 ##### `TARGET` {#mc.get.TARGET}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 本地文件系统上的目标路径，命令会将下载的文件放置到该路径。
 
 ##### `--enc-c` {#mc.get.-enc-c}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用客户端管理的密钥，通过服务端 [SSE-C 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -116,9 +112,7 @@ mc [GLOBALFLAGS] get                      \
 
 ##### `--version-id, --vid` {#mc.get.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 检索对象的特定版本。 传入要检索对象的版本 ID。
 

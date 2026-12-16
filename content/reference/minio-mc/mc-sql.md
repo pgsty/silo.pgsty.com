@@ -12,6 +12,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[Server 20261216](/release/silo/20261216/#imports).** For JSON in document mode, an explicit wildcard over a root array produces one row per element. Check row counts when moving existing queries to the new server.
+
 The [`mc sql`](#command-mc.sql) command queries object contents through S3 Select. Use `mcli` in place of `mc` if that is the installed executable name.
 
 See [Selecting content from objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects) for more information on S3 Select behavior and limitations.
@@ -53,8 +55,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.sql.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The full path to the bucket or object to run the SQL query against. Specify the [alias](/reference/minio-mc/mc-alias-set/#alias) of a configured S3 service as the prefix to the `ALIAS` path. For example:
@@ -65,8 +65,6 @@ mc sql [FLAGS] mysilo/mybucket
 
 ##### `--query, -e` {#mc.sql.-query}
 
-*mc-cmd*
-
 *Optional*
 
 The SQL statement to execute on the specified [`ALIAS`](#mc.sql.ALIAS) directory or object. Wrap the entire SQL query in double quotes `"`.
@@ -75,15 +73,11 @@ Defaults to `"select * from S3Object"`.
 
 ##### `--csv-input` {#mc.sql.-csv-input}
 
-*mc-cmd*
-
 *Optional*
 
 The data format for `.csv` input objects. Specify a string of comma-seperated `key=value,...` pairs. See [CSV Formatting Fields](#mc-sql-csv-format) for more information on valid keys.
 
 ##### `--compression` {#mc.sql.-compression}
-
-*mc-cmd*
 
 *Optional*
 
@@ -102,8 +96,6 @@ Compression schemes supported by MinIO backend only:
 
 ##### `--csv-output` {#mc.sql.-csv-output}
 
-*mc-cmd*
-
 *Optional*
 
 The data format for `.csv` output. Specify a string of comma-seperated `key=value,...` pairs. See [CSV Formatting Fields](#mc-sql-csv-format) for more information on valid keys.
@@ -112,8 +104,6 @@ See the S3 API [CSVOutput](https://docs.aws.amazon.com/AmazonS3/latest/API/API_C
 
 ##### `--csv-output-header` {#mc.sql.-csv-output-header}
 
-*mc-cmd*
-
 *Optional*
 
 The header row of the `.csv` output file. Specify a string of comma-separated fields as `field1,field2,...`.
@@ -121,8 +111,6 @@ The header row of the `.csv` output file. Specify a string of comma-separated fi
 Omit to output a `.csv` with no header row.
 
 ##### `--enc-c` {#mc.sql.-enc-c}
-
-*mc-cmd*
 
 *Optional*
 
@@ -169,8 +157,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--json-input` {#mc.sql.-json-input}
 
-*mc-cmd*
-
 *Optional*
 
 The data format for `.json` or `.ndjson` input objects. Specify the type of the JSON contents as `type=<VALUE>`. The value can be either:
@@ -182,8 +168,6 @@ See the S3 API [JSONInput](https://docs.aws.amazon.com/AmazonS3/latest/API/API_J
 
 ##### `--json-output` {#mc.sql.-json-output}
 
-*mc-cmd*
-
 *Optional*
 
 The data format for the `.json` output. Supports the `rd=value` key, where `rd` is the `RecordDelimiter` for the JSON document.
@@ -193,8 +177,6 @@ Omit to use the default newline character `\n`.
 See the S3 API [JSONOutput](https://docs.aws.amazon.com/AmazonS3/latest/API/API_JSONOutput.html) for more information.
 
 ##### `--recursive, r` {#mc.sql.-recursive}
-
-*mc-cmd*
 
 *Optional*
 

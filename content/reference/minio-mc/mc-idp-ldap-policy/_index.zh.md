@@ -4,7 +4,7 @@ url: "/zh/reference/minio-mc/mc-idp-ldap-policy/"
 weight: 170
 icon: fa-solid fa-file-shield
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-idp-ldap-policy.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-idp-ldap-policy"></a>
@@ -21,7 +21,7 @@ upstream_modified: false
 
 [`mc idp ldap policy`](#command-mc.idp.ldap.policy) 命令用于显示策略与关联组或用户之间的映射关系。
 
-[`mc idp ldap policy`](#command-mc.idp.ldap.policy) 命令仅支持 MinIO 部署。
+[`mc idp ldap policy`](#command-mc.idp.ldap.policy) 命令使用 SILO 管理 API。对未修改的上游 MinIO 尽最大努力兼容。
 
 [`mc idp ldap policy`](#command-mc.idp.ldap.policy) 命令包含以下子命令：
 

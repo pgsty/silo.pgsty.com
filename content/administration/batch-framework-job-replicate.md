@@ -32,6 +32,8 @@ Starting with the MinIO Server `RELEASE.2023-05-04T21-44-30Z`, the other deploym
 
 ## Behavior {#behavior}
 
+**[Server 20261216](/release/silo/20261216/#replication).** Both push and pull jobs preserve literal keys and apply `x-amz-storage-class: STANDARD` to the default storage class. Delete markers have no storage class. Filtering them out can expose an older version on the target. Verify the latest version and marker state on both sides. Pull jobs preserve version tags and report or retry missing filter data. After restart, the first job discovery pass is scheduled within 15–45 seconds.
+
 ### SILO 20261109: authorization, Object Lock, and retries {#silo-retry}
 
 In [SILO 20261109](/release/silo/20261109/), push, pull, and Snowball replication enforce the authenticated submitter's local data permissions throughout execution and preserve Object Lock protection ([#310](https://github.com/pgsty/silo/issues/310), [#311](https://github.com/pgsty/silo/issues/311)). Pull replication validates copied Object Lock headers, applies destination default retention when needed, and skips destination versions protected by Object Lock (`versionsSkippedLocked`, terminal state `complete-with-skips`). Replicated deletes also honor the target's Object Lock retention and legal holds.

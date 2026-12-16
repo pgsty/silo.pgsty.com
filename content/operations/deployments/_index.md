@@ -5,7 +5,9 @@ url: "/operations/deployments/"
 weight: 20
 ---
 
-Choose a deployment model, install SILO, and plan upgrades using the exact component versions. The current release stack uses [SILO Server 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`, standalone `helm/silo` chart `7.3.0`), paired with [Console 2.8.2](/release/console/2.8.2/), [mcli 20261207](/release/mc/20261207/), [silo-pkg `v3.17.3`](/release/pkg/3.17.3/), and optional [KES 20261207](/release/kes/20261207/).
+**[SILO 20261216](/release/silo/20261216/).** The installation guides use published binaries and images. Before upgrading, review the [component versions](/compatibility/versions/#server-20261216) and follow the [bare-metal](/operations/deployments/baremetal-upgrade-minio-deployment/#cutover-20261216) or [Kubernetes](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261216) checklist. Plan a coordinated restart for each distributed cluster.
+
+Choose a deployment model, install SILO, and plan upgrades using the exact component versions. The current release stack uses [SILO Server 20261216](/release/silo/20261216/) (`RELEASE.2026-12-16T00-00-00Z`, package `20261216000000.0.0`, standalone `helm/silo` chart `7.3.5`), paired with [Console 2.8.5](/release/console/2.8.5/), [mcli 20261216](/release/mc/20261216/), [silo-pkg `v3.17.5`](/release/pkg/3.17.5/), and optional [KES 20261216](/release/kes/20261216/).
 
 - [Installation and package management](/operations/deployments/installation/)
 - [Bare-metal deployment](/operations/deployments/baremetal/)

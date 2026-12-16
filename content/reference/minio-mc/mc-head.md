@@ -13,6 +13,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#scripting)** The line count includes complete lines even when one spans multiple read buffers. Use `--zip` to read a member of a ZIP archive on a compatible server.
+
 The [`mc head`](#command-mc.head) command displays the first `n` lines of an object, where `n` is an argument specified to the command.
 
 [`mc head`](#command-mc.head) does not perform any transformation or formatting of object contents to facilitate readability. You can also use [`mc head`](#command-mc.head) against the local filesystem to produce similar results to the `head` commandline tool.
@@ -49,8 +51,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.head.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The object or objects to print.
@@ -75,8 +75,6 @@ mc head ~/mydata/object.txt
 
 ##### `--lines, n` {#mc.head.-lines}
 
-*mc-cmd*
-
 *Optional*
 
 The number of lines to print.
@@ -84,8 +82,6 @@ The number of lines to print.
 Defaults to `10`.
 
 ##### `--enc-c` {#mc.head.-enc-c}
-
-*mc-cmd*
 
 *Optional*
 
@@ -132,8 +128,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--rewind` {#mc.head.-rewind}
 
-*mc-cmd*
-
 *Optional*
 
 Directs [`mc head`](#command-mc.head) to operate only on the object version(s) that existed at specified point-in-time.
@@ -144,8 +138,6 @@ Directs [`mc head`](#command-mc.head) to operate only on the object version(s) t
 [`--rewind`](#mc.head.-rewind) requires that the specified [`ALIAS`](#mc.head.ALIAS) be an S3-compatible service that supports [Bucket Versioning](/administration/object-management/object-versioning/#minio-bucket-versioning). For MinIO deployments, use [`mc version`](/reference/minio-mc/mc-version/#command-mc.version) to enable or disable bucket versioning.
 
 ##### `--version-id, vid` {#mc.head.-version-id}
-
-*mc-cmd*
 
 *Optional*
 

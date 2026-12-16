@@ -15,6 +15,8 @@ upstream_modified: true
 
 ## 语法 {#syntax}
 
+**[mcli 20261216](/zh/release/mc/20261216/#deployment)** 发现存储池时只读取状态，池处于服役状态是正常情况。响应不完整时无法确认退役完成。任务中断后请[保留源盘](/zh/operations/deployments/baremetal-decommission-server-pool/#resume-20261216)，直到状态和目标数据均核验通过。
+
 [`mc admin decommission`](#command-mc.admin.decommission) 命令用于启动 MinIO [服务器池](/zh/operations/concepts/#minio-intro-server-pool) 的下线流程。下线流程适用于移除较旧的服务器池，这些服务器池的硬件能力或性能已不再满足要求， 或相较部署中的其他池表现不足。MinIO 会根据每个池可用空闲空间的比例，自动将数据从被下线 的池迁移到部署中其余的池。
 
 有关服务器池下线的完整操作流程，请参阅 [退役 服务器池](/zh/operations/deployments/baremetal-decommission-server-pool/#minio-decommissioning)。
@@ -36,15 +38,11 @@ mc admin [GLOBALFLAGS] decommission start|status|cancel ALIAS TARGET
 
 ##### `start` {#mc.admin.decommission.start}
 
-*mc-cmd*
-
 *必需* 启动 [`TARGET`](#mc.admin.decommission.TARGET) 指定服务器池的下线流程。
 
 必须指定 [`TARGET`](#mc.admin.decommission.TARGET)
 
 ##### `status` {#mc.admin.decommission.status}
-
-*mc-cmd*
 
 *必需* 返回指定 [`ALIAS`](#mc.admin.decommission.ALIAS) 上所有服务器池的下线状态：
 
@@ -57,8 +55,6 @@ mc admin [GLOBALFLAGS] decommission start|status|cancel ALIAS TARGET
 
 ##### `cancel` {#mc.admin.decommission.cancel}
 
-*mc-cmd*
-
 *必需* 取消 [`TARGET`](#mc.admin.decommission.TARGET) 指定池上的进行中下线流程。
 
 必须指定 [`TARGET`](#mc.admin.decommission.TARGET)。
@@ -67,13 +63,9 @@ mc admin [GLOBALFLAGS] decommission start|status|cancel ALIAS TARGET
 
 ##### `ALIAS` {#mc.admin.decommission.ALIAS}
 
-*mc-cmd*
-
 *必需* 要启动下线流程的 MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)。
 
 ##### `TARGET` {#mc.admin.decommission.TARGET}
-
-*mc-cmd*
 
 命令所操作服务器池的完整描述。例如：
 

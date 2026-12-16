@@ -12,6 +12,8 @@ upstream_modified: true
 
 ## 语法 {#id1}
 
+**[mcli 20261216](/zh/release/mc/20261216/#scripting)** 汇总计数遵循过滤条件与版本选择。用 `--storage-class CLASS` 筛选存储类别，服务端支持时可用 `--zip` 列出归档内的内容。服务端切换后请[从第一页重新盘点](/zh/release/silo/20261216/#listing)。
+
 [`mc ls`](#command-mc.ls) 命令用于列出 MinIO 或其他 S3 兼容服务上的存储桶和对象。
 
 你也可以对本地文件系统使用 [`mc ls`](#command-mc.ls)，生成与 `ls` 命令类似的结果。
@@ -61,8 +63,6 @@ mc [GLOBALFLAGS] ls              \
 
 ##### `ALIAS` {#mc.ls.ALIAS}
 
-*mc-cmd*
-
 *必需* 要复制的一个或多个对象。
 
 对于列出 MinIO 上的对象， 指定该对象的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 和完整路径 （例如存储桶和对象路径）。例如：
@@ -81,21 +81,15 @@ mc ls ~/mydata/object.txt
 
 ##### `incomplete, -I` {#mc.ls.incomplete}
 
-*mc-cmd*
-
 *可选* 返回指定 [`ALIAS`](#mc.ls.ALIAS) 存储桶上的所有未完成上传。
 
 ##### `--recursive, r` {#mc.ls.-recursive}
-
-*mc-cmd*
 
 *可选* 递归列出 [`ALIAS`](#mc.ls.ALIAS) 中各存储桶或目录的内容。
 
 ##### `--rewind` {#mc.ls.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc ls`](#command-mc.ls) 仅对指定时间点存在的对象版本执行操作。
 
@@ -108,9 +102,7 @@ mc ls ~/mydata/object.txt
 
 ##### `--versions` {#mc.ls.-versions}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc ls`](#command-mc.ls) 对存储桶中存在的所有对象版本执行操作。
 
@@ -135,8 +127,6 @@ mcli ls --recursive --sort=size store/backups/
 如果读取后续分页失败，客户端仍会按大小输出已收到的条目，汇总也只涵盖这些条目。命令以非零状态码退出。使用 `--json` 时，错误记录可能出现在第一条排序结果之前。
 
 ##### `--summarize` {#mc.ls.-summarize}
-
-*mc-cmd*
 
 *可选* 显示指定 `ALIAS` 路径的汇总信息。
 
@@ -198,6 +188,4 @@ mc ls --rewind DURATION ALIAS/PATH
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

@@ -13,6 +13,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#scripting)** Ordinary differences return 0. An incomplete comparison can emit partial results and then return a nonzero status. An empty output file alone cannot establish equality.
+
 The [`mc diff`](#command-mc.diff) mc computes the differences between two filesystem directories or MinIO buckets. [`mc diff`](#command-mc.diff) lists only those objects which are missing or which differ in size. [`mc diff`](#command-mc.diff) does **not** compare the contents of objects.
 
 {{< tabs group="example-syntax" >}}
@@ -42,8 +44,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `SOURCE` {#mc.diff.SOURCE}
 
-*mc-cmd*
-
 *Required* The object to compare to the `TARGET`.
 
 For an object from MinIO, specify the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) and the full path to that object (e.g. bucket and path to object). For example:
@@ -59,8 +59,6 @@ mc diff ~/mydata/object.txt play/mybucket/object.txt
 ```
 
 ##### `TARGET` {#mc.diff.TARGET}
-
-*mc-cmd*
 
 *Required* The object to compare to the `SOURCE`.
 

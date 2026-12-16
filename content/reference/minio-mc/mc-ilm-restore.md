@@ -13,6 +13,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#scripting)** On an exact key, `--versions` covers every selected data version. The key is counted as restored only after all selected versions finish. Inspect individual errors on a nonzero exit.
+
 The [`mc ilm restore`](#command-mc.ilm.restore) command creates a temporary local copy of an object archived on a remote tier. The temporary copy expires after 1 day by default.
 
 Use this command to let applications read a transitioned object from local storage on the SILO deployment. The transitioned data remains on the remote tier while the temporary local copy serves read requests for the restored version until the restore period expires.
@@ -57,8 +59,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.ilm.restore.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The MinIO [alias](/reference/minio-mc/mc-alias-set/#alias), bucket, and path to the archived object to restore.
@@ -69,15 +69,11 @@ mc ilm restore myminio/mybucket/object.txt
 
 ##### `--days` {#mc.ilm.restore.-days}
 
-*mc-cmd*
-
 *Optional*
 
 The number of days after which MinIO expires the restored copy of the archived object.
 
 ##### `--enc-c` {#mc.ilm.restore.-enc-c}
-
-*mc-cmd*
 
 *Optional*
 
@@ -113,23 +109,17 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--recursive, r` {#mc.ilm.restore.-recursive}
 
-*mc-cmd*
-
 *Optional*
 
 Restores all objects under the specified prefix.
 
 ##### `--versions` {#mc.ilm.restore.-versions}
 
-*mc-cmd*
-
 *Optional*
 
 Restores all versions of the object on the remote tier.
 
 ##### `--version-id, vid` {#mc.ilm.restore.-version-id}
-
-*mc-cmd*
 
 *Optional*
 

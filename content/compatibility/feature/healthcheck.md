@@ -1,7 +1,7 @@
 ---
 title: "Native Health Checks and the Distroless Image"
 linkTitle: "Healthcheck"
-description: "Why the silo binary grows a healthcheck subcommand, why mc ready had to be retired as a probe, and how the single-binary distroless image is planned."
+description: "How the native silo healthcheck command works, which probe each image uses, and how readiness changes in SILO 20261216."
 url: "/compatibility/feature/healthcheck/"
 weight: 10
 type: docs
@@ -11,11 +11,11 @@ icon: fa-solid fa-heart-pulse
 > [!NOTE]
 > **Status**: All four phases (P1–P4) are shipped. P1 (`silo healthcheck` subcommand, `2ff594f4b`), P2 (distroless image + CI gate, `4c34d2309`, with UBI CA bundle parity in [#295](https://github.com/pgsty/silo/pull/295) shipped in **SILO Server 20261109**), P3 (opt-in Kubernetes `startupProbe`/`livenessProbe`/`readinessProbe` Pod probe templates in `helm/silo` `7.3.0`, [#372](https://github.com/pgsty/silo/pull/372) / [#288](https://github.com/pgsty/silo/pull/288), shipped in **[SILO Server 20261207](/release/silo/20261207/#helm)**), and P4 ([healthcheck probe guide](/operations/monitoring/healthcheck-probe/) and `ready` probe documentation in [`e21b1c3a7`](https://github.com/pgsty/silo/commit/e21b1c3a7)) are complete · **Decided**: 2026-08-06 · **Owner**: [`pgsty/silo`](https://github.com/pgsty/silo) (command, images, Helm chart), this site (docs)
 
-Silo is getting a native `silo healthcheck` subcommand and, alongside the existing container image, a new **distroless** image variant that contains exactly one file that matters: the `silo` binary. This note records the reasoning and the design decisions before implementation, so the code has a specification to be checked against — and so that "why is it built this way?" has a permanent answer.
+Both SILO images include `silo healthcheck`. The distroless image runs `/usr/bin/silo healthcheck ready` as its Docker health check. The standard UBI image includes the client and leaves the probe to the deployment. For 20261216, see the [readiness checks by version](/operations/monitoring/healthcheck-probe/#node-readiness).
 
 ## Background {#background}
 
-Today's release image (`docker.io/pgsty/silo`) is built on `ubi-micro` and ships four moving parts: the `silo` server, the `mcli` client (with an `mc` alias), a statically linked `curl`, and a POSIX-shell entrypoint script. The compose examples check container health with the bundled client:
+The standard `docker.io/pgsty/silo` image uses UBI Micro and includes `silo`, `mcli` (aliased as `mc`), `curl` and the shell entrypoint. The Docker Compose example uses the bundled client to wait for cluster quorum.
 
 ```yaml
 healthcheck:
@@ -26,11 +26,11 @@ That arrangement is inherited from upstream MinIO, and its fragility is a matter
 
 A distroless image forces the question. There is no shell, no `curl`, no `mc` — by design. The only program guaranteed to exist inside the container is the server binary itself. If Docker-level health checking is to exist at all in that image, the binary has to provide it.
 
-## Why `mc ready` had to be retired as a probe {#why}
+## Choosing between `mc ready` and `silo healthcheck ready` {#why}
 
-Reading the actual `mc` implementation (`cmd/ready-main.go`) shows the current health check works by accident, not by design. Four independent defects:
+Use `mc ready` to wait for the cluster before a job starts and `silo healthcheck ready` for a single, time-bounded probe of a node. The distinction matters for four reasons.
 
-1. **It never fails on its own.** `mc ready` is a wait-until-ready loop: it retries every 5 seconds forever and only ever exits zero, on success. Connection refused does not break the loop. As a Docker healthcheck, the "unhealthy" verdict is produced entirely by Docker's `timeout` killing the process — the probe semantics are a side effect of SIGKILL.
+1. **Retry behavior.** With a valid alias, `mc ready` repeats the request every five seconds until it succeeds or the process stops. A Docker health check must impose an outer timeout. The native command returns the result of one check.
 2. **It checks the wrong scope.** `mc ready` requests `/minio/health/cluster` — cluster-wide write quorum. Every container's "health" therefore reflects the state of the whole cluster, which is precisely the cascading-failure anti-pattern the Kubernetes documentation warns about: lose quorum, and every node is marked unhealthy simultaneously.
 3. **It has hidden failure modes.** It requires a writable `~/.mc` config directory (on a read-only rootfs or an arbitrary OpenShift UID, the probe fails while the server is perfectly healthy), it prints config-creation noise on first run, and its built-in `local` alias is hardcoded to `http://localhost:9000` — wrong the moment TLS is enabled or the port changes, a limitation users complained about upstream.
 4. **It is the last functional reason to bundle a second binary.** Both `mcli` and the pinned static `curl` carry ongoing supply-chain and maintenance cost (the curl pin remained at v8.11.0 until SILO 20261026 updated it to 8.23.0 because an intermediate release dropped the aarch64 build) for what a subcommand of the existing binary can do in ~150 lines.
@@ -93,7 +93,7 @@ The 15-second default timeout for cluster checks accounts for the server's own 1
 
 ## What the endpoints really do {#endpoints}
 
-The table below is verified against the handler source, not quoted from documentation — and it corrects a common misreading:
+The table describes SILO 20261207. SILO 20261216 adds startup and quorum checks to `ready`. See [node readiness by version](/operations/monitoring/healthcheck-probe/#node-readiness).
 
 | Endpoint                     | Returns 200 when…                                                                                                                             | Fails with…                                                                      | Notes                                                                                 |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |

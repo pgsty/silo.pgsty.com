@@ -8,9 +8,13 @@ type: docs
 icon: fa-solid fa-arrow-right-arrow-left
 ---
 
+**Upgrading to [20261216](/release/silo/20261216/).** [Review stored parents](#stored-parents) and the [cutover checks](#cutover-20261216) before starting the new server. The installation examples below use published artifacts.
+
 Migrating from MinIO to Silo reuses existing object data volumes in place without an object-by-object export and import. **Ordinary S3 applications require no code changes; administrators only need to verify deployment settings, authorization rules, and state compatibility.**
 
-The current public upgrade target is **[Server 20261207](/release/silo/20261207/#upgrade)** (`RELEASE.2026-12-07T07-00-00Z`, with embedded **Console v2.8.2**, **mcli 20261207**, and Helm chart **`7.3.0`**). Review its [upgrade requirements](/release/silo/20261207/#upgrade) alongside the [20261112](/release/silo/20261112/#upgrade) and [20261109](/release/silo/20261109/#upgrade) checklists, including KMS key-scoped authorization, IAM bucket matching, multi-pool `.minio.sys` consistency, batch jobs, lock domains, mixed-version restore/multi-pool writes, strict policy JSON decoding, and per-node S3 readiness. The [October compatibility delta](/compatibility/server/#october-2026) still applies, especially if your deployment used `strict` multipart listing. Check the applicable [O01–O08 conditions](/compatibility/#conditional) in the [three-level compatibility overview](/compatibility/) before following this guide. RPM/DEB installations are covered in [Native Package Migration](/compatibility/binary/), and component pairings are listed in the [version matrix](/compatibility/versions/).
+[Server 20261216](/release/silo/20261216/#upgrade) embeds Console v2.8.5. It ships alongside mcli 20261216 and Helm Chart 7.3.5. Confirm the [version matrix](/compatibility/versions/) and [conditions O01–O08](/compatibility/#conditional). For RPM and DEB installations, follow [native package migration](/compatibility/binary/).
+
+If you skip releases, also apply the checklists for [20261207](/release/silo/20261207/#upgrade), [20261112](/release/silo/20261112/#upgrade) and [20261109](/release/silo/20261109/#upgrade) as applicable. They cover KMS and IAM policy scope, multi-pool consistency, Batch jobs, lock domains, archive restores and signed S3 checks. Review the [October changes](/compatibility/server/#october-2026) if you enabled `strict` multipart listings.
 
 ## What changes {#scope}
 
@@ -26,7 +30,7 @@ In order of operational impact:
 ## What stays {#unchanged}
 
 - **Object layouts, erasure formats, and the `.minio.sys` metadata directory remain unchanged**, allowing data drives from compatible baselines to be reused directly (see [rollback scope](#rollback) for downgrade constraints).
-- **Existing buckets, object versions, users, access keys, IAM policies, lifecycle rules, and encryption configurations remain active.** Specific authorization, replication, and metadata tightening rules are documented in [O02](/compatibility/#o02), [O07](/compatibility/#o07), and the target [release notes](/release/silo/20261207/).
+- **Existing buckets, object versions, users, access keys, IAM policies, lifecycle rules, and encryption configurations remain active.** Specific authorization, replication, and metadata tightening rules are documented in [O02](/compatibility/#o02), [O07](/compatibility/#o07), and the target [release notes](/release/silo/20261216/).
 - **Common S3 APIs, SigV4 signing, SDKs, `mc`/`mcli`, and presigned URLs work as before**; checksum validation, conditional requests, and error-code refinements are listed under [O04](/compatibility/#o04).
 - **Network and mounts**: endpoint hostnames, API port `9000`, Console ports, and volume mount paths remain unchanged.
 - **Runtime configuration**: `MINIO_*` environment variables and existing server CLI flags remain unchanged.
@@ -34,6 +38,39 @@ In order of operational impact:
 - **Policy-namespace identifiers**: `arn:minio:*` ARNs, `minio:s3`, and other service namespaces in IAM policies, event notifications, and audit logs keep their exact spelling (verify authorization semantics under [O02](/compatibility/#o02)).
 
 These guarantees apply to the [comparison baseline](/compatibility/#scope) and compatible erasure deployments. Note that while data volumes are reused in place, server startup, background tasks, and subsequent writes can update persistent metadata in `.minio.sys` (such as IAM revocation records or bucket configurations); always take an offline consistent backup before switching binaries.
+
+## Stored objects that share a name with a prefix {#stored-parents}
+
+This applies when moving from SILO 20261207 or another affected version to [SILO 20261216](/release/silo/20261216/#listing), which includes [#396](https://github.com/pgsty/silo/pull/396). When a bucket contains both `reports` and `reports/2025.csv`, the upgrade can bring the existing CSV into listings and background scans for the first time. See [affected keys and listing results](/operations/concepts/thresholds/#conflicting-objects).
+
+1. **Check scope before switching.** Use application write records, an independent backup manifest or an isolated volume snapshot. Read critical objects by their full keys. An older LIST can omit them. Review current and noncurrent version expiration, batch jobs and recursive deletes. Preserve objects you still need or adjust the rules first. Background expiration can run while application traffic is paused.
+2. **Pause mirrors between sites.** When inventories disagree, older `mcli mirror --remove` can delete existing target copies, and plain `mirror` can overwrite existing target data. Either upgrade order can expose this risk. Even two older endpoints can disagree if their erasure set layouts differ. Pause scheduled runs and full comparisons on watch restart. A successful exit or empty preview from an older client does not establish safety. See [mirror checks](/reference/minio-mc/mc-mirror/#inventory-checks).
+3. **Rebuild inventories from the beginning.** Resuming an old page token can skip newly visible keys that sort before it. Compare fresh inventories, verify important contents, versions and delete markers, then approve the differences before resuming sync. A bucket with understated usage can exceed its hard quota after accounting catches up. Allow headroom and retest writes and backup restoration.
+
+## Related client and operations checks {#after-20261207}
+
+Review these changes when moving to a subsequent build that includes the corresponding fixes.
+
+- **Conditional copies.** CopyObject returns 412 when the destination exists with `If-None-Match: *` or its ETag fails `If-Match`. A missing destination with `If-Match: *` returns 404. On the source side, a matching `x-amz-copy-source-if-match` takes precedence over `x-amz-copy-source-if-unmodified-since`. Both CopyObject and UploadPartCopy can now succeed in this case.
+- **Versioning, replication and bucket protection.** Version purges require acknowledgments from each recorded replication target. An unavailable target can delay space reclamation. An ordinary delete during a purge can create a separate delete marker. If a bucket creation times out or returns 503 and a retry returns 409, read back versioning, Object Lock and retention settings. Check built-in policy differences before adding a site.
+- **Configuration rollback.** Record explicit `identity_ldap sts_trusted_proxies` values and environment overrides. Verify them after a rollback to SILO 20261207. New builds omit the empty default. Unmodified MinIO may reject an explicit setting and leave ordinary accounts unable to sign in. Test a handoff on an isolated copy first. Move the explicit value to `MINIO_IDENTITY_LDAP_STS_TRUSTED_PROXIES` on SILO only, confirm the value is absent from persistent configuration, and verify ordinary account access on both sides. Compatibility with upstream MinIO is best effort.
+- **Specialized jobs.** Batch replication preserves literal keys and can fail for keys the destination cannot represent. Decommissioning stops if a persistent object is found on the wrong erasure set. Review job errors. Some invalid paths on Linux now return 400 instead of a retryable 503. Monitor completion latency for multipart uploads that discard many parts.
+
+<span id="cutover-20261216"></span>
+
+### 20261216 cutover {#candidate-cutover}
+
+Use the [20261216 component matrix](/compatibility/versions/#server-20261216) to check the Server, mcli and Console builds. Follow the [Server cutover checklist](/release/silo/20261216/#upgrade) before starting the new processes.
+
+- **Traffic.** After upgrading all nodes, [verify each node and the application endpoint](/operations/monitoring/healthcheck-probe/#startup-readiness-window). Older peers cannot enforce the on-disk metadata comparison during a mixed rollout. Keep cross-pool maintenance and destructive sync paused.
+- **Versioned writes.** Distributed writes read each drive’s object manifest before committing. Upgraded peers only need to send the digest. If you frequently version the same key or have high latency between nodes, compare small-object write throughput and tail latency during the rollout.
+- **Timeouts and quorum.** A latest-version read can return `503` when the newest version is uncertain. Restore drive and pool connectivity and retry within a deadline. After a write timeout, check the key, versions and checksum before retrying. A repeat write can create another version. Never recreate a bucket or remove replicas based on a failed read.
+- **Mirrors and accounting.** The new `mcli mirror --remove` rechecks keys missing from the source listing. If it reports `source listing omitted`, keep the target and rebuild the inventory. Active-active sync can still create a version when the source is newer. Review both inventories and the dry run before resuming. In Console, verify the last completed scan is at least as recent as the refresh request.
+- **Decommissioning.** Keep the source drives attached after interruption while the job reconciles pending copies. Restore access and investigate if a drive is unavailable or a remnant cannot be verified. Confirm completion with zero failures, then independently compare versions, delete markers and payloads on the destination before removing drives.
+- **Lifecycle.** Review prefixes and days for `AbortIncompleteMultipartUpload`. Matching rules can lengthen or shorten the lifetime of unfinished uploads. Cleanup runs during periodic sweeps. Read back existing configurations and reapply missing actions if needed. The action leaves completed objects intact.
+- **Resuming uploads.** If `ListParts` returns `503` because it cannot confirm the parts, keep the upload ID and retry with backoff and a deadline. On `NoSuchUpload`, check whether the upload completed, was aborted or expired. Never treat a failed response as an empty list.
+- **Tags and object keys.** Bucket and object tags follow the upstream SDK's restricted ASCII character set. Check both tag keys and values before migration. Object keys still support Unicode.
+- **Inventory pagination.** Prefer `ListObjectsV2`. With Boto3 1.44.19, explicitly setting `EncodingType=url` on the `ListObjects` paginator can repeat keys containing special characters. If you need V1, keep the SDK's default encoding behavior.
 
 ## Single-node field report {#single-node-case}
 
@@ -81,7 +118,7 @@ The snippet below shows the standard image and native health probe. **Do not bli
 ```yaml
 services:
   minio:                              # service name may stay "minio"
-    image: docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z
+    image: docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z
     command: server /data --console-address ":9001"
     environment:                      # retain existing credential sources
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -141,7 +178,7 @@ The image includes a built-in native `HEALTHCHECK`. Because an existing Compose 
 
 ### Kubernetes {#kubernetes}
 
-Kubernetes kubelet executes `httpGet` probes defined in the Pod spec and ignores the Docker `HEALTHCHECK` instruction, so standard and distroless images behave identically under existing Kubernetes probe configurations. For Helm deployments (`helm/silo` chart `7.3.0` defaults to `RELEASE.2026-12-07T07-00-00Z` and adds opt-in Pod probe templates), preserve the release identity and PVC bindings with `nameOverride` / `fullnameOverride`, explicitly pass `--set-string image.tag=RELEASE.2026-12-07T07-00-00Z` and `--set-string mcImage.tag=RELEASE.2026-12-07T07-00-00Z` when running `helm upgrade --reuse-values` (which otherwise retains the saved image tags), and diff `helm template` output before applying ([details](/compatibility/server/#helm)).
+Kubernetes kubelet executes `httpGet` probes defined in the Pod spec and ignores the Docker `HEALTHCHECK` instruction, so standard and distroless images behave identically under existing Kubernetes probe configurations. For Helm deployments (`helm/silo` chart `7.3.5` defaults to `RELEASE.2026-12-16T00-00-00Z` and supports opt-in Pod probe templates), preserve the release identity and PVC bindings with `nameOverride` / `fullnameOverride`, explicitly pass `--set-string image.tag=RELEASE.2026-12-16T00-00-00Z` and `--set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z` when running `helm upgrade --reuse-values` (which otherwise retains the saved image tags), and diff `helm template` output before applying ([details](/compatibility/server/#helm)).
 
 ### Rollback {#rollback}
 
@@ -160,7 +197,7 @@ On-disk object layout compatibility does not mean an older binary understands ne
 | Conditional deletion               | Since 20260916, single-object `DeleteObject` enforces nonempty `If-Match` headers and returns `412 PreconditionFailed` on ETag mismatch (batch `DeleteObjects` is unchanged). See [conditional DELETE](/blog/design/conditional-delete/).                                                                                                                                                                                     |
 | Multipart listing                  | 20260916 offered an optional `MINIO_API_MULTIPART_LISTING=strict` disk-scan mode; 20261018 removes it and restores legacy in-memory cache behavior (omitting `max-uploads` defaults to 1,000, though the legacy cache path does not enforce strict pagination). See [20260916 behavior](/release/silo/20260916/#multipart) and [20261018 upgrade requirements](/release/silo/20261018/#upgrade).                              |
 | Reverse-proxy source-address trust | When `MINIO_API_TRUSTED_PROXIES` is unset, the S3 listener preserves historical trust of forwarded client-IP headers. Set `none` for direct client connections, or explicitly list proxy IPs/CIDRs and ensure proxies overwrite client-supplied headers. Console and LDAP STS follow their own trust rules. See [source-address trust](/compatibility/server/#trusted-proxies).                                               |
-| Identity and object state          | If your deployment uses IAM sub-user password policies, service accounts, STS, OIDC, KMS policies, Object Lock, batch jobs, or replication, review the [target release notes](/release/silo/20261207/#upgrade), [password permission migration](/compatibility/password-permissions/), and [IAM recovery](/operations/replication/iam-upgrade/).                                                                              |
+| Identity and object state          | If your deployment uses IAM sub-user password policies, service accounts, STS, OIDC, KMS policies, Object Lock, batch jobs, or replication, review the [target release notes](/release/silo/20261216/#upgrade), [password permission migration](/compatibility/password-permissions/), and [IAM recovery](/operations/replication/iam-upgrade/).                                                                              |
 {.wide .expand}
 
 ## Upgrading from RELEASE.2026-08-06 {#since-20260806}

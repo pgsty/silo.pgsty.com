@@ -3,7 +3,7 @@ title: "mc stat"
 url: "/zh/reference/minio-mc/mc-stat/"
 weight: 370
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-stat.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-stat"></a>
@@ -11,6 +11,8 @@ upstream_modified: false
 <a id="command-mc.stat"></a>
 
 ## 语法 {#id2}
+
+**[mcli 20261216](/zh/release/mc/20261216/#versions)** `--versions` 会显示删除标记。快照时刻的当前版本为删除标记时，不会自动回到更早的数据版本。`--recursive` 遍历中途失败时可能先输出部分结果，再以非零状态退出。使用 `--verbose` 查看扩展桶统计。
 
 [`mc stat`](#command-mc.stat) 命令用于显示 MinIO 存储桶中对象的信息，包括对象元数据。 你也可以使用它来检索存储桶元数据。
 
@@ -52,9 +54,7 @@ mc [GLOBALFLAGS] stat                      \
 
 ##### `ALIAS` {#mc.stat.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)，以及要检索详细信息的对象完整路径。例如：
 
@@ -82,9 +82,7 @@ mc stat ~/data/myobject.txt
 
 ##### `--enc-c` {#mc.stat.-enc-c}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用客户端管理的密钥，通过服务端 [SSE-C 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -130,25 +128,19 @@ mc stat ~/data/myobject.txt
 
 ##### `--no-list` {#mc.stat.-no-list}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 如果目标不存在，则禁用所有 `LIST` 操作。
 
 ##### `--recursive, r` {#mc.stat.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 递归地对 [`ALIAS`](#mc.stat.ALIAS) 指定的 MinIO 存储桶内容执行 [`mc stat`](#command-mc.stat)。
 
 ##### `--rewind` {#mc.stat.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc stat`](#command-mc.stat) 仅对指定时间点存在的对象版本执行操作。
 
@@ -159,21 +151,17 @@ mc stat ~/data/myobject.txt
 
 ##### `--versions` {#mc.stat.-versions}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc stat`](#command-mc.stat) 对存储桶中存在的所有对象版本执行操作。
 
 [`--versions`](#mc.stat.-versions) 要求指定的 [`ALIAS`](#mc.stat.ALIAS) 指向支持 [存储桶版本控制](/zh/administration/object-management/object-versioning/#minio-bucket-versioning) 的 S3 兼容服务。对于 MinIO 部署， 请使用 [`mc version`](/zh/reference/minio-mc/mc-version/#command-mc.version) 启用或禁用存储桶版本控制。
 
-将 [`--versions`](#mc.stat.-versions) 与 [`--rewind`](#mc.stat.-rewind) 一起使用，可移除某个特定时间点存在的所有对象版本。
+组合使用 [`--versions`](#mc.stat.-versions) 和 [`--rewind`](#mc.stat.-rewind) 可查看指定时间及此前的对象版本。`stat` 不会删除对象。
 
 ##### `--version-id, vid` {#mc.stat.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc stat`](#command-mc.stat) 仅对指定的对象版本执行操作。
 
@@ -298,6 +286,4 @@ mc stat myminio/mybucket --json | jq '.Usage.objectsCount'
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

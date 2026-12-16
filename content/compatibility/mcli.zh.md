@@ -10,12 +10,22 @@ icon: fa-solid fa-terminal
 
 `mcli` 是 Silo 构建的 MinIO 客户端（`mc`）。本页记录二者在哪些地方可以互换使用，在哪些地方存在差异。
 
-[`pgsty/mc`](https://github.com/pgsty/mc) 从上游项目 [`minio/mc`](https://github.com/minio/mc) 的最终提交 [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88)（2025-11-06）分叉而来。上游仓库已于 2026 年 7 月归档，且从未发布过包含该提交的版本 —— 因此每一个 `mcli` 版本都比历史上任何官方 `mc` 二进制更新。本站记录的分支版本包括：[20260313]、[20260321]、[20260417]、[20260804](/zh/release/mc/20260804/)、[20260806](/zh/release/mc/20260806/)、[20260903](/zh/release/mc/20260903/)、[20260913](/zh/release/mc/20260913/)、[20260916](/zh/release/mc/20260916/)、[20261018](/zh/release/mc/20261018/)、[20261026](/zh/release/silo/20261026/#mcli)、[20261109](/zh/release/mc/20261109/)、[20261112](/zh/release/mc/20261112/) 与 [20261207](/zh/release/mc/20261207/)；历史说明保留各自比较基线。
+[`pgsty/mc`](https://github.com/pgsty/mc) 从上游项目 [`minio/mc`](https://github.com/minio/mc) 的最终提交 [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88)（2025-11-06）分叉而来。上游仓库已于 2026 年 7 月归档，且从未发布过包含该提交的版本 —— 因此每一个 `mcli` 版本都比历史上任何官方 `mc` 二进制更新。本站记录的分支版本包括：[20260313]、[20260321]、[20260417]、[20260804](/zh/release/mc/20260804/)、[20260806](/zh/release/mc/20260806/)、[20260903](/zh/release/mc/20260903/)、[20260913](/zh/release/mc/20260913/)、[20260916](/zh/release/mc/20260916/)、[20261018](/zh/release/mc/20261018/)、[20261026](/zh/release/silo/20261026/#mcli)、[20261109](/zh/release/mc/20261109/)、[20261112](/zh/release/mc/20261112/)、[20261207](/zh/release/mc/20261207/) 与 [20261216](/zh/release/mc/20261216/)；历史说明保留各自比较基线。
 
 > [!TIP]
-> 当前公开 GitHub 安装包与 Docker Hub `latest` 均对应 [mcli 20261207](/zh/release/mc/20261207/)（`RELEASE.2026-12-07T07-00-00Z`，软件包版本 `20261207070000.0.0`）。
+> 当前[可下载的制品](/zh/download/#client)与固定标签的 Docker 镜像对应 [mcli 20261216](/zh/release/mc/20261216/)（`RELEASE.2026-12-16T00-00-00Z`，软件包版本 `20261216000000.0.0`）。
 
-<span id="current-release"></span><span id="next-release"></span>
+<span id="next-release"></span>
+
+<span id="current-release"></span>
+
+## mcli 20261216 变更 {#release-20261216}
+
+[mcli 20261216](/zh/release/mc/20261216/) 会复核仅在源端或目标端列出的键。升级任一端前，暂停普通镜像和带 `--remove` 的任务。更新两端服务及任务实际调用的客户端。按[镜像清单检查](/zh/reference/minio-mc/mc-mirror/#inventory-checks)重新盘点，预览时使用原任务的过滤条件和覆盖策略。
+
+- 整站删除预览可能包含历史版本、删除标记和桶本身。请逐项检查，包括零字节的记录。预览后仍有其他写入者更改对象的可能。
+- 同时检查输出与退出码。`diff` 发现普通差异时可以返回 0，未完成的比较可能在输出部分结果后失败。`event rm`、`ilm`、`du` 和 `find` 等命令见[脚本变化](/zh/release/mc/20261216/#scripting)。
+- 节点订阅中断后，只有[完成指定协商的单向监听模式](/zh/release/mc/20261216/#watch)可自动重新扫描。其他模式需要独立对账。
 
 ## 20261207 正式版变化 {#release-20261207}
 
@@ -173,7 +183,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.m
 3. **清理自动化脚本**：
    - 移除 `mc update` 调用 —— 现在恒定退出码 `1`；
    - 移除 `license register`、`support upload`、`support callhome enable`、`support proxy set` —— 同样是稳定失败；
-   - 删除依赖 `support diag`、`perf`、`profile` 或 `inspect` 向 SUBNET 上传报告的步骤。在 `mcli 20261207` 上无人值守运行 `support perf` 时，既可使用 `--json`（每项测试输出一条 JSON 记录，失败退出 `1`），也可在输出重定向或 `--quiet` 的文本模式下直接保存 `0600` 本地 ZIP（`mcli 20261112` 的文本模式磁盘测速需要控制终端）。
+   - 删除依赖 `support diag`、`perf`、`profile` 或 `inspect` 向 SUBNET 上传报告的步骤。在 `mcli 20261207` 及后续版本中无人值守运行 `support perf` 时，既可使用 `--json`（每项测试输出一条 JSON 记录，失败退出 `1`），也可在输出重定向或 `--quiet` 的文本模式下直接保存 `0600` 本地 ZIP（`mcli 20261112` 的文本模式磁盘测速需要控制终端）。
    - 检查所有解析 `--version` 首行之外内容的逻辑。
 4. **复查 `play` 依赖**（见 [§4](#aliases)）。
 5. **验证**：`mcli --version`、`mcli alias ls`，然后对你的服务器执行 `mcli ls <alias>` 与 `mcli ping <alias>`。

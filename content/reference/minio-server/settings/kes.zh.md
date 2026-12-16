@@ -25,6 +25,8 @@ MinIO Server 提供三组环境变量，用于管理 MinIO Server 与 Key Encryp
 
 ## Key Encryption Service {#key-encryption-service}
 
+使用 [PGSTY KES 20261216](/zh/release/kes/20261216/#cache) 时，请同时核对各 KES 实例到密钥存储的连接。加密、生成数据密钥、计算 HMAC 和查询密钥详情均直接读取后端。后端中断时缓存解密仍可能成功。[KES 升级检查](/zh/operations/server-side-encryption/configure-minio-kes/#upgrade-20261216)涵盖这两条路径。
+
 定义以下变量以使用 Key Encryption Service (KES) 连接到 [受支持的第三方 Key Management Service 提供商](https://github.com/minio/kes-docs/blob/67cc5e56909035aad851f2d031a295a8ad9efe57/content/_index.md#supported-kms-targets)。
 
 #### `MINIO_KMS_KES_ENDPOINT` {#envvar.MINIO_KMS_KES_ENDPOINT}

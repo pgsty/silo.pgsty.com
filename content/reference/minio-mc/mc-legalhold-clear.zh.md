@@ -33,10 +33,11 @@ mc legalhold clear --recursive myminio/mydata
 该命令的语法如下：
 
 ```shell
-mc [GLOBALFLAGS] legalhold clear \
-                 [--recursive]   \
-                 [--rewind]      \
-                 [--version-id]  \
+mc [GLOBALFLAGS] legalhold clear   \
+                 [--recursive]     \
+                 [--rewind TIME]   \
+                 [--versions]      \
+                 [--version-id ID] \
                  ALIAS
 ```
 
@@ -52,9 +53,7 @@ mc [GLOBALFLAGS] legalhold clear \
 
 ##### `ALIAS` {#mc.legalhold.clear.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 MinIO [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 以及要移除 legal hold 的对象路径（可为单个或多个对象）。例如：
 
@@ -64,17 +63,13 @@ mc legalhold clear play/mybucket/myobjects/objects.txt
 
 ##### `--recursive, r` {#mc.legalhold.clear.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 移除 [`ALIAS`](#mc.legalhold.clear.ALIAS) 指定存储桶或存储桶前缀下 所有对象的 legal hold。
 
 ##### `--rewind` {#mc.legalhold.clear.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc legalhold clear`](#command-mc.legalhold.clear) 仅对指定时间点存在的对象版本执行操作。
 
@@ -83,11 +78,13 @@ mc legalhold clear play/mybucket/myobjects/objects.txt
 
 [`--rewind`](#mc.legalhold.clear.-rewind) 要求指定的 [`ALIAS`](#mc.legalhold.clear.ALIAS) 指向支持 [存储桶版本控制](/zh/administration/object-management/object-versioning/#minio-bucket-versioning) 的 S3 兼容服务。对于 MinIO 部署， 请使用 [`mc version`](/zh/reference/minio-mc/mc-version/#command-mc.version) 启用或禁用存储桶版本控制。
 
+##### `--versions` {#mc.legalhold.clear.-versions}
+
+选择对象的多个版本。此模式下请省略 `--version-id`。变更法律保留前请先[核对选中的版本](/zh/release/mc/20261216/#versions)。
+
 ##### `--version-id, vid` {#mc.legalhold.clear.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc legalhold clear`](#command-mc.legalhold.clear) 仅对指定的对象版本执行操作。
 
@@ -114,6 +111,4 @@ mc legalhold clear [--recursive] ALIAS/PATH
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

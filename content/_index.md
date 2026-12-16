@@ -11,7 +11,9 @@ upstream_modified: true
 body_class: landing-page
 ---
 
-This site documents **[SILO 20261112](/release/silo/20261112/)** (with embedded and standalone **[Console 2.7.2](/release/console/2.7.2/)**, **[mcli 20261112](/release/mc/20261112/)**, and **[silo-pkg 3.16.1](/release/pkg/3.16.1/)**, built with Go 1.27.4) and the optional external key service **[KES 20261026](/release/silo/20261026/#kes)**. Review the [component matrix](/compatibility/versions/) and [20261112 upgrade checks](/compatibility/server/#maintenance-20261112) before upgrading (updating standalone `mcli` or Console does not replace components embedded in an older Server binary).
+**[SILO 20261216 is available](/release/silo/20261216/).** Download the [current builds](/download/) or read the [upgrade checklist](/release/silo/20261216/#upgrade). Previously hidden objects may now appear in listings and lifecycle scans. Check expiration rules and quotas, pause mirrors and take a recoverable backup before the first restart.
+
+The examples below use the published [Server 20261216](/release/silo/20261216/) with [Console 2.8.5](/release/console/2.8.5/), [mcli 20261216](/release/mc/20261216/) and [silo-pkg 3.17.5](/release/pkg/3.17.5/). [KES 20261216](/release/kes/20261216/) runs separately. See the [component matrix](/compatibility/versions/#server-20261216) for exact versions.
 
 > [!WARNING]
 > **SILO is a MinIO fork maintained by the Pigsty community.** It is not affiliated with, endorsed by, or sponsored by MinIO, Inc. “MinIO” is a trademark of MinIO, Inc., used here only to identify the upstream project. See [Attribution](/about/attribution/) for source and licensing details.
@@ -24,7 +26,7 @@ The case index lists [{{< adoption-count "projects" >}} projects that publicly u
 
 {{< tabs group="quickstart" >}}
 {{< tab label="Docker" value="docker" >}}
-The commands below pin [Server 20261112](/release/silo/20261112/#delivery). Example credentials are for local evaluation only.
+The commands below pin [Server 20261216](/release/silo/20261216/#delivery). Example credentials are for local evaluation only.
 
 {{% steps %}}
 
@@ -36,7 +38,7 @@ docker run -d --name silo \
   -e MINIO_ROOT_USER=silo-admin \
   -e MINIO_ROOT_PASSWORD=replace-with-a-strong-secret \
   -v silo-data:/data \
-  docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z \
+  docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z \
   server /data --console-address :9001
 ```
 
@@ -46,9 +48,13 @@ docker run -d --name silo \
 docker exec silo silo healthcheck ready
 docker exec silo mcli alias set local http://127.0.0.1:9000 silo-admin replace-with-a-strong-secret
 docker exec silo mcli mb local/demo
+printf 'silo-ok\n' | docker exec -i silo mcli pipe local/demo/hello.txt
+docker exec silo mcli cat local/demo/hello.txt
 ```
 
-`silo healthcheck ready` confirms the local HTTP listener (plus KMS and etcd when configured), and can return `0` before storage or IAM finishes loading; see [healthcheck probes](/operations/monitoring/healthcheck-probe/#native-probe). Creating or reading a bucket through `mcli` confirms the S3 data path.
+The last command should print `silo-ok`. These commands assume a new demo bucket.
+
+In SILO 20261216, `silo healthcheck ready` checks [startup state and quorum](/operations/monitoring/healthcheck-probe/#startup-readiness-window). Use mcli to confirm bucket access and object writes and reads.
 
 ### Open the Console {#quickstart-console}
 
@@ -64,9 +70,24 @@ Use [Download & Install](/download/#server) to select the RPM, DEB, APK, or stan
 Native packages install the server as `/usr/bin/silo`; the service retains the `MINIO_*` environment-variable contract. Review the [binary and package compatibility notes](/compatibility/binary/) before replacing an existing `minio` package.
 {{< /tab >}}
 {{< tab label="Existing MinIO" value="minio" >}}
-Read the [migration guide](/compatibility/migration/) and [20261112 upgrade checks](/compatibility/server/#maintenance-20261112) before changing images or binaries. Preserve data volumes and configuration, drain active batch jobs, stop every node running the old binary, and start every node on the same pinned SILO release. Never run `docker compose down -v` on volumes you intend to keep.
+Read the [migration guide](/compatibility/migration/) and [20261216 upgrade checks](/compatibility/server/#maintenance-20261216) before changing images or binaries. Preserve data volumes and configuration, drain active batch jobs, stop every node running the old binary, and start every node on the same pinned SILO release. Never run `docker compose down -v` on volumes you intend to keep.
 {{< /tab >}}
 {{< tab label="Kubernetes" value="kubernetes" >}}
-Deploy SILO with the maintained standalone [`helm/silo` chart (`7.0.5`)](https://github.com/pgsty/silo/tree/RELEASE.2026-11-12T00-00-00Z/helm/silo), which defaults to `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` and `pgsty/mc:RELEASE.2026-11-12T00-00-00Z` (pass `--set image.tag=RELEASE.2026-11-12T00-00-00Z` explicitly when running `helm upgrade --reuse-values`). Alternatively, override the tenant image in the archived MinIO Operator `v7.1.1` chart following the [Tenant Helm guide](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/), treating that Operator release as a frozen compatibility baseline.
+Download [SILO chart 7.3.5](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) in an empty directory with Helm 3.8 or later.
+
+```shell
+helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5
+helm show values ./silo-7.3.5.tgz > silo-values.yaml
+```
+
+Review the replica count (16 by default), storage, resources and credentials in `silo-values.yaml`. For a new cluster, run the following commands after adjusting these settings.
+
+```shell
+helm install silo ./silo-7.3.5.tgz \
+  --namespace silo --create-namespace --values silo-values.yaml
+kubectl -n silo get pods,pvc
+```
+
+Before updating an existing cluster, review the [coordinated cutover](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#standalone-chart). If you already use the MinIO Operator, follow the [Tenant guide](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#overview).
 {{< /tab >}}
 {{< /tabs >}}

@@ -19,6 +19,8 @@ aliases:
   - /tags/mc/
 ---
 
+**[mcli 20261216](/release/mc/20261216/) is available.** Pause affected mirrors before upgrading either site. Check the [upgrade steps](/release/mc/20261216/#upgrade) for schedulers, containers and watch jobs.
+
 This section tracks releases of the maintained S3 and cluster administration client ([`pgsty/mc`](https://github.com/pgsty/mc)), distributed as `mcli` in standalone archives and Linux packages, as `docker.io/pgsty/mc` (preserving the `mc` entrypoint), and bundled inside the standard `docker.io/pgsty/silo` server image.
 
-The current client release is **[mcli 20261207](/release/mc/20261207/)** (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`). Note that the `20261026` client maintenance update is documented inside the coordinated **[SILO 20261026 release notes](/release/silo/20261026/#mcli)**. See the [Client Reference](/reference/minio-mc/), [Admin CLI Reference](/reference/minio-mc-admin/), and [Downloads](/download/#client).
+The release tag is `RELEASE.2026-12-16T00-00-00Z` and the package version is `20261216000000.0.0`. The `20261026` client maintenance update is documented inside the coordinated **[SILO 20261026 release notes](/release/silo/20261026/#mcli)**. See the [Client Reference](/reference/minio-mc/), [Admin CLI Reference](/reference/minio-mc-admin/), and [Downloads](/download/#client).

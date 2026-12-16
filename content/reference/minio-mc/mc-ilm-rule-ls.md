@@ -25,6 +25,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#scripting)** Size filters display exact byte counts. `--size-gt` and `--size-lt` exclude their endpoints. Check [edited rules](/reference/minio-mc/mc-ilm-rule-edit/#mc.ilm.rule.edit.-size-gt) for the intended prefix, tags and bounds.
+
 The [`mc ilm rule ls`](#command-mc.ilm.rule.ls) command summarizes all configured object lifecycle management rules on a MinIO bucket in a tabular format.
 
 The [`mc ilm rule list`](#command-mc.ilm.rule.list) command has equivalent functionality to [`mc ilm rule ls`](#command-mc.ilm.rule.ls).
@@ -92,8 +94,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.ilm.rule.ls.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) and full path to the bucket on the MinIO deployment for which to list the object lifecycle management rules. For example:
@@ -104,8 +104,6 @@ mc ilm rule ls myminio/mydata
 
 ##### `--expiry` {#mc.ilm.rule.ls.-expiry}
 
-*mc-cmd*
-
 *Optional*
 
 [`mc ilm rule ls`](#command-mc.ilm.rule.ls) returns only fields related to lifecycle rule expiration.
@@ -113,8 +111,6 @@ mc ilm rule ls myminio/mydata
 Mutually exclusive with [`--transition`](#mc.ilm.rule.ls.-transition).
 
 ##### `--transition` {#mc.ilm.rule.ls.-transition}
-
-*mc-cmd*
 
 *Optional*
 

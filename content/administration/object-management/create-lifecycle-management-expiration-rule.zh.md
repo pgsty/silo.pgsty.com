@@ -99,6 +99,28 @@ mc ilm rule add ALIAS/PATH \
 - 将 [`PATH`](/zh/reference/minio-mc/mc-ilm-rule-add/#mc.ilm.rule.add.ALIAS) 替换为 S3 兼容主机上该存储桶的 路径。
 - 将 [`NONCURRENT_DAYS`](/zh/reference/minio-mc/mc-ilm-rule-add/#mc.ilm.rule.add.-noncurrent-expire-days) 替换为非当前对象版本过期前的 天数。例如，指定 `30d` 表示某个版本在成为非当前版本至少 30 天后过期。
 
+## 清理未完成的分段上传 {#abort-incomplete}
+
+[Server 20261216](/zh/release/silo/20261216/#multipart) 支持在桶生命周期配置中使用 `AbortIncompleteMultipartUpload`。该动作清理尚未完成的上传，不会让已完成的对象或历史版本过期。
+
+下面的**规则片段**匹配以 `staging/` 开头的键。写入前将它合并到原有生命周期配置。提交生命周期配置会替换桶的整份配置，请保留其他规则。
+
+```xml
+<Rule>
+  <ID>remove-stale-staging-uploads</ID>
+  <Filter><Prefix>staging/</Prefix></Filter>
+  <Status>Enabled</Status>
+  <AbortIncompleteMultipartUpload>
+    <DaysAfterInitiation>7</DaysAfterInitiation>
+  </AbortIncompleteMultipartUpload>
+</Rule>
+```
+
+- 天数须为正整数。空前缀覆盖全桶。此规则不使用标签、对象大小或 `And` 过滤条件。
+- 从上传发起时间起算，期限向上取整到下一个 UTC 零点。按上例，12 月 1 日 15:00 UTC 发起的上传，最早从 12 月 9 日 00:00 UTC 起进入清理范围。实际移除由周期性扫描执行。
+- 多条已启用的规则匹配时，取最早到期的一条。即使该期限晚于[全局超时](/zh/reference/minio-server/settings/ilm/#upload-expiry)，仍优先使用规则。缺少桶名和键名记录的旧上传沿用全局超时。
+- 回读在旧版服务端保存的规则。若动作缺失，确认范围后再补上。断点续传遇到 `NoSuchUpload`，先检查最终对象是否已存在，再决定是否重新上传。
+
 ## 过期行为说明 {#expiration-behavior}
 
 自 [SILO 20261109](/zh/release/silo/20261109/) 起，生命周期过期执行以下行为（详见[对象生命周期管理](/zh/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-expiration)）：

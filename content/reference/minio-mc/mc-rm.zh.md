@@ -14,6 +14,8 @@ upstream_modified: true
 
 ## 语法 {#syntax}
 
+**[mcli 20261216](/zh/release/mc/20261216/#versions)** 对单个 S3 键使用 `--rewind` 会删除指定时间选中的版本。先用 `--dry-run` 确认版本 ID。字面值 `null` 可能代表数据版本或删除标记。客户端拒绝空版本选择器和相互重叠的递归删除根路径。本地非空目录不会出现在删除预览中，显式删除该目录会失败。
+
 [`mc rm`](#command-mc.rm) 命令用于从 MinIO 部署的存储桶中 [删除对象](/zh/administration/object-management/object-delete/#minio-object-delete)。 如需彻底删除存储桶，请改用 [`mc rb`](/zh/reference/minio-mc/mc-rb/#command-mc.rb)。
 
 你也可以对本地文件系统使用 [`mc rm`](#command-mc.rm)，以获得与 `rm` 命令行工具类似的结果。
@@ -72,9 +74,7 @@ mc [GLOBALFLAGS] rm  \
 
 ##### `ALIAS` {#mc.rm.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)，以及要删除对象的完整路径。 例如：
 
@@ -106,17 +106,13 @@ mc rm ~/data/myoldobject.txt
 
 ##### `--bypass` {#mc.rm.-bypass}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 允许删除受 [GOVERNANCE](/zh/administration/object-management/object-retention/#minio-object-locking-governance) 对象锁保护的对象。
 
 ##### `--dangerous` {#mc.rm.-dangerous}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 当 [`ALIAS`](#mc.rm.ALIAS) 指定 MinIO 部署的根路径（所有存储桶）时， 允许执行 [`mc rm`](#command-mc.rm)。
 
@@ -133,17 +129,13 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--dry-run` {#mc.rm.-dry-run}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 输出命令结果，但不会实际删除任何文件。 使用此标志可测试命令配置是否仅删除你希望删除的对象。
 
 ##### `--force` {#mc.rm.-force}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 允许 [`mc rm`](#command-mc.rm) 与以下任一参数一起运行：
 
@@ -153,9 +145,7 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--incomplete, I` {#mc.rm.-incomplete}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 删除指定对象的不完整上传。
 
@@ -163,9 +153,7 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--newer-than` {#mc.rm.-newer-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 删除新于指定时长的对象。请使用 `#d#hh#mm#ss` 格式的字符串。例如：`--newer-than 1d2hh3mm4ss`
 
@@ -173,9 +161,7 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--non-current` {#mc.rm.-non-current}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 从指定的 [`ALIAS`](#mc.rm.ALIAS) 中删除所有 [非当前](/zh/administration/object-management/object-versioning/#minio-bucket-versioning-delete) 对象版本。
 
@@ -183,9 +169,7 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--older-than` {#mc.rm.-older-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 删除早于指定时间限制的对象。请使用 `#d#h#m#s` 格式的字符串。例如：`--older-than 1d2h3m4s`。
 
@@ -193,9 +177,7 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--recursive, r` {#mc.rm.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 递归删除每个 [`ALIAS`](#mc.rm.ALIAS) 存储桶或存储桶前缀的内容。
 
@@ -209,9 +191,7 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--rewind` {#mc.rm.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc rm`](#command-mc.rm) 仅对指定时间点存在的对象版本执行操作。
 
@@ -222,17 +202,13 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--stdin` {#mc.rm.-stdin}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 从 `STDIN` 读取对象名称或存储桶。
 
 ##### `--versions` {#mc.rm.-versions}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc rm`](#command-mc.rm) 对存储桶中存在的所有对象版本执行操作。
 
@@ -242,9 +218,7 @@ mcli 20261207 会将原始目标与解析出的 S3 桶进行核对。命令行�
 
 ##### `--version-id, vid` {#mc.rm.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc rm`](#command-mc.rm) 仅对指定的对象版本执行操作。
 

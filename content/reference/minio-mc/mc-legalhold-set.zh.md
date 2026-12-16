@@ -33,10 +33,11 @@ mc legalhold set --recursive myminio/mydata
 该命令语法如下：
 
 ```shell
-mc [GLOBALFLAGS] legalhold set  \
-                 [--recursive]  \
-                 [--rewind]     \
-                 [--version-id] \
+mc [GLOBALFLAGS] legalhold set     \
+                 [--recursive]     \
+                 [--rewind TIME]   \
+                 [--versions]      \
+                 [--version-id ID] \
                  ALIAS
 ```
 
@@ -52,9 +53,7 @@ mc [GLOBALFLAGS] legalhold set  \
 
 ##### `ALIAS` {#mc.legalhold.set.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 MinIO [别名](/zh/reference/minio-mc/mc-alias-set/#alias)，以及要启用 legal hold 的对象路径（可为单个或多个对象）。 例如：
 
@@ -64,9 +63,7 @@ mc legalhold set play/mybucket/myobjects/objects.txt
 
 ##### `--recursive, r` {#mc.legalhold.set.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将 legal hold 应用于 [`ALIAS`](#mc.legalhold.set.ALIAS) 指定存储桶或存储桶前缀下的 所有现有对象。
 
@@ -77,9 +74,7 @@ mc legalhold set play/mybucket/myobjects/objects.txt
 
 ##### `--rewind` {#mc.legalhold.set.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc legalhold set`](#command-mc.legalhold.set) 仅对指定时间点存在的对象版本执行操作。
 
@@ -88,11 +83,13 @@ mc legalhold set play/mybucket/myobjects/objects.txt
 
 [`--rewind`](#mc.legalhold.set.-rewind) 要求指定的 [`ALIAS`](#mc.legalhold.set.ALIAS) 指向支持 [存储桶版本控制](/zh/administration/object-management/object-versioning/#minio-bucket-versioning) 的 S3 兼容服务。对于 MinIO 部署， 请使用 [`mc version`](/zh/reference/minio-mc/mc-version/#command-mc.version) 启用或禁用存储桶版本控制。
 
+##### `--versions` {#mc.legalhold.set.-versions}
+
+选择对象的多个版本。此模式下请省略 `--version-id`。变更法律保留前请先[核对选中的版本](/zh/release/mc/20261216/#versions)。
+
 ##### `--version-id, vid` {#mc.legalhold.set.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc legalhold set`](#command-mc.legalhold.set) 仅对指定的对象版本执行操作。
 
@@ -127,6 +124,4 @@ Legal hold 与 [GOVERNANCE 模式](/zh/administration/object-management/object-r
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

@@ -28,7 +28,7 @@
 {{- $serverBuild := $server.build -}}
 {{- $serverEmbeddedConsole := $server.embedded_console | default $consoleRelease.tag -}}
 {{- $serverClientTag := $server.embedded_mcli | default $serverTag -}}
-{{- $serverHelmChart := $server.helm_chart | default "7.0.4" -}}
+{{- $serverHelmChart := $server.helm_chart -}}
 {{- $serverWindowsFormat := $server.windows_archive_format | default "tar.gz" -}}
 {{- $serverPublished := $server.published -}}
 {{- $serverVer := replace $server.date "-" "" -}}
@@ -54,7 +54,7 @@
 {{- $kesBase := printf "https://github.com/pgsty/kes/releases/download/%s" $kesTag -}}
 {{- $serverDesktop := dict "zh" $zh "id" "server" "name" "SILO Server" "formula" "silo" "base" $serverBase "archive" (printf "silo_%s_%%s_%%s.%%s" $serverBuild) "checksums" (printf "silo_%s_checksums.txt" $serverBuild) "windowsArch" (slice "amd64" "arm64") "windowsFormat" $serverWindowsFormat "pending" (not $serverPublished) "notes" $serverNotes -}}
 {{- $clientDesktop := dict "zh" $zh "id" "client" "name" "mcli" "formula" "mcli" "base" $clientBase "archive" (printf "mcli_%s_%%s_%%s.%%s" $clientBuild) "checksums" (printf "mcli_%s_checksums.txt" $clientBuild) "windowsArch" (slice "amd64" "arm64") "windowsFormat" $clientWindowsFormat -}}
-{{- $console := dict "zh" $zh "id" "console" "name" "SILO Console" "formula" "silo-console" "repo" "silo-console" "base" $consoleBase "tag" $consoleTag "dockerTag" $consoleTag "version" $consoleTag "archive" "silo-console-%s-%s.%s" "checksums" (printf "silo-console_%s_checksums.txt" $consoleBuild) "windowsArch" (slice "amd64") "windowsFormat" $consoleWindowsFormat "notes" $consoleNotes "guide" (printf "https://github.com/pgsty/silo-console/blob/%s/%s#%s" $consoleTag (cond $zh "README_ZH.md" "README.md") (cond $zh "下载与运行" "quick-start")) -}}
+{{- $console := dict "zh" $zh "id" "console" "name" "SILO Console" "formula" "silo-console" "repo" "silo-console" "sourceArchive" (printf "silo-console-%s-source.tar.gz" $consoleBuild) "base" $consoleBase "tag" $consoleTag "dockerTag" $consoleTag "version" $consoleTag "archive" "silo-console-%s-%s.%s" "checksums" (printf "silo-console_%s_checksums.txt" $consoleBuild) "windowsArch" (slice "amd64") "windowsFormat" $consoleWindowsFormat "notes" $consoleNotes "guide" (printf "https://github.com/pgsty/silo-console/blob/%s/%s#%s" $consoleTag (cond $zh "README_ZH.md" "README.md") (cond $zh "下载与运行" "quick-start")) -}}
 {{- $kes := dict "zh" $zh "id" "kes" "name" "PGSTY KES" "formula" "kes" "repo" "kes" "base" $kesBase "tag" $kesTag "dockerTag" $kesDockerTag "version" $kesRelease.date "archive" (printf "kes_%s_%%s_%%s.%%s" $kesBuild) "checksums" (printf "kes_%s_checksums.txt" $kesBuild) "windowsArch" (slice "amd64" "arm64") "windowsFormat" $kesWindowsFormat "notes" (relLangURL $kesRelease.notes) "guide" (relLangURL "operations/server-side-encryption/configure-minio-kes/") -}}
 {{- $consolePackages := slice -}}
 {{- $kesPackages := slice -}}
@@ -71,6 +71,7 @@
     {{- $consoleFiles = $consoleFiles | append (dict "arch" $label "file" (printf "silo-console_%s_linux_%s.%s" $consoleBuild . $format)) -}}
     {{- $kesFiles = $kesFiles | append (dict "arch" $label "file" $kesFile) -}}
   {{- end -}}
+  {{- $consoleFiles = $consoleFiles | append (dict "arch" "ARMv6" "file" (printf "silo-console_%s_linux_armv6.%s" $consoleBuild $format)) -}}
   {{- $consolePackages = $consolePackages | append (merge . (dict "files" $consoleFiles)) -}}
   {{- $kesPackages = $kesPackages | append (merge . (dict "files" $kesFiles)) -}}
 {{- end -}}
@@ -81,9 +82,9 @@
       <div class="landing-container">
         <div class="download-hero-copy" data-reveal>
           <p class="section-eyebrow download-eyebrow"><span class="silkscreen">DOWNLOAD MATRIX</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
-          <h1 id="download-title">{{ if $zh }}下载与安装 <span>SILO</span>{{ else }}Download &amp; Install <span>SILO</span>{{ end }}</h1>
-          <p>{{ if $zh }}选择所需组件，再按操作系统、架构和部署方式安装。macOS 推荐 Homebrew，Windows 提供 ZIP 归档。{{ else }}Choose a component, then an install method for your operating system, architecture, and deployment. Use Homebrew on macOS or ZIP archives on Windows.{{ end }}</p>
-          <p>{{ if $zh }}已发布：<a href="#server">SILO {{ $serverVer }}</a>、<a href="#client">mcli {{ replace $clientRelease.date "-" "" }}</a>、<a href="#console">Console {{ $consoleTag }}</a>、<a href="#kes">KES {{ replace $kesRelease.date "-" "" }}</a>。见<a href="{{ relLangURL "compatibility/versions/" }}">组件版本与升级顺序</a>。{{ else }}Available now: <a href="#server">SILO {{ $serverVer }}</a>, <a href="#client">mcli {{ replace $clientRelease.date "-" "" }}</a>, <a href="#console">Console {{ $consoleTag }}</a>, and <a href="#kes">KES {{ replace $kesRelease.date "-" "" }}</a>. See <a href="{{ relLangURL "compatibility/versions/" }}">component versions and upgrade order</a>.{{ end }}</p>
+          <h1 id="download-title">{{ if $zh }}下载 <span>SILO</span>{{ else }}Download <span>SILO</span>{{ end }}</h1>
+          <p>{{ if $zh }}<a href="#server">SILO {{ $serverVer }}</a> 已正式发布。<br>配套 <a href="#client">mcli {{ replace $clientRelease.date "-" "" }}</a>、<a href="#console">Console {{ $consoleTag }}</a> 和 <a href="#kes">KES {{ replace $kesRelease.date "-" "" }}</a>。{{ else }}<a href="#server">SILO {{ $serverVer }}</a> is available with <a href="#client">mcli {{ replace $clientRelease.date "-" "" }}</a>, <a href="#console">Console {{ $consoleTag }}</a> and <a href="#kes">KES {{ replace $kesRelease.date "-" "" }}</a>.{{ end }}<br>
+            {{ if $zh }}升级前请查看<a href="{{ $serverNotes }}">版本说明</a>和<a href="{{ relLangURL "compatibility/versions/" }}">镜像摘要</a>。{{ else }}Before upgrading, review the <a href="{{ $serverNotes }}">release notes</a> and <a href="{{ relLangURL "compatibility/versions/" }}">image digests</a>.{{ end }}</p>
           <div class="download-release-line">
             <span class="release-live"><i aria-hidden="true"></i>{{ if $serverPublished }}{{ if $zh }}当前服务端发行版{{ else }}CURRENT SERVER RELEASE{{ end }}{{ else }}{{ if $zh }}服务端发布准备{{ else }}SERVER RELEASE PREPARATION{{ end }}{{ end }}</span>
             <a href="{{ $serverReleaseURL }}" target="_blank" rel="noopener">{{ $serverTag }} <span aria-hidden="true">↗</span></a>
@@ -92,9 +93,12 @@
         </div>
 
         {{ if not $targetServer.published }}
-        {{- $targetConsole := $targetServer.embedded_console | default $consoleTag -}}
-        {{- $targetClientVer := replace (replace (replace ($targetServer.embedded_mcli | default $targetServer.date) "RELEASE." "") "T00-00-00Z" "") "-" "" -}}
-        <div class="security-note" role="note"><i class="fas fa-clock" aria-hidden="true"></i><span>{{ if $zh }}Server {{ replace $targetServer.date "-" "" }} 正在准备发布，目标内嵌 Console {{ $targetConsole }}、采用 mcli {{ $targetClientVer }} 与源码标签 silo-pkg {{ hugo.Data.releases.pkg.tag }}。参阅<a href="{{ relLangURL (printf "release/silo/%s/" (replace $targetServer.date "-" "")) }}">新版发布准备与升级要求</a>。下方各组件下载和安装命令仍使用当前已公开的稳定版本（Server {{ $serverVer }}、mcli {{ replace $clientRelease.date "-" "" }}、Console {{ $consoleTag }}、KES {{ replace $kesRelease.date "-" "" }}）。{{ else }}Server {{ replace $targetServer.date "-" "" }} is being prepared with target embedded Console {{ $targetConsole }}, mcli {{ $targetClientVer }}, and silo-pkg source tag {{ hugo.Data.releases.pkg.tag }}. Read the <a href="{{ relLangURL (printf "release/silo/%s/" (replace $targetServer.date "-" "")) }}">pre-release notes and upgrade requirements</a>. Downloads and installation commands below use the currently published releases (Server {{ $serverVer }}, mcli {{ replace $clientRelease.date "-" "" }}, Console {{ $consoleTag }}, and KES {{ replace $kesRelease.date "-" "" }}).{{ end }}</span></div>
+
+        {{- $targetVer := replace $targetServer.date "-" "" -}}
+        <div class="security-note" role="note">
+          <i class="fas fa-clock" aria-hidden="true"></i>
+          <span>{{ if $zh }}正在准备 <a href="{{ relLangURL $targetServer.notes }}">SILO {{ $targetVer }}</a>。切换前请阅读<a href="{{ relLangURL "compatibility/versions/" }}#server-{{ $targetVer }}">组件版本与升级顺序</a>。以下命令与校验和对应各组件已发布的制品。{{ else }}<a href="{{ relLangURL $targetServer.notes }}">SILO {{ $targetVer }}</a> is in preparation. Review the <a href="{{ relLangURL "compatibility/versions/" }}#server-{{ $targetVer }}">component versions and upgrade order</a> before switching. Commands and checksums below refer to published builds.{{ end }}</span>
+        </div>
         {{ end }}
 
         <div class="product-choice-grid" aria-label="{{ if $zh }}选择下载产品{{ else }}Choose a product{{ end }}">
@@ -115,7 +119,7 @@
             <div class="product-choice-top">
               <div>
                 <p class="silkscreen">{{ if $zh }}管理客户端{{ else }}ADMIN CLI{{ end }}</p>
-                <h2>MCLI Client</h2>
+                <h2>mcli</h2>
               </div>
               <span class="product-choice-icon"><i class="fas fa-terminal" aria-hidden="true"></i></span>
             </div>
@@ -147,7 +151,7 @@
           <div>
             <p class="section-eyebrow"><span class="silkscreen">01 / DATA SERVICE</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
             <h2 id="server-title">SILO Server</h2>
-            <p>{{ if $zh }}从本地验证到多节点生产集群，选择与你的控制边界相匹配的交付方式。{{ else }}From local validation to a multi-node production cluster, choose the delivery path that matches your control boundary.{{ end }}</p>
+            <p>{{ if $zh }}服务端内嵌 Console {{ $serverEmbeddedConsole }}。已有集群请先阅读<a href="{{ $serverNotes }}#upgrade">升级清单</a>，核对过期规则和镜像任务。{{ else }}The server embeds Console {{ $serverEmbeddedConsole }}. Review expiration rules and mirror jobs in the <a href="{{ $serverNotes }}#upgrade">upgrade checklist</a> before updating an existing cluster.{{ end }}</p>
           </div>
           <a class="version-card" href="{{ $serverReleaseURL }}" target="_blank" rel="noopener">
             <span>{{ if $serverPublished }}{{ if $zh }}当前版本{{ else }}CURRENT VERSION{{ end }}{{ else }}{{ if $zh }}目标版本 · 待发布{{ else }}TARGET VERSION · PENDING{{ end }}{{ end }}</span>
@@ -279,12 +283,13 @@
                     </div>
                     <section role="tabpanel" id="server-k8s-helm" aria-labelledby="tab-server-k8s-helm">
                       <div class="download-code">
-                        <div class="download-code-head"><span><i class="fas fa-terminal" aria-hidden="true"></i> helm</span><button type="button" data-copy-command aria-label="{{ if $zh }}复制 SILO Helm 安装命令{{ else }}Copy SILO Helm install command{{ end }}"><i class="far fa-copy" aria-hidden="true"></i><b>{{ if $zh }}复制{{ else }}Copy{{ end }}</b></button></div>
-                        <pre><code>git clone --branch {{ $serverTag }} --depth 1 https://github.com/pgsty/silo.git
-helm install silo ./silo/helm/silo -n silo --create-namespace
-# {{ if $zh }}使用 --reuse-values 升级既有 Release 时，请显式设置新版 image.tag 与 mcImage.tag：{{ else }}When upgrading with --reuse-values, set image.tag and mcImage.tag explicitly:{{ end }}
-# helm upgrade silo ./silo/helm/silo -n silo --reuse-values --set-string image.tag={{ $serverTag }} --set-string mcImage.tag={{ $serverClientTag }}</code></pre>
+                        <div class="download-code-head"><span><i class="fas fa-terminal" aria-hidden="true"></i> helm</span><button type="button" data-copy-command aria-label="{{ if $zh }}复制下载 SILO Chart 的命令{{ else }}Copy SILO chart download commands{{ end }}"><i class="far fa-copy" aria-hidden="true"></i><b>{{ if $zh }}复制{{ else }}Copy{{ end }}</b></button></div>
+                        <pre><code>helm pull oci://ghcr.io/pgsty/charts/silo --version {{ $serverHelmChart }}
+helm show values ./silo-{{ $serverHelmChart }}.tgz &gt; silo-values.yaml
+# {{ if $zh }}先编辑 silo-values.yaml，核对副本数、存储、资源和凭据，再运行下方安装命令。{{ else }}Edit silo-values.yaml for replicas, storage, resources and credentials before running the install command.{{ end }}
+# helm install silo ./silo-{{ $serverHelmChart }}.tgz -n silo --create-namespace -f silo-values.yaml</code></pre>
                       </div>
+                      <p>{{ if $zh }}使用 Helm 3.8 或以上版本，在空目录中获取 <a href="https://github.com/pgsty/silo/tree/chart-{{ $serverHelmChart }}/helm/silo">Chart {{ $serverHelmChart }}</a>。默认配置为 16 个副本。请先<a href="{{ relLangURL "operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/" }}#silo-chart">检查配置并安装</a>，或查看<a href="{{ relLangURL "operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/" }}#standalone-chart">存量集群升级步骤</a>。{{ else }}Use Helm 3.8 or later in an empty directory for <a href="https://github.com/pgsty/silo/tree/chart-{{ $serverHelmChart }}/helm/silo">chart {{ $serverHelmChart }}</a>. The default configuration uses 16 replicas. Review the <a href="{{ relLangURL "operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/" }}#silo-chart">installation settings</a> or follow the <a href="{{ relLangURL "operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/" }}#standalone-chart">cluster upgrade steps</a>.{{ end }}</p>
                     </section>
                     <section role="tabpanel" id="server-k8s-tenant" aria-labelledby="tab-server-k8s-tenant" hidden>
                       <div class="download-code">
@@ -298,7 +303,7 @@ helm install silo ./silo/helm/silo -n silo --create-namespace
                     </section>
                   </div>
                   <div class="method-actions">
-                    <a class="btn btn-primary" href="https://github.com/pgsty/silo/tree/{{ $serverTag }}/helm/silo" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> {{ if $zh }}浏览 helm/silo Chart{{ else }}View helm/silo chart{{ end }} ↗</a>
+                    <a class="btn btn-primary" href="https://github.com/pgsty/silo/tree/chart-{{ $serverHelmChart }}/helm/silo" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> {{ if $zh }}浏览 helm/silo Chart{{ else }}View helm/silo chart{{ end }} ↗</a>
                     <a class="btn btn-line" href="{{ relLangURL "operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/" }}">{{ if $zh }}Tenant 部署文档{{ else }}Tenant deployment guide{{ end }} →</a>
                   </div>
                   <div class="security-note"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>{{ if $zh }}生产环境应固定已验证的标签或摘要，并在安装与升级前检查存储池、StorageClass、反亲和、TLS、<code>publishNotReadyAddresses: true</code> 与租户凭据。原地自更新在 SILO 中已禁用；上游 Operator <code>v7.1.1</code> 已归档，应视为冻结的兼容基线。{{ else }}In production, pin a verified tag or digest and review pools, StorageClass, anti-affinity, TLS, <code>publishNotReadyAddresses: true</code>, and credentials before installing or upgrading. In-place self-update is disabled in SILO; treat archived Operator <code>v7.1.1</code> as a frozen compatibility baseline.{{ end }}</span></div>
@@ -461,8 +466,8 @@ make build
         <div class="download-section-head" data-reveal>
           <div>
             <p class="section-eyebrow"><span class="silkscreen">02 / ADMIN CLI</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
-            <h2 id="client-title">MCLI Client</h2>
-            <p>{{ if $zh }}为 SILO、MinIO 和通用 S3 兼容对象存储提供文件传输与管理命令。独立制品使用 <code>mcli</code> 命令名。{{ else }}File transfer and administration commands for SILO, MinIO, and general S3-compatible storage. Standalone artifacts use the <code>mcli</code> command name.{{ end }}</p>
+            <h2 id="client-title">mcli</h2>
+            <p>{{ if $zh }}使用 <code>mcli</code> 传输 S3 对象或管理 SILO。更新客户端前请检查<a href="{{ relLangURL $clientRelease.notes }}">镜像、版本选择与脚本行为</a>。{{ else }}Use <code>mcli</code> for S3 transfers and SILO administration. Review <a href="{{ relLangURL $clientRelease.notes }}">mirror, version selection and scripting changes</a> before updating client jobs.{{ end }}</p>
           </div>
           <a class="version-card version-card--client" href="https://github.com/pgsty/mc/releases/tag/{{ $clientTag }}" target="_blank" rel="noopener">
             <span>{{ if $zh }}当前版本{{ else }}CURRENT VERSION{{ end }}</span>

@@ -33,10 +33,11 @@ mc legalhold set --recursive myminio/mydata
 The command has the following syntax:
 
 ```shell
-mc [GLOBALFLAGS] legalhold set  \
-                 [--recursive]  \
-                 [--rewind]     \
-                 [--version-id] \
+mc [GLOBALFLAGS] legalhold set     \
+                 [--recursive]     \
+                 [--rewind TIME]   \
+                 [--versions]      \
+                 [--version-id ID] \
                  ALIAS
 ```
 
@@ -52,8 +53,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.legalhold.set.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The MinIO [alias](/reference/minio-mc/mc-alias-set/#alias) and path to the object or objects on which to enable the legal hold. For example:
@@ -63,8 +62,6 @@ mc legalhold set play/mybucket/myobjects/objects.txt
 ```
 
 ##### `--recursive, r` {#mc.legalhold.set.-recursive}
-
-*mc-cmd*
 
 *Optional*
 
@@ -77,8 +74,6 @@ Applies the legal hold to all existing objects in the [`ALIAS`](#mc.legalhold.se
 
 ##### `--rewind` {#mc.legalhold.set.-rewind}
 
-*mc-cmd*
-
 *Optional*
 
 Directs [`mc legalhold set`](#command-mc.legalhold.set) to operate only on the object version(s) that existed at specified point-in-time.
@@ -88,9 +83,11 @@ Directs [`mc legalhold set`](#command-mc.legalhold.set) to operate only on the o
 
 [`--rewind`](#mc.legalhold.set.-rewind) requires that the specified [`ALIAS`](#mc.legalhold.set.ALIAS) be an S3-compatible service that supports [Bucket Versioning](/administration/object-management/object-versioning/#minio-bucket-versioning). For MinIO deployments, use [`mc version`](/reference/minio-mc/mc-version/#command-mc.version) to enable or disable bucket versioning.
 
-##### `--version-id, vid` {#mc.legalhold.set.-version-id}
+##### `--versions` {#mc.legalhold.set.-versions}
 
-*mc-cmd*
+Select multiple versions of the object. Omit `--version-id` in this mode. [Check the selected versions](/release/mc/20261216/#versions) before changing a hold.
+
+##### `--version-id, vid` {#mc.legalhold.set.-version-id}
 
 *Optional*
 

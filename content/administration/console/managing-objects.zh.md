@@ -7,7 +7,9 @@ upstream_modified: true
 ---
 
 > [!NOTE]
-> **Console 2.5.1 – 2.8.2 更新：** 新增 Tasks 抽屉用于跟踪分批传输与批量操作进度（取消任务会停止后续批次，但不会回滚已完成的修改）；文本/Markdown/CSV 预览超过 `1 MiB` 时会显示截断提示；ZIP 归档预览在输出首字节前失败时会保留原始 S3 错误状态；对象列表的排序、筛选与全选作用于当前已加载的分页（[Console 2.5.1](/zh/release/console/2.5.1/#objects)）。[Console 2.6.0](/zh/release/console/2.6.0/) 新增按需文件夹大小扫描、带可选 PostgreSQL worker 持久化的存储桶用量刷新、创建前存储桶校验以及精确整数配额换算。[Console v2.7.0](/zh/release/console/2.7.0/) 将界面扩展为十种语言，支持在普通 HTTP（`http://<ip>:9001`）下执行**计算文件夹大小**与复制 SSE-C 解密密钥，对畸形或截断的分段上传返回 HTTP `400` 错误，并修复 `console usage-worker` 的 TLS 证书信任、跨时间片累计扫描预算、关停/删桶状态持久化以及 `HTTP 429` 繁忙重试。[Console v2.8.2](/zh/release/console/2.8.2/)（内嵌于 [SILO Server 20261207](/zh/release/silo/20261207/)）改为按实际渲染容器宽度（`ResizeObserver`）动态计算**存储桶**列表列宽并保持对称滚动留白（[`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)），同时修复按 `Escape` 关闭上一弹窗后立即打开新弹窗时的实例生命周期问题。
+> **[Console 2.8.5](/zh/release/console/2.8.5/)。** 升级后若文件夹用量迟迟不变，请查看[最近一次用量扫描的完成时间](#usage-scans)。实时对象列表和已保存的用量统计可能来自不同时间。
+>
+> **Console 2.5.1 – 2.8.5 更新：** 新增 Tasks 抽屉用于跟踪分批传输与批量操作进度（取消任务会停止后续批次，但不会回滚已完成的修改）；文本/Markdown/CSV 预览超过 `1 MiB` 时会显示截断提示；ZIP 归档预览在输出首字节前失败时会保留原始 S3 错误状态；对象列表的排序、筛选与全选作用于当前已加载的分页（[Console 2.5.1](/zh/release/console/2.5.1/#objects)）。[Console 2.6.0](/zh/release/console/2.6.0/) 新增按需文件夹大小扫描、带可选 PostgreSQL worker 持久化的存储桶用量刷新、创建前存储桶校验以及精确整数配额换算。[Console v2.7.0](/zh/release/console/2.7.0/) 将界面扩展为十种语言，支持在普通 HTTP（`http://<ip>:9001`）下执行**计算文件夹大小**与复制 SSE-C 解密密钥，对畸形或截断的分段上传返回 HTTP `400` 错误，并修复 `silo-console usage-worker` 的 TLS 证书信任、跨时间片累计扫描预算、关停/删桶状态持久化以及 `HTTP 429` 繁忙重试。[Console v2.8.5](/zh/release/console/2.8.5/)（内嵌于 [SILO Server 20261216](/zh/release/silo/20261216/)）改为按实际渲染容器宽度（`ResizeObserver`）动态计算**存储桶**列表列宽并保持对称滚动留白（[`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)），同时修复按 `Escape` 关闭上一弹窗后立即打开新弹窗时的实例生命周期问题。
 
 <a id="managing-objects"></a>
 <a id="minio-console-managing-objects"></a>
@@ -27,7 +29,7 @@ upstream_modified: true
 
 自 [SILO Server 20261026](/zh/release/silo/20261026/#server-20261026) 起，Console 的 `account-info` 请求改为读取实时存储桶清单，创建或删除存储桶后刷新即可获取最新列表（存储桶容量统计仍由后台扫描器更新）。此前的 Server 20261018 返回缓存的存储桶列表。
 
-自 [Console v2.7.0](/zh/release/console/2.7.0/) 起（包括当前内嵌于 [SILO Server 20261207](/zh/release/silo/20261207/) 的 [Console v2.8.2](/zh/release/console/2.8.2/)），**计算文件夹大小**与 SSE-C 解密密钥复制按钮在普通 HTTP（`http://<ip>:9001`）下无需浏览器安全上下文即可正常工作；畸形或截断的分段上传会返回 `400` 客户端错误，而不会导致请求处理器 panic。
+自 [Console v2.7.0](/zh/release/console/2.7.0/) 起（包括内嵌于 [SILO Server 20261216](/zh/release/silo/20261216/) 的 [Console v2.8.5](/zh/release/console/2.8.5/)），**计算文件夹大小**与 SSE-C 解密密钥复制按钮在普通 HTTP（`http://<ip>:9001`）下无需浏览器安全上下文即可正常工作；畸形或截断的分段上传会返回 `400` 客户端错误，而不会导致请求处理器 panic。
 
 对象浏览器会列出已认证用户在该部署上有权访问的存储桶和对象。
 
@@ -135,6 +137,8 @@ MinIO 不限制单个部署允许创建的存储桶总数。 不过，作为通�
 
 ## 用量扫描（Console v2.6.0+） {#usage-scans}
 
+**[Console 2.8.5](/zh/release/console/2.8.5/#usage)。** 首个结果返回较晚时，统计进程可继续处理有限数量的条目，再切换到其他桶。进度仅在处理完同一对象的全部版本后保存，累计时限仍由 `CONSOLE_USAGE_SCAN_TIMEOUT` 控制。请求刷新后，先确认最近一次扫描成功的时间不早于本次请求，再使用页面上的统计值。
+
 > [!NOTE]
 > **组件可用性：** 本节介绍随 [Console v2.6.0](/zh/release/console/2.6.0/)（[PR #70](https://github.com/pgsty/silo-console/pull/70)）发布并在 [Console v2.7.0](/zh/release/console/2.7.0/)（`4e91ae506e70`）中更新的用量扫描与存储桶刷新功能。[SILO Server 20261109](/zh/release/silo/20261109/) 内嵌 [Console v2.7.0](/zh/release/console/2.7.0/)（`4e91ae506e70`）；Server `20261026` 内嵌 Console `v2.5.1`。单独更新独立部署的 Console 不会替换旧版 `silo` 二进制内嵌的 Console。正式支持的集成目标是 `pgsty/silo`；与上游 MinIO 的兼容性属于尽力而为。
 
@@ -217,13 +221,20 @@ API 始终使用当前会话的 S3 凭据，包括 STS 会话令牌，不借用�
 
 #### 可选的持久化 worker {#optional-persistent-worker}
 
+[独立软件包](/zh/download/#console)安装的命令是 `silo-console`，容器的入口程序是 `/console`。使用容器运行统计进程时，将 `usage-worker` 放在镜像名之后。以下两条命令只显示帮助，不会启动扫描。
+
+```shell
+silo-console usage-worker --help
+docker run --rm pgsty/silo-console:v2.8.5 usage-worker --help
+```
+
 如需持久化刷新任务和自动更新，为 Console 配置 `CONSOLE_USAGE_DATABASE_URL`，
-并使用**同一个构建版本**运行 `console usage-worker`。只有这个可选模式需要 PostgreSQL。
+并使用**同一个构建版本**运行 `silo-console usage-worker`。只有这个可选模式需要 PostgreSQL。
 worker 负责数据库模式迁移，需要其专用数据库 `public` schema 中的 CREATE 权限；
 Web 进程不会在处理浏览器请求时执行迁移。使用经过验证的 TLS 数据库连接和有上限的连接池，
 不要把 worker 的 S3 凭据交给 Web 进程。
 
-worker 与 `console server` 以相同方式校验存储端点：信任系统根证书、`--certs-dir` 下 `certs/CAs` 中的全部证书
+worker 与 `silo-console server` 以相同方式校验存储端点：信任系统根证书、`--certs-dir` 下 `certs/CAs` 中的全部证书
 以及 Console 的 `public.crt`，并且只对 `CONSOLE_MINIO_SERVER` 这一个源遵守 `CONSOLE_MINIO_SERVER_TLS_SKIP_VERIFY`。
 worker 只读取该目录，既不创建目录，也不加载 `private.key`。Console 2.7.0 之前的 worker 只信任系统根证书，遇到私有 CA 会连接失败。
 
@@ -249,7 +260,7 @@ worker 订阅经过认证的存储变更通知。创建、覆盖、完成分段�
 worker 在受限时间片之间让出执行权，只在完整对象键及其所有版本处理完毕后保存恢复位置，
 因此同一个键跨越多个版本分页时不会漏计。
 停止 worker 时，会先持久化尚未刷盘的存储桶变更事件（`082b23700`），并将进行中的扫描连同检查点放回队列，由其他 worker 立即从检查点续扫。
-升级时请先停止所有旧版本 worker，再启动 `2.7.0` worker：自 2.7.0 起，有效列举预算（`CONSOLE_USAGE_SCAN_TIMEOUT` 仅累计活跃列举时间而不计入排队等待）保存在检查点中，旧版本 worker 会丢弃该信息。
+升级时请先停止所有旧版本 worker，再启动 `2.8.5` 的统计进程。自 2.7.0 起，有效列举预算（`CONSOLE_USAGE_SCAN_TIMEOUT` 仅累计活跃列举时间而不计入排队等待）保存在检查点中，早于 2.7.0 的统计进程会丢弃该信息。
 
 实时通知订阅**不保证持久化重放**。启动或重新连接后，会将已有统计标为需要校准。
 较频繁的桶清单检查仅发现新桶，不重扫未变化的桶；独立的完整校准负责补偿事件流缺口和未通知的变化。

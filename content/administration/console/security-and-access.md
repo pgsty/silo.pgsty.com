@@ -7,7 +7,9 @@ upstream_modified: true
 ---
 
 > [!NOTE]
-> **SILO 20261207 and Console v2.8.2 updates:**
+> **[Console 2.8.5](/release/console/2.8.5/).** Review [LDAP sign-in](#ldap) through your actual proxy. The embedded and standalone login flows differ.
+>
+> **Changes introduced in earlier releases**
 > - **Inbound HTTPS TLS groups & KMS/IAM policy alignment ([Console v2.8.2](/release/console/2.8.2/), [SILO 20261207](/release/silo/20261207/)):** Built with Go `1.27.4` (`GO-2026-6859`), Console's inbound HTTPS listener honors Go's default TLS key exchange groups ([`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)), and policy validation aligns with [`silo-pkg v3.17.3`](/release/pkg/3.17.3/) for literal KMS key-ARN scoping (`arn:minio:kms:::<key-pattern>`) and bare-bucket `Resource`/`NotResource` matching. Service-account metadata edits without an inline policy preserve existing inline session policies (`SN-2026-021`, since `SILO 20261112` / `Console v2.7.2`).
 > - **Console root login with LDAP ([#272](https://github.com/pgsty/silo/issues/272), since `20261109`):** The `root` user can sign in to the embedded Console when Active Directory / LDAP is enabled.
 > - **Long-DN LDAP login on erasure sets ([#271](https://github.com/pgsty/silo/issues/271), since `20261109`):** LDAP users whose normalized DN exceeds the 255-byte single-component limit can sign in on multi-drive erasure-set deployments.
@@ -135,6 +137,8 @@ Use the screens in this section to view, add, or edit OIDC configurations for th
 <a id="minio-console-admin-identity-ldap"></a>
 
 ### LDAP {#ldap}
+
+**LDAP login in [Console 2.8.5](/release/console/2.8.5/#ldap).** With the matching embedded server, SILO can use the browser address for LDAP sign-in. Verify the address observed through the deployed [proxy configuration](/reference/minio-server/settings/console/#trusted-proxies) using a normal account. Standalone Console retains its own login flow.
 
 MinIO supports using an [Active Directory or LDAP (AD/LDAP)](/administration/identity-access-management/ad-ldap-access-management/#minio-external-identity-management-ad-ldap) service for external management of user identities. Configuring an external IDentity Provider (IDP) enables Single-Sign On (SSO) workflows, where applications authenticate against the external IDP before accessing MinIO.
 

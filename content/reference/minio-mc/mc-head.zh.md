@@ -3,7 +3,7 @@ title: "mc head"
 url: "/zh/reference/minio-mc/mc-head/"
 weight: 130
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-head.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-head"></a>
@@ -12,6 +12,8 @@ upstream_modified: false
 <a id="command-mc.head"></a>
 
 ## 语法 {#id2}
+
+**[mcli 20261216](/zh/release/mc/20261216/#scripting)** 即使一行跨越多个读取缓冲区，也按完整的一行计数。服务端支持时，可用 `--zip` 读取 ZIP 归档中的文件。
 
 [`mc head`](#command-mc.head) 命令显示对象的前 `n` 行， 其中 `n` 是传递给该命令的参数。
 
@@ -49,9 +51,7 @@ mc [GLOBALFLAGS] head                     \
 
 ##### `ALIAS` {#mc.head.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 要输出的一个或多个对象。
 
@@ -75,9 +75,7 @@ mc head ~/mydata/object.txt
 
 ##### `--lines, n` {#mc.head.-lines}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 要输出的行数。
 
@@ -85,9 +83,7 @@ mc head ~/mydata/object.txt
 
 ##### `--enc-c` {#mc.head.-enc-c}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用客户端管理的密钥，通过服务端 [SSE-C 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -133,9 +129,7 @@ mc head ~/mydata/object.txt
 
 ##### `--rewind` {#mc.head.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc head`](#command-mc.head) 仅对指定时间点存在的对象版本执行操作。
 
@@ -146,9 +140,7 @@ mc head ~/mydata/object.txt
 
 ##### `--version-id, vid` {#mc.head.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc head`](#command-mc.head) 仅对指定的对象版本执行操作。
 
@@ -209,6 +201,4 @@ mc head ALIAS/PATH --version-id VERSION
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

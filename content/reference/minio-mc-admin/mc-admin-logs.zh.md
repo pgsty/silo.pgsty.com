@@ -3,7 +3,7 @@ title: "mc admin logs"
 url: "/zh/reference/minio-mc-admin/mc-admin-logs/"
 weight: 100
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc-admin/mc-admin-logs.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-admin-logs"></a>
@@ -13,9 +13,9 @@ upstream_modified: false
 <a id="command-mc.admin.logs"></a>
 
 > [!NOTE]
-> **需要完成 SUBNET 注册**
+> **本地诊断**
 >
-> `mc support` 命令面向已在 [MinIO SUBNET](https://min.io/pricing?jmp=docs) 注册的 MinIO 部署设计，以确保诊断和 性能测试获得最佳结果。 未注册 SUBNET 的部署无法使用 `mc support` 命令。
+> PGSTY `mcli` 可直接对 SILO 运行这类诊断，无需注册 SUBNET。客户端已禁用在线注册、自动上传和回传功能。详见[客户端兼容性](/zh/compatibility/mcli/#subnet)。
 
 > [!NOTE]
 > **变更: RELEASE.2022-12-02T23-48-47Z**

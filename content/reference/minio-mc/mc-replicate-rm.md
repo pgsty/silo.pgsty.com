@@ -20,6 +20,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**Before removing a target**, check pending version deletes. [SILO 20261216](/administration/bucket-replication/#replication-of-delete-operations) waits for acknowledgments from the original targets. During temporary maintenance, keep the rule and target ARN and disable the rule instead. A replacement rule with a new target cannot clear an old pending delete.
+
 The [`mc replicate rm`](#command-mc.replicate.rm) command removes a [replication rule](/administration/bucket-replication/#minio-bucket-replication-serverside) from a MinIO bucket.
 
 The [`mc replicate remove`](#command-mc.replicate.remove) command has equivalent functionality to [`mc replicate rm`](#command-mc.replicate.rm).
@@ -58,8 +60,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.replicate.rm.ALIAS}
 
-*mc-cmd*
-
 *Required* the [alias](/reference/minio-mc/mc-alias-set/#alias) of the MinIO deployment and full path to the bucket or bucket prefix from which to remove the replication rule. For example:
 
 ```text
@@ -68,21 +68,15 @@ mc replicate rm --id "ID" myminio/mybucket
 
 ##### `--id` {#mc.replicate.rm.-id}
 
-*mc-cmd*
-
 *Required* Specify the unique ID for a configured replication rule.
 
 You can omit this option if specifying [`--all`](#mc.replicate.rm.-all)
 
 ##### `--all` {#mc.replicate.rm.-all}
 
-*mc-cmd*
-
 *Optional* Removes all replication rules on the specified bucket. Requires specifying the [`--force`](#mc.replicate.rm.-force) flag.
 
 ##### `--force` {#mc.replicate.rm.-force}
-
-*mc-cmd*
 
 *Optional* Required if specifying [`--all`](#mc.replicate.rm.-all) .
 

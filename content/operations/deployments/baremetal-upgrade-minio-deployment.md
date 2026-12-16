@@ -20,7 +20,17 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 
 ## Before You Upgrade {#prerequisites}
 
-**Upgrading to [SILO 20261207](/release/silo/20261207/):**
+### Switching to 20261216 {#cutover-20261216}
+
+1. **Before stopping.** Follow the [pre-upgrade checklist](/release/silo/20261216/#before-upgrade). Pause both one-way and reciprocal mirror jobs. Review expiration rules, incomplete-upload deadlines and quota headroom for keys older listings may have missed. Keep a recoverable backup and record the current binaries and volume assignments.
+2. **During the window.** Verify the same target binary on every node. Drain requests and stop all old processes before starting the new version. Keep the existing volume order, credentials and configuration. Cross-version rolling upgrades are unsupported.
+3. **Before reopening traffic.** Check [node readiness and cluster quorum](/operations/monitoring/healthcheck-probe/#startup-readiness-window), then exercise signed object writes and reads through the application endpoint. Test a historical object, version listing and multipart completion. After a timeout, inspect the intended version and checksum before resending a write.
+4. **Before resuming jobs.** Rebuild inventories from the beginning at both endpoints. Verify the refreshed bucket usage, [review mirror previews](/release/mc/20261216/#upgrade) and check replication and restore results. A binary rollback cannot undo data already removed by expiration or a mirror.
+{.steps}
+
+### Earlier release requirements {#earlier-releases}
+
+**Upgrading from a release before [SILO 20261207](/release/silo/20261207/):**
 
 - Follow the [20261207 upgrade checklist](/release/silo/20261207/#upgrade) to review [KMS key-scoped policies](/administration/identity-access-management/policy-based-access-control/#kms-key-resources) (`arn:minio:kms:::<key-pattern>` literal matching without filesystem path normalization), explicit SSE-KMS upload request conditions, multi-pool `.minio.sys` config consistency and bounded distributed lock quorum ([Multi-Pool Config Consistency](/blog/design/multi-pool-config-consistency/)), and embedded Console `v2.8.2` alignment.
 - When upgrading across `20261112`, also follow the [20261112 upgrade checklist](/release/silo/20261112/#upgrade) for service-account inline policy preservation (`SN-2026-021`), strict policy JSON validation (`silo-pkg v3.16.1+`), and sequential explicit-version `DeleteObjects`.
@@ -31,7 +41,7 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 - A single pool whose erasure sets do not all share the same hosts (typically 18 or more hosts with automatic layout) requires draining traffic and confirming every old process has stopped before starting any new process. Old and new nodes use different lock domains for deletes and copies, so overlapping restarts are unsafe.
 - Pause new `POST ?restore` requests until every node is upgraded and reachable; upgraded nodes return `503` while any peer is unreachable or still running an older build. Full multi-pool lifecycle and S3 bulk-delete protection also require all serving nodes to run the fixed version.
 - Preserve peer discovery during bootstrap; Kubernetes headless services must retain `publishNotReadyAddresses: true`. `ready` does not wait for storage and IAM, and `cluster` can succeed before a restarted node mounts its remote drives. Before resuming applications, write a small object through each node, then read every acknowledged object through every node and verify bytes and versions, using an overall deadline and per-request timeouts. See the [startup window and data-path checks](/operations/monitoring/healthcheck-probe/#startup-readiness-window).
-- With `helm upgrade --reuse-values`, explicitly set `image.tag` to the target release tag (for example `image.tag=RELEASE.2026-12-07T07-00-00Z`); otherwise the saved old image tag remains in use.
+- When using `helm upgrade --reuse-values`, explicitly set both `image.tag=RELEASE.2026-12-16T00-00-00Z` and `mcImage.tag=RELEASE.2026-12-16T00-00-00Z` and check the rendered manifests.
 
 **Upgrading to 20261026:** Upgrade all writer nodes and verify built-in policy Reset, LDAP long-DN login, remote-tier historical reads and multipart replication. Storage timeout and cancellation behavior is retained; a timeout does not prove that underlying I/O stopped or that the write did not commit. Read-quorum and healing rules are unchanged; this release does not add distributed fencing or repair pre-existing inconsistent objects. See the [20261026 upgrade checks](/compatibility/server/#maintenance-20261026).
 

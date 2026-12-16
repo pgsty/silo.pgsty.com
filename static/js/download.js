@@ -126,18 +126,27 @@
       });
     });
 
-    var hash = window.location.hash.slice(1);
-    if (!hash) return;
+    // A copied link can point to a nested tab or an archive inside a hidden panel.
+    function showLinkedPanel() {
+      var target = document.getElementById(window.location.hash.slice(1));
+      var panel = target && target.closest('[role="tabpanel"]');
+      if (!panel) return;
 
-    for (var i = 0; i < groups.length; i += 1) {
-      if (!activateTab(groups[i], hash, false)) continue;
+      var scrollTarget = target;
+      while (panel) {
+        var group = panel.closest('[data-download-tabs]');
+        if (!group || !activateTab(group, panel.id, false)) return;
+        if (panel === target) scrollTarget = group;
+        panel = group.parentElement && group.parentElement.closest('[role="tabpanel"]');
+      }
+
       window.requestAnimationFrame(function () {
-        var target = document.getElementById(hash);
-        var tabs = target && target.closest('[data-download-tabs]');
-        if (tabs) tabs.scrollIntoView({ block: 'start' });
+        scrollTarget.scrollIntoView({ block: 'start' });
       });
-      break;
     }
+
+    window.addEventListener('hashchange', showLinkedPanel);
+    showLinkedPanel();
   }
 
   function initPlatformHint() {

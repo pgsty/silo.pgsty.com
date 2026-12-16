@@ -34,9 +34,9 @@ upstream_modified: true
 站点复制会对所有存储桶强制启用 [存储桶版本控制](/zh/administration/object-management/object-versioning/#minio-bucket-versioning)，包括现有存储桶以及启动站点复制后新增的任何存储桶。 与仅处理对象最新版本的 [`mc mirror`](/zh/reference/minio-mc/mc-mirror/#command-mc.mirror) 相比，站点复制会完整同步版本化对象。
 
 > [!NOTE]
-> **仅在 MinIO 部署上使用 `mc admin`**
+> **服务端兼容性**
 >
-> MinIO 不支持将 [`mc admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 命令用于其他 S3 兼容服务， 无论这些服务声称与 MinIO 部署具有何种兼容性。
+> [`mcli admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 的正式支持对象是 SILO。对未修改的上游 MinIO 尽最大努力兼容。其他 S3 服务未必提供这些管理 API。
 
 [`mc admin replicate`](#command-mc.admin.replicate) 命令包含以下子命令：
 

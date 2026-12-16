@@ -3,7 +3,7 @@ title: "mc undo"
 url: "/zh/reference/minio-mc/mc-undo/"
 weight: 410
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-undo.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-undo"></a>
@@ -12,6 +12,8 @@ upstream_modified: false
 <a id="command-mc.undo"></a>
 
 ## 语法 {#id2}
+
+**[mcli 20261216](/zh/release/mc/20261216/#scripting)** 客户端核对删除回执中的键和版本。部分失败会以非零状态退出。重试前检查已完成的变更，并用 `--dry-run` 查看剩余动作。
 
 [`mc undo`](#command-mc.undo) 命令用于撤销指定路径上由 `PUT` 或 `DELETE` 操作引起的更改。
 
@@ -48,17 +50,13 @@ mc [GLOBALFLAGS] undo                \
 
 ##### `TARGET` {#mc.undo.TARGET}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 命令应执行的对象或前缀的完整路径。 路径必须包含 [ALIAS](/zh/reference/minio-mc/mc-alias-set/#minio-mc-alias)、存储桶以及前缀或对象名称。
 
 ##### `--action` {#mc.undo.-action}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 撤销指定类型的最近一次更改。 可接受的值为 `DELETE` 或 `PUT`。
 
@@ -80,25 +78,19 @@ mc undo myminio/data/archive --recursive --action "DELETE"
 
 ##### `--dry-run` {#mc.undo.-dry-run}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 输出命令结果，但不实际执行操作。 使用此标志可测试按特定方式运行命令时的结果。
 
 ##### `--force` {#mc.undo.-force}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 强制执行递归操作。
 
 ##### `--last` {#mc.undo.-last}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 接受一个整数值，用于指定要撤销的 `PUT` 和/或 `DELETE` 更改次数。
 
@@ -106,9 +98,7 @@ mc undo myminio/data/archive --recursive --action "DELETE"
 
 ##### `--recursive, r` {#mc.undo.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 以递归方式执行命令。 例如，可使用此标志撤销某个前缀上的更改。
 
@@ -138,6 +128,4 @@ mc undo myminio/data/presentations/recordings/ --recursive --force
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

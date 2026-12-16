@@ -4,7 +4,7 @@ url: "/zh/reference/minio-mc/mc-idp-ldap-accesskey/"
 weight: 150
 icon: fa-solid fa-key
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-idp-ldap-accesskey.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-idp-ldap-accesskey"></a>
@@ -19,7 +19,7 @@ upstream_modified: false
 
 [`mc idp ldap accesskey`](#command-mc.idp.ldap.accesskey) 命令可用于列出、删除或显示 LDAP 访问密钥对的信息。
 
-[`mc idp ldap accesskey`](#command-mc.idp.ldap.accesskey) 命令仅支持 MinIO 部署。
+[`mc idp ldap accesskey`](#command-mc.idp.ldap.accesskey) 命令使用 SILO 管理 API。对未修改的上游 MinIO 尽最大努力兼容。
 
 此命令适用于 AD/LDAP 用户在通过 MinIO 完成身份验证后创建的 [访问密钥](/zh/administration/identity-access-management/minio-user-management/#minio-id-access-keys)。
 

@@ -3,7 +3,7 @@ title: "ILM 设置"
 url: "/zh/reference/minio-server/settings/ilm/"
 weight: 90
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-server/settings/ilm.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="ilm"></a>
@@ -24,6 +24,18 @@ upstream_modified: false
 > **重要**
 >
 > 每个配置项都会控制 MinIO 的基础行为和功能。 MinIO **强烈建议** 先在 DEV 或 QA 等较低级别环境中测试配置变更，再应用到生产环境。
+
+## 未完成上传的过期时间 {#upload-expiry}
+
+[Server 20261216](/zh/release/silo/20261216/#multipart) 在既有的上传清理任务中应用[桶前缀规则](/zh/administration/object-management/create-lifecycle-management-expiration-rule/#abort-incomplete)。两个全局配置项属于 `api` 子系统。
+
+| 环境变量                                   | `api` 配置项                     | 默认值 | 用途                               |
+| ------------------------------------------ | -------------------------------- | ------ | ---------------------------------- |
+| `MINIO_API_STALE_UPLOADS_EXPIRY`           | `stale_uploads_expiry`           | `24h`  | 没有匹配上传规则时采用的过期期限。 |
+| `MINIO_API_STALE_UPLOADS_CLEANUP_INTERVAL` | `stale_uploads_cleanup_interval` | `6h`   | 周期性清理的间隔。                 |
+{.wide .expand}
+
+某个前缀匹配的规则可以使上传保留得比全局期限更久。调整对象过期处理进程的数量不会改变该期限。
 
 ## 过期 Worker {#worker}
 

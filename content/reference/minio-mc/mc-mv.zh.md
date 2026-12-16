@@ -17,6 +17,8 @@ upstream_modified: true
 
 ## 语法 {#syntax}
 
+**[mcli 20261216](/zh/release/mc/20261216/#versions)** 移动 S3 对象时，复制完成后会重新检查源对象，并以复制时的 ETag 作为条件发送 DELETE。发生冲突时命令可能失败，目标副本仍然保留。重试前核实两端状态。不同版本可能具有相同的 ETag，操作期间仍需协调其他写入者。
+
 [`mc mv`](#command-mc.mv) 命令将对象从源移动到目标，例如在不同 MinIO 部署之间移动，*或* 在同一 MinIO 部署的不同存储桶之间移动。 [`mc mv`](#command-mc.mv) 还支持在本地文件系统与 MinIO 之间移动对象。
 
 你也可以对本地文件系统使用 [`mc mv`](#command-mc.mv)，以获得与 `mv` 命令行工具类似的结果。
@@ -64,11 +66,7 @@ TARGET
 
 ##### `SOURCE` {#mc.mv.SOURCE}
 
-*mc-cmd*
-
 ##### `:required:` {#mc.mv.-required}
-
-*mc-cmd*
 
 要移动的一个或多个对象。
 
@@ -94,9 +92,7 @@ TARGET
 
 ##### `TARGET` {#mc.mv.TARGET}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 命令会将指定 [`SOURCE`](#mc.mv.SOURCE) 的对象移动到该存储桶， 这里填写该存储桶的完整路径。请将已配置 S3 服务的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 作为 [`TARGET`](#mc.mv.TARGET) 路径前缀。
 
@@ -118,17 +114,13 @@ mc mv ~/mydata/object.txt play/mybucket/object.txt
 
 ##### `--attr` {#mc.mv.-attr}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为对象添加自定义元数据。键值对之间用分号分隔，并引用整个参数，例如 `--attr 'key1=value1;key2=value2;key3=value3'`。自 [mcli 20261109](/zh/release/mc/20261109/) 起，允许空条目（包括末尾和连续分号），不含任何键值条目的输入仍然报错，且 [mcli](/zh/compatibility/mcli/#current-release) 会在复制或删除任何源之前拒绝非法属性。
 
 ##### `--disable-multipart` {#mc.mv.-disable-multipart}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 禁用 multipart upload 功能。
 
@@ -137,8 +129,6 @@ Multipart upload 会将对象拆分为多个独立分片。 每个分片可独�
 MinIO 建议对大于 100 MB 的对象使用 multipart upload。 有关 multipart upload 的更多信息，请参阅 [Amazon S3 documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
 
 ##### `--enc-kms` {#mc.mv.-enc-kms}
-
-*mc-cmd*
 
 使用客户端管理的密钥，通过服务端 [SSE-KMS 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -173,9 +163,7 @@ MinIO 建议对大于 100 MB 的对象使用 multipart upload。 有关 multipar
 
 ##### `--enc-s3` {#mc.mv.-enc-s3}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用 KMS 管理的密钥，通过服务端 [SSE-S3 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。 指定对象的完整路径，格式为 `alias/bucket/prefix/object`。
 
@@ -199,9 +187,7 @@ MinIO 建议对大于 100 MB 的对象使用 multipart upload。 有关 multipar
 
 ##### `--enc-c` {#mc.mv.-enc-c}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用客户端管理的密钥，通过服务端 [SSE-C 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -247,9 +233,7 @@ MinIO 建议对大于 100 MB 的对象使用 multipart upload。 有关 multipar
 
 ##### `--limit-download` {#mc.mv.-limit-download}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将客户端侧下载速率限制为不超过指定值，单位可以是 KiB/s、MiB/s 或 GiB/s。 这只影响下载到运行 MinIO Client 的本地设备的速度。 有效单位包括：
 
@@ -273,9 +257,7 @@ MinIO 建议对大于 100 MB 的对象使用 multipart upload。 有关 multipar
 
 ##### `--limit-upload` {#mc.mv.-limit-upload}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将客户端侧上传速率限制为不超过指定值，单位可以是 KiB/s、MiB/s 或 GiB/s。 这只影响从运行 MinIO Client 的本地设备发起的上传速度。 有效单位包括：
 
@@ -299,9 +281,7 @@ MinIO 建议对大于 100 MB 的对象使用 multipart upload。 有关 multipar
 
 ##### `--newer-than` {#mc.mv.-newer-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 删除比指定天数更新的对象。指定格式为 `##d#hh#mm#ss` 的字符串。例如： `--newer-than 1d2hh3mm4ss`。
 
@@ -309,9 +289,7 @@ MinIO 建议对大于 100 MB 的对象使用 multipart upload。 有关 multipar
 
 ##### `--older-than` {#mc.mv.-older-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 删除早于指定时间限制的对象。指定格式为 `#d#hh#mm#ss` 的字符串。例如：`--older-than 1d2hh3mm4ss`。
 
@@ -319,25 +297,19 @@ MinIO 建议对大于 100 MB 的对象使用 multipart upload。 有关 multipar
 
 ##### `--preserve, a` {#mc.mv.-preserve}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 保留 [`SOURCE`](#mc.mv.SOURCE) 目录、存储桶和对象在文件系统上的属性 以及存储桶策略规则，并应用到 [`TARGET`](#mc.mv.TARGET) 存储桶。
 
 ##### `--recursive, r` {#mc.mv.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将每个 [`SOURCE`](#mc.mv.SOURCE) 存储桶或目录的内容 递归移动到 [`TARGET`](#mc.mv.TARGET) 存储桶。
 
 ##### `--storage-class` {#mc.mv.-storage-class}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为 [`TARGET`](#mc.mv.TARGET) 上的新对象设置存储类别。
 

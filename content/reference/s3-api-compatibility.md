@@ -7,7 +7,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**SILO 20261207 contract:** This page retains the inherited S3 API catalog. The target is [SILO 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`), including strict list pagination marker validation ([PR #379](https://github.com/pgsty/silo/pull/379)), duplicate Object Lock `CreateBucket` verification ([PR #375](https://github.com/pgsty/silo/pull/375)), explicit SSE-KMS upload request condition evaluation ([PR #381](https://github.com/pgsty/silo/pull/381)), sequential locked bulk-version deletion, two-phase restore, multi-pool lifecycle quorum checks, and current-object multipart conditions. Apply the documented limits and error behavior for [ordinary LIST](/blog/design/list-pagination-markers/), [Object Lock](/release/silo/20261109/#authorization), and [multipart listing](/blog/design/list-multipart-uploads/#implementation). Checksum message text can change; see the [checksum contract](/blog/design/complete-multipart-checksum-errors/#october-errors).
+This catalog describes [SILO 20261216](/release/silo/20261216/). It marks changes since [20261207](/release/silo/20261207/). Confirm the version on every endpoint before relying on the new behavior.
 
 <a id="s3-api-compatibility"></a>
 
@@ -19,6 +19,21 @@ This page documents S3 APIs supported by MinIO Object Storage. For reference doc
 > MinIO strongly recommends using an [S3-Compatible SDK](/developers/minio-drivers/#minio-drivers) for performing object storage operations.
 
 ## Object APIs {#object-apis}
+
+### Application checks for 20261216 {#object-changes-20261216}
+
+| Operation                      | What to expect                                                                                                                                                                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ListObjects`, `ListObjectsV2` | A stored `reports` and `reports/2025.csv` both appear in a flat listing. With `Delimiter=/`, the root can contain `reports` in `Contents` and `reports/` in `CommonPrefixes`. [Restart inventory scans](/release/silo/20261216/#listing) from page one. |
+| `ListObjectVersions`           | Supplying `version-id-marker` without `key-marker` returns `400 InvalidArgument`. Reuse both markers returned by the service.                                                                                                                           |
+| `GetObject`, `HeadObject`      | The latest or a mutable version can return `503` if the replicas disagree. Restore connectivity and retry. A cluster-health result alone cannot establish the state of a key.                                                                           |
+| `CopyObject`                   | With `If-None-Match: *`, an existing destination returns `412`. With `If-Match: *`, a missing destination returns `404`. Recheck the destination before retrying. See [conditional copies and federation](/release/silo/20261216/#mirror).              |
+| `CopyObject`, `UploadPartCopy` | A matching `x-amz-copy-source-if-match` takes precedence over `x-amz-copy-source-if-unmodified-since`. Other conditions still apply.                                                                                                                    |
+| `DeleteObject`                 | For a missing `dir/` marker without a version ID, `If-Match: *` returns `404 NoSuchKey`. An unconditional delete still returns `204`.                                                                                                                   |
+| Form POST and fan-out          | Limit concurrent uploads on `429` and inspect every fan-out result before retrying. [Form or bucket retention](/release/silo/20261216/#imports) applies to the entries.                                                                                 |
+{.wide .expand}
+
+### API catalog {#object-catalog}
 
 - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
   - **SILO 20261109:** aligns single-pool writes and deletes with the object's own erasure-set lock ([#298](https://github.com/pgsty/silo/issues/298)), fixes self-lock deadlocks on normalized path aliases ([#299](https://github.com/pgsty/silo/issues/299)), and prevents destination lock starvation while waiting on the source ([#300](https://github.com/pgsty/silo/issues/300)).
@@ -71,6 +86,8 @@ PutObjectAcl
 
 ### Multipart Uploads {#multipart-uploads}
 
+**20261216.** An active upload with no parts returns an empty `ListParts` response. If a part has no unique quorum, keep the upload ID and retry with backoff on `503`. On `NoSuchUpload`, check whether another request completed or aborted the upload or a cleanup rule expired it. [Completion](/release/silo/20261216/#writes) checks quota against the selected parts. A ranged `UploadPartCopy` checks the requested byte count.
+
 - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
 - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
   - **SILO 20261109:** a failed ordinary `CompleteMultipartUpload` attempt leaves the multipart upload usable for retry ([#327](https://github.com/pgsty/silo/issues/327)).
@@ -86,7 +103,7 @@ PutObjectAcl
 - Published Server 20260903 treats a non-empty `ListMultipartUploads` prefix as an exact object name. An empty prefix uses node-local volatile state without complete pagination, marker or delimiter semantics.
 - Server 20260916 adds persistent scanning as an opt-in strict mode while retaining legacy exact-key/cache behavior by default. Its [historical upgrade contract](/blog/design/list-multipart-uploads/#implementation-20260916) still applies to those binaries.
 - **[SILO 20261207](/release/silo/20261207/) (since Server 20261018):** withdraw default persistent scanning and restore node-local cache listing for an empty prefix and exact-key lookup otherwise ([#79](https://github.com/pgsty/silo/issues/79)). Restart omissions, true-prefix and cache-pagination defects remain. Ignore the retired mode switch with a warning and tolerate its obsolete shared key; existing strict users lose optional durable listing and strict cancellation. Diagnostic scans retain resource limits without gating public operations. Preserve identity fields, safety checks, default best-effort Abort and cleanup repairs. See the [decision, capacity and limits](/blog/design/list-multipart-uploads/#decision-20261018).
-- The `AbortIncompleteMultipartUpload` lifecycle action is not supported with `PutBucketLifecycle`.
+- **20261216.** `PutBucketLifecycleConfiguration` accepts [`AbortIncompleteMultipartUpload`](#bucket-lifecycle) for the whole bucket or a key prefix. This change affects cleanup, independent of how `ListMultipartUploads` discovers uploads.
 
 ## Bucket APIs {#bucket-apis}
 
@@ -114,6 +131,8 @@ PutObjectAcl
 - [DeleteBucketReplication](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html)
 
 ### Bucket Lifecycle {#bucket-lifecycle}
+
+**20261216.** [Incomplete-upload cleanup](/administration/object-management/create-lifecycle-management-expiration-rule/#abort-incomplete) accepts a positive `DaysAfterInitiation` and an optional prefix. A matching rule takes precedence over the global timeout. Read the rule back after writing it. An immediate transition is returned as `<Days>0</Days>`. Date-based transitions keep their dates.
 
 - [GetBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycle.html)
 - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)

@@ -4,7 +4,7 @@ url: "/zh/reference/minio-mc/mc-idp-ldap/"
 weight: 140
 icon: fa-solid fa-address-book
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-idp-ldap.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-idp-ldap"></a>
@@ -21,7 +21,7 @@ upstream_modified: false
 
 [`mc idp ldap`](#command-mc.idp.ldap) 命令用于管理第三方 [Active Directory 或 LDAP 身份与访问管理（IAM）集成](/zh/administration/identity-access-management/ad-ldap-access-management/#minio-external-identity-management-ad-ldap) 的配置。
 
-[`mc idp ldap`](#command-mc.idp.ldap) 命令可作为在 [设置 AD/LDAP 连接](/zh/operations/external-iam/configure-ad-ldap-external-identity-management/#minio-authenticate-using-ad-ldap-generic) 时使用环境变量的替代方案。它们仅支持 MinIO 部署。
+[`mc idp ldap`](#command-mc.idp.ldap) 命令可作为在 [设置 AD/LDAP 连接](/zh/operations/external-iam/configure-ad-ldap-external-identity-management/#minio-authenticate-using-ad-ldap-generic) 时使用环境变量的替代方案。它们使用 SILO 管理 API。对未修改的上游 MinIO 尽最大努力兼容。
 
 有关如何使用这些命令的教程，请参阅 [Active Directory / LDAP 访问管理](/zh/administration/identity-access-management/ad-ldap-access-management/#minio-external-identity-management-ad-ldap)。
 

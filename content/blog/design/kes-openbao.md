@@ -2,7 +2,7 @@
 title: "SILO, KES and OpenBao: Key Ownership and Recovery"
 linkTitle: "KES and OpenBao"
 date: 2026-10-18
-lastmod: 2026-10-26
+lastmod: 2026-12-16
 author: "PGSTY SILO Maintainers"
 summary: "Separate object encryption, key-service authorization and persistent root-key storage, with explicit upgrade and recovery checks."
 description: "Separate object encryption, key-service authorization and persistent root-key storage, with explicit upgrade and recovery checks."
@@ -12,7 +12,7 @@ draft: false
 url: "/blog/design/kes-openbao/"
 ---
 
-SILO integrates with external key-management systems through [PGSTY KES](https://github.com/pgsty/kes) (`MINIO_KMS_KES_ENDPOINT`). The current release is **[KES 20261026](/release/silo/20261026/#kes)** (built with Go 1.27.3 and updated cloud dependencies while retaining the API, configuration, and key formats described below); the earlier [PGSTY KES 20261018](/release/kes/20261018/) release (source [`2f7e741db905`](https://github.com/pgsty/kes/commit/2f7e741db905d7ea755967b29666657d819d7ad0)) migrated the KES AWS Secrets Manager backend to AWS SDK for Go v2 while preserving existing SILO/KES key formats and OpenBao KV v2 compatibility.
+SILO connects to [PGSTY KES](https://github.com/pgsty/kes) through `MINIO_KMS_KES_ENDPOINT`. The current release is [KES 20261216](/release/kes/20261216/). When upgrading from [20261207](/release/kes/20261207/), review cache lifetimes, read access to the migration destination and the [rollback limit for Transit key rotation](/release/kes/20261216/#transit). The earlier [SDK migration](#sdk) is documented below.
 
 ## Three services, three responsibilities {#architecture}
 
@@ -92,7 +92,7 @@ Configure TLS trust on SILO → KES and KES → OpenBao separately. KES authoriz
 
 | Layer / Configuration         | Failure mode                                                                                                                                                                                                           | Operational resolution                                                                                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OpenBao sealed or unreachable | Warm caches can allow some operations to continue temporarily, but uncached key lookups and fresh SILO restarts fail closed without falling back to plaintext storage.                                                 | Unseal OpenBao before starting or rolling SILO nodes, and verify recovery with a fresh process restart and actual object readback.                       |
+| OpenBao sealed or unreachable | In KES 20261216 a confirmed cached key can still serve decryption within its lifetime. Encryption and data-key generation require the backend.                                                                         | Restore the key store and verify both an old encrypted read and a new encrypted write.                                                                   |
 | KV v1 vs KV v2 mismatch       | Configuring `version: v1` against a KV v2 mount (or omitting `secret/data/...` and `secret/metadata/...` capabilities in the OpenBao ACL policy) returns `403 permission denied` or `404` on key creation and listing. | Set `engine: <mount>`, `version: v2`, and grant ACL capabilities on both `<mount>/data/<prefix>/*` and `<mount>/metadata/<prefix>/*`.                    |
 | Client certificate rotation   | Rotating `MINIO_KMS_KES_CERT_FILE` changes the SHA-256 certificate identity. If the new identity is not authorized in the KES policy before rollout, SILO fails KMS startup checks.                                    | Authorize both old and new certificate identities in KES before rotating SILO client certificates, then remove the old identity after rollout completes. |
 {.wide .expand}
@@ -113,8 +113,8 @@ The compatibility test matrix ([`testing/kms-compat.sh`](https://github.com/pgst
 ## Upgrade and recovery checks {#verification}
 
 1. Record the SILO and KES versions, key names, backend endpoint, and client certificate identities. Retain existing keys and backend backups until recovery has been verified.
-2. Read an existing encrypted object before upgrading and record its SHA-256 digest. Upgrade KES to the target [PGSTY KES 20261026](/release/silo/20261026/#kes) binary against the same persistent backend.
+2. Read an existing encrypted object and record its checksum. Upgrade all KES nodes against the same persistent store. Retain historical wrapping key versions and defer Transit rotation through the rollback window.
 3. Restart KES and SILO (clearing warm key caches), read the existing encrypted object, write a new encrypted object, and verify both digests using the deployment's production TLS identities and access policies.
-4. In an isolated rehearsal, test restoring the prior KES binary against the same key store, restart both services, and repeat encrypted object readback.
+4. On an isolated copy, rehearse rollback **before** rotating Transit. [KES 20261207 cannot read records wrapped with Transit key version 2 or later](/release/kes/20261216/#transit).
 
 For step-by-step configuration commands, see [Configure KES and OpenBao for Server-Side Encryption](/operations/server-side-encryption/configure-minio-kes/), the [KES reference configuration](https://github.com/pgsty/kes/blob/2f7e741db905d7ea755967b29666657d819d7ad0/server-config.yaml), and the [KES compatibility test suite](https://github.com/pgsty/kes/blob/2f7e741db905d7ea755967b29666657d819d7ad0/testing/kms-compat.sh).

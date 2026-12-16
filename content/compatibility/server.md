@@ -14,6 +14,15 @@ icon: fa-solid fa-server
 > [!WARNING]
 > **Read this before replacing a MinIO deployment.** The binary, package, service account, systemd unit, default local configuration directory, container path, Helm resource names, embedded Console, update behavior, several authorization decisions, and some error responses changed. Data disks and the `MINIO_*` configuration namespace did not receive a matching rename.
 
+## Server 20261216 upgrade checks {#maintenance-20261216}
+
+Follow the [server upgrade checklist](/release/silo/20261216/#upgrade) before switching either end of a mirror. The supported procedure is a coordinated stop and restart with the same build on every node.
+
+- **Inventories and expiration.** A regular object and a prefix of the same name can now both appear. Existing expiration, replication, accounting and recursive operations can reach newly visible keys. Rebuild inventories from page one. Review prefix-based incomplete-upload cleanup separately.
+- **Read and write outcomes.** An ambiguous latest version or part can cause a retryable error. After a write timeout, verify the object and version before repeating the request. A second write can create another version. Check [degraded reads and write preconditions](/release/silo/20261216/#degraded-reads).
+- **Operational checks.** Verify [readiness on each node](/operations/monitoring/healthcheck-probe/#startup-readiness-window), signed requests through the application endpoint, and the remaining redundancy before any further stop. Monitor LIST latency on wide directory trees and writes to heavily versioned keys.
+- **Applications.** Check [conditional copies, import timestamps, fan-out results and POST retries](/release/silo/20261216/#operations). If using OpenID UserInfo, confirm that both subjects match. Verify live mirrors and deletion acknowledgments separately.
+
 ## Server 20261207 upgrade checks {#maintenance-20261207}
 
 [Server 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`, source [`ce33110a0f5b`](https://github.com/pgsty/silo/commit/ce33110a0f5b7a16a162846ade0e1b07117266c8)) is published with Go `1.27.4`, embedded [Console v2.8.2](/release/console/2.8.2/), [mcli 20261207](/release/mc/20261207/), [silo-pkg v3.17.3](/release/pkg/3.17.3/), Helm chart `7.3.0`, and optional external [KES 20261207](/release/kes/20261207/). Upgrading standalone Console or `mcli` does not add these server-side repairs to older Server binaries:
@@ -158,10 +167,10 @@ replace github.com/minio/console => github.com/pgsty/silo-console ...
 replace github.com/minio/mc      => github.com/pgsty/mc ...
 ```
 
-The shared package is the deliberate exception. Direct consumption under its own module path started in [pkg v3.13.0](/release/pkg/3.13.0/), and every maintained component — including Server 20261207, Console v2.8.2, and mcli 20261207 (`v3.17.3`) as well as historical Server 20261112 (`v3.16.1`) — consumes it **directly**:
+Server 20261216, Console v2.8.5 and mcli 20261216 all require [silo-pkg v3.17.5](/release/pkg/3.17.5/) directly. The package has used its own module path since [v3.13.0](/release/pkg/3.13.0/). Server 20261207 used v3.17.3 and Server 20261112 used v3.16.1.
 
 ```go
-require github.com/pgsty/silo-pkg/v3 v3.17.3  // direct consumption since v3.13.0; no replace arrangement
+require github.com/pgsty/silo-pkg/v3 v3.17.5
 ```
 
 The historical `replace github.com/minio/pkg/v3 => ...` arrangement is retired; `github.com/minio/pkg/v3` now appears only as a legacy *indirect* dependency (via `colorjson`/`dperf`), separate from the maintained policy implementation. The upstream SDK `github.com/minio/minio-go/v7` is the other explicit exception: it is consumed directly from upstream at a verified commit, and the retired `silo-go` fork is not part of the maintained graph.

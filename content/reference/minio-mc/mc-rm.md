@@ -12,6 +12,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#versions)** `--rewind` on an exact S3 key removes the version selected at that time. Verify the ID with `--dry-run`. The literal ID `null` can identify data or a delete marker. An empty version selector and overlapping recursive removal roots are rejected. A nonempty local directory is excluded from a preview and fails explicit removal.
+
 The [`mc rm`](#command-mc.rm) command [removes objects](/administration/object-management/object-delete/#minio-object-delete) from a bucket on a MinIO deployment. To completely remove a bucket, use [`mc rb`](/reference/minio-mc/mc-rb/#command-mc.rb) instead.
 
 You can also use [`mc rm`](#command-mc.rm) against the local filesystem to produce similar results to the `rm` commandline tool.
@@ -68,8 +70,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.rm.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) of a MinIO deployment and the full path to the object to remove. For example:
@@ -102,15 +102,11 @@ mc rm ~/data/myoldobject.txt
 
 ##### `--bypass` {#mc.rm.-bypass}
 
-*mc-cmd*
-
 *Optional*
 
 Allows removing an object held under [GOVERNANCE](/administration/object-management/object-retention/#minio-object-locking-governance) object locking.
 
 ##### `--dangerous` {#mc.rm.-dangerous}
-
-*mc-cmd*
 
 *Optional*
 
@@ -129,15 +125,11 @@ Consider first running the command with the [`--dry-run`](#mc.rm.-dry-run) to va
 
 ##### `--dry-run` {#mc.rm.-dry-run}
 
-*mc-cmd*
-
 *Optional*
 
 Outputs the results of a command without actually removing any files. Use this flag to test that your command configuration removes only the objects you wish to remove.
 
 ##### `--force` {#mc.rm.-force}
-
-*mc-cmd*
 
 *Optional*
 
@@ -149,8 +141,6 @@ Allows running [`mc rm`](#command-mc.rm) with any of the following arguments:
 
 ##### `--incomplete, I` {#mc.rm.-incomplete}
 
-*mc-cmd*
-
 *Optional*
 
 Remove incomplete uploads for the specified object.
@@ -158,8 +148,6 @@ Remove incomplete uploads for the specified object.
 If any [`ALIAS`](#mc.rm.ALIAS) specifies a bucket, you **must** also specify [`--recursive`](#mc.rm.-recursive) and [`--force`](#mc.rm.-force).
 
 ##### `--newer-than` {#mc.rm.-newer-than}
-
-*mc-cmd*
 
 *Optional*
 
@@ -169,8 +157,6 @@ Defaults to `0` (all objects).
 
 ##### `--non-current` {#mc.rm.-non-current}
 
-*mc-cmd*
-
 *Optional*
 
 Removes all [non-current](/administration/object-management/object-versioning/#minio-bucket-versioning-delete) object versions from the specified [`ALIAS`](#mc.rm.ALIAS).
@@ -179,8 +165,6 @@ This option has no effect on buckets without [versioning](/administration/object
 
 ##### `--older-than` {#mc.rm.-older-than}
 
-*mc-cmd*
-
 *Optional*
 
 Remove object(s) older than the specified time limit. Specify a string in `#d#h#m#s` format. For example: `--older-than 1d2h3m4s`.
@@ -188,8 +172,6 @@ Remove object(s) older than the specified time limit. Specify a string in `#d#h#
 Defaults to `0` (all objects).
 
 ##### `--recursive, r` {#mc.rm.-recursive}
-
-*mc-cmd*
 
 *Optional*
 
@@ -205,8 +187,6 @@ Mutually exclusive with [`mc rm --version-id`](#mc.rm.-version-id)
 
 ##### `--rewind` {#mc.rm.-rewind}
 
-*mc-cmd*
-
 *Optional*
 
 Directs [`mc rm`](#command-mc.rm) to operate only on the object version(s) that existed at specified point-in-time.
@@ -218,15 +198,11 @@ Directs [`mc rm`](#command-mc.rm) to operate only on the object version(s) that 
 
 ##### `--stdin` {#mc.rm.-stdin}
 
-*mc-cmd*
-
 *Optional*
 
 Read object names or buckets from `STDIN`.
 
 ##### `--versions` {#mc.rm.-versions}
-
-*mc-cmd*
 
 *Optional*
 
@@ -237,8 +213,6 @@ Directs [`mc rm`](#command-mc.rm) to operate on all object versions that exist i
 Use [`--versions`](#mc.rm.-versions) and [`--rewind`](#mc.rm.-rewind) together to remove all object versions which existed at a specific point in time.
 
 ##### `--version-id, vid` {#mc.rm.-version-id}
-
-*mc-cmd*
 
 *Optional*
 

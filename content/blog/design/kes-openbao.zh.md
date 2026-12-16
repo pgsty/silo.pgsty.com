@@ -2,7 +2,7 @@
 title: "SILO、KES 与 OpenBao：密钥归属和恢复"
 linkTitle: "KES 与 OpenBao"
 date: 2026-10-18
-lastmod: 2026-10-26
+lastmod: 2026-12-16
 author: "PGSTY SILO 维护团队"
 summary: "区分对象加密、密钥服务授权与根密钥持久存储，并明确升级和恢复的验证方法。"
 description: "区分对象加密、密钥服务授权与根密钥持久存储，并明确升级和恢复的验证方法。"
@@ -12,7 +12,7 @@ draft: false
 url: "/zh/blog/design/kes-openbao/"
 ---
 
-SILO 通过 [PGSTY KES](https://github.com/pgsty/kes)（`MINIO_KMS_KES_ENDPOINT`）接入外部密钥管理系统。当前最新版本为 **[KES 20261026](/zh/release/silo/20261026/#kes)**（使用 Go 1.27.3 构建并更新云服务依赖，保持本文的 API、配置与密钥格式不变）；此前的 [PGSTY KES 20261018](/zh/release/kes/20261018/)（源码 [`2f7e741db905`](https://github.com/pgsty/kes/commit/2f7e741db905d7ea755967b29666657d819d7ad0)）完成了将 AWS Secrets Manager 后端迁移至 AWS SDK for Go v2 的主体改造。
+SILO 通过 `MINIO_KMS_KES_ENDPOINT` 连接 [PGSTY KES](https://github.com/pgsty/kes)。当前正式版为 [KES 20261216](/zh/release/kes/20261216/)。从 [20261207](/zh/release/kes/20261207/) 升级时，请核对缓存时限、迁移目标的读取权限以及 [Transit 密钥轮换对回退的限制](/zh/release/kes/20261216/#transit)。下文保留了早期的 [SDK 迁移说明](#sdk)。
 
 ## 三个服务的职责边界 {#architecture}
 
@@ -90,11 +90,11 @@ path "secret/metadata/kes/*" {
 
 部署时应分别配置 SILO → KES 与 KES → OpenBao 两段链路的 TLS 信任。KES 依据客户端证书的 SHA-256 摘要（`kes identity of <cert>`）授权 SILO 访问指定密钥名；OpenBao 则通过 AppRole 授权 KES 后端身份。
 
-| 层级 / 配置项                        | 故障表现                                                                                                                                                  | 运维处置                                                                                                                            |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| OpenBao 处于封存（Sealed）或中断状态 | 内存热缓存可能允许部分操作短暂继续，但未命中缓存的密钥请求或重启后的新 SILO 进程会立即失败（Fail-Closed），绝不会降级为明文存储。                         | 在启动或重启依赖 KMS 的 SILO 节点前先解封 OpenBao；执行恢复验证时必须重启进程清空热缓存并实际回读对象。                             |
-| KV v1 与 KV v2 配置不匹配            | 对 KV v2 挂载点配置 `version: v1`（或 OpenBao ACL 策略未同时授权 `data/` 与 `metadata/` 路径）会在创建或列举密钥时返回 `403 permission denied` 或 `404`。 | 显式设置 `engine: <mount>`、`version: v2`，并在 OpenBao 策略中同时授权 `<mount>/data/<prefix>/*` 与 `<mount>/metadata/<prefix>/*`。 |
-| 客户端证书轮换                       | 轮换 `MINIO_KMS_KES_CERT_FILE` 会改变客户端证书的 SHA-256 Identity。若新 Identity 未提前加入 KES 策略，SILO 启动自检将失败。                              | 轮换证书前先在 KES 策略中同时保留旧、新两个 Identity；待所有 SILO 节点切换至新证书后再移除旧 Identity。                             |
+| 层级 / 配置项              | 故障表现                                                                                                                                                  | 运维处置                                                                                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| OpenBao 处于封存或中断状态 | KES 20261216 在缓存有效期内仍可使用已确认的密钥解密。加密和生成数据密钥需要访问后端。                                                                     | 恢复密钥存储，分别验证历史对象读取和新加密写入。                                                                                    |
+| KV v1 与 KV v2 配置不匹配  | 对 KV v2 挂载点配置 `version: v1`（或 OpenBao ACL 策略未同时授权 `data/` 与 `metadata/` 路径）会在创建或列举密钥时返回 `403 permission denied` 或 `404`。 | 显式设置 `engine: <mount>`、`version: v2`，并在 OpenBao 策略中同时授权 `<mount>/data/<prefix>/*` 与 `<mount>/metadata/<prefix>/*`。 |
+| 客户端证书轮换             | 轮换 `MINIO_KMS_KES_CERT_FILE` 会改变客户端证书的 SHA-256 Identity。若新 Identity 未提前加入 KES 策略，SILO 启动自检将失败。                              | 轮换证书前先在 KES 策略中同时保留旧、新两个 Identity；待所有 SILO 节点切换至新证书后再移除旧 Identity。                             |
 {.wide .expand}
 
 请妥善保管持久化密钥库备份、KES 配置、TLS 信任根、身份与策略配置以及 OpenBao 解封恢复材料，并在演练中验证恢复后的密钥名称与密钥值完全一致。KES 开发模式（内存模式）仅将密钥保存在进程内存中，严禁用于持久化加密存储。
@@ -114,8 +114,8 @@ path "secret/metadata/kes/*" {
 ## 升级与恢复检查 {#verification}
 
 1. 记录当前 SILO 与 KES 版本、主密钥名称、后端端点及客户端证书 Identity，并在确认恢复成功前保留既有密钥与后端备份。
-2. 变更前读取一个既有加密对象并记录其预期摘要（Digest）；基于同一持久化后端将 KES 升级为 [PGSTY KES 20261026](/zh/release/silo/20261026/#kes) 二进制。
+2. 读取一个已有加密对象并记录校验和。保留原持久化存储，升级所有 KES 节点。保留历史包装密钥版本，回退窗口内暂缓 Transit 轮换。
 3. 重启 KES 与 SILO（清空热缓存），读取旧加密对象、写入新加密对象并校验两者摘要，验证生产环境实际使用的 TLS 身份与访问策略。
-4. 在隔离演练环境中，基于同一密钥存储恢复旧版 KES 二进制，重启两项服务并重复验证加密对象回读。
+4. 在隔离副本上演练回退，务必在轮换 Transit **之前**完成。[KES 20261207 无法读取由 Transit 第 2 版及以后密钥包装的记录](/zh/release/kes/20261216/#transit)。
 
 分步配置与运维命令详见[配置 KES 与 OpenBao 服务端加密指南](/zh/operations/server-side-encryption/configure-minio-kes/)、[KES 参考配置](https://github.com/pgsty/kes/blob/2f7e741db905d7ea755967b29666657d819d7ad0/server-config.yaml)以及 [KES 兼容性测试脚本](https://github.com/pgsty/kes/blob/2f7e741db905d7ea755967b29666657d819d7ad0/testing/kms-compat.sh)。

@@ -1,13 +1,25 @@
 {{- $zh := .zh -}}
 {{- $product := . -}}
 {{- $console := eq .id "console" -}}
+{{- $linuxArch := slice "amd64" "arm64" -}}
+{{- if $console -}}
+  {{- $linuxArch = $linuxArch | append "arm" -}}
+{{- end -}}
 <section class="download-product-section" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
   <div class="landing-container">
     <div class="download-section-head" data-reveal>
       <div>
         <p class="section-eyebrow"><span class="silkscreen">{{ if $console }}03 / WEB CONSOLE{{ else }}04 / KEY ENCRYPTION SERVICE{{ end }}</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
         <h2 id="{{ .id }}-title">{{ .name }}</h2>
-        <p>{{ if $console }}{{- $pubServer := hugo.Data.releases.server -}}{{- if not $pubServer.published -}}{{- $pubServer = hugo.Data.releases.published_server -}}{{- end -}}{{- $embeddedConsole := $pubServer.embedded_console | default .tag -}}{{ if $zh }}独立部署的 SILO 管理控制台。SILO Server {{ replace $pubServer.date "-" "" }} 已内嵌 Console {{ $embeddedConsole }}；需要单独部署或独立升级控制台时，选择以下安装方式。{{ else }}The standalone SILO administration console. SILO Server {{ replace $pubServer.date "-" "" }} already embeds Console {{ $embeddedConsole }}; use these options when deploying or upgrading Console separately.{{ end }}{{ else }}{{ if $zh }}按需独立部署的外部密钥服务，为 SILO 服务端加密提供密钥管理，并可连接 OpenBao 等密钥存储。{{ else }}An optional external key service for SILO server-side encryption, with support for key stores such as OpenBao.{{ end }}{{ end }}</p>
+        {{- if $console -}}
+          {{- $pubServer := hugo.Data.releases.server -}}
+          {{- if not $pubServer.published -}}
+            {{- $pubServer = hugo.Data.releases.published_server -}}
+          {{- end -}}
+          <p>{{ if $zh }}SILO Server {{ replace $pubServer.date "-" "" }} 已内嵌 Console {{ $pubServer.embedded_console }}。需要独立部署时，请查看<a href="{{ .notes }}">独立控制台升级说明</a>。{{ else }}SILO Server {{ replace $pubServer.date "-" "" }} embeds Console {{ $pubServer.embedded_console }}. For a separate installation, read the <a href="{{ .notes }}">standalone Console release notes</a>.{{ end }}</p>
+        {{- else -}}
+          <p>{{ if $zh }}KES 是独立部署的可选密钥服务。使用 OpenBao 或 Vault 时，轮换密钥前请查看<a href="{{ .notes }}">迁移与回退说明</a>。{{ else }}KES is an optional, separately deployed key service. Review the <a href="{{ .notes }}">migration and rollback notes</a> before rotating a wrapping key in OpenBao or Vault.{{ end }}</p>
+        {{- end -}}
       </div>
       <a class="version-card" href="https://github.com/pgsty/{{ .repo }}/releases/tag/{{ .tag }}" target="_blank" rel="noopener">
         <span>{{ if $zh }}当前版本{{ else }}CURRENT VERSION{{ end }}</span>
@@ -95,19 +107,21 @@ docker run --rm docker.io/pgsty/{{ .repo }}:{{ .dockerTag }} --version</code></p
           </div>
           <p class="method-lead">{{ if $zh }}适合离线安装、固定版本与自行管理服务的部署。下载并解压对应归档后，按配置文档启动服务。{{ else }}Use these archives for offline installation, pinned versions, and services you manage yourself. Extract the archive for your platform, then follow the configuration guide to start the service.{{ end }}</p>
           <div class="binary-grid">
-            {{ range slice (dict "os" "linux" "platform" "linux" "label" "Linux" "icon" "linux" "arch" (slice "amd64" "arm64")) (dict "os" "darwin" "platform" "macos" "label" "macOS" "icon" "apple" "arch" (slice "amd64" "arm64")) (dict "os" "windows" "platform" "windows" "label" "Windows" "icon" "windows" "arch" $product.windowsArch) }}
+            {{ range slice (dict "os" "linux" "platform" "linux" "label" "Linux" "icon" "linux" "arch" $linuxArch) (dict "os" "darwin" "platform" "macos" "label" "macOS" "icon" "apple" "arch" (slice "amd64" "arm64")) (dict "os" "windows" "platform" "windows" "label" "Windows" "icon" "windows" "arch" $product.windowsArch) }}
             {{ $platform := . }}
             {{ $format := cond (eq .os "windows") $product.windowsFormat "tar.gz" }}
             <article class="binary-platform" data-platform="{{ .platform }}">
-              <div><span class="platform-icon"><i class="fab fa-{{ .icon }}" aria-hidden="true"></i></span><h4>{{ .label }}</h4><small>{{ if eq .os "darwin" }}Intel / Apple Silicon{{ else if eq (len .arch) 1 }}x86_64{{ else }}x86_64 / ARM64{{ end }} · {{ $format }}</small></div>
+              <div><span class="platform-icon"><i class="fab fa-{{ .icon }}" aria-hidden="true"></i></span><h4>{{ .label }}</h4><small>{{ if eq .os "darwin" }}Intel / Apple Silicon{{ else if eq (len .arch) 1 }}x86_64{{ else }}x86_64 / ARM64{{ if in .arch "arm" }} / ARM{{ end }}{{ end }} · {{ $format }}</small></div>
               {{ range .arch }}
               {{ $archive := printf $product.archive $platform.os . $format }}
-              <a href="{{ $product.base }}/{{ $archive }}" target="_blank" rel="noopener"><b>{{ if eq $platform.os "darwin" }}{{ if eq . "amd64" }}Intel{{ else }}Apple Silicon{{ end }}{{ else if eq . "amd64" }}x86_64{{ else }}ARM64{{ end }}</b><small>{{ $archive }}</small><i class="fas fa-download" aria-hidden="true"></i></a>
+              <a href="{{ $product.base }}/{{ $archive }}" target="_blank" rel="noopener"><b>{{ if eq $platform.os "darwin" }}{{ if eq . "amd64" }}Intel{{ else }}Apple Silicon{{ end }}{{ else if eq . "amd64" }}x86_64{{ else if eq . "arm" }}ARM (32-bit){{ else }}ARM64{{ end }}</b><small>{{ $archive }}</small><i class="fas fa-download" aria-hidden="true"></i></a>
               {{ end }}
             </article>
             {{ end }}
           </div>
-          <div class="package-footer"><a href="{{ .base }}/{{ .checksums }}" target="_blank" rel="noopener"><i class="fas fa-fingerprint" aria-hidden="true"></i> SHA-256 {{ if $zh }}归档校验和{{ else }}archive checksums{{ end }}</a></div>
+          <div class="package-footer"><a href="{{ .base }}/{{ .checksums }}" target="_blank" rel="noopener"><i class="fas fa-fingerprint" aria-hidden="true"></i> SHA-256 {{ if $zh }}归档校验和{{ else }}archive checksums{{ end }}</a>
+            {{ with .sourceArchive }}<a href="{{ $product.base }}/{{ . }}" target="_blank" rel="noopener"><i class="fas fa-file-archive" aria-hidden="true"></i> {{ if $zh }}源码归档{{ else }}Source archive{{ end }} · tar.gz</a>{{ end }}
+          </div>
         </section>
       </div>
     </div>

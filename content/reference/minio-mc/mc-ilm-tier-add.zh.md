@@ -3,7 +3,7 @@ title: "mc ilm tier add"
 url: "/zh/reference/minio-mc/mc-ilm-tier-add/"
 weight: 10
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-ilm-tier-add.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-ilm-tier-add"></a>
@@ -99,9 +99,9 @@ mc ilm tier add TIER_TYPE                    \
                 [--use-aws-role^]            \
                 [--aws-role-arn^]            \
                 [--aws-web-identity-file^]   \
-                [--azure-sp-tenant-id^]      \
-                [--azure-sp-client-id^]      \
-                [--azure-sp-client-secret^]  \
+                [--az-sp-tenant-id^]      \
+                [--az-sp-client-id^]      \
+                [--az-sp-client-secret^]  \
                 [--account-name value^]      \
                 [--account-key value^]       \
                 [--credentials-file value^]  \
@@ -337,7 +337,7 @@ MinIO 应用于转换到远程存储桶对象的 storage class（在 Microsoft A
 
 该选项仅在 [`TIER_TYPE`](#mc.ilm.tier.add.TIER_TYPE) 为 `s3` **且** 源端是 Amazon EKS 上的 MinIO pod 时生效。
 
-##### `--azure-sp-tenant-id` {#mc.ilm.tier.add.-azure-sp-tenant-id}
+##### `--az-sp-tenant-id` {#mc.ilm.tier.add.-azure-sp-tenant-id}
 
 *mc-cmd*
 
@@ -347,7 +347,7 @@ MinIO 应用于转换到远程存储桶对象的 storage class（在 Microsoft A
 
 该选项仅在 [`TIER_TYPE`](#mc.ilm.tier.add.TIER_TYPE) 为 `azure` 且使用 service principal 身份登录时生效。 对 `TIER_TYPE` 的任何其他取值，该选项均无效。
 
-##### `--azure-sp-client-id` {#mc.ilm.tier.add.-azure-sp-client-id}
+##### `--az-sp-client-id` {#mc.ilm.tier.add.-azure-sp-client-id}
 
 *mc-cmd*
 
@@ -357,7 +357,7 @@ MinIO 应用于转换到远程存储桶对象的 storage class（在 Microsoft A
 
 该选项仅在 [`TIER_TYPE`](#mc.ilm.tier.add.TIER_TYPE) 为 `azure` 且使用 service principal 身份登录时生效。 对 `TIER_TYPE` 的任何其他取值，该选项均无效。
 
-##### `--azure-sp-client-secret` {#mc.ilm.tier.add.-azure-sp-client-secret}
+##### `--az-sp-client-secret` {#mc.ilm.tier.add.-azure-sp-client-secret}
 
 *mc-cmd*
 
@@ -435,9 +435,7 @@ mc ilm tier add azure myminio AZTIER --account-name ACCOUNT-NAME --account-key A
 
 ### S3 兼容性 {#id24}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。
 
 ## 所需权限 {#id25}
 

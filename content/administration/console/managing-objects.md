@@ -7,7 +7,9 @@ upstream_modified: true
 ---
 
 > [!NOTE]
-> **Console 2.5.1 – 2.8.2 updates:** The Tasks drawer tracks bounded transfers and bulk operations (canceling a task stops remaining batches without rolling back completed mutations); Text/Markdown/CSV previews display a notice when truncated at `1 MiB`; ZIP preview failures before the first response byte preserve the upstream S3 error status; and sorting, filtering, and Select All operate on the currently loaded page ([Console 2.5.1](/release/console/2.5.1/#objects)). [Console 2.6.0](/release/console/2.6.0/) adds on-demand folder size scans, bucket usage refresh with optional PostgreSQL worker persistence, pre-create bucket validation, and exact integer quota math. [Console 2.7.0](/release/console/2.7.0/) expands the interface to ten languages, enables **Calculate folder sizes** and SSE-C decryption-key copy over plain HTTP (`http://<ip>:9001`), rejects malformed or truncated multipart uploads with HTTP `400`, and fixes `console usage-worker` TLS trust, slice-summed scan budgets, shutdown/deletion persistence, and `HTTP 429` busy-scanner retries. [Console v2.8.2](/release/console/2.8.2/) (embedded in [SILO Server 20261207](/release/silo/20261207/)) sizes **Buckets** table columns from the rendered table container width (`ResizeObserver`) with symmetric scrollbar gutters ([`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)) and preserves modal dialog instances across immediate `Escape` dismissal.
+> **[Console 2.8.5](/release/console/2.8.5/).** If folder totals look stale after the upgrade, check the [last completed usage scan](#usage-scans). A live object listing and a stored scan total can have different timestamps.
+>
+> **Console 2.5.1 – 2.8.5 updates:** The Tasks drawer tracks bounded transfers and bulk operations (canceling a task stops remaining batches without rolling back completed mutations); Text/Markdown/CSV previews display a notice when truncated at `1 MiB`; ZIP preview failures before the first response byte preserve the upstream S3 error status; and sorting, filtering, and Select All operate on the currently loaded page ([Console 2.5.1](/release/console/2.5.1/#objects)). [Console 2.6.0](/release/console/2.6.0/) adds on-demand folder size scans, bucket usage refresh with optional PostgreSQL worker persistence, pre-create bucket validation, and exact integer quota math. [Console 2.7.0](/release/console/2.7.0/) expands the interface to ten languages, enables **Calculate folder sizes** and SSE-C decryption-key copy over plain HTTP (`http://<ip>:9001`), rejects malformed or truncated multipart uploads with HTTP `400`, and fixes `silo-console usage-worker` TLS trust, slice-summed scan budgets, shutdown/deletion persistence, and `HTTP 429` busy-scanner retries. [Console v2.8.5](/release/console/2.8.5/) (embedded in [SILO Server 20261216](/release/silo/20261216/)) sizes **Buckets** table columns from the rendered table container width (`ResizeObserver`) with symmetric scrollbar gutters ([`silo-console#98`](https://github.com/pgsty/silo-console/issues/98)) and preserves modal dialog instances across immediate `Escape` dismissal.
 
 <a id="managing-objects"></a>
 <a id="minio-console-managing-objects"></a>
@@ -24,7 +26,7 @@ You can use the MinIO Console to perform several of the bucket and object manage
 
 In [SILO Server 20261026](/release/silo/20261026/#server-20261026) and later, Console's `account-info` request reads the live bucket inventory so refreshing after creating or deleting a bucket immediately reflects the updated list (bucket usage totals remain scanner-derived). Server 20261018 serves a cached bucket inventory.
 
-Since [Console v2.7.0](/release/console/2.7.0/) (and in current [Console v2.8.2](/release/console/2.8.2/), embedded in [SILO Server 20261207](/release/silo/20261207/)), **Calculate folder sizes** and the SSE-C decryption-key copy button work over plain HTTP (`http://<ip>:9001`) without requiring a browser secure context, and malformed or truncated multipart uploads return a `400` client error instead of panicking the request handler.
+Since [Console v2.7.0](/release/console/2.7.0/) (including the published [Console v2.8.5](/release/console/2.8.5/), embedded in [SILO Server 20261216](/release/silo/20261216/)), **Calculate folder sizes** and the SSE-C decryption-key copy button work over plain HTTP (`http://<ip>:9001`) without requiring a browser secure context, and malformed or truncated multipart uploads return a `400` client error instead of panicking the request handler.
 
 The Object Browser lists the buckets and objects the authenticated user has access to on the deployment.
 
@@ -130,6 +132,8 @@ The tiering tab allows users with the appropriate permissions to:
 
 ## Usage scans (Console v2.6.0+) {#usage-scans}
 
+**[Console 2.8.5](/release/console/2.8.5/#usage).** When the first result arrives late, a worker can process a bounded number of additional entries before switching buckets. It records progress between complete object histories. The cumulative `CONSOLE_USAGE_SCAN_TIMEOUT` still applies. After requesting a refresh, compare the last successful scan time with the request time before using the displayed totals.
+
 > [!NOTE]
 > **Component availability:** This section describes the usage scan and bucket refresh functionality shipped in [Console v2.6.0](/release/console/2.6.0/) ([PR #70](https://github.com/pgsty/silo-console/pull/70)) and updated in [Console v2.7.0](/release/console/2.7.0/) (`4e91ae506e70`). [SILO Server 20261109](/release/silo/20261109/) embeds [Console v2.7.0](/release/console/2.7.0/) (`4e91ae506e70`); Server `20261026` embeds Console `v2.5.1`. Updating standalone Console does not replace the Console embedded in an older `silo` binary. The supported integration target is `pgsty/silo`; upstream MinIO compatibility is best effort.
 
@@ -226,15 +230,22 @@ navigation; no background folder scan starts merely by browsing.
 
 #### Optional persistent worker {#optional-persistent-worker}
 
+The [standalone package](/download/#console) installs `silo-console`. The container image starts `/console` directly. Pass `usage-worker` after the image name to run the worker. These commands display help without starting a scan.
+
+```shell
+silo-console usage-worker --help
+docker run --rm pgsty/silo-console:v2.8.5 usage-worker --help
+```
+
 For durable bucket refresh and automatic updates, provide
 `CONSOLE_USAGE_DATABASE_URL` to the Console and run **the same build** as
-`console usage-worker`. PostgreSQL is required only for this optional mode. The
+`silo-console usage-worker`. PostgreSQL is required only for this optional mode. The
 worker owns schema migrations and needs CREATE in its dedicated database's
 public schema. Browser processes never migrate in response to a request. Use a
 verified TLS database URI and a bounded connection pool. Keep worker credentials
 out of browser processes.
 
-The worker verifies the storage endpoint like `console server`: it trusts the
+The worker verifies the storage endpoint like `silo-console server`: it trusts the
 system roots, every certificate under `certs/CAs` in `--certs-dir` and Console's
 `public.crt`, and honors `CONSOLE_MINIO_SERVER_TLS_SKIP_VERIFY` for the
 `CONSOLE_MINIO_SERVER` origin only. It only reads that directory; it neither
@@ -271,8 +282,8 @@ between bounded time slices; pagination resumes only after a whole object key
 and all its versions, so a key spanning multiple version pages is not skipped.
 Stopping a worker persists pending bucket mutations (`082b23700`) and returns in-progress scans to the queue with their
 checkpoints so another worker resumes them immediately. When upgrading, stop all
-older workers before starting `2.7.0` workers: since 2.7.0 the active listing budget (`CONSOLE_USAGE_SCAN_TIMEOUT`, summed across slices without counting queue wait) is saved
-in the checkpoint, and older workers discard it.
+older workers before starting `2.8.5` workers. Since 2.7.0 the active listing budget (`CONSOLE_USAGE_SCAN_TIMEOUT`, summed across slices without counting queue wait) is saved
+in the checkpoint, and workers older than 2.7.0 discard it.
 
 The live notification subscription has **no durable replay guarantee**. Startup
 and reconnect invalidate existing totals for reconciliation. Frequent bucket

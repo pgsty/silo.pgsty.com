@@ -22,7 +22,7 @@ upstream_modified: true
 
 [`mc idp openid`](#command-mc.idp.openid) 命令允许你管理第三方 [OpenID 身份与访问管理（IAM）集成](/zh/administration/identity-access-management/oidc-access-management/#minio-external-identity-management-openid) 的配置。
 
-在 [设置 OpenID 连接](/zh/operations/external-iam/configure-openid-external-identity-management/#minio-external-identity-management-openid-configure) 时，可通过定义配置项作为使用环境变量的替代方式。[`mc idp openid`](#command-mc.idp.openid) 命令仅支持 MinIO 部署。
+在 [设置 OpenID 连接](/zh/operations/external-iam/configure-openid-external-identity-management/#minio-external-identity-management-openid-configure) 时，可通过定义配置项作为使用环境变量的替代方式。[`mc idp openid`](#command-mc.idp.openid) 命令使用 SILO 管理 API。对未修改的上游 MinIO 尽最大努力兼容。
 
 > [!NOTE]
 > **说明**
@@ -55,8 +55,6 @@ upstream_modified: true
 ## 语法 {#syntax}
 
 #### `add` {#mc.idp.openid.add}
-
-*mc-cmd*
 
 为 OpenID 提供方创建一组新的配置。
 
@@ -97,8 +95,6 @@ mc [GLOBALFLAGS] idp openid add               \
 
 #### `update` {#mc.idp.openid.update}
 
-*mc-cmd*
-
 修改 OpenID 提供方现有的一组配置。
 
 {{< tabs group="tab1-tab2" >}}
@@ -132,8 +128,6 @@ mc [GLOBALFLAGS] idp openid update           \
 
 #### `rm, remove` {#mc.idp.openid.rm}
 
-*mc-cmd*
-
 移除 OpenID 提供方现有的一组配置。
 
 {{< tabs group="tab1-tab2" >}}
@@ -160,8 +154,6 @@ mc [GLOBALFLAGS] idp openid rm          \
 
 #### `ls, list` {#mc.idp.openid.ls}
 
-*mc-cmd*
-
 输出 OpenID 提供方现有配置集列表。
 
 {{< tabs group="tab1-tab2" >}}
@@ -184,8 +176,6 @@ mc [GLOBALFLAGS] idp openid ls ALIAS
 {{< /tabs >}}
 
 #### `info` {#mc.idp.openid.info}
-
-*mc-cmd*
 
 输出 OpenID 提供方现有服务器配置集中定义的一组值。
 
@@ -212,8 +202,6 @@ mc [GLOBALFLAGS] idp openid info        \
 {{< /tabs >}}
 
 #### `enable` {#mc.idp.openid.enable}
-
-*mc-cmd*
 
 开始使用 OpenID 提供方现有的一组配置。
 
@@ -242,8 +230,6 @@ mc [GLOBALFLAGS] idp openid enable     \
 {{< /tabs >}}
 
 #### `disable` {#mc.idp.openid.disable}
-
-*mc-cmd*
 
 停止使用 OpenID 提供方的一组配置。
 

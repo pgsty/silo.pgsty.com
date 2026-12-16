@@ -1,7 +1,7 @@
 ---
 title: "PGSTY SILO 文档"
 linkTitle: "文档"
-description: "SILO 20261207、Console 2.8.2、mcli 20261207、silo-pkg 3.17.3 与 KES 20261207 双语文档总入口。"
+description: "SILO 20261216 正式版文档，涵盖安装、升级、运维、S3 API、Console、mcli 与 KES。"
 url: "/zh/docs/"
 weight: 1
 type: docs

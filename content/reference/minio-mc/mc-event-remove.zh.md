@@ -17,42 +17,15 @@ upstream_modified: true
 
 ## 语法 {#syntax}
 
-[`mc event rm`](#command-mc.event.rm) 命令用于从存储桶中移除事件通知触发器。
-
-[`mc event remove`](#command-mc.event.remove) 命令与 [`mc event rm`](#command-mc.event.rm) 功能等效。
-
-{{< tabs group="example-syntax" >}}
-{{< tab label="EXAMPLE" value="example" >}}
-以下命令会在 `myminio` MinIO 部署的 `mydata` 存储桶上， 移除指定 [bucket notification target](/zh/administration/monitoring/bucket-notifications/#minio-bucket-notifications) 的已配置事件通知：
+`mc event rm`（也可写作 `mc event remove`）移除指定桶的事件通知。[mcli 20261216](/zh/release/mc/20261216/#scripting) 支持以下两种互斥的用法。
 
 ```shell
-mc event rm myminio/mydata arn:aws:sqs::primary:target
-```
-{{< /tab >}}
-{{< tab label="SYNTAX" value="syntax" >}}
-命令语法如下：
-
-```shell
-mc [GLOBALFLAGS] event remove        \
-                 ALIAS               \
-                 [ARN]               \
-                 [--event "string"]  \
-                 [--force]           \
-                 [--prefix "string"] \
-                 [--suffix "string"]
+mc [GLOBALFLAGS] event rm ALIAS/BUCKET ARN [--event EVENTS] [--prefix PREFIX] [--suffix SUFFIX]
+mc [GLOBALFLAGS] event rm ALIAS/BUCKET --force
 ```
 
-- 方括号 `[]` 表示可选参数。
-- 同一行中的参数彼此相互依赖。
-- 使用管道符 `|` 分隔的参数彼此互斥。
-
-请先将示例复制到文本编辑器中并按需修改，再在终端 / shell 中运行命令。
-{{< /tab >}}
-{{< /tabs >}}
-
-```shell
-mc [GLOBALFLAGS] event remove [FLAGS] ALIAS ARN
-```
+> [!WARNING]
+> `--force` 会移除**桶上的所有通知**，不能与 ARN、`--event`、`--prefix` 或 `--suffix` 一起使用。变更前请先用 [`mc event ls`](/zh/reference/minio-mc/mc-event-list/#command-mc.event.ls) 核对当前配置。没有 `--force` 时，遗漏 ARN 或传入空 ARN 都会报错。
 
 <a id="id3" data-td-print-local></a>
 
@@ -60,89 +33,27 @@ mc [GLOBALFLAGS] event remove [FLAGS] ALIAS ARN
 
 ##### `ALIAS` {#mc.event.rm.ALIAS}
 
-*mc-cmd*
-
-*Required*
-
-用于移除事件通知的 S3 服务 [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 和存储桶。 例如：
-
-```shell
-mc event rm play/mybucket
-```
+指定已配置的[别名](/zh/reference/minio-mc/mc-alias-set/#alias)和桶名，例如 `mysilo/reports`。
 
 ##### `ARN` {#mc.event.rm.ARN}
 
-*mc-cmd*
-
-*Required*
-
-通知目标的 [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns)。
-
-MinIO 服务器在启动时会为每个已配置的通知目标输出一个 ARN。 更多信息请参见 [存储桶通知](/zh/administration/monitoring/bucket-notifications/#minio-bucket-notifications)。
-
-可在存储桶上运行 [`mc event ls`](/zh/reference/minio-mc/mc-event-list/#command-mc.event.ls) 获取 ARN。
+要移除指定目标的通知，请从 `mc event ls ALIAS/BUCKET` 复制完整的通知 ARN，同时保留用于识别该规则的事件类型和键名过滤条件。
 
 ##### `--event` {#mc.event.rm.-event}
 
-*mc-cmd*
-
-*Optional*
-
-添加事件时指定的事件类型。 这些条目 **必须** 与添加事件时使用的值一致。 如果没有事件与事件类型列表匹配，命令将返回 `no notification configuration matched` 错误。
-
-使用逗号 `,` 分隔可指定多个事件。 支持的事件类型请参见 [支持的存储桶事件](/zh/reference/minio-mc/mc-event-add/#mc-event-supported-events)。
-
-默认移除 [`ALIAS`](#mc.event.rm.ALIAS) 存储桶中、与 [`ARN`](#mc.event.rm.ARN) 通知目标关联且对所有事件类型触发的事件。
-
-可通过在存储桶上运行 [`mc event ls`](/zh/reference/minio-mc/mc-event-list/#command-mc.event.ls) 获取所使用的事件类型。 使用下表将命令输出中的事件类型转换为 [`mc event rm`](#command-mc.event.rm) 命令所需的条目：
-
-| `mv event ls` 的输出 | 要使用的事件类型 |
-| -------------------- | ---------------- |
-| `s3:objectAccessed`  | `get`            |
-| `s3:objectCreated`   | `put`            |
-| `s3:objectRemoved`   | `delete`         |
-
-例如，如果 `mc event ls` 返回如下内容：
-
-```shell
-arn:minio:sqs::mytest:webhook   s3:ObjectAccessed:*,s3:ObjectCreated:*   Filter:
-```
-
-使用以下命令移除该事件：
-
-```shell
-mc event rm alias/bucket arn:minio:sqs::mytest:webhook --event get,put
-```
-
-事件类型的顺序无关紧要，只需包含与该事件中已有类型相同的条目即可。
+使用创建规则时指定的[事件类型](/zh/reference/minio-mc/mc-event-add/#mc-event-supported-events)，多个类型用逗号分隔。例如，`get,put` 对应访问和创建两类事件。显式传入空的 `--event` 值无效。找不到匹配规则时会报错。
 
 ##### `--force` {#mc.event.rm.-force}
 
-*mc-cmd*
-
-*Optional*
-
-移除 [`ALIAS`](#mc.event.rm.ALIAS) 存储桶中与 [`ARN`](#mc.event.rm.ARN) 通知目标关联的所有事件。
+仅与桶路径一起使用，不附加 ARN 或过滤条件。此操作会清空整个桶的通知配置，请先保存现有规则。
 
 ##### `--prefix` {#mc.event.rm.-prefix}
 
-*mc-cmd*
-
-*Optional*
-
-命令移除存储桶通知时使用的存储桶前缀。
-
-例如，若 [`ALIAS`](#mc.event.rm.ALIAS) 为 `play/mybucket`，且 [`--prefix`](#mc.event.rm.-prefix) 为 `photos`，则命令仅移除 `play/mybucket/photos`.
+匹配规则中配置的对象键名前缀，例如 `reports/`。
 
 ##### `--suffix` {#mc.event.rm.-suffix}
 
-*mc-cmd*
-
-*Optional*
-
-命令移除存储桶通知时使用的存储桶后缀。
-
-例如，若 [`ALIAS`](#mc.event.rm.ALIAS) 为 `play/mybucket`，且 [`--suffix`](#mc.event.rm.-suffix) 为 `.jpg`，则命令仅移除 `play/mybucket/*.jpg`.
+匹配规则中配置的对象键名后缀，例如 `.csv`。
 
 <a id="id4" data-td-print-local></a>
 
@@ -156,27 +67,15 @@ mc event rm alias/bucket arn:minio:sqs::mytest:webhook --event get,put
 
 <a id="id6" data-td-print-local></a>
 
-### 从存储桶中移除事件通知 {#remove-event-notifications-from-a-bucket}
+### 移除桶中的指定通知 {#remove-event-notifications-from-a-bucket}
 
-{{< tabs group="tab1-tab2" >}}
-{{< tab label="示例" value="tab1" >}}
-以下命令会移除某个存储桶上的所有事件通知触发器。 该命令假设 MinIO 部署中至少配置了一个 [bucket notification target](/zh/administration/monitoring/bucket-notifications/#minio-bucket-notifications):
+先查看规则，再填入实际部署返回的 ARN 和过滤条件。下面的示例移除匹配的 Webhook 通知，并重新列举剩余规则。
 
 ```shell
-mc event rm myminio/mydata arn:minio:sqs::primary:webhook
+mc event ls mysilo/reports
+mc event rm mysilo/reports arn:minio:sqs::primary:webhook --event get,put
+mc event ls mysilo/reports
 ```
-{{< /tab >}}
-{{< tab label="语法" value="tab2" >}}
-```shell
-mc event rm ALIAS ARN
-```
-
-- 将 `ALIAS` 替换为要在其上添加存储桶通知事件的 MinIO 部署 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)。例如：
-
-  `myminio/mydata`
-- 将 `ARN` 替换为通知目标 [`ARN`](/zh/reference/minio-mc/mc-event-add/#mc.event.add.ARN).
-{{< /tab >}}
-{{< /tabs >}}
 
 <a id="id7" data-td-print-local></a>
 
@@ -186,6 +85,4 @@ mc event rm ALIAS ARN
 
 ### S3 兼容性 {#s3-compatibility}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

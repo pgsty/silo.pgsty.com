@@ -12,6 +12,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#versions)** `--versions` displays delete markers. A snapshot with a current delete marker does not fall back to an older body. With `--recursive`, a failed walk can produce partial output before returning a nonzero status. Use `--verbose` for extended bucket statistics.
+
 The [`mc stat`](#command-mc.stat) command displays information on objects in a MinIO bucket, including object metadata. You can also use it to retrieve bucket metadata.
 
 You can use [`mc stat`](#command-mc.stat) against the local filesystem to produce similar results to the `stat` commandline tool.
@@ -52,8 +54,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.stat.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) of a MinIO deployment and the full path to the object for which to retrieve detailed information. For example:
@@ -81,8 +81,6 @@ mc stat ~/data/myobject.txt
 ```
 
 ##### `--enc-c` {#mc.stat.-enc-c}
-
-*mc-cmd*
 
 *Optional*
 
@@ -129,23 +127,17 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--no-list` {#mc.stat.-no-list}
 
-*mc-cmd*
-
 *Optional*
 
 Disable all `LIST` operations if the target does not exist.
 
 ##### `--recursive, r` {#mc.stat.-recursive}
 
-*mc-cmd*
-
 *Optional*
 
 Recursively [`mc stat`](#command-mc.stat) the contents of the MinIO bucket specified to [`ALIAS`](#mc.stat.ALIAS).
 
 ##### `--rewind` {#mc.stat.-rewind}
-
-*mc-cmd*
 
 *Optional*
 
@@ -158,19 +150,15 @@ Directs [`mc stat`](#command-mc.stat) to operate only on the object version(s) t
 
 ##### `--versions` {#mc.stat.-versions}
 
-*mc-cmd*
-
 *Optional*
 
 Directs [`mc stat`](#command-mc.stat) to operate on all object versions that exist in the bucket.
 
 [`--versions`](#mc.stat.-versions) requires that the specified [`ALIAS`](#mc.stat.ALIAS) be an S3-compatible service that supports [Bucket Versioning](/administration/object-management/object-versioning/#minio-bucket-versioning). For MinIO deployments, use [`mc version`](/reference/minio-mc/mc-version/#command-mc.version) to enable or disable bucket versioning.
 
-Use [`--versions`](#mc.stat.-versions) and [`--rewind`](#mc.stat.-rewind) together to remove all object versions which existed at a specific point in time.
+Use [`--versions`](#mc.stat.-versions) and [`--rewind`](#mc.stat.-rewind) together to inspect versions at or before a point in time. `stat` does not delete objects.
 
 ##### `--version-id, vid` {#mc.stat.-version-id}
-
-*mc-cmd*
 
 *Optional*
 

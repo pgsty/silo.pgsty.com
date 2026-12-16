@@ -1,6 +1,6 @@
 ---
 title: "下载与安装 SILO"
-description: "下载 SILO Server、mcli、Console 与 KES：Docker 镜像、Linux 软件包、Windows ZIP 归档，以及 macOS Homebrew 安装说明。"
+description: "下载 SILO 20261216、mcli、Console 2.8.5 和 KES，获取 Linux 软件包、Docker 镜像、Helm Chart、Windows ZIP 归档与 macOS 安装说明。"
 url: "/zh/download/"
 type: download
 layout: single

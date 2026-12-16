@@ -4,7 +4,7 @@ url: "/reference/minio-mc/mc-idp-ldap-policy/"
 weight: 170
 icon: fa-solid fa-file-shield
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-idp-ldap-policy.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-idp-ldap-policy"></a>
@@ -21,7 +21,7 @@ upstream_modified: false
 
 The [`mc idp ldap policy`](#command-mc.idp.ldap.policy) commands show the mapping relationships between policies and the associated groups or users.
 
-The [`mc idp ldap policy`](#command-mc.idp.ldap.policy) commands are only supported against MinIO deployments.
+The [`mc idp ldap policy`](#command-mc.idp.ldap.policy) commands use SILO administration APIs. Compatibility with unmodified upstream MinIO is best effort.
 
 The [`mc idp ldap policy`](#command-mc.idp.ldap.policy) command has the following subcommands:
 

@@ -13,6 +13,15 @@ icon: fa-solid fa-server
 > [!WARNING]
 > **替换 MinIO 部署前请先阅读本页。** 二进制、软件包、服务账号、systemd 单元、默认本地配置目录、容器路径、Helm 资源名、内嵌控制台、更新行为、若干授权判定及部分错误响应已经改变；数据盘和 `MINIO_*` 配置命名空间没有随产品改名。
 
+## Server 20261216 升级检查 {#maintenance-20261216}
+
+切换镜像任一端之前，请先完成[服务端升级检查](/zh/release/silo/20261216/#upgrade)。分布式集群需要统一停机，所有节点使用同一构建重新启动。
+
+- **清单与过期。** 普通对象和同名目录前缀可同时出现在结果中。已有过期规则、复制、计量和递归任务可能触及先前漏列的键。请从第一页重新盘点，并单独检查按前缀清理未完成上传的规则。
+- **读写结果。** 无法确认最新版本或分段时，可能返回可重试错误。写入超时后先核对对象和版本，重复请求可能再写入一个版本。详见[降级读取与写入前置条件](/zh/release/silo/20261216/#degraded-reads)。
+- **运维检查。** 逐台确认[节点就绪](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)，通过业务入口验证签名请求，下一次停机前检查剩余冗余。关注目录分支较多时的 LIST 延迟，以及单键历史版本较多时的写入成本。
+- **应用适配。** 核对[条件复制、导入时间戳、扇出结果和 POST 重试](/zh/release/silo/20261216/#operations)。使用 OpenID UserInfo 时检查两个主体标识一致。分别验证实时镜像与删除复制的回执。
+
 ## Server 20261207 升级检查 {#maintenance-20261207}
 
 [Server 20261207 正式版](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`，包版本 `20261207070000.0.0`，源码 [`ce33110a0f5b`](https://github.com/pgsty/silo/commit/ce33110a0f5b7a16a162846ade0e1b07117266c8)）已正式发布，基于 Go `1.27.4` 构建，内嵌 [Console v2.8.2](/zh/release/console/2.8.2/)、[mcli 20261207](/zh/release/mc/20261207/)、[silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)，配套 Helm chart `7.3.0` 与可选外部 [KES 20261207](/zh/release/kes/20261207/)。单独升级独立 Console 或 `mcli` 不会把这些服务端修复带入旧版 Server 二进制：
@@ -157,10 +166,10 @@ replace github.com/minio/console => github.com/pgsty/silo-console ...
 replace github.com/minio/mc      => github.com/pgsty/mc ...
 ```
 
-公共包是刻意的例外。自有模块路径直接消费始于 [pkg v3.13.0](/zh/release/pkg/3.13.0/)，所有维护中的组件——包括 Server 20261207、Console v2.8.2 与 mcli 20261207（`v3.17.3`）以及历史 Server 20261112（`v3.16.1`）——都**直接**消费它：
+Server 20261216、Console v2.8.5 和 mcli 20261216 都直接依赖 [silo-pkg v3.17.5](/zh/release/pkg/3.17.5/)。该包从 [v3.13.0](/zh/release/pkg/3.13.0/) 开始使用自有模块路径。Server 20261207 使用 v3.17.3，Server 20261112 使用 v3.16.1。
 
 ```go
-require github.com/pgsty/silo-pkg/v3 v3.17.3  // 自 v3.13.0 起直接消费，不再使用 replace 安排
+require github.com/pgsty/silo-pkg/v3 v3.17.5
 ```
 
 历史的 `replace github.com/minio/pkg/v3 => ...` 安排已退役；`github.com/minio/pkg/v3` 现在仅作为遗留的*间接*依赖出现（经 `colorjson`/`dperf`），与维护中的策略实现相互独立。上游 SDK `github.com/minio/minio-go/v7` 是另一个明确例外：以经过验证的 commit 直接消费上游，退役的 `silo-go` 分叉不属于维护依赖图。

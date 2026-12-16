@@ -149,7 +149,8 @@ Enable and configure a File Transfer Protocol (`FTP`) or File Transfer Protocol 
 
 Valid keys:
 
-- `address`, which takes a single port to use for the server, typically `8021`
+- `address` sets the local control listener. Supply a host and port, for example `--ftp="address=:8021"`.
+- `public-ip` is optional in [SILO 20261216](/release/silo/20261216/#configuration). Behind NAT, advertise the external IPv4 address in PASV replies, for example `--ftp="public-ip=192.0.2.10"`. Replace the example address with the one clients can reach. EPSV replies contain only a port. Map the passive port range separately.
 - *(Optional)* `passive-port-range`, which restricts the range of potential ports the server can use to transfer data, such as when tight firewall rules limit the port the FTP server can request for the connection
 - *(Optional)* `tls-private-key`, which takes the path to the user’s private key for accessing the MinIO deployment by TLS
 
@@ -353,13 +354,15 @@ silo healthcheck [FLAGS] [CHECK]
 
 Selects the health endpoint to probe. When omitted, `silo healthcheck` runs the `live` check.
 
-| Check          | Endpoint                     | Description                                                                               |
-| -------------- | ---------------------------- | ----------------------------------------------------------------------------------------- |
-| `live`         | `/minio/health/live`         | Default check. Confirms the HTTP listener serves requests and touches no external system. |
-| `ready`        | `/minio/health/ready`        | Checks liveness plus KMS and `etcd` reachability when configured.                         |
-| `cluster`      | `/minio/health/cluster`      | Checks cluster-wide write quorum across every erasure set.                                |
-| `cluster-read` | `/minio/health/cluster/read` | Checks cluster-wide read quorum across every erasure set.                                 |
+| Check          | Endpoint                     | Description                                                                                                               |
+| -------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `live`         | `/minio/health/live`         | Default check. Confirms the HTTP listener serves requests and touches no external system.                                 |
+| `ready`        | `/minio/health/ready`        | Checks the node, configured KMS and `etcd`. In 20261216 it also checks startup progress and local write and lock quorums. |
+| `cluster`      | `/minio/health/cluster`      | Checks cluster-wide write quorum across every erasure set.                                                                |
+| `cluster-read` | `/minio/health/cluster/read` | Checks cluster-wide read quorum across every erasure set.                                                                 |
 {.wide .expand}
+
+For [20261216 readiness](/operations/monitoring/healthcheck-probe/#node-readiness), use `live` for liveness and `ready` for routing client traffic. Probe every node directly. Before stopping another node for maintenance, check drive recovery, the maintenance result and an application read and write. A successful `ready` alone cannot confirm spare capacity.
 
 ##### `--address` {#silo.healthcheck.-address}
 

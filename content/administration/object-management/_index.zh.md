@@ -209,18 +209,4 @@ MinIO 会忽略远程存储桶或存储桶前缀中任何不由该 MinIO 部署�
 
 ## 冲突对象 {#id10}
 
-应用必须为所有对象分配不冲突的唯一键。 这包括避免创建名称与其父对象或同级对象发生冲突的对象。 在发生冲突的位置，MinIO 对 LIST 操作返回空结果集。
-
-例如，以下操作会创建命名空间冲突
-
-```text
-PUT data/invoices/2024/january/vendors.csv
-PUT data/invoices/2024/january <- collides with existing object prefix
-```
-
-```text
-PUT data/invoices/2024/january
-PUT data/invoices/2024/january/vendors.csv <- collides with existing object
-```
-
-虽然仍然可以对这些对象执行 GET 或 HEAD 操作，但名称冲突会导致在 `/invoices/2024/january` 路径上的 LIST 操作返回空结果集。
+同一个桶中的普通对象 `reports` 和 `reports/2025.csv` 可以分别读取，但旧版 LIST 可能漏掉第二项。若要备份到文件系统，可将索引放在 `reports/index.json`，避免文件和目录同名。请对照[冲突对象的版本差异](/zh/operations/concepts/thresholds/#conflicting-objects)和[升级检查](/zh/compatibility/migration/#stored-parents)。

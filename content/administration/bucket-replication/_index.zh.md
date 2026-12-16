@@ -70,7 +70,9 @@ MinIO 要求显式启用带版本的删除和删除标记复制。 使用 [`mc r
 
 对于删除标记复制，MinIO 会在删除操作创建删除标记后启动复制流程。 MinIO 使用 `X-Minio-Replication-DeleteMarker-Status` 元数据字段来跟踪删除标记复制状态。 在 [active-active](/zh/administration/bucket-replication/enable-server-side-two-way-bucket-replication/#minio-bucket-replication-serverside-twoway) 复制配置中，如果两个集群同时为某个对象创建删除标记，或者在复制事件同步之前其中一个或两个集群处于宕机状态，MinIO 可能会产生重复的删除标记。
 
-对于复制删除某个特定对象版本的操作，在复制完成之前，MinIO 会将该对象版本标记为 `PENDING`。 一旦远端目标删除了该对象版本，MinIO 就会删除源端上的该对象。 虽然这一过程可确保接近同步的版本删除，但它可能导致在初始删除操作之后，列表操作仍返回该对象版本。 MinIO 使用 `X-Minio-Replication-Delete-Status` 跟踪删除版本的复制状态。
+**[SILO 20261216](/zh/release/silo/20261216/#replication)。** 删除指定对象版本时，源端等待所有已记录的复制目标分别确认后才清除源版本。仍有待处理任务时，列表中可能继续出现这个版本。请检查 `X-Minio-Replication-Delete-Status` 和各目标状态。对端离线可能推迟空间回收。
+
+维护时保留原规则与目标 ARN，必要时暂停并重新启用原规则。替换目标无法代替原目标确认待处理的删除。调整目标之前先核对尚未完成的删除，详见[恢复步骤](/zh/blog/design/multi-target-delete-replication/#target-changes)。
 
 在 [SILO 20261109](/zh/release/silo/20261109/) 中，复制删除保留目标端的 Object Lock legal hold 与保留期（提交 [`7e9ee6bef`](https://github.com/pgsty/silo/commit/7e9ee6bef)）。源端绕过 `GOVERNANCE` 保留期发起的物理清除不会赋予目标端绕过权限；只要目标端版本仍受有效保留期或 legal hold 保护，目标端就会拒绝复制清除并由源端重试。
 

@@ -13,6 +13,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#scripting)** An incomplete walk labels the total as partial and returns a nonzero exit status. Check both when feeding totals to a quota or billing job. S3 keys keep their literal paths.
+
 The [`mc du`](#command-mc.du) command summarizes the disk usage of buckets and folders. You can also use [`du`](#command-mc.du) against the local filesystem to produce similar results as the `du` command.
 
 {{< tabs group="example-syntax" >}}
@@ -53,8 +55,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.du.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) of a MinIO deployment and the full path to the folder. For example:
@@ -79,23 +79,17 @@ The time required for [`mc du`](#command-mc.du) to complete depends on the size 
 
 ##### `--depth, d` {#mc.du.-depth}
 
-*mc-cmd*
-
 *Optional*
 
 Print the total for all folders N or fewer levels below the path specified in the command. Default is 0, for the specified path only.
 
 ##### `--recursive, r` {#mc.du.-recursive}
 
-*mc-cmd*
-
 *Optional*
 
 Recursively print the total for each bucket or child folder.
 
 ##### `--rewind` {#mc.du.-rewind}
-
-*mc-cmd*
 
 *Optional*
 
@@ -109,8 +103,6 @@ Directs [`mc du`](#command-mc.du) to operate only on the object version(s) that 
 Use [`--rewind`](#mc.du.-rewind) and [`--versions`](#mc.du.-versions) together to show the disk usage for those object versions which existed at a specific point in time.
 
 ##### `--versions` {#mc.du.-versions}
-
-*mc-cmd*
 
 *Optional*
 

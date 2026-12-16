@@ -3,7 +3,7 @@ title: "mc replicate rm"
 url: "/zh/reference/minio-mc/mc-replicate-rm/"
 weight: 60
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-replicate-rm.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-replicate-rm"></a>
@@ -19,6 +19,8 @@ upstream_modified: false
 > `mc replicate rm` 替代 `mc admin bucket remote rm` 命令。 删除复制配置时会自动删除其底层远程目标。
 
 ## 语法 {#id2}
+
+**移除目标前**请先核对待处理的版本删除。[SILO 20261216](/zh/administration/bucket-replication/#replication-of-delete-operations) 会等待原目标的回执。临时维护可停用原规则并保留目标 ARN。换用新目标的规则无法确认原有待处理的删除。
 
 [`mc replicate rm`](#command-mc.replicate.rm) 命令用于从 MinIO 存储桶中删除 [replication rule](/zh/administration/bucket-replication/#minio-bucket-replication-serverside)。
 
@@ -58,8 +60,6 @@ mc [GLOBALFLAGS] replicate rm     \
 
 ##### `ALIAS` {#mc.replicate.rm.ALIAS}
 
-*mc-cmd*
-
 *必需* MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)，以及要删除复制规则的 存储桶或存储桶前缀的完整路径。例如：
 
 ```text
@@ -68,21 +68,15 @@ mc replicate rm --id "ID" myminio/mybucket
 
 ##### `--id` {#mc.replicate.rm.-id}
 
-*mc-cmd*
-
 *必需* 指定已配置复制规则的唯一 ID。
 
 如果指定 [`--all`](#mc.replicate.rm.-all)，则可省略此选项
 
 ##### `--all` {#mc.replicate.rm.-all}
 
-*mc-cmd*
-
 *可选* 删除指定存储桶上的所有复制规则。要求同时指定 [`--force`](#mc.replicate.rm.-force) 标志。
 
 ##### `--force` {#mc.replicate.rm.-force}
-
-*mc-cmd*
 
 *可选* 当指定 [`--all`](#mc.replicate.rm.-all) 时必需。
 
@@ -125,6 +119,4 @@ mc replicate rm --all --force ALIAS/PATH
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

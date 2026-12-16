@@ -4,7 +4,7 @@ url: "/reference/minio-mc/mc-idp-ldap-accesskey/"
 weight: 150
 icon: fa-solid fa-key
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-idp-ldap-accesskey.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-idp-ldap-accesskey"></a>
@@ -19,7 +19,7 @@ upstream_modified: false
 
 The [`mc idp ldap accesskey`](#command-mc.idp.ldap.accesskey) commands allow you to list, delete, or display information about LDAP access key pairs.
 
-The [`mc idp ldap accesskey`](#command-mc.idp.ldap.accesskey) commands are only supported against MinIO deployments.
+The [`mc idp ldap accesskey`](#command-mc.idp.ldap.accesskey) commands use SILO administration APIs. Compatibility with unmodified upstream MinIO is best effort.
 
 This command works against [access keys](/administration/identity-access-management/minio-user-management/#minio-id-access-keys) created by an AD/LDAP user after authenticating to MinIO.
 

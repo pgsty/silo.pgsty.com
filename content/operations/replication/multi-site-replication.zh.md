@@ -7,6 +7,8 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
+**[Server 20261216](/zh/release/silo/20261216/#replication)。** 加入站点前比较内置策略与本地覆盖，并核对 [IAM 升级步骤](/zh/operations/replication/iam-upgrade/)。若桶删除后同名重建，再次执行管理操作前先对照各站点的创建历史和当前内容。原生站点复制与 [mcli 实时镜像](/zh/release/mc/20261216/#watch)各有恢复流程。
+
 > [!IMPORTANT]
 > **SILO 20261109 站点复制更新与升级要求**
 >

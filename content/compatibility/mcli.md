@@ -10,12 +10,22 @@ icon: fa-solid fa-terminal
 
 `mcli` is Silo's build of the MinIO Client (`mc`). This page records where the two are interchangeable and where they differ.
 
-[`pgsty/mc`](https://github.com/pgsty/mc) forked from the upstream [`minio/mc`](https://github.com/minio/mc) at its final commit, [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88) (2025-11-06). The upstream repository was archived in July 2026 without ever cutting a release that contains that commit — so every `mcli` release is strictly newer than any official `mc` binary ever published. Documented fork releases: [20260313], [20260321], [20260417], [20260804](/release/mc/20260804/), [20260806](/release/mc/20260806/), [20260903](/release/mc/20260903/), [20260913](/release/mc/20260913/), [20260916](/release/mc/20260916/), [20261018](/release/mc/20261018/), [20261026](/release/silo/20261026/#mcli), [20261109](/release/mc/20261109/), [20261112](/release/mc/20261112/), and [20261207](/release/mc/20261207/). Historical notes retain their own comparison baselines.
+[`pgsty/mc`](https://github.com/pgsty/mc) forked from the upstream [`minio/mc`](https://github.com/minio/mc) at its final commit, [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88) (2025-11-06). The upstream repository was archived in July 2026 without ever cutting a release that contains that commit — so every `mcli` release is strictly newer than any official `mc` binary ever published. Documented fork releases: [20260313], [20260321], [20260417], [20260804](/release/mc/20260804/), [20260806](/release/mc/20260806/), [20260903](/release/mc/20260903/), [20260913](/release/mc/20260913/), [20260916](/release/mc/20260916/), [20261018](/release/mc/20261018/), [20261026](/release/silo/20261026/#mcli), [20261109](/release/mc/20261109/), [20261112](/release/mc/20261112/), [20261207](/release/mc/20261207/), and [20261216](/release/mc/20261216/). Historical notes retain their own comparison baselines.
 
 > [!TIP]
-> Current public GitHub downloads and Docker Hub `latest` correspond to [mcli 20261207](/release/mc/20261207/) (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`).
+> The published [downloads](/download/#client) and the versioned Docker image correspond to [mcli 20261216](/release/mc/20261216/) (`RELEASE.2026-12-16T00-00-00Z`, package `20261216000000.0.0`).
 
-<span id="current-release"></span><span id="next-release"></span>
+<span id="next-release"></span>
+
+<span id="current-release"></span>
+
+## Changes in mcli 20261216 {#release-20261216}
+
+[mcli 20261216](/release/mc/20261216/) rechecks source-only and destination-only listings. Before upgrading either endpoint, pause ordinary mirrors as well as jobs with `--remove`. Upgrade both endpoints and the binaries used by jobs. Use the [mirror inventory checks](/reference/minio-mc/mc-mirror/#inventory-checks) and include the actual filters and overwrite policy in the preview.
+
+- A whole-site removal preview can include historical versions, delete markers and the bucket itself. Review every action, including zero-byte entries. A preview cannot reserve a key against later writes.
+- Check both output and exit status. An ordinary `diff` difference can return 0. An incomplete comparison can fail after partial output. Review the [script changes](/release/mc/20261216/#scripting) for `event rm`, `ilm`, `du` and `find`.
+- A watch can rescan automatically after a peer interruption only for the [negotiated one-way mode](/release/mc/20261216/#watch). Reconcile other modes independently.
 
 ## Changes in 20261207 {#release-20261207}
 
@@ -183,7 +193,7 @@ Moving from an official `mc` binary to `mcli`:
 3. **Clean up automation**:
    - remove `mc update` calls — they now always exit `1`;
    - remove `license register`, `support upload`, `support callhome enable`, and `support proxy set` — same stable failure;
-   - Remove steps that expect a SUBNET upload from `support diag`, `perf`, `profile` or `inspect`. On `mcli 20261207`, unattended `support perf` jobs can either use `--json` (one JSON document per test, exiting `1` on failure) or save a local `0600` ZIP in text mode with redirected output or `--quiet` (whereas `mcli 20261112` text-mode drive tests required a controlling terminal).
+   - Remove steps that expect a SUBNET upload from `support diag`, `perf`, `profile` or `inspect`. On `mcli 20261207` and later, unattended `support perf` jobs can either use `--json` (one JSON document per test, exiting `1` on failure) or save a local `0600` ZIP in text mode with redirected output or `--quiet` (whereas `mcli 20261112` text-mode drive tests required a controlling terminal).
    - review anything that greps `--version` output beyond the first line.
 4. **Re-check `play` usage** in tutorials and smoke scripts ([§4](#aliases)).
 5. **Verify**: `mcli --version`, `mcli alias ls`, then `mcli ls <alias>` and `mcli ping <alias>` against your servers.

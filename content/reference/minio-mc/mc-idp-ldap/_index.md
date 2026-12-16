@@ -4,7 +4,7 @@ url: "/reference/minio-mc/mc-idp-ldap/"
 weight: 140
 icon: fa-solid fa-address-book
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-idp-ldap.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-idp-ldap"></a>
@@ -21,7 +21,7 @@ upstream_modified: false
 
 The [`mc idp ldap`](#command-mc.idp.ldap) commands allow you to manage configurations to 3rd party [Active Directory or LDAP Identity and Access Management (IAM) integrations](/administration/identity-access-management/ad-ldap-access-management/#minio-external-identity-management-ad-ldap).
 
-The [`mc idp ldap`](#command-mc.idp.ldap) commands are an alternative to using environment variables when [setting up an AD/LDAP connection](/operations/external-iam/configure-ad-ldap-external-identity-management/#minio-authenticate-using-ad-ldap-generic). They are only supported against MinIO deployments.
+The [`mc idp ldap`](#command-mc.idp.ldap) commands are an alternative to using environment variables when [setting up an AD/LDAP connection](/operations/external-iam/configure-ad-ldap-external-identity-management/#minio-authenticate-using-ad-ldap-generic). They use SILO administration APIs. Compatibility with unmodified upstream MinIO is best effort.
 
 See [Active Directory / LDAP Access Management](/administration/identity-access-management/ad-ldap-access-management/#minio-external-identity-management-ad-ldap) for a tutorial on using these commands.
 

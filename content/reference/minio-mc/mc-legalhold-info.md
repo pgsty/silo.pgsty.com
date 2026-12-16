@@ -29,10 +29,11 @@ mc legalhold info --recursive myminio/mydata
 The command has the following syntax:
 
 ```shell
-mc [GLOBALFLAGS] legalhold info  \
-                 [--recursive]   \
-                 [--rewind]      \
-                 [--version-id]  \
+mc [GLOBALFLAGS] legalhold info    \
+                 [--recursive]     \
+                 [--rewind TIME]   \
+                 [--versions]      \
+                 [--version-id ID] \
                  ALIAS
 ```
 
@@ -48,8 +49,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.legalhold.info.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The MinIO [alias](/reference/minio-mc/mc-alias-set/#alias) and path to the object or objects on which to enable the legal hold. For example:
@@ -60,15 +59,11 @@ mc legalhold info play/mybucket/myobjects/objects.txt
 
 ##### `--recursive, r` {#mc.legalhold.info.-recursive}
 
-*mc-cmd*
-
 *Optional*
 
 Returns the legal hold status of all objects in the [`ALIAS`](#mc.legalhold.info.ALIAS) bucket or bucket prefix.
 
 ##### `--rewind` {#mc.legalhold.info.-rewind}
-
-*mc-cmd*
 
 *Optional*
 
@@ -79,9 +74,11 @@ Directs [`mc legalhold info`](#command-mc.legalhold.info) to operate only on the
 
 [`--rewind`](#mc.legalhold.info.-rewind) requires that the specified [`ALIAS`](#mc.legalhold.info.ALIAS) be an S3-compatible service that supports [Bucket Versioning](/administration/object-management/object-versioning/#minio-bucket-versioning). For MinIO deployments, use [`mc version`](/reference/minio-mc/mc-version/#command-mc.version) to enable or disable bucket versioning.
 
-##### `--version-id, vid` {#mc.legalhold.info.-version-id}
+##### `--versions` {#mc.legalhold.info.-versions}
 
-*mc-cmd*
+Select multiple versions of the object. Omit `--version-id` in this mode. [Check the selected versions](/release/mc/20261216/#versions) before changing a hold.
+
+##### `--version-id, vid` {#mc.legalhold.info.-version-id}
 
 *Optional*
 

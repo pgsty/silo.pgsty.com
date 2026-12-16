@@ -35,6 +35,8 @@ MinIO 批处理框架允许您使用 YAML 格式的作业定义文件（“批�
 
 ## 行为 {#behavior}
 
+**[Server 20261216](/zh/release/silo/20261216/#replication)。** 推送和拉取任务都保留原始键名，`x-amz-storage-class: STANDARD` 可以匹配默认存储类别。删除标记没有存储类别，筛除它们可能使旧版本在目标端可见。请核对两端的最新版本和删除标记。拉取任务保留版本标签，过滤所需的数据无法获取时会报错或重试。重启后首次任务发现安排在 15 至 45 秒内。
+
 ### SILO 20261109：授权、Object Lock 与重试 {#silo-retry}
 
 在 [SILO 20261109](/zh/release/silo/20261109/) 中，Push、Pull 和 Snowball 复制会在执行全程强制校验已认证提交者的本地数据权限，并保留 Object Lock 保护（[#310](https://github.com/pgsty/silo/issues/310)、[#311](https://github.com/pgsty/silo/issues/311)）。Pull 复制会校验复制过来的 Object Lock 头部，在需要时应用目标端默认保留策略，并跳过目标端受 Object Lock 保护的版本（计入 `versionsSkippedLocked`，终态为 `complete-with-skips`）；复制删除操作同样遵守目标端的 Object Lock 保留期与法定保留设置。

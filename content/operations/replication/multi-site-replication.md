@@ -7,6 +7,8 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
+**[Server 20261216](/release/silo/20261216/#replication).** Compare built-in policies and local overrides before joining a site. Review the [IAM upgrade steps](/operations/replication/iam-upgrade/). For a bucket deleted and created again under the same name, reconcile creation history and current contents at each site before repeating an administrative action. Native site replication and [mcli live mirrors](/release/mc/20261216/#watch) have separate recovery procedures.
+
 > [!IMPORTANT]
 > **SILO 20261109 site-replication updates and upgrade requirements**
 >

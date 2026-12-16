@@ -25,11 +25,11 @@ The [`mc ilm rule edit`](#command-mc.ilm.rule.edit) command modifies an existing
 The following command modifies existing lifecycle management rules for the `mydata` bucket on the `myminio` deployment:
 
 ```shell
-mc ilm rule edit --id "c79ntj94b0t6rukh6lr0" --expiry-days 90  myminio/mydata
+mc ilm rule edit --id "c79ntj94b0t6rukh6lr0" --expire-days 90  myminio/mydata
 
-mc ilm rule edit --id "c79nu2p4b0t6qko19rgg" --expired-object-delete-marker myminio/mydata
+mc ilm rule edit --id "c79nu2p4b0t6qko19rgg" --expire-delete-marker myminio/mydata
 
-mc ilm rule edit --id "c79n19dn10dnab109fg1" --transition-days 30 --tier "COLDTIER"
+mc ilm rule edit --id "c79n19dn10dnab109fg1" --transition-days 30 --transition-tier "COLDTIER" myminio/mydata
 ```
 
 The command modifies the specified rules as follows:
@@ -56,7 +56,9 @@ mc [GLOBALFLAGS] ilm rule edit                                       \
                  [--noncurrent-expire-newer "string"]                \
                  [--noncurrent-transition-days "string"]             \
                  [--noncurrent-transition-tier "string"]             \
-                 [--tags]                                            \
+                 [--tags "key=value"]                                \
+                 [--size-gt "size"]                                  \
+                 [--size-lt "size"]                                  \
                  ALIAS
 ```
 
@@ -72,19 +74,15 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.ilm.rule.edit.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) and full path to the bucket on the MinIO deployment to which to modify the object lifecycle management rule. For example:
 
 ```text
-mc ilm rule edit myminio/mydata
+mc ilm rule edit --id "RULEID" --expire-days 90 myminio/mydata
 ```
 
 ##### `--id` {#mc.ilm.rule.edit.-id}
-
-*mc-cmd*
 
 *Required*
 
@@ -92,23 +90,17 @@ The unique ID of the rule. Use [`mc ilm rule ls`](/reference/minio-mc/mc-ilm-rul
 
 ##### `--disable` {#mc.ilm.rule.edit.-disable}
 
-*mc-cmd*
-
 *Optional*
 
 Stop using the rule, but retain the rule for future use. Objects do not transition or expire when a rule is disabled.
 
 ##### `--enable` {#mc.ilm.rule.edit.-enable}
 
-*mc-cmd*
-
 *Optional*
 
 Use a rule to transition or expire objects.
 
 ##### `--prefix` {#mc.ilm.rule.edit.-prefix}
-
-*mc-cmd*
 
 *Optional*
 
@@ -117,14 +109,22 @@ Restrict the management rule to a specific bucket prefix.
 For example:
 
 ```text
-mc ilm rule edit --prefix "meetingnotes/" myminio/mydata --expire-days "90"
+mc ilm rule edit --id "RULEID" --prefix "meetingnotes/" --expire-days 90 myminio/mydata
 ```
 
 The command modifies a rule that expires objects in the `mydata` bucket of the `myminio` ALIAS after 90 days for any object with the `meetingnotes/` prefix.
 
-##### `--expire-all-object-versions` {#mc.ilm.rule.edit.-expire-all-object-versions}
+##### `--size-gt` {#mc.ilm.rule.edit.-size-gt}
 
-*mc-cmd*
+Match objects strictly larger than the supplied size. For example, `--size-gt 1MiB` excludes an object exactly 1 MiB in size.
+
+##### `--size-lt` {#mc.ilm.rule.edit.-size-lt}
+
+Match objects strictly smaller than the supplied size. When both bounds are set, the upper bound must exceed the lower bound. Omit unused bounds. A zero that cannot be stored is rejected.
+
+[mcli 20261216](/release/mc/20261216/#scripting) preserves size bounds when editing a prefix or tags. Check the resulting rule with [`mc ilm rule ls`](/reference/minio-mc/mc-ilm-rule-ls/) before relying on the new scope.
+
+##### `--expire-all-object-versions` {#mc.ilm.rule.edit.-expire-all-object-versions}
 
 *Optional*
 
@@ -146,8 +146,6 @@ This flag *only* applies to objects that do **not** have a delete marker as the 
 
 ##### `--expire-days` {#mc.ilm.rule.edit.-expire-days}
 
-*mc-cmd*
-
 *Optional*
 
 The number of days to retain an object after being created. MinIO marks the object for deletion after the specified number of days pass.
@@ -164,8 +162,6 @@ Mutually exclusive with the following options:
 
 ##### `--expire-delete-marker` {#mc.ilm.rule.edit.-expire-delete-marker}
 
-*mc-cmd*
-
 *Optional*
 
 Specify this option to direct MinIO to remove delete markers for objects with no remaining object versions. Specifically, the delete marker is the *only* remaining “version” of the given object.
@@ -179,8 +175,6 @@ MinIO uses a [scanner process](/operations/concepts/scanner/#minio-concepts-scan
 
 ##### `--noncurrent-expire-days` {#mc.ilm.rule.edit.-noncurrent-expire-days}
 
-*mc-cmd*
-
 *Optional*
 
 The number of days to retain an object version after becoming *non-current* (i.e. a different version of that object is now the *HEAD*). MinIO marks noncurrent object versions for deletion after the specified number of days pass.
@@ -191,8 +185,6 @@ MinIO uses a [scanner process](/operations/concepts/scanner/#minio-concepts-scan
 
 ##### `--noncurrent-expire-newer` {#mc.ilm.rule.edit.-noncurrent-expire-newer}
 
-*mc-cmd*
-
 *Optional*
 
 The number of non-current versions of an object to retain before applying expiration. Older non-current versions beyond the specified number expire.
@@ -200,8 +192,6 @@ The number of non-current versions of an object to retain before applying expira
 By default, MinIO does not retain any non-current versions when an expiration rule applies.
 
 ##### `--noncurrent-transition-days` {#mc.ilm.rule.edit.-noncurrent-transition-days}
-
-*mc-cmd*
 
 *Optional*
 
@@ -217,8 +207,6 @@ MinIO uses a [scanner process](/operations/concepts/scanner/#minio-concepts-scan
 
 ##### `--noncurrent-transition-tier` {#mc.ilm.rule.edit.-noncurrent-transition-tier}
 
-*mc-cmd*
-
 *Optional*
 
 The remote storage tier to which MinIO [transitions noncurrent objects versions](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-tiering). Specify a remote storage tier created by [`mc ilm tier add`](/reference/minio-mc/mc-ilm-tier-add/#command-mc.ilm.tier.add).
@@ -226,8 +214,6 @@ The remote storage tier to which MinIO [transitions noncurrent objects versions]
 MinIO does *not* automatically migrate objects from the previously specified remote tier to the new remote tier. MinIO continues to route requests for objects stored on the old remote tier.
 
 ##### `--tags` {#mc.ilm.rule.edit.-tags}
-
-*mc-cmd*
 
 *Optional*
 
@@ -238,8 +224,6 @@ This option is mutually exclusive with the following option:
 - [`--expire-delete-marker`](#mc.ilm.rule.edit.-expire-delete-marker)
 
 ##### `--transition-days` {#mc.ilm.rule.edit.-transition-days}
-
-*mc-cmd*
 
 *Optional*
 
@@ -252,8 +236,6 @@ Requires specifying [`--transition-tier`](#mc.ilm.rule.edit.-transition-tier).
 MinIO uses a [scanner process](/operations/concepts/scanner/#minio-concepts-scanner) to check objects against all configured lifecycle management rules. Slow scanning due to high IO workloads or limited system resources may delay application of lifecycle management rules. See [Lifecycle Management Object Scanner](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-scanner) for more information.
 
 ##### `--transition-tier` {#mc.ilm.rule.edit.-transition-tier}
-
-*mc-cmd*
 
 *Optional*
 

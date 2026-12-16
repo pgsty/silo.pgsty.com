@@ -35,7 +35,7 @@ mc ilm rule add --expire-delete-marker myminio/mydata
 
 mc ilm rule add --transition-days 30 --transition-tier "COLDTIER" myminio/mydata
 
-mc ilm rule add --noncurrent-transition-days 7 --noncurrent-transition-tier "COLDTIER"
+mc ilm rule add --noncurrent-transition-days 7 --noncurrent-transition-tier "COLDTIER" myminio/mydata
 ```
 
 已配置规则的效果如下：
@@ -62,7 +62,7 @@ mc [GLOBALFLAGS] ilm rule add                               \
                  [--noncurrent-expire-newer "integer"]      \
                  [--noncurrent-transition-days "integer"]   \
                  [--noncurrent-transition-tier "string"]    \
-                 [--site-gt "string"]                       \
+                 [--size-gt "string"]                       \
                  [--size-lt "string"]                       \
                  ALIAS
 ```
@@ -81,9 +81,7 @@ mc [GLOBALFLAGS] ilm rule add                               \
 
 ##### `ALIAS` {#mc.ilm.rule.add.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 MinIO 部署上用于添加对象生命周期管理规则的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 和存储桶。
 
@@ -95,9 +93,7 @@ mc ilm rule add myminio/mydata
 
 ##### `--prefix` {#mc.ilm.rule.add.-prefix}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将管理规则限定到特定对象前缀。
 
@@ -111,9 +107,7 @@ mc ilm rule add --prefix "meetingnotes/" myminio/mydata --expire-days "90"
 
 ##### `--tags` {#mc.ilm.rule.add.-tags}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 一个或多个以 `&` 分隔的键值对，用于描述对象标签，以筛选生命周期配置规则适用的对象。
 
@@ -123,9 +117,7 @@ mc ilm rule add --prefix "meetingnotes/" myminio/mydata --expire-days "90"
 
 ##### `--expire-all-object-versions` {#mc.ilm.rule.add.-expire-all-object-versions}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: mc**
@@ -145,9 +137,7 @@ mc ilm rule add --prefix "meetingnotes/" myminio/mydata --expire-days "90"
 
 ##### `--expire-days` {#mc.ilm.rule.add.-expire-days}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 对象创建后保留的天数。 达到指定天数后，MinIO 会将对象标记为待删除。 使用整数指定天数，例如 `30` 表示 30 天。
 
@@ -163,9 +153,7 @@ MinIO 使用 [scanner process](/zh/operations/concepts/scanner/#minio-concepts-s
 
 ##### `--expire-delete-marker` {#mc.ilm.rule.add.-expire-delete-marker}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指定该选项后，MinIO 会移除没有剩余对象版本的对象删除标记。 具体来说，删除标记是该对象唯一剩余的“版本”。
 
@@ -180,9 +168,7 @@ MinIO 使用 [scanner process](/zh/operations/concepts/scanner/#minio-concepts-s
 
 ##### `--transition-days` {#mc.ilm.rule.add.-transition-days}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 对象创建后经过多少个日历日，MinIO 将对象标记为可迁移。 MinIO 会将对象迁移到由 [`--transition-tier`](#mc.ilm.rule.add.-transition-tier) 指定的远程层。 使用整数指定天数，例如 `30` 表示 30 天。 如果远程层是另一个 MinIO 部署，可将该值设为 `0`，使新对象立即具备迁移到远程层的资格。
 
@@ -196,9 +182,7 @@ MinIO 使用 [scanner process](/zh/operations/concepts/scanner/#minio-concepts-s
 
 ##### `--transition-tier` {#mc.ilm.rule.add.-transition-tier}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 MinIO [transition objects](/zh/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-tiering) 的目标远程层。 指定由 [`mc ilm tier add`](/zh/reference/minio-mc/mc-ilm-tier-add/#command-mc.ilm.tier.add) 创建的现有远程层。
 
@@ -206,9 +190,7 @@ MinIO [transition objects](/zh/administration/object-management/object-lifecycle
 
 ##### `--noncurrent-expire-days` {#mc.ilm.rule.add.-noncurrent-expire-days}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 对象版本变为 *非当前* 后（即该对象已有其他版本成为 *HEAD*）保留的天数。 达到指定天数后，MinIO 会将非当前对象版本标记为待删除。
 
@@ -218,9 +200,7 @@ MinIO 使用 [scanner process](/zh/operations/concepts/scanner/#minio-concepts-s
 
 ##### `--noncurrent-transition-days` {#mc.ilm.rule.add.-noncurrent-transition-days}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 对象在成为非当前版本后（即被同一对象的更新版本替换）经过多少天，MinIO 将该对象版本标记为可迁移。 当系统主机日期时间超过该日历日期时，MinIO 会将对象迁移到 [`--transition-tier`](#mc.ilm.rule.add.-transition-tier) 指定的远程层。
 
@@ -232,17 +212,13 @@ MinIO 使用 [scanner process](/zh/operations/concepts/scanner/#minio-concepts-s
 
 ##### `--noncurrent-transition-tier` {#mc.ilm.rule.add.-noncurrent-transition-tier}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 MinIO [transitions noncurrent objects versions](/zh/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-tiering) 的目标远程层。 指定由 [`mc ilm tier add`](/zh/reference/minio-mc/mc-ilm-tier-add/#command-mc.ilm.tier.add) 创建的远程层。
 
 ##### `--noncurrent-expire-newer` {#mc.ilm.rule.add.-noncurrent-expire-newer}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 要保留的非当前对象版本最大数量，按从新到旧排序。
 
@@ -285,9 +261,7 @@ MinIO 使用 [scanner process](/zh/operations/concepts/scanner/#minio-concepts-s
 
 ##### `--size-gt` {#mc.ilm.rule.add.-size-gt}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: mc**
@@ -311,9 +285,7 @@ MinIO 使用 [scanner process](/zh/operations/concepts/scanner/#minio-concepts-s
 
 ##### `--size-lt` {#mc.ilm.rule.add.-size-lt}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: mc**
@@ -457,6 +429,4 @@ MinIO 支持在同一个存储桶或存储桶前缀中同时指定过期和迁�
 
 ### S3 兼容性 {#s3-compatibility}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

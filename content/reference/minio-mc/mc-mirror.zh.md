@@ -7,9 +7,25 @@ upstream_modified: true
 ---
 
 > [!NOTE]
-> **自 mcli 20260916 起：** 逐对象权限错误会报告并继续处理后续对象；有限 mirror 任务只要有失败就返回 1。包括源不可读、目标写入拒绝及本地目标删除失败；这些权限错误不要求 `--skip-errors`。watch 模式的列举/监听失败保留原有重试行为。失败任务不再输出普通成功结束统计，显式 `--summary` JSON 的 `status` 为 `failure`。文本错误位于 stderr；检查退出码，不要把进度计数当作完成证明。[版本说明](/zh/compatibility/mcli/#current-release)。
+> 自 mcli 20260916 起，逐对象权限错误会记录在案，后续对象继续处理，无需指定 `--skip-errors`。有限任务一旦记录传输失败就以状态码 1 退出。持续监听时，列举和监听错误沿用原有重试行为。失败任务显式指定 `--summary` 时，JSON 的 `status` 为 `failure`。文本错误写入标准错误流。
+>
+> [mcli 20261216](/zh/release/mc/20261216/#upgrade) 遇到 `Overwrite not allowed` 等冲突时，可能保留原目标并以状态码 0 退出。确认备份完成前，还要查看错误记录并核对两端清单。
 >
 > **[mcli 20261207](/zh/release/mc/20261207/) 新增：** 支持将源端空目录镜像至 S3 目标（`pgsty/mc#83`）；有限 `mirror --remove` 改为基于完整差异计划执行清理且不在局部删除失败时提前中断，正确处理受保留期保护的 S3 版本，并修复 Unicode 归一化与本地原子替换路径（`pgsty/mc#88`）；普通本地下载统一在带签名的 `restore-target` 锁下暂存写入，重试时回收仅复制遗留备份并拒绝无签名空壳，且在删除备份前重检目标身份（`LocalID`，`pgsty/mc#90`）。详见 [mcli Mirror 与删除安全设计](/zh/blog/design/mcli-mirror-and-removal-safety/)。
+
+## 列举差异与镜像复核 {#inventory-checks}
+
+当普通对象 `reports` 与 `reports/2025.csv` 共存时，两个站点可能对 CSV 给出不同的列举结果。旧版客户端可能将未列出的键误判为不存在。请在端点切换之前暂停镜像，待两端完整盘点并确认差异后再恢复。[升级检查](/zh/compatibility/migration/#stored-parents)
+
+[mcli 20261216](/zh/release/mc/20261216/#mirror) 执行 `--remove` 时，会在删除清单中仅目标端存在的条目前，按完整键名复查 S3 源。若源键仍在或无法确认状态，保留目标。仅创建新对象的任务在 PUT、COPY 或完成分段上传时检查目标条件。HEAD 查不到目标且服务端未声明支持条件 COPY 时，单次复制改由客户端流式传输。跨站检查和删除无法组成原子操作，两端都漏列的键仍无法发现。
+
+mcli 20261207 缺少这些检查，其 `--dry-run` 也可能漏掉实际删除项。使用 `--active-active` 时应同时升级两个方向的任务，并核对[对象和桶操作回放所需的复制权限](/zh/release/mc/20261216/#active-active)。
+
+单向 S3 到 S3 的 `--watch --overwrite --remove` 可以与源端协商，在对端节点订阅中断后重新盘点。[其他模式仍需在中断后单独对账](/zh/release/mc/20261216/#watch)。
+
+**覆盖策略。** 单向任务使用 `--overwrite` 时，源对象可以替换内容不同的目标对象。加上 `--preserve` 可保留支持的属性和桶策略，但不会自动选择较新的副本。两个选项同时使用前，请核对目标端独有的修改和版本历史。普通文件系统无法在同一路径同时保存文件 `reports` 和目录 `reports/`。
+
+**预览完整计划。** 使用 [mcli 20261216](/zh/release/mc/20261216/#upgrade) 做整站 `--remove --dry-run` 时，预览可能先列出目标端独有桶的所有版本和删除标记，再列出删除桶的动作。核对 JSON 中的 `versionId`、`isDeleteMarker` 和 `eventType`。逐项检查时省略 `--summary`。即使进程返回 0，也要查看是否记录了覆盖冲突。
 
 <a id="mc-mirror"></a>
 
@@ -56,6 +72,7 @@ mc [GLOBALFLAGS] mirror                            \
                  [--exclude-storageclass "string"] \
                  [--limit-download string]         \
                  [--limit-upload string]           \
+                 [--max-workers N]                 \
                  [--md5]                           \
                  [--monitoring-address "string"]   \
                  [--newer-than "string"]           \
@@ -87,9 +104,7 @@ mc [GLOBALFLAGS] mirror                            \
 
 ##### `SOURCE` {#mc.mirror.SOURCE}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 要同步到 [`TARGET`](#mc.mirror.TARGET) S3 主机的文件或对象。
 
@@ -114,9 +129,7 @@ mc mirror [FLAGS] ~/data/ myminio/mybucket
 
 ##### `TARGET` {#mc.mirror.TARGET}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 [`mc mirror`](#command-mc.mirror) 用于同步 SOURCE 对象的目标存储桶完整路径。将 `TARGET` 指定为 `ALIAS/PATH`，其中：
 
@@ -131,9 +144,7 @@ mc mirror SOURCE play/mybucket
 
 ##### `--active-active` {#mc.mirror.-active-active}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 在两个站点之间建立 active-active 镜像活动。 必须在每个站点上重复执行该命令。
 
@@ -153,17 +164,13 @@ mc mirror --active-active siteB siteA
 
 ##### `--attr` {#mc.mirror.-attr}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为镜像对象添加自定义元数据。将键值对指定为 `KEY=VALUE\;`。例如：`--attr key1=value1\;key2=value2\;key3=value3`。在 [`mcli 20261109`](/zh/release/mc/20261109/)（[pgsty/mc#76](https://github.com/pgsty/mc/pull/76)）中，`mc mirror` 会忽略尾部或连续 `;` 分隔符产生的空元数据项，不会因此导致镜像操作失败。
 
 ##### `--checksum` {#mc.mirror.-checksum}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: RELEASE.2024-10-02T08-27-28Z**
@@ -176,23 +183,17 @@ mc mirror --active-active siteB siteA
 
 ##### `--disable-multipart` {#mc.mirror.-disable-multipart}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为本次同步会话禁用 multipart 上传。
 
 ##### `--dry-run` {#mc.mirror.-dry-run}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 执行一次模拟镜像操作。 使用该操作可测试 [`mc mirror`](#command-mc.mirror) 是否只会镜像预期的对象或存储桶。
 
 ##### `--enc-kms` {#mc.mirror.-enc-kms}
-
-*mc-cmd*
 
 使用客户端管理的密钥，通过服务端 [SSE-KMS 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -227,9 +228,7 @@ mc mirror --active-active siteB siteA
 
 ##### `--enc-s3` {#mc.mirror.-enc-s3}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用 KMS 管理的密钥，通过服务端 [SSE-S3 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。 指定对象的完整路径，格式为 `alias/bucket/prefix/object`。
 
@@ -253,9 +252,7 @@ mc mirror --active-active siteB siteA
 
 ##### `--enc-c` {#mc.mirror.-enc-c}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用客户端管理的密钥，通过服务端 [SSE-C 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -301,17 +298,13 @@ mc mirror --active-active siteB siteA
 
 ##### `--exclude` {#mc.mirror.-exclude}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 排除 [`SOURCE`](#mc.mirror.SOURCE) 路径中与指定对象 [name pattern](/zh/reference/minio-mc/#minio-wildcard-matching) 匹配的对象。
 
 ##### `--exclude-bucket` {#mc.mirror.-exclude-bucket}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: mc**
@@ -322,9 +315,7 @@ mc mirror --active-active siteB siteA
 
 ##### `--exclude-storageclass` {#mc.mirror.-exclude-storageclass}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 排除 [`SOURCE`](#mc.mirror.SOURCE) 上具有指定存储类的对象。 可在同一命令中多次使用该标志，以排除多个存储类中的对象。
 
@@ -332,9 +323,7 @@ mc mirror --active-active siteB siteA
 
 ##### `--limit-download` {#mc.mirror.-limit-download}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将客户端侧下载速率限制为不超过指定值，单位可以是 KiB/s、MiB/s 或 GiB/s。 这只影响下载到运行 MinIO Client 的本地设备的速度。 有效单位包括：
 
@@ -358,9 +347,7 @@ mc mirror --active-active siteB siteA
 
 ##### `--limit-upload` {#mc.mirror.-limit-upload}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将客户端侧上传速率限制为不超过指定值，单位可以是 KiB/s、MiB/s 或 GiB/s。 这只影响从运行 MinIO Client 的本地设备发起的上传速度。 有效单位包括：
 
@@ -382,35 +369,31 @@ mc mirror --active-active siteB siteA
 
 如果未指定，MinIO 将使用不受限制的上传速率。
 
+##### `--max-workers` {#mc.mirror.-max-workers}
+
+限制并发复制的任务数。默认值 `0` 表示由 mcli 自动选择并发数。
+
 ##### `--md5` {#mc.mirror.-md5}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 强制所有上传计算 MD5 校验和。
 
 ##### `--monitoring-address` {#mc.mirror.-monitoring-address}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 创建一个用于监控镜像活动的 [Prometheus](https://prometheus.io/) endpoint。 指定创建抓取 endpoint 的本地网络适配器和端口地址。 默认为 `localhost:8081`)。
 
 ##### `--newer-than` {#mc.mirror.-newer-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 仅镜像比指定天数更新的对象。 以 `#d#hh#mm#ss` 格式指定字符串 例如：`--newer-than 1d2hh3mm4ss`。
 
 ##### `--older-than` {#mc.mirror.-older-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 仅镜像早于指定时间阈值的对象。 以 `#d#hh#mm#ss` 格式指定字符串。 例如：`--older-than 1d2hh3mm4ss`。
 
@@ -418,9 +401,7 @@ mc mirror --active-active siteB siteA
 
 ##### `--overwrite` {#mc.mirror.-overwrite}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 覆盖 [`TARGET`](#mc.mirror.TARGET) 上的对象。
 
@@ -432,17 +413,13 @@ mc mirror --active-active siteB siteA
 
 ##### `--preserve, a` {#mc.mirror.-preserve}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 在 [`TARGET`](#mc.mirror.TARGET) 上保留 [`SOURCE`](#mc.mirror.SOURCE) 的文件系统属性和存储桶策略规则。
 
 ##### `--region` {#mc.mirror.-region}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 在目标端创建新存储桶时，指定 `string` 区域。
 
@@ -450,9 +427,7 @@ mc mirror --active-active siteB siteA
 
 ##### `--remove` {#mc.mirror.-remove}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 删除 Target 上 Source 中不存在的对象。
 
@@ -485,17 +460,13 @@ mc mirror --active-active siteB siteA
 
 ##### `--retry` {#mc.mirror.-retry}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 镜像过程中出现错误时，对每个出错对象执行重试。
 
 ##### `--storage-class, sc` {#mc.mirror.-storage-class}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为 [`TARGET`](#mc.mirror.TARGET) 上的新对象设置存储类。
 
@@ -503,9 +474,7 @@ mc mirror --active-active siteB siteA
 
 ##### `--skip-errors` {#mc.mirror.-skip-errors}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: mc**
@@ -516,17 +485,13 @@ mc mirror --active-active siteB siteA
 
 ##### `--summary` {#mc.mirror.-summary}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 输出结束统计，包括失败任务。mcli 20260916 的失败 JSON 摘要使用 `status: failure`；未指定时，失败的 quiet/JSON mirror 不输出尾部统计记录。
 
 ##### `--watch, w` {#mc.mirror.-watch}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用 `--watch` 标志可将对象从 Source 镜像到 Target，且 Target 也可以包含 Source 中不存在的其他对象。
 

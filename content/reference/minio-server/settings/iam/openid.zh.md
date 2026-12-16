@@ -3,7 +3,7 @@ title: "OpenID 身份管理设置"
 url: "/zh/reference/minio-server/settings/iam/openid/"
 weight: 20
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-server/settings/iam/openid.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="openid"></a>
@@ -320,6 +320,8 @@ MinIO Console 默认会将发起认证请求的节点主机名作为重定向 UR
 允许 MinIO 从已认证用户的 [UserInfo Endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo) 获取 claims。
 
 有效值为 `on` 或 `off`。
+
+**20261216。** 启用 `claim_userinfo=on` 后，ID 令牌和 UserInfo 响应都必须提供非空且相同的 `sub`。主体标识缺失或不一致时，登录会失败。启用前请用普通用户核对身份提供方的属性映射。
 
 ### 提供方 {#id15}
 

@@ -3,7 +3,7 @@ title: "mc get"
 url: "/reference/minio-mc/mc-get/"
 weight: 120
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-get.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-get"></a>
@@ -16,6 +16,8 @@ upstream_modified: false
 > RELEASE.2024-02-24T01-33-20Z
 
 ## Syntax {#syntax}
+
+**[mcli 20261216](/release/mc/20261216/#scripting)** The reported byte count is the amount actually downloaded. Verify the selected version and final file size when a source can change during transfer.
 
 The [`mc get`](#command-mc.get) command downloads an object from a target S3 deployment to the local file system.
 
@@ -52,23 +54,17 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `SOURCE` {#mc.get.SOURCE}
 
-*mc-cmd*
-
 *Required*
 
 The full path to the [alias](/reference/minio-mc/mc-alias-set/#minio-mc-alias), bucket, prefix (if used), and object to download.
 
 ##### `TARGET` {#mc.get.TARGET}
 
-*mc-cmd*
-
 *Required*
 
 The destination path on the local file system where the command should place the downloaded file.
 
 ##### `--enc-c` {#mc.get.-enc-c}
-
-*mc-cmd*
 
 *Optional*
 
@@ -114,8 +110,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 > MinIO strongly recommends against using SSE-C encryption in production workloads. Use SSE-KMS via the `--enc-kms` or SSE-S3 via `--enc-s3` parameters instead.
 
 ##### `--version-id, --vid` {#mc.get.-version-id}
-
-*mc-cmd*
 
 *Optional*
 

@@ -23,7 +23,7 @@ The client retains this command for other servers implementing the inherited API
 
 ### Coordinated Restart {#updates-are-non-disruptive}
 
-Install the same release on every node and restart all nodes simultaneously (or near-simultaneously) through the service manager or `mcli admin service restart`. Applications should retry requests interrupted during the restart. Distributed clusters do not support cross-version node-by-node rolling upgrades ([One cluster, one binary](/compatibility/migration/#one-binary)).
+Stage the same release on every node. Pause writes and mirrors for the maintenance window. Stop all old processes before starting the new version across the cluster. Distributed clusters [do not support cross-version rolling upgrades](/compatibility/migration/#one-binary). Check the outcome of a timed-out write before retrying.
 
 ### Permissions {#permissions}
 
@@ -31,7 +31,7 @@ Package or manual binary replacement requires operating-system permission to rep
 
 ## Examples {#examples}
 
-Use [Download & Install](/download/#server) to obtain a verified SILO artifact, then follow the [upgrade procedure](/operations/deployments/baremetal-upgrade-minio-deployment/). The syntax below is retained for reference, not as an executable SILO upgrade example.
+Use [Download & Install](/download/#server) to obtain verified SILO artifacts. Review the [20261216 upgrade checklist](/release/silo/20261216/#upgrade) before switching versions. The syntax below helps identify the inherited command in older scripts.
 
 ## Syntax {#syntax}
 
@@ -47,8 +47,6 @@ mc admin update ALIAS         \
 
 #### `ALIAS` {#mc.admin.update.ALIAS}
 
-*mc-cmd*
-
 The [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of the MinIO deployment to update.
 
 On a server that implements the inherited updater, the request targets the whole deployment. Current SILO rejects the update.
@@ -57,13 +55,9 @@ Use [`mc alias list`](/reference/minio-mc/mc-alias-list/#command-mc.alias.list) 
 
 #### `MIRROR_URL` {#mc.admin.update.MIRROR_URL}
 
-*mc-cmd*
-
 The release-manifest URL used by the target server to locate the `minio` binary. Supplying a URL does not make an artifact trusted; verify the complete update and signature contract before using this compatibility path. Silo operators should prefer the documented package or manual upgrade procedure.
 
 #### `--yes, -y` {#mc.admin.update.-yes}
-
-*mc-cmd*
 
 *Optional*
 

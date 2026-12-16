@@ -9,9 +9,18 @@ upstream_modified: true
 
 <a id="server-side-object-encryption-with-kes"></a>
 
-Use **PGSTY KES** as a separate key encryption service for SILO. Upstream MinIO KES is deprecated, but the maintained [`pgsty/kes`](https://github.com/pgsty/kes) fork has tagged [KES 20261207](/release/kes/20261207/) (`RELEASE.2026-12-07T07-00-00Z`, built with Go `1.27.4` for `GO-2026-6859` with refreshed cloud-SDK compatibility; following [KES 20261026](/release/silo/20261026/#kes)). KES is optional, independently released, and not embedded in the SILO binary. For SILO IAM policies governing `kms:CreateKey`, `kms:KeyStatus`, and SSE-KMS upload conditions (`silo-pkg v3.17.3` / [SILO 20261207](/release/silo/20261207/)), see [KMS Key Resources and SSE-KMS Conditions](/administration/identity-access-management/policy-based-access-control/#kms-key-resources).
+[PGSTY KES 20261216](/release/kes/20261216/) is an optional key encryption service deployed separately from SILO. The [maintained KES fork](https://github.com/pgsty/kes) ships `RELEASE.2026-12-16T00-00-00Z` built with Go 1.27.5. See [KMS key resources and policies](/administration/identity-access-management/policy-based-access-control/#kms-key-resources) for `kms:CreateKey`, `kms:KeyStatus` and SSE-KMS upload conditions.
 
 The maintained integration is **SILO → PGSTY KES → OpenBao KV v2**. SILO encrypts object data; KES authenticates SILO and generates or decrypts data keys; OpenBao persists KES root keys. OpenBao uses KES's `keystore.vault` configuration. See the [integration design](/blog/design/kes-openbao/) for the tested scope and upgrade boundaries.
+
+## Upgrading the external service {#upgrade-20261216}
+
+> [!WARNING]
+> If you use OpenBao or Vault Transit, [upgrade every KES node before rotating the wrapping key](/release/kes/20261216/#transit). Keep its older versions and wait until the rollback window closes. KES 20261207 cannot read records wrapped with Transit key version 2 or later.
+
+The installation examples below use [KES 20261216](/release/kes/20261216/). For [KES 20261216](/release/kes/20261216/#cache), check connectivity from **each KES instance** to the key store. Encryption, data-key generation, HMAC and key descriptions read the current key from the backend. A cached decryption can succeed during an outage while a new write fails.
+
+Before changing stores, verify the full [key inventory and migration result](/release/kes/20261216/#migration). After cutover, read a known encrypted object and separately write and read back a new one. Retain the original keys until historical versions have also been checked.
 
 ## Prerequisites {#prerequisites}
 
@@ -41,7 +50,7 @@ keystore:
       secret: "REPLACE_WITH_APPROLE_SECRET"
 ```
 
-Use the [PGSTY KES configuration reference](https://github.com/pgsty/kes/blob/RELEASE.2026-12-07T07-00-00Z/server-config.yaml) for the complete configuration, including TLS trust for the key store. Protect the configuration file and provision real credentials outside source control. Keep OpenBao unsealed and test its backup and recovery procedure.
+Use the [PGSTY KES configuration reference](https://github.com/pgsty/kes/blob/RELEASE.2026-12-16T00-00-00Z/server-config.yaml) for the complete configuration, including TLS trust for the key store. Protect the configuration file and provision real credentials outside source control. Keep OpenBao unsealed and test its backup and recovery procedure.
 
 <a id="minio-sse-aws"></a>
 <a id="minio-sse-azure"></a>

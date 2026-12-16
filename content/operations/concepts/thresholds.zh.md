@@ -118,18 +118,10 @@ MinIO 建议生产工作负载使用基于 XFS 文件系统的 Linux 操作系�
 
 ### 冲突对象 {#conflicting-objects}
 
-应用必须为所有对象分配不冲突的唯一键。 这包括避免创建与父对象或同级对象名称发生冲突的对象。 当名称发生冲突时，MinIO 在该位置的 LIST 操作会返回空结果集。
+同一个桶可以分别存有普通对象 `reports` 和 `reports/2025.csv`。这里的 `reports` 不带尾斜杠。仅有目录标记 `reports/` 和 `reports/2025.csv`，或只有 `reports` 与 `reports-old/2025.csv` 时，没有这种冲突。
 
-例如，以下操作会创建命名空间冲突：
+在 SILO 20261207 和有这一限制的 MinIO 版本中，即使两次 PUT 都成功，GET 和 HEAD 也都能找到对象，LIST 仍可能漏掉子键。先写哪一个都可能触发。旧版在同一个纠删组内递归列举时遇到父对象就可能停止向下查找。即使父对象的当前版本是删除标记，历史元数据也可能造成相同影响。
 
-```text
-PUT data/invoices/2024/january/vendors.csv
-PUT data/invoices/2024/january <- collides with existing object prefix
-```
+[SILO 20261216](/zh/release/silo/20261216/#listing) 会列出两个可见对象（[#396](https://github.com/pgsty/silo/pull/396)）。以 `/` 为分隔符列桶根时，`Contents` 包含 `reports`，`CommonPrefixes` 包含 `reports/`。按 `Prefix=reports/` 列举时可以看到子键。后台扫描也会处理以前遗漏的对象。升级前请查看[清单、镜像和过期规则检查](/zh/compatibility/migration/#stored-parents)。
 
-```text
-PUT data/invoices/2024/january
-PUT data/invoices/2024/january/vendors.csv <- collides with existing object
-```
-
-虽然你仍然可以对这些对象执行 GET 或 HEAD 操作，但名称冲突会导致在 `/invoices/2024/january` 路径上的 LIST 操作返回空结果集。
+需要同步到文件系统或保留旧版兼容性时，建议将索引对象命名为 `reports/index.json` 或 `reports.json`。普通文件系统无法在同一位置同时保存文件 `reports` 和目录 `reports/`。不要为了让旧版列出子键而删除父对象。

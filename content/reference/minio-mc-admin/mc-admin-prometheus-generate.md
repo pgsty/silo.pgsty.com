@@ -56,25 +56,19 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.admin.prometheus.generate.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of a configured MinIO deployment for which the command generates a Prometheus-compatible configuration file.
 
 ##### `--api-version` {#mc.admin.prometheus.generate.-api-version}
 
-*mc-cmd*
-
 *Optional*
 
-To generate a scrape configuration for [v3 metrics](/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts), include an `--api-version v3` parameter. SILO mcli 20261026 accepts `v2` (the default) and `v3`.
+To generate a scrape configuration for [v3 metrics](/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts), include an `--api-version v3` parameter. SILO mcli 20261216 accepts `v2` (the default) and `v3`.
 
 Omit `--api-version` to generate a [v2 metrics](/operations/monitoring/metrics-v2/#minio-metrics-v2) configuration.
 
 ##### `--bucket` {#mc.admin.prometheus.generate.-bucket}
-
-*mc-cmd*
 
 *Optional*
 
@@ -94,8 +88,6 @@ mc admin prometheus generate ALIAS api --bucket mybucket --api-version v3
 ```
 
 ##### `TYPE` {#mc.admin.prometheus.generate.TYPE}
-
-*mc-cmd*
 
 *Optional*
 

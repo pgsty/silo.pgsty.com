@@ -17,6 +17,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#versions)** Explicit sources mapping to one destination are rejected before copying. Recursive copies may finish some keys before a later collision. Check both the exit status and the destination inventory. A versioned source supplies its own metadata and tags. A source ETag change can interrupt server-side copying.
+
 The [`mc cp`](#command-mc.cp) command copies objects to or from a MinIO deployment, where the source can MinIO *or* a local filesystem.
 
 You can also use [`mc cp`](#command-mc.cp) against the local filesystem to produce similar results to the `cp` commandline tool.
@@ -47,6 +49,7 @@ mc [GLOBALFLAGS] cp                                                        \
                  [--legal-hold "on"]                                       \
                  [--limit-download string]                                 \
                  [--limit-upload string]                                   \
+                 [--max-workers N]                                         \
                  [--md5]                                                   \
                  [--newer-than "string"]                                   \
                  [--older-than "string"]                                   \
@@ -74,8 +77,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `SOURCE` {#mc.cp.SOURCE}
 
-*mc-cmd*
-
 *Required*
 
 The object or objects to copy.
@@ -102,8 +103,6 @@ If you specify a directory or bucket to [`SOURCE`](#mc.cp.SOURCE), you must also
 
 ##### `TARGET` {#mc.cp.TARGET}
 
-*mc-cmd*
-
 *Required*
 
 The full path to which [`mc cp`](#command-mc.cp) copies the object.
@@ -122,15 +121,11 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--attr` {#mc.cp.-attr}
 
-*mc-cmd*
-
 *Optional*
 
 Add custom metadata for the object. Separate pairs with semicolons and quote the argument, for example `--attr 'key1=value1;key2=value2;key3=value3'`. Starting with [mcli 20261109](/release/mc/20261109/), empty entries (including trailing or repeated semicolons) are accepted while inputs containing no key/value entry still fail, and [mcli](/compatibility/mcli/#current-release) rejects malformed attributes before starting any transfer.
 
 ##### `--checksum` {#mc.cp.-checksum}
-
-*mc-cmd*
 
 *Optional*
 
@@ -145,15 +140,11 @@ The flag requires server trailing headers and works with AWS or MinIO targets.
 
 ##### `--disable-multipart` {#mc.cp.-disable-multipart}
 
-*mc-cmd*
-
 *Optional*
 
 Disables multipart upload for the copy session.
 
 ##### `--enc-kms` {#mc.cp.-enc-kms}
-
-*mc-cmd*
 
 Encrypt or decrypt objects using server-side [SSE-KMS encryption](/administration/server-side-encryption/#minio-sse) with client-managed keys.
 
@@ -188,8 +179,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--enc-s3` {#mc.cp.-enc-s3}
 
-*mc-cmd*
-
 *Optional*
 
 Encrypt or decrypt objects using server-side [SSE-S3 encryption](/administration/server-side-encryption/#minio-sse) with KMS-managed keys. Specify the full path to the object as `alias/bucket/prefix/object`.
@@ -213,8 +202,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 ```
 
 ##### `--enc-c` {#mc.cp.-enc-c}
-
-*mc-cmd*
 
 *Optional*
 
@@ -261,8 +248,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--legal-hold` {#mc.cp.-legal-hold}
 
-*mc-cmd*
-
 *Optional*
 
 Enables indefinite [legal hold](/administration/object-management/object-retention/#minio-object-locking-legalhold) object locking on the copied objects.
@@ -270,8 +255,6 @@ Enables indefinite [legal hold](/administration/object-management/object-retenti
 Specify `on`.
 
 ##### `--limit-download` {#mc.cp.-limit-download}
-
-*mc-cmd*
 
 *Optional*
 
@@ -297,8 +280,6 @@ If not specified, MinIO uses an unlimited download rate.
 
 ##### `--limit-upload` {#mc.cp.-limit-upload}
 
-*mc-cmd*
-
 *Optional*
 
 Limit client-side upload rates to no more than the specified rate in KiB/s, MiB/s, or GiB/s. This affects only the upload from the local device running the MinIO Client. Valid units include:
@@ -321,9 +302,11 @@ For example, to limit upload rates to no more than 1 GiB/s, use the following:
 
 If not specified, MinIO uses an unlimited upload rate.
 
-##### `--md5` {#mc.cp.-md5}
+##### `--max-workers` {#mc.cp.-max-workers}
 
-*mc-cmd*
+Limit the number of concurrent copies. The default, `0`, lets mcli select a worker count automatically.
+
+##### `--md5` {#mc.cp.-md5}
 
 *Optional*
 
@@ -336,8 +319,6 @@ Forces all uploads to calculate MD5 checksums.
 
 ##### `--newer-than` {#mc.cp.-newer-than}
 
-*mc-cmd*
-
 *Optional*
 
 Copy object(s) newer than the specified number of days. Specify a string in `#d#hh#mm#ss` format. For example: `--older-than 1d2hh3mm4ss`
@@ -345,8 +326,6 @@ Copy object(s) newer than the specified number of days. Specify a string in `#d#
 Defaults to `0` (all objects).
 
 ##### `--older-than` {#mc.cp.-older-than}
-
-*mc-cmd*
 
 *Optional*
 
@@ -356,23 +335,17 @@ Defaults to `0` (all objects).
 
 ##### `--preserve, a` {#mc.cp.-preserve}
 
-*mc-cmd*
-
 *Optional*
 
 Preserve file system attributes and bucket policy rules of the [`SOURCE`](#mc.cp.SOURCE) directories, buckets, and objects on the [`TARGET`](#mc.cp.TARGET) bucket(s).
 
 ##### `--recursive, r` {#mc.cp.-recursive}
 
-*mc-cmd*
-
 *Optional*
 
 Recursively copy the contents of each bucket or directory [`SOURCE`](#mc.cp.SOURCE) to the [`TARGET`](#mc.cp.TARGET) bucket.
 
 ##### `--retention-duration` {#mc.cp.-retention-duration}
-
-*mc-cmd*
 
 *Optional*
 
@@ -383,8 +356,6 @@ Specify the duration as a string in `#d#hh#mm#ss` format. For example: `--retent
 Requires specifying [`--retention-mode`](#mc.cp.-retention-mode).
 
 ##### `--retention-mode` {#mc.cp.-retention-mode}
-
-*mc-cmd*
 
 *Optional*
 
@@ -397,8 +368,6 @@ Requires specifying [`--retention-duration`](#mc.cp.-retention-duration).
 
 ##### `--rewind` {#mc.cp.-rewind}
 
-*mc-cmd*
-
 *Optional*
 
 Directs [`mc cp`](#command-mc.cp) to operate only on the object version(s) that existed at specified point-in-time.
@@ -410,8 +379,6 @@ Directs [`mc cp`](#command-mc.cp) to operate only on the object version(s) that 
 
 ##### `--storage-class, sc` {#mc.cp.-storage-class}
 
-*mc-cmd*
-
 *Optional*
 
 Set the storage class for the new object(s) on the [`TARGET`](#mc.cp.TARGET).
@@ -419,8 +386,6 @@ Set the storage class for the new object(s) on the [`TARGET`](#mc.cp.TARGET).
 See [https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html) for more information on S3 storage classes.
 
 ##### `--tags` {#mc.cp.-tags}
-
-*mc-cmd*
 
 *Optional*
 
@@ -430,8 +395,6 @@ Specify an ampersand-separated list of key-value pairs as `KEY1=VALUE1&KEY2=VALU
 
 ##### `--version-id, vid` {#mc.cp.-version-id}
 
-*mc-cmd*
-
 *Optional*
 
 Directs [`mc cp`](#command-mc.cp) to operate only on the specified object version.
@@ -439,8 +402,6 @@ Directs [`mc cp`](#command-mc.cp) to operate only on the specified object versio
 [`--version-id`](#mc.cp.-version-id) requires that the specified [`SOURCE`](#mc.cp.SOURCE) be an S3-compatible service that supports [Bucket Versioning](/administration/object-management/object-versioning/#minio-bucket-versioning). For MinIO deployments, use [`mc version`](/reference/minio-mc/mc-version/#command-mc.version) to enable or disable bucket versioning.
 
 ##### `--zip` {#mc.cp.-zip}
-
-*mc-cmd*
 
 *Optional*
 

@@ -13,6 +13,8 @@ upstream_modified: true
 
 ## 语法 {#syntax}
 
+**[mcli 20261216](/zh/release/mc/20261216/#scripting)** 对单个键使用 `--versions` 会覆盖选中的全部数据版本。仅当所选版本都完成后，该键才计入已恢复数量。退出状态非零时请核对各项错误。
+
 [`mc ilm restore`](#command-mc.ilm.restore) 命令会为归档在远程层上的对象创建一份本地临时副本。默认情况下，该临时副本会在 1 天后过期。
 
 使用此命令可让应用程序从 SILO 部署的本地存储读取已迁移对象。已迁移的数据保留在远程层上，而本地临时副本会在恢复有效期届满前响应该版本的读取请求。
@@ -57,9 +59,7 @@ mc [GLOBALFLAGS] ilm restore         \
 
 ##### `ALIAS` {#mc.ilm.restore.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 要恢复的归档对象对应的 MinIO [alias](/zh/reference/minio-mc/mc-alias-set/#alias)、存储桶和路径。
 
@@ -69,17 +69,13 @@ mc ilm restore myminio/mybucket/object.txt
 
 ##### `--days` {#mc.ilm.restore.-days}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 MinIO 使已恢复归档对象副本过期前的天数。
 
 ##### `--enc-c` {#mc.ilm.restore.-enc-c}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用客户端管理的密钥，通过服务端 [SSE-C 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -113,25 +109,19 @@ MinIO 使已恢复归档对象副本过期前的天数。
 
 ##### `--recursive, r` {#mc.ilm.restore.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 恢复指定前缀下的所有对象。
 
 ##### `--versions` {#mc.ilm.restore.-versions}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 恢复远程层上该对象的所有版本。
 
 ##### `--version-id, vid` {#mc.ilm.restore.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 恢复远程层上该对象的指定版本。
 

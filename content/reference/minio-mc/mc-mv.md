@@ -16,6 +16,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#versions)** For an S3 source, the client checks the source again after copying and sends a conditional DELETE with the copied ETag. On a conflict the command can fail with the destination copy still present. Check both sides before repeating the move. Coordinate other writers because identical ETags can describe distinct versions.
+
 The [`mc mv`](#command-mc.mv) command moves an object from source to the target, such as between MinIO deployments *or* between buckets on the same MinIO deployment. [`mc mv`](#command-mc.mv) also supports moving objects between a local filesystem and MinIO.
 
 You can also use [`mc mv`](#command-mc.mv) against the local filesystem to produce similar results to the `mv` commandline tool.
@@ -61,11 +63,7 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `SOURCE` {#mc.mv.SOURCE}
 
-*mc-cmd*
-
 ##### `:required:` {#mc.mv.-required}
-
-*mc-cmd*
 
 The object or objects to move.
 
@@ -91,8 +89,6 @@ The object or objects to move.
 
 ##### `TARGET` {#mc.mv.TARGET}
 
-*mc-cmd*
-
 *Required*
 
 The full path to the bucket to which the command moves the object(s) at the specified [`SOURCE`](#mc.mv.SOURCE). Specify the [alias](/reference/minio-mc/mc-alias-set/#alias) of a configured S3 service as the prefix to the [`TARGET`](#mc.mv.TARGET) path.
@@ -115,15 +111,11 @@ If running [`mc mv`](#command-mc.mv) with the [`--recursive`](#mc.mv.-recursive)
 
 ##### `--attr` {#mc.mv.-attr}
 
-*mc-cmd*
-
 *Optional*
 
 Add custom metadata for the object. Separate pairs with semicolons and quote the argument, for example `--attr 'key1=value1;key2=value2;key3=value3'`. Starting with [mcli 20261109](/release/mc/20261109/), empty entries (including trailing or repeated semicolons) are accepted while inputs containing no key/value entry still fail, and [mcli](/compatibility/mcli/#current-release) rejects malformed attributes before copying or deleting any source.
 
 ##### `--disable-multipart` {#mc.mv.-disable-multipart}
-
-*mc-cmd*
 
 *Optional*
 
@@ -134,8 +126,6 @@ Multipart upload breaks an object into a set of separate parts. Each part upload
 MinIO recommends using multipart upload for any object larger than 100 MB. For more information on multipart upload, refer to the [Amazon S3 documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
 
 ##### `--enc-kms` {#mc.mv.-enc-kms}
-
-*mc-cmd*
 
 Encrypt or decrypt objects using server-side [SSE-KMS encryption](/administration/server-side-encryption/#minio-sse) with client-managed keys.
 
@@ -170,8 +160,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--enc-s3` {#mc.mv.-enc-s3}
 
-*mc-cmd*
-
 *Optional*
 
 Encrypt or decrypt objects using server-side [SSE-S3 encryption](/administration/server-side-encryption/#minio-sse) with KMS-managed keys. Specify the full path to the object as `alias/bucket/prefix/object`.
@@ -195,8 +183,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 ```
 
 ##### `--enc-c` {#mc.mv.-enc-c}
-
-*mc-cmd*
 
 *Optional*
 
@@ -243,8 +229,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--limit-download` {#mc.mv.-limit-download}
 
-*mc-cmd*
-
 *Optional*
 
 Limit client-side download rates to no more than a specified rate in KiB/s, MiB/s, or GiB/s. This affects only the download to the local device running the MinIO Client. Valid units include:
@@ -268,8 +252,6 @@ For example, to limit download rates to no more than 1 GiB/s, use the following:
 If not specified, MinIO uses an unlimited download rate.
 
 ##### `--limit-upload` {#mc.mv.-limit-upload}
-
-*mc-cmd*
 
 *Optional*
 
@@ -295,8 +277,6 @@ If not specified, MinIO uses an unlimited upload rate.
 
 ##### `--newer-than` {#mc.mv.-newer-than}
 
-*mc-cmd*
-
 *Optional*
 
 Remove object(s) newer than the specified number of days. Specify a string in `##d#hh#mm#ss` format. For example: `--newer-than 1d2hh3mm4ss`.
@@ -304,8 +284,6 @@ Remove object(s) newer than the specified number of days. Specify a string in `#
 Defaults to `0` (all objects).
 
 ##### `--older-than` {#mc.mv.-older-than}
-
-*mc-cmd*
 
 *Optional*
 
@@ -315,23 +293,17 @@ Defaults to `0` (all objects).
 
 ##### `--preserve, a` {#mc.mv.-preserve}
 
-*mc-cmd*
-
 *Optional*
 
 Preserve file system attributes and bucket policy rules of the [`SOURCE`](#mc.mv.SOURCE) directories, buckets, and objects on the [`TARGET`](#mc.mv.TARGET) bucket(s).
 
 ##### `--recursive, r` {#mc.mv.-recursive}
 
-*mc-cmd*
-
 *Optional*
 
 Recursively move the contents of each bucket or directory [`SOURCE`](#mc.mv.SOURCE) to the [`TARGET`](#mc.mv.TARGET) bucket.
 
 ##### `--storage-class` {#mc.mv.-storage-class}
-
-*mc-cmd*
 
 *Optional*
 

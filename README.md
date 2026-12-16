@@ -6,10 +6,18 @@ This repository contains the bilingual documentation for **Silo**, a community f
 
 ## Release state and publication
 
-The latest public release stack is **[SILO Server 20261207](https://silo.pgsty.com/release/silo/20261207/)** (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`), paired with **[Console 2.8.2](https://silo.pgsty.com/release/console/2.8.2/)**, **[mcli 20261207](https://silo.pgsty.com/release/mc/20261207/)** (`20261207070000.0.0`), **[silo-pkg 3.17.3](https://silo.pgsty.com/release/pkg/3.17.3/)**, Helm chart **`7.3.0`**, and optional **[KES 20261207](https://silo.pgsty.com/release/kes/20261207/)** (`20261207070000.0.0`).
+**SILO 20261216 is available.** The [component matrix](content/compatibility/versions.md) lists source commits, Helm defaults and public image digests. Review expiration rules and quotas and pause mirrors at both ends before the coordinated restart.
+
+The latest public release stack is **[SILO Server 20261216](https://silo.pgsty.com/release/silo/20261216/)** (`RELEASE.2026-12-16T00-00-00Z`, package `20261216000000.0.0`), paired with **[Console 2.8.5](https://silo.pgsty.com/release/console/2.8.5/)**, **[mcli 20261216](https://silo.pgsty.com/release/mc/20261216/)** (`20261216000000.0.0`), **[silo-pkg 3.17.5](https://silo.pgsty.com/release/pkg/3.17.5/)**, Helm chart **`7.3.5`**, and optional **[KES 20261216](https://silo.pgsty.com/release/kes/20261216/)** (`20261216000000.0.0`).
 
 | Release notes                        | English                                           | 简体中文                                        |
 | ------------------------------------ | ------------------------------------------------- | ----------------------------------------------- |
+| Server 20261216                      | [Release notes](content/release/silo/20261216.md) | [发布说明](content/release/silo/20261216.zh.md) |
+| Console 2.8.5                        | [Release notes](content/release/console/2.8.5.md) | [发布说明](content/release/console/2.8.5.zh.md) |
+| mcli 20261216                        | [Release notes](content/release/mc/20261216.md)   | [发布说明](content/release/mc/20261216.zh.md)   |
+| KES 20261216                         | [Release notes](content/release/kes/20261216.md)  | [发布说明](content/release/kes/20261216.zh.md)  |
+| silo-pkg 3.17.5                      | [Release notes](content/release/pkg/3.17.5.md)    | [发布说明](content/release/pkg/3.17.5.zh.md)    |
+| silo-pkg 3.17.4                      | [Release notes](content/release/pkg/3.17.4.md)    | [发布说明](content/release/pkg/3.17.4.zh.md)    |
 | Server 20261207                      | [Release notes](content/release/silo/20261207.md) | [发布说明](content/release/silo/20261207.zh.md) |
 | Console 2.8.2                        | [Release notes](content/release/console/2.8.2.md) | [发布说明](content/release/console/2.8.2.zh.md) |
 | mcli 20261207                        | [Release notes](content/release/mc/20261207.md)   | [发布说明](content/release/mc/20261207.zh.md)   |
@@ -32,23 +40,15 @@ The latest public release stack is **[SILO Server 20261207](https://silo.pgsty.c
 See the [component matrix](content/compatibility/versions.md) for exact sources,
 upgrade order and compatibility boundaries.
 
-Server 20261207 includes key-scoped KMS management authorization, IAM bucket
-resource matching, SSE-KMS upload condition binding, multi-pool `.minio.sys`
-consistency and bounded namespace lock quorum waits, split-overwrite heal
-recovery, S3 listing pagination fixes, `GO-2026-6940` and UBI 9 CVE fixes, and
-Helm chart `7.3.0`. Read its upgrade notes before rolling out KMS policy or
-multi-pool changes. Console 2.8.2 is published independently and embedded in
-this Server release; older Server binaries retain their original UI and
-dependencies.
+Server 20261216 fixes missing listings under keys that also serve as prefixes, changes readiness checks and clarifies multipart retries. Upgrade standalone Console and KES processes separately. Use `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5` for Kubernetes. The [installation guide](content/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes.md#silo-chart) also covers the GitHub archive.
 
-`data/releases.yaml` drives the homepage and download templates.
-`server.published: true` enables public asset links; `published_server` records
-the current public release. For a future candidate, keep the flag false until
-its Server artifacts and Docker images are public and verified.
-`windows_archive_format` follows each released component: all current Windows
-archives use ZIP; Linux and macOS use tar.gz. Historical links retain their
-original archive formats. Publishing an artifact and deploying it to a production
-cluster are separate steps.
+`data/releases.yaml` drives the homepage and downloads. Set `published`
+separately for `server`, `client`, `console` and `kes`. Each component uses its
+`published_*` entry until you verify the public archives, checksums and
+applicable image tags and set its flag to `true`. Refresh the fallback entry
+before preparing the next release. Use `windows_archive_format` to match the
+actual assets. Current Windows archives use ZIP and Linux and macOS use
+tar.gz. Keep historical URLs intact. Track production deployment separately.
 
 The homepage Docker Pulls card links to [`pgsty/silo`](https://hub.docker.com/r/pgsty/silo).
 Its counter combines the historical `pgsty/minio` and current `pgsty/silo` repositories.
@@ -62,9 +62,9 @@ its commit check and the live English/Chinese pages after publication.
 
 ## Local development
 
-Use Hugo Extended 0.168.0, Go 1.27.3, Git, and Python 3.10 or newer with `venv` support. Hugo's built-in LibSass compiles the styles, and OINK vendors the browser and styling assets. No separate Sass compiler or Node.js toolchain is needed.
+Use Hugo Extended, Go 1.27.4 or a compatible patch release, Git, and Python 3.10 or newer with `venv` support. Hugo's built-in LibSass compiles the styles, and OINK vendors the browser and styling assets. No separate Sass compiler or Node.js toolchain is needed.
 
-CI uses Go 1.27.3 and Hugo Extended 0.168.0; use the same versions on Cloudflare Pages. Keep this build combination until a theme upgrade preserves the build without a separate Sass compiler. Keep diagnostics visible and review them; Hugo 0.168's upstream LibSass deprecation warning is accepted.
+CI uses Go 1.27.4 and the latest Hugo. Record both tool versions when reproducing a build. The 20261216 documentation was checked locally with Hugo 0.172.1 and Go 1.27.5. Keep build diagnostics visible and review them. The upstream LibSass deprecation warning is expected.
 
 The Make targets use the published OINK version in `go.mod`, with local module replacements and workspaces disabled.
 

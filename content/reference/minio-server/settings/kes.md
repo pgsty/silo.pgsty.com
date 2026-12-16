@@ -25,6 +25,8 @@ Define any one set of these environment variables in the host system prior to st
 
 ## Key Encryption Service {#key-encryption-service}
 
+For [PGSTY KES 20261216](/release/kes/20261216/#cache), also check the connection from each KES instance to its key store. Encryption, key generation, HMAC and key descriptions read the store directly. A cached decryption can still succeed during a backend interruption. The [KES upgrade checks](/operations/server-side-encryption/configure-minio-kes/#upgrade-20261216) cover both paths.
+
 Use these variables to connect SILO to [PGSTY KES](/operations/server-side-encryption/configure-minio-kes/). The maintained integration uses OpenBao KV v2 behind KES; KES runs as a separate service. The `MINIO_KMS_KES_*` names are retained for configuration compatibility.
 
 #### `MINIO_KMS_KES_ENDPOINT` {#envvar.MINIO_KMS_KES_ENDPOINT}

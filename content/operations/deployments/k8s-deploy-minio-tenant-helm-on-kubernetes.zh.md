@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [SILO Server 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261207 发布说明](/zh/release/silo/20261207/#upgrade)，`helm/silo` `7.3.0` 配置说明见 [SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)。
+**版本说明：** 本页命令与输出示例以 [SILO Server 20261216](/zh/release/silo/20261216/)（`RELEASE.2026-12-16T00-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261216 发布说明](/zh/release/silo/20261216/#upgrade)，`helm/silo` `7.3.5` 配置说明见 [SILO 20261216 Helm 说明](/zh/release/silo/20261216/#helm)。
 
 <a id="helm-charts-minio-tenant"></a>
 <a id="deploy-a-minio-tenant-with-helm-charts"></a>
@@ -14,16 +14,48 @@ upstream_modified: true
 
 <a id="id2" data-td-print-local></a>
 
+## 直接安装 SILO Chart {#silo-chart}
+
+单机和分布式部署都可以使用 [SILO Chart 7.3.5](https://github.com/pgsty/silo/tree/chart-7.3.5/helm/silo)，无需安装 MinIO Operator 或 Tenant CRD。使用 Helm 3.8 或以上版本，在空目录中拉取公开的 OCI 包。将 Helm 输出的摘要与[已发布的清单摘要](/zh/compatibility/versions/#helm-735)核对。
+
+```shell
+helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5
+helm show values ./silo-7.3.5.tgz > silo-values.yaml
+```
+
+运行 `helm show chart ./silo-7.3.5.tgz` 核对版本。Chart 版本为 `7.3.5`，应用、服务端和初始化任务使用 `RELEASE.2026-12-16T00-00-00Z`。
+
+**安装前先检查 `silo-values.yaml`。** 默认采用分布式模式，16 个副本，每个副本 1 块盘。请按实际环境设置 `mode`、`replicas`、`drivesPerNode`、`resources` 和 `persistence`。使用已有 Secret 时，将 `existingSecret` 设为其名称。请在部署所在的命名空间中创建该 Secret，包含 `rootUser` 和 `rootPassword` 两个键。
+
+```shell
+helm install silo ./silo-7.3.5.tgz \
+  --namespace silo --create-namespace --values silo-values.yaml
+kubectl -n silo get pods,pvc
+```
+
+**GitHub 源码归档**。如果部署环境无法访问 GHCR，可从同一标签的源码归档中提取 Chart。
+
+```shell
+curl -fL https://codeload.github.com/pgsty/silo/tar.gz/refs/tags/chart-7.3.5 \
+  -o silo-chart-7.3.5.tar.gz
+tar -xzf silo-chart-7.3.5.tar.gz silo-chart-7.3.5/helm/silo
+helm show values ./silo-chart-7.3.5/helm/silo > silo-values.yaml
+```
+
+采用此下载方式时，请将安装和升级命令中的 `./silo-7.3.5.tgz` 替换为 `./silo-chart-7.3.5/helm/silo`。
+
+已有集群请参考[独立 Chart 升级步骤](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#standalone-chart)。下文介绍的是单独的 Operator Tenant Chart。
+
 ## 概览 {#overview}
 
 Helm 用于在 Kubernetes 集群上自动部署应用。[Helm chart](https://helm.sh/docs/topics/charts/) 将部署所需的 YAML 模板与默认配置打包在一起。以下步骤使用已归档的 MinIO Operator Tenant Helm Chart（`v7.1.1`）部署由 MinIO Operator 管理的 Tenant。
 
-本步骤要求 Kubernetes 集群中已部署有效的 [Operator](/zh/operations/deployments/kubernetes/#deploy-operator-kubernetes)；不能脱离 Operator 单独使用 MinIO Operator Tenant Chart。若需在不安装 MinIO Operator 的情况下直接部署 Kubernetes 集群，可使用 SILO 维护的独立 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo)，默认部署 `pgsty/silo:RELEASE.2026-12-07T07-00-00Z` 与 `pgsty/mc:RELEASE.2026-12-07T07-00-00Z`，并提供可选的启动/就绪/存活探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261207 Helm 说明](/zh/release/silo/20261207/#helm)）。
+本步骤要求 Kubernetes 集群中已部署有效的 [Operator](/zh/operations/deployments/kubernetes/#deploy-operator-kubernetes)；不能脱离 Operator 单独使用 MinIO Operator Tenant Chart。若需在不安装 MinIO Operator 的情况下直接部署 Kubernetes 集群，可使用 SILO 维护的独立 [`helm/silo` Chart `7.3.5`](https://github.com/pgsty/silo/tree/chart-7.3.5/helm/silo)，默认部署 `pgsty/silo:RELEASE.2026-12-16T00-00-00Z` 与 `pgsty/mc:RELEASE.2026-12-16T00-00-00Z`，并提供可选的启动/就绪/存活探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261216 Helm 说明](/zh/release/silo/20261216/#helm)）。
 
 > [!WARNING]
 > **重要**
 >
-> MinIO Operator Tenant Chart 与 SILO 独立的 [`helm/silo` Chart `7.3.0`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo)（继承自服务端仓库原 `helm/minio` Chart）*不同*。对 `helm/silo` 使用 `helm upgrade --reuse-values` 升级时，Helm 会保留此前存储的 `image.tag`，因此必须显式传入 `--set image.tag=RELEASE.2026-12-07T07-00-00Z`。在本指南的 Operator 路线中，上游 Operator 仓库已于 2026 年 3 月 20 日归档，因此本文固定其最终 `v7.1.1` Chart 作为冻结兼容基线，并将 `tenant.image` 覆盖为 `docker.io/pgsty/silo`；Silo 不继承上游厂商的支持承诺。
+> MinIO Operator Tenant Chart 与 SILO 独立的 [`helm/silo` Chart `7.3.5`](https://github.com/pgsty/silo/tree/chart-7.3.5/helm/silo)（继承自服务端仓库原 `helm/minio` Chart）*不同*。对 `helm/silo` 使用 `helm upgrade --reuse-values` 升级时，Helm 会保留此前存储的 `image.tag`，因此必须显式传入 `--set image.tag=RELEASE.2026-12-16T00-00-00Z`。在本指南的 Operator 路线中，上游 Operator 仓库已于 2026 年 3 月 20 日归档，因此本文固定其最终 `v7.1.1` Chart 作为冻结兼容基线，并将 `tenant.image` 覆盖为 `docker.io/pgsty/silo`；Silo 不继承上游厂商的支持承诺。
 
 <a id="id3" data-td-print-local></a>
 
@@ -100,7 +132,7 @@ Helm 用于在 Kubernetes 集群上自动部署应用。[Helm chart](https://hel
    tenant:
      image:
        repository: docker.io/pgsty/silo
-       tag: RELEASE.2026-12-07T07-00-00Z
+       tag: RELEASE.2026-12-16T00-00-00Z
        pullPolicy: IfNotPresent
      env:
        - name: MINIO_UPDATE

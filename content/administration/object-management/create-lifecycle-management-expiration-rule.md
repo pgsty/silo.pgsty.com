@@ -99,6 +99,28 @@ mc ilm rule add ALIAS/PATH \
 - Replace [`PATH`](/reference/minio-mc/mc-ilm-rule-add/#mc.ilm.rule.add.ALIAS) with the path to the bucket on the S3-compatible host.
 - Replace [`NONCURRENT_DAYS`](/reference/minio-mc/mc-ilm-rule-add/#mc.ilm.rule.add.-noncurrent-expire-days) with the number of days after which to expire noncurrent object versions. For example, specify `30d` to expire a version after it has been noncurrent for at least 30 days.
 
+## Clean up incomplete multipart uploads {#abort-incomplete}
+
+[Server 20261216](/release/silo/20261216/#multipart) accepts `AbortIncompleteMultipartUpload` in the bucket lifecycle configuration. This action removes unfinished uploads. It does not expire a completed object or one of its versions.
+
+The following **rule fragment** applies to keys starting with `staging/`. Merge it into the existing lifecycle configuration before writing it. A lifecycle PUT replaces the bucket configuration, so keep the other rules.
+
+```xml
+<Rule>
+  <ID>remove-stale-staging-uploads</ID>
+  <Filter><Prefix>staging/</Prefix></Filter>
+  <Status>Enabled</Status>
+  <AbortIncompleteMultipartUpload>
+    <DaysAfterInitiation>7</DaysAfterInitiation>
+  </AbortIncompleteMultipartUpload>
+</Rule>
+```
+
+- Use a positive whole number of days. An empty prefix covers the bucket. Omit tag, object-size and `And` filters on this rule.
+- The deadline starts at upload initiation and rounds up to the next UTC midnight. For an upload started at 15:00 UTC on December 1 with the rule above, cleanup can start at 00:00 UTC on December 9. A periodic sweep performs the removal.
+- The earliest matching enabled rule wins, even when its deadline is later than the [global timeout](/reference/minio-server/settings/ilm/#upload-expiry). Legacy uploads without a stored bucket and key use the fallback timeout.
+- Read back rules saved on older servers. Restore a missing action explicitly after confirming its scope. Resume clients must handle `NoSuchUpload` by checking whether the final object already exists before starting again.
+
 ## Expiration Behavior {#expiration-behavior}
 
 Starting in [SILO 20261109](/release/silo/20261109/), lifecycle expiration enforces the following behavior (see [Object Lifecycle Management](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-expiration) for details):

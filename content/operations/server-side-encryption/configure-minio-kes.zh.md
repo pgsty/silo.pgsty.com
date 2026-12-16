@@ -10,11 +10,21 @@ upstream_modified: true
 <a id="kes"></a>
 <a id="server-side-object-encryption-with-kes"></a>
 
-使用 **PGSTY KES** 作为 SILO 的独立密钥加密服务。上游 MinIO KES 已弃用，但持续维护的 [`pgsty/kes`](https://github.com/pgsty/kes) 分支已打上 [KES 20261207](/zh/release/kes/20261207/)（`RELEASE.2026-12-07T07-00-00Z`，基于 Go `1.27.4` 修复 `GO-2026-6859` 并更新云端 SDK 兼容性；上一版本为 [KES 20261026](/zh/release/silo/20261026/#kes)）。KES 是可选的独立服务，不内嵌于 SILO 二进制。关于控制 `kms:CreateKey`、`kms:KeyStatus` 及 SSE-KMS 上传条件的 SILO IAM 策略规则（`silo-pkg v3.17.3` / [SILO 20261207](/zh/release/silo/20261207/)），详见 [KMS 密钥资源与 SSE-KMS 条件](/zh/administration/identity-access-management/policy-based-access-control/#kms-key-resources)。
+[PGSTY KES 20261216](/zh/release/kes/20261216/) 是独立部署的可选密钥加密服务。由 PGSTY 维护的 [KES 分支](https://github.com/pgsty/kes)使用 Go 1.27.5 构建，已发布 `RELEASE.2026-12-16T00-00-00Z`。SILO 的 `kms:CreateKey`、`kms:KeyStatus` 和 SSE-KMS 上传条件见[密钥资源与策略](/zh/administration/identity-access-management/policy-based-access-control/#kms-key-resources)。
 
 维护的集成路径为 **SILO → PGSTY KES → OpenBao KV v2**：SILO 加密对象数据，KES 验证 SILO 身份并生成或解密数据密钥，OpenBao 持久保存 KES 根密钥。OpenBao 使用 KES 的 `keystore.vault` 配置。验证范围与升级边界见[集成设计](/zh/blog/design/kes-openbao/)。
 
 <span id="id2" data-td-print-local></span>
+
+## 升级外部密钥服务 {#upgrade-20261216}
+
+> [!WARNING]
+> 使用 OpenBao 或 Vault Transit 时，请[先升级所有 KES 节点](/zh/release/kes/20261216/#transit)，保留历史包装密钥版本，等回退窗口结束后再轮换。KES 20261207 无法读取由 Transit 第 2 版及以后密钥包装的记录。
+
+下方安装示例使用 [KES 20261216](/zh/release/kes/20261216/)。对于 [KES 20261216](/zh/release/kes/20261216/#cache)，请逐一检查**每个 KES 实例**到密钥存储的连通性。加密、生成数据密钥、计算 HMAC 和查询密钥详情都会向后端读取当前密钥。后端中断时，缓存解密可能成功，新写入仍可能失败。
+
+更换存储前核对完整的[密钥清单与迁移结果](/zh/release/kes/20261216/#migration)。切换后先读取一个已知的加密对象，再独立写入并回读一个新对象。核验历史版本前请保留原有密钥。
+
 ## 前提条件 {#prerequisites}
 
 <span id="minio"></span>
@@ -44,7 +54,7 @@ keystore:
       secret: "REPLACE_WITH_APPROLE_SECRET"
 ```
 
-完整配置（包括密钥存储的 TLS 信任）见 [PGSTY KES 配置参考](https://github.com/pgsty/kes/blob/RELEASE.2026-12-07T07-00-00Z/server-config.yaml)。保护配置文件，将真实凭据保存在源码管理之外。保持 OpenBao 解封，并演练其备份恢复流程。
+完整配置（包括密钥存储的 TLS 信任）见 [PGSTY KES 配置参考](https://github.com/pgsty/kes/blob/RELEASE.2026-12-16T00-00-00Z/server-config.yaml)。保护配置文件，将真实凭据保存在源码管理之外。保持 OpenBao 解封，并演练其备份恢复流程。
 
 <a id="minio-sse-aws"></a>
 <a id="minio-sse-azure"></a>

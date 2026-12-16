@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [Server 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`，制品版本 `20261207070000.0.0`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo/20261207/#upgrade)。
+**版本说明：** 本页命令与输出示例以 [Server 20261216](/zh/release/silo/20261216/)（`RELEASE.2026-12-16T00-00-00Z`，制品版本 `20261216000000.0.0`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo/20261216/#upgrade)。
 
 <a id="macos-minio"></a>
 <a id="deploy-minio-on-macos"></a>
@@ -51,15 +51,15 @@ SILO 根据**每个纠删集合的盘数**选择默认校验块数量，而非�
 
 ### 1. 下载 Silo 二进制文件 {#download-the-minio-binary}
 
-从[下载与安装](/zh/download/#server)选择版本 `20261207070000.0.0` 的 Intel（`darwin_amd64`）或 Apple Silicon（`darwin_arm64`）归档。使用同一发布随附的 SHA-256 校验和核验后，解压并安装 `silo` 二进制：
+从[下载与安装](/zh/download/#server)选择版本 `20261216000000.0.0` 的 Intel（`darwin_amd64`）或 Apple Silicon（`darwin_arm64`）归档。使用同一发布随附的 SHA-256 校验和核验后，解压并安装 `silo` 二进制：
 
 ```shell
-tar -xzf silo_20261207070000.0.0_darwin_*.tar.gz
+tar -xzf silo_20261216000000.0.0_darwin_*.tar.gz
 sudo install -m 0755 ./silo /usr/local/bin/silo
 silo --version
 ```
 
-本页原有 Homebrew 命令安装的是上游 MinIO formula，而不是 Silo，因此已经删除。
+使用 Homebrew 时，请先运行 `brew info pgsty/infra/silo` 查看配方版本。如果仍指向旧版，请用上述归档安装 `20261216`。
 
 <a id="tls" data-td-print-local></a>
 
@@ -198,7 +198,7 @@ Silo 对象存储服务端
 Copyright: 2015-2025 MinIO, Inc.
 Modifications: Copyright 2025-2026 PGSTY
 License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
-Version: RELEASE.2026-12-07T07-00-00Z (go1.27.4 darwin/arm64)
+Version: RELEASE.2026-12-16T00-00-00Z (go1.27.5 darwin/arm64)
 
 API: https://minio-1.example.net:9000 https://203.0.113.10:9000 https://127.0.0.1:9000
    RootUser: minioadmin

@@ -3,7 +3,7 @@ title: "mc admin prometheus metrics"
 url: "/zh/reference/minio-mc-admin/mc-admin-prometheus-metrics/"
 weight: 20
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc-admin/mc-admin-prometheus-metrics.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-admin-prometheus-metrics"></a>
@@ -18,14 +18,14 @@ upstream_modified: false
 
 有关将 MinIO 与 Prometheus 配合使用的完整文档，请参阅 [How to monitor MinIO server with Prometheus](/zh/operations/monitoring/collect-minio-metrics-using-prometheus/#minio-metrics-collect-using-prometheus)
 
-从 MinIO 服务端 [RELEASE.2024-07-15T19-02-30Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-07-15T19-02-30Z) 和 MinIO 客户端 [RELEASE.2024-07-11T18-01-28Z](https://github.com/minio/mc/releases/tag/RELEASE.2024-07-11T18-01-28Z) 开始，[metrics version 3 (v3)](/zh/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts) 提供了额外的端点和指标。 要输出 v3 指标，请使用 `--api_version v3` 选项。
+从 MinIO 服务端 [RELEASE.2024-07-15T19-02-30Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-07-15T19-02-30Z) 和 MinIO 客户端 [RELEASE.2024-07-11T18-01-28Z](https://github.com/minio/mc/releases/tag/RELEASE.2024-07-11T18-01-28Z) 开始，[metrics version 3 (v3)](/zh/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts) 提供了额外的端点和指标。 要输出 v3 指标，请使用 `--api-version v3` 选项。
 
 MinIO 建议新部署使用 [version 3 (v3)](/zh/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts)。 现有部署可以继续使用 [metrics version 2](/zh/operations/monitoring/metrics-v2/#minio-metrics-v2)。
 
 > [!NOTE]
-> **仅在 MinIO 部署上使用 `mc admin`**
+> **服务端兼容性**
 >
-> MinIO 不支持将 [`mc admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 命令用于其他 S3 兼容服务， 无论这些服务声称与 MinIO 部署具有何种兼容性。
+> [`mcli admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 的正式支持对象是 SILO。对未修改的上游 MinIO 尽最大努力兼容。其他 S3 服务未必提供这些管理 API。
 
 {{< tabs group="tab1-tab2" >}}
 {{< tab label="示例" value="tab1" >}}
@@ -42,7 +42,7 @@ mc admin prometheus metrics myminio cluster
 mc [GLOBALFLAGS] admin prometheus metrics  \
                                   ALIAS                                           \
                                   [TYPE]                                          \
-                                  [--api_version v3]                              \
+                                  [--api-version v3]                              \
                                   [--bucket <bucket name>]
 ```
 
@@ -58,17 +58,13 @@ mc [GLOBALFLAGS] admin prometheus metrics  \
 
 ##### `ALIAS` {#mc.admin.prometheus.metrics.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 已配置 MinIO 部署的 [`alias`](/zh/reference/minio-mc/mc-alias/#command-mc.alias)，命令将输出该部署的指标。
 
 ##### `--api-version` {#mc.admin.prometheus.metrics.-api-version}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 要输出 [version 3 (v3)](/zh/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts) 指标，请添加 `--api-version v3` 参数。 `v3` 是唯一接受的值。
 
@@ -76,9 +72,7 @@ mc [GLOBALFLAGS] admin prometheus metrics  \
 
 ##### `--bucket` {#mc.admin.prometheus.metrics.-bucket}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 需要 [`--api-version`](#mc.admin.prometheus.metrics.-api-version)。 对于返回存储桶级指标的 v3 指标类型，需指定存储桶名称。
 
@@ -95,9 +89,7 @@ mc admin prometheus metrics ALIAS api --bucket mybucket --api-version v3
 
 ##### `TYPE` {#mc.admin.prometheus.metrics.TYPE}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 要输出的指标类型。
 

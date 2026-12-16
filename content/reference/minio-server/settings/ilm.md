@@ -3,7 +3,7 @@ title: "ILM Settings"
 url: "/reference/minio-server/settings/ilm/"
 weight: 90
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-server/settings/ilm.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="ilm-settings"></a>
@@ -24,6 +24,18 @@ Some settings have only an environment variable or a configuration setting, but 
 > **Important**
 >
 > Each configuration setting controls fundamental MinIO behavior and functionality. MinIO **strongly recommends** testing configuration changes in a lower environment, such as DEV or QA, before applying to production.
+
+## Incomplete upload expiry {#upload-expiry}
+
+[Server 20261216](/release/silo/20261216/#multipart) applies [bucket prefix rules](/administration/object-management/create-lifecycle-management-expiration-rule/#abort-incomplete) during the existing upload cleanup sweep. The two global controls belong to the `api` subsystem.
+
+| Environment variable                       | `api` setting                    | Default | Purpose                                   |
+| ------------------------------------------ | -------------------------------- | ------- | ----------------------------------------- |
+| `MINIO_API_STALE_UPLOADS_EXPIRY`           | `stale_uploads_expiry`           | `24h`   | Fallback age when no upload rule matches. |
+| `MINIO_API_STALE_UPLOADS_CLEANUP_INTERVAL` | `stale_uploads_cleanup_interval` | `6h`    | Time between periodic cleanup passes.     |
+{.wide .expand}
+
+An applicable prefix rule can keep an upload for longer than the global age. Changing the number of object expiration workers does not change that deadline.
 
 ## Expiration Workers {#expiration-workers}
 

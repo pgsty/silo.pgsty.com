@@ -2,14 +2,22 @@
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-本仓库维护 [silo.pgsty.com](https://silo.pgsty.com/)：英文位于 `/`，简体中文位于 `/zh/`。网站使用 Hugo Extended 0.168.0 与固定在 `go.mod` 中的 [OINK 1.9.1](https://github.com/pgsty/oink/tree/v1.9.1)。
+本仓库维护 [silo.pgsty.com](https://silo.pgsty.com/)：英文位于 `/`，简体中文位于 `/zh/`。网站使用 Hugo Extended 与固定在 `go.mod` 中的 [OINK 1.9.1](https://github.com/pgsty/oink/tree/v1.9.1)。
 
 ## 当前版本
 
-当前公开版本为 **[SILO Server 20261207](https://silo.pgsty.com/zh/release/silo/20261207/)**（`RELEASE.2026-12-07T07-00-00Z`，软件包版本 `20261207070000.0.0`），配套 **[Console 2.8.2](https://silo.pgsty.com/zh/release/console/2.8.2/)**、**[mcli 20261207](https://silo.pgsty.com/zh/release/mc/20261207/)**（`20261207070000.0.0`）、**[silo-pkg 3.17.3](https://silo.pgsty.com/zh/release/pkg/3.17.3/)**、Helm Chart **`7.3.0`** 与可选 **[KES 20261207](https://silo.pgsty.com/zh/release/kes/20261207/)**（`20261207070000.0.0`）。
+**SILO 20261216 已发布。** [组件矩阵](content/compatibility/versions.zh.md)列出了源码提交、Helm 默认值和公开镜像摘要。整组切换前，先复核过期规则和配额，暂停两端的镜像任务。
+
+当前公开版本为 **[SILO Server 20261216](https://silo.pgsty.com/zh/release/silo/20261216/)**（`RELEASE.2026-12-16T00-00-00Z`，软件包版本 `20261216000000.0.0`），配套 **[Console 2.8.5](https://silo.pgsty.com/zh/release/console/2.8.5/)**、**[mcli 20261216](https://silo.pgsty.com/zh/release/mc/20261216/)**（`20261216000000.0.0`）、**[silo-pkg 3.17.5](https://silo.pgsty.com/zh/release/pkg/3.17.5/)**、Helm Chart **`7.3.5`** 与可选 **[KES 20261216](https://silo.pgsty.com/zh/release/kes/20261216/)**（`20261216000000.0.0`）。
 
 | 发布说明                      | English                                           | 简体中文                                        |
 | ----------------------------- | ------------------------------------------------- | ----------------------------------------------- |
+| Server 20261216               | [Release notes](content/release/silo/20261216.md) | [发布说明](content/release/silo/20261216.zh.md) |
+| Console 2.8.5                 | [Release notes](content/release/console/2.8.5.md) | [发布说明](content/release/console/2.8.5.zh.md) |
+| mcli 20261216                 | [Release notes](content/release/mc/20261216.md)   | [发布说明](content/release/mc/20261216.zh.md)   |
+| KES 20261216                  | [Release notes](content/release/kes/20261216.md)  | [发布说明](content/release/kes/20261216.zh.md)  |
+| silo-pkg 3.17.5               | [Release notes](content/release/pkg/3.17.5.md)    | [发布说明](content/release/pkg/3.17.5.zh.md)    |
+| silo-pkg 3.17.4               | [Release notes](content/release/pkg/3.17.4.md)    | [发布说明](content/release/pkg/3.17.4.zh.md)    |
 | Server 20261207               | [Release notes](content/release/silo/20261207.md) | [发布说明](content/release/silo/20261207.zh.md) |
 | Console 2.8.2                 | [Release notes](content/release/console/2.8.2.md) | [发布说明](content/release/console/2.8.2.zh.md) |
 | mcli 20261207                 | [Release notes](content/release/mc/20261207.md)   | [发布说明](content/release/mc/20261207.zh.md)   |
@@ -31,13 +39,13 @@
 
 精确源码版本、升级顺序与兼容性边界见[组件矩阵](content/compatibility/versions.zh.md)。
 
-Server 20261207 包含 KMS 密钥级管理鉴权、IAM 桶级资源匹配、SSE-KMS 上传条件绑定、多存储池 `.minio.sys` 一致性与分布式锁多数派断连快速收敛、分裂覆盖自愈恢复、S3 列举分页修复、`GO-2026-6940` 与 UBI 9 CVE 修复，以及 Helm Chart `7.3.0`。升级前请先核对 KMS 策略及多存储池升级说明。Console 2.8.2 既可独立部署，也内嵌于本次 Server；旧版 Server 二进制仍保留各自原有的界面与依赖。
+Server 20261216 修正了同名前缀下的对象漏列，调整了就绪检查和分段重试行为。独立 Console 与 KES 需要单独升级。Kubernetes 用户可运行 `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5` 获取 Chart，也可按[安装指南](content/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes.zh.md#silo-chart)使用 GitHub 归档。
 
-`data/releases.yaml` 驱动首页与下载页。`server.published: true` 启用公开制品下载链接，`published_server` 记录当前公开版本。准备后续候选版本时保持 false，直到相应 Server 制品与 Docker 镜像公开且完成核验。`windows_archive_format` 跟随各组件实际发布制品：当前 Windows 归档统一为 ZIP，Linux/macOS 保持 tar.gz；历史下载链接保留原格式。制品发布与具体生产集群部署分别验收。
+`data/releases.yaml` 驱动首页与下载页。`server`、`client`、`console`、`kes` 分别设置 `published`。每个组件在公开归档、校验文件及相应镜像标签核实完毕后再将此项设为 `true`。此前继续使用对应的 `published_*` 记录。准备下一版前先更新这些记录。`windows_archive_format` 跟随实际制品。当前 Windows 归档为 ZIP，Linux 与 macOS 为 tar.gz。历史下载链接保留原格式，生产部署另行验收。
 
 ## 本地开发与校验
 
-使用 Hugo Extended 0.168.0、Go 1.27.3、Git 与支持 venv 的 Python 3.10+。使用 Hugo 内置 LibSass，不需要另装 Sass 编译器或 Node.js。保留可见的构建诊断；当前接受上游 LibSass 弃用警告，不启用 `--panicOnWarning`。
+使用 Hugo Extended、Go 1.27.4 或兼容的补丁版本、Git 与支持 venv 的 Python 3.10+。Hugo 内置 LibSass，无需另装 Sass 编译器或 Node.js。CI 使用 Go 1.27.4 和最新版 Hugo。复现构建时请记录两者的版本。20261216 文档在本地使用 Hugo 0.172.1 和 Go 1.27.5 校验。保留构建诊断，当前接受上游 LibSass 弃用警告，不启用 `--panicOnWarning`。
 
 ```bash
 make dev     # 内存预览

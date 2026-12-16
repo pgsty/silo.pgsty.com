@@ -1,24 +1,26 @@
 ---
 title: "SILO 与 MinIO 用户可感知行为变化"
 linkTitle: "行为变化清单"
-description: "从上游 MinIO 分叉基线到 SILO 20261207，全部用户可感知的接管条件、部署身份、权限、S3 读写、复制、多池、生命周期、Batch、mcli 与 Console 行为变化对照。"
+description: "对照上游 MinIO 最后正式版，说明 SILO 的用户可见行为、20261216 变更、20261207 基线与接管检查。"
 url: "/zh/compatibility/behavior-changes/"
 weight: 4
 type: docs
 icon: fa-solid fa-scale-balanced
 ---
 
-**标准 S3 应用通常无需修改代码即可从 MinIO 切换到 SILO，现代 `xl` / `xl-single` 数据卷也可原地挂载读取，无需重写对象。** 但分布式集群的跨版本升级与迁移（无论是从上游 MinIO 切到 SILO，还是 SILO 版本间升级）都必须在全部节点预装同一目标版本后**一次性同时（或近同时）协调重启**（不支持逐节点滚动升级），且安全加固与一致性修复对交付身份、IAM 策略求值、请求签名、Object Lock、多池写入及后台作业引入了明确的边界。
+**大多数标准 S3 客户端可以沿用原有代码。** SILO 能直接接管符合条件的 `xl` 和 `xl-single` 数据卷。分布式部署要在所有节点准备同一版本，先停完旧进程，再统一启动新版本。不支持跨版本逐节点滚动升级。
 
-> [!IMPORTANT] 当前核查基线：SILO 20261207
-> 本页完整覆盖从上游分叉基线 [`minio/minio@27742d469462`](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2)（`2025-12-03`，位于上游最后发行版 `RELEASE.2025-10-15T17-29-55Z` 之后）至 **[SILO Server 20261207](/zh/release/silo/20261207/)**（`RELEASE.2026-12-07T07-00-00Z`，内嵌 **[Console v2.8.2](/zh/release/console/2.8.2/)**、配套 **[mcli 20261207](/zh/release/mc/20261207/)**、**[silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)**、可选外部 **[KES 20261207](/zh/release/kes/20261207/)**、Helm chart `7.3.0`、Go `1.27.4`，承接 [20261112](/zh/release/silo/20261112/) `44e848fedf8c` 基线）的全部用户可感知变化。高层分类见[三层兼容性总览](/zh/compatibility/)，操作步骤见[迁移指南](/zh/compatibility/migration/)。
+切换前请核对 [20261216 的列举、过期与重试变化](#release-20261216)。服务成功启动后，还要验证清单是否完整，评估新写入对旧版接管的影响。具体步骤见[迁移与回退](/zh/compatibility/migration/#rollback)。
+
+> [!IMPORTANT] 对照范围
+> 迁移以 [MinIO 最后正式版](https://github.com/minio/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z) 为参照。源码分叉点 [`27742d469462`](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2) 晚于该正式版。历史表格记录到 [SILO 20261207](/zh/release/silo/20261207/)。升级当前正式版前请先看 [20261216 的变化](#release-20261216)。对原厂 MinIO 的兼容性为尽力而为。
 
 {{< cards >}}
 {{< card title="旧集群接管判定矩阵" link="#takeover" icon="fa-solid fa-hard-drive" badge="先看这里" >}}
 判断存量 MinIO 数据盘能否原地挂载、哪些拓扑必须停机切换，以及降级回滚的真实前提。
 {{< /card >}}
-{{< card title="按起点版本速查" link="#by-version" icon="fa-solid fa-code-branch" badge="4 条路径" >}}
-按“上游 MinIO”“SILO 202608–09”“SILO 20260916–1026”“SILO 20261109”筛选与你直接相关的升级门禁。
+{{< card title="按起点版本速查" link="#by-version" icon="fa-solid fa-code-branch" badge="6 条路径" >}}
+从正在使用的 SILO 20261207、20261112、更早的 SILO 版本或上游 MinIO 最后正式版开始检查。
 {{< /card >}}
 {{< card title="12 大领域行为对照" link="#deployment" icon="fa-solid fa-list-check" badge="完整清单" >}}
 逐项核查部署交付、IAM 授权、S3 签名与读写、分片、复制、存储池、桶配置、ILM、Batch、mcli 与 Console 变化。
@@ -27,6 +29,20 @@ icon: fa-solid fa-scale-balanced
 上线前排空、备份、配置审计、切换后逐节点 S3 数据面验收及一致性恢复点要求。
 {{< /card >}}
 {{< /cards >}}
+
+## 20261216 的用户可见变化 {#release-20261216}
+
+| 可能看到的现象                                                     | 对用户的影响                                                                                                     | 切换前后要做的事                                                                                |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `reports` 和 `reports/2025.csv` 同时出现                           | 清单更完整，用量统计可能增加，旧对象可能首次命中已有过期规则。                                                   | 启动前[复核过期与配额](/zh/release/silo/20261216/#listing)，切换后从第一页重建清单。            |
+| 集群健康检查通过，当前版本的 GET 或 HEAD 仍返回 `503`              | 对象版本可能无法取得唯一仲裁结果，超时的写入也可能已经成功。                                                     | [恢复连通并核对版本](/zh/release/silo/20261216/#degraded-reads)后再重试。                       |
+| 未完成上传可能更早或更晚被清理                                     | 匹配的前缀规则优先于全局超时。                                                                                   | [检查已保存的生命周期规则与上传 ID](/zh/release/silo/20261216/#multipart)。                     |
+| 之前因源时间条件失败的 COPY 可能成功，并发写入目标时可能收到 `412` | 源 ETag 的优先级与目标条件分别生效。                                                                             | [分别核对两端条件](/zh/release/silo/20261216/#operations)。                                     |
+| 镜像增加 HEAD 请求，可能经客户端传输数据或报告冲突                 | 实际行为取决于端点能力与覆盖策略。                                                                               | [重新盘点两端](/zh/release/mc/20261216/#mirror)。普通文件系统不能在同一路径同时保存文件和目录。 |
+| 刷新期间可能仍显示上次用量，密钥存储中断时旧加密对象可能仍可读     | [Console 用量扫描](/zh/release/console/2.8.5/#usage)和 [KES 解密](/zh/release/kes/20261216/#cache)各自保留状态。 | 查看扫描完成时间，单独验证新加密写入。                                                          |
+{.wide .expand}
+
+分布式集群必须统一停机切换。回退二进制无法撤销已执行的过期、版本清除与内容覆盖。详见[迁移步骤](/zh/compatibility/migration/#cutover-20261216)。
 
 > [!NOTE] SILO 20261207 正式版新增关键增量（相对 20261112）
 > **[SILO 20261207](/zh/release/silo/20261207/)**（[silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)、[Console v2.8.2](/zh/release/console/2.8.2/)、[mcli 20261207](/zh/release/mc/20261207/)）引入了不做路径规整的 KMS 密钥范围字面鉴权（`arn:minio:kms:::<key>` 对应 `kms:CreateKey` / `kms:KeyStatus`）、保留 `SN-2026-004` 的 `Resource`/`NotResource` 裸桶匹配、SSE-KMS 上传条件绑定（从请求加密头或已签名 `POST` 表单字段读取 `s3:x-amz-server-side-encryption*`）、多存储池 `.minio.sys` 判空证据与投票节点断连下 3 秒有界锁仲裁等待（`#387`）、重复 Object Lock `CreateBucket` 状态核验、Console 入站 HTTPS Go 默认 TLS 密钥交换组（`silo-console#104`）、Helm chart `7.3.0` 可选 Pod 探针、带全目标预检的不带 `--force` 非递归 `mcli rb`（`#87`、`#93`），以及全量对比后执行的 `mcli mirror --remove` 与带签名恢复标记的本地下载暂存回收（`#88`、`#90`）及递归 `mcli rm` WORM 保护（`#91`）。详见 [KMS 密钥范围鉴权与 IAM 匹配设计](/zh/blog/design/kms-key-scope-and-iam-matching/)及 [SILO 20261207 发布说明](/zh/release/silo/20261207/)。
@@ -51,15 +67,27 @@ icon: fa-solid fa-scale-balanced
 
 ## 按起点版本速查升级重点 {#by-version}
 
-选择你当前正在运行的版本，快速查看升级到 **SILO `20261112`** 时最关键的检查项；完整细节见下方 12 个领域对照表。
+按当前运行的版本选择升级路径。目标版本均为 [SILO 20261216](/zh/release/silo/20261216/#upgrade)。先停齐所有旧进程，再启动新版。跨版本升级时要一并执行中间各版的检查，具体行为从何时改变可查下方对照表。
 
-{{< tabs group="upgrade-origin" default="minio" label="选择当前运行版本" >}}
-{{< tab label="从上游 MinIO（≤ 2025-10-15）迁移" value="minio" >}}
+{{< tabs group="upgrade-origin" default="silo-20261207" label="选择当前运行版本" >}}
+{{< tab label="SILO 20261207" value="silo-20261207" >}}
 
-从上游 MinIO（例如最后正式版 `RELEASE.2025-10-15T17-29-55Z`）迁移到 `SILO 20261112` 时，会一次性跨越分叉以来的全部交付与安全边界：
+1. 暂停两个方向的[镜像任务](/zh/release/mc/20261216/#mirror)，包括定时任务和监听进程。任一端漏列都可能造成删除或覆盖。
+2. 用独立清单核对完整键名、版本和删除标记。新版可以同时发现 `reports` 和 `reports/2025.csv`，务必在**启动前**复核存量过期规则和配额余量。
+3. 升级所有端点和实际执行任务的客户端。完成签名读写并重新核对清单后，再[恢复镜像任务](/zh/release/silo/20261216/#mirror)。写入超时时先确认结果再重试。
+
+{{< /tab >}}
+{{< tab label="SILO 20261112" value="silo-20261112" >}}
+
+依次核对 [20261207 升级清单](/zh/release/silo/20261207/#upgrade)和 [20261216 升级清单](/zh/release/silo/20261216/#upgrade)。检查策略中的 KMS 密钥资源，确认各复制站点的 IAM 设置一致。启动新版前暂停镜像并复核已有过期规则。使用 KES 时还要查看 [Transit 密钥轮换与回退限制](/zh/release/kes/20261216/#transit)。
+
+{{< /tab >}}
+{{< tab label="MinIO 2025-10-15" value="minio" >}}
+
+从 `RELEASE.2025-10-15T17-29-55Z` 直接迁移会跨过分叉以来的全部变化。先完成 [20261216 的清单与过期规则检查](#release-20261216)，再逐项核对以下内容。
 
 - **切换方式与磁盘确认**：确认 `.minio.sys/format.json` 为 `xl` 或 `xl-single`，保留完整离线备份，并采用**全集群停机切换**（切勿 MinIO 与 SILO 混跑）。已有单节点原地迁移实录见[迁移案例](/zh/compatibility/migration/#single-node-case)。
-- **部署与交付物身份（[第 1 节](#deployment)）**：镜像改为 `docker.io/pgsty/silo:RELEASE.2026-12-07T07-00-00Z`，二进制与 systemd 服务改为 `silo`，客户端包改为 `mcli`；容器内硬编码 `/usr/bin/minio` 需改为 `silo`；Helm 升级必须保留原有资源名称并显式固定 `image.tag` 与 `mcImage.tag`；自更新（`admin update` / `mcli update`）与 SUBNET 在线服务已停用。
+- **部署与交付物身份（[第 1 节](#deployment)）**：镜像改为 `docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z`，二进制与 systemd 服务改为 `silo`，客户端包改为 `mcli`；容器内硬编码 `/usr/bin/minio` 需改为 `silo`；Helm 升级必须保留原有资源名称并显式固定 `image.tag` 与 `mcImage.tag`；自更新（`admin update` / `mcli update`）与 SUBNET 在线服务已停用。
 - **IAM 策略与外部认证（[第 2 节](#iam)、[第 3 节](#object-authorization)）**：
   - 仅写 `arn:aws:s3:::bucket/*` 的策略不再自动获得 `PutBucketPolicy`、`PutBucketLifecycle`、`DeleteBucket` 等 12 个桶级写动作，需补齐裸桶 ARN `arn:aws:s3:::bucket`；
   - 带 `versionId` 的永久删除需要 `s3:DeleteObjectVersion`；仅写 `Deny s3:DeleteObject` 的防删策略需同步加上 `Deny s3:DeleteObjectVersion`；
@@ -70,7 +98,7 @@ icon: fa-solid fa-scale-balanced
 {{< /tab >}}
 {{< tab label="从 SILO 20260804–20260903 升级" value="silo-202608-09" >}}
 
-你已完成 `silo` / `mcli` 身份切换与首轮桶级 ARN、`DeleteObjectVersion`、OIDC HMAC 等分叉加固，升级到 `20261112` 重点核查 `20260916` 以来的变化：
+这些版本已经使用 `silo` 和 `mcli`。除 [20261216 的检查项](#release-20261216)外，还要核对 `20260916` 以来的变化。
 
 - **权限与 IAM 协同（[第 2 节](#iam)）**：`20260916` 拆分 `admin:ChangeMyPassword` 并引入持久 IAM 撤销记录（需按 [IAM 升级指南](/zh/operations/replication/iam-upgrade/) 协同升级）；`20261018` 收紧委托管理凭据越权与根派生凭据保护；`20261112` 执行严格策略 JSON 解码，并将服务账号策略更新改为“省略保留、`{}` 清空回退继承”。
 - **S3 标签与归档成员鉴权（[第 3 节](#object-authorization)）**：`GET`/`HEAD`（含双活代理、STS、预签名与匿名请求）仅在具备标签或锁读取权限时返回 `x-amz-tagging-count`、`X-Amz-Tagging` 与 `X-Amz-Object-Lock-*`；ZIP 压缩包内成员读取校验真实外层标签且不再隐式落盘索引。
@@ -80,11 +108,11 @@ icon: fa-solid fa-scale-balanced
 {{< /tab >}}
 {{< tab label="从 SILO 20260916–20261026 升级" value="silo-20260916-1026" >}}
 
-从九月或十月版本升级到 `20261112` 时，重点处理以下升级门禁：
+切换到 [20261216](#upgrade) 前，还要核对九月和十月版本之后引入的以下变化。
 
 - **曾启用 `20260916` 可选 `strict` 分片列表模式的集群（[第 5 节](#multipart)）**：`20261018+` 已退役该实验开关（启动时忽略并打印告警），恢复缓存／精确键行为，不再提供持久分片枚举与严格取消。
 - **单池锁域、Batch v2 与归档恢复门禁（`20261109` 引入）**：
-  - 同池不同纠删集跨不同主机集合（自动布局通常 ≥ 18 台主机）时，必须排空并停齐旧进程后再启动 `20261112`；
+  - 启动 `20261216` 前必须停齐旧集群的所有进程。同一池内各纠删集涉及不同主机集合时，尤其要核对停机范围。
   - 升级前排空或取消全部未完成 Batch 作业，升级后重新提交（`20261026` 拒绝读取 v2 清单）；
   - 全部节点升齐前，原生 `POST ?restore` 返回 `503`。
 - **`20261112` 新增授权、锁与多池修复**：
@@ -94,15 +122,15 @@ icon: fa-solid fa-scale-balanced
   - 版本暂停桶与前缀排除桶中已上锁的 `null` 版本受防覆盖、防遮蔽保护；修复压缩加密对象首帧内 `Range` 读取与跨池历史版本自复制。
 
 {{< /tab >}}
-{{< tab label="从 SILO 20261109 升级到 20261112" value="silo-20261109" >}}
+{{< tab label="SILO 20261109" value="silo-20261109" >}}
 
-`20261109` 已包含单池锁域对齐、`SILO-BATCH` v2 清单与两阶段归档恢复，升级到 `20261112` 主要关注以下增量变化（详见 [20261112 发行说明](/zh/release/silo/20261112/#upgrade)）：
+从 `20261109` 升级时，请一并核对以下 [20261112 引入的变化](/zh/release/silo/20261112/#upgrade)、[20261207 升级清单](/zh/release/silo/20261207/#upgrade)和 [20261216 升级清单](/zh/release/silo/20261216/#upgrade)。
 
 - **服务账号策略保留与重置（SN-2026-025）**：更新服务账号或访问密钥时，省略／`null` 策略会保留原有内联限制（含历史空内联拒绝策略），显式传 `{}` 或 `{"Statement":[]}` 才移除内联策略并恢复继承母账号。多站点升级期间避免在 `20261109` 站点编辑服务账号。
 - **严格策略 JSON 与 SSE-KMS 上下文校验**：Server、Console `v2.7.2` 与 `mcli 20261112` 拒绝含未知字段、尾部垃圾内容或空 `Principal: {}` 的策略 JSON；`X-Amz-Server-Side-Encryption-Context` 非法输入统一返回 `400 InvalidArgument`（不再返回 `500`），且 `keyrotate` 持久保留 KMS 上下文并将旧 `XLV1` 流式重写为 `XLV2`。
 - **S3 标签、ZIP 视图与签名边界（SN-2026-022 / -023 / -024）**：本地与双活代理 `GET`/`HEAD` 按权限过滤 `x-amz-tagging-count`、`X-Amz-Tagging` 与 `X-Amz-Object-Lock-*`；标签鉴权遇到读仲裁不足时保留 `5xx` 而非误判 `403`（`#294`）；ZIP 成员读取校验真实标签且不再隐式写回索引；认证的 `STREAMING-UNSIGNED-PAYLOAD-TRAILER` 强制 15 分钟时间窗，SigV4 拒绝范围日期不匹配与超 64 KiB 尾部头。
 - **Object Lock、批量删版本与存储池**：暂停版本控制桶中已锁定的 `null` 版本拒绝普通覆盖与删除标记；`DeleteObjects` 中所有带显式 `VersionId` 的条目在全部桶中均按单对象顺序执行；多池切换窗口期间建议排空并发 S3 写入；修复压缩加密 `Range` 读取（`decryptSkip > 0`）、跨池历史版本自复制（`#343`）、`2024-04-28` 前旧 `xl.meta` 与 `UsesDataDir` 修订号分裂（`#332`、`#344`）以及池退役嵌套子键重扫与仲裁内离线盘判空（`#334`）。
-- **Helm 升级**：使用 `helm upgrade --reuse-values` 升级到 chart `7.0.5` 时，显式传入 `--set image.tag=RELEASE.2026-11-12T00-00-00Z`。
+- 通过 [Helm Chart 7.3.5](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#standalone-chart) 升级并复用配置时，将 `image.tag` 与 `mcImage.tag` 均固定为 `RELEASE.2026-12-16T00-00-00Z`。
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -115,10 +143,10 @@ icon: fa-solid fa-scale-balanced
 | 系统运行账号与环境文件优先级            | `20260806+`               | 默认系统账号 `minio-user` → 全新安装默认使用 `silo:silo`；环境文件优先读取 `/etc/default/silo`，不存在时回退读取 `/etc/default/minio`                                           | 原地接管旧数据盘时，保持原运行 UID/GID 或将卷与证书目录授权给 `silo:silo`；勿同时留下冲突的两份环境文件                                                                                                                                |
 | 本地配置与 TLS 证书目录回退             | `20260806+`               | 固定 `~/.minio` → 全新环境默认 `~/.silo`；仅存在 `~/.minio` 时自动回退复用，且当 `~/.silo/certs` 缺少证书时仍会回退读取 `~/.minio/certs`                                        | 建议在启动参数中显式指定 `--config-dir` 或 `--certs-dir`，避免误建空 `~/.silo` 后遮蔽旧配置                                                                                                                                            |
 | 容器镜像、入口与 `-distroless` 变体     | `20260806+` / `20261109+` | `minio/minio`（含 `/usr/bin/minio`） → `docker.io/pgsty/silo`（提供经典 UBI 与 `-distroless` 镜像）；entrypoint 兼容参数形式的 `minio server ...`，但镜像内只有 `/usr/bin/silo` | 将写死 `/usr/bin/minio` 的 `command` 或健康检查改为 `silo`；`-distroless` 不含 shell 与 `mcli`，探针请用 `["CMD", "silo", "healthcheck", "ready"]`                                                                                     |
-| Helm chart 升级与资源命名（`7.3.0`）    | `20260806+` / `20261207`  | 旧版 `minio` chart 资源名与默认运行身份 → SILO chart 默认使用 `silo` 命名、非 root 安全上下文与可选 Pod 探针（`7.3.0`），且 `--reuse-values` 会保留已保存的镜像标签             | 接管存量 PVC/Service 时固定 `nameOverride`、`fullnameOverride`、`serviceAccount.name` 与 `securityContext`，升级时显式传入 `--set-string image.tag=RELEASE.2026-12-07T07-00-00Z --set-string mcImage.tag=RELEASE.2026-12-07T07-00-00Z` |
+| Helm chart 升级与资源命名（`7.3.5`）    | `20260806+` / `20261207`  | 旧版 `minio` chart 资源名与默认运行身份 → SILO chart 默认使用 `silo` 命名、非 root 安全上下文与可选 Pod 探针（`7.3.5`），且 `--reuse-values` 会保留已保存的镜像标签             | 接管存量 PVC/Service 时固定 `nameOverride`、`fullnameOverride`、`serviceAccount.name` 与 `securityContext`，升级时显式传入 `--set-string image.tag=RELEASE.2026-12-16T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z` |
 | 在线自更新、SUBNET、遥测与 Windows 归档 | `20260804+` / `20261026+` | 支持 `mc admin update`、`mc update`、SUBNET 注册上传与默认 `play` 别名 → 在线自更新、遥测与 SUBNET 全面停用并显式返回错误；Windows 产物改为 `.zip`                              | 清理定时 `update` 脚本与 SUBNET 自动化，改用软件包、容器镜像或编排器发布                                                                                                                                                               |
 | TLS 密码套件与系统 CA 信任根            | `20260903+` / `20261109+` | 旧版 Go TLS 默认项与较宽根证书集 → 采用 Go `1.27.4` TLS 实现，且 `-distroless` 对齐 UBI `ca-certificates`（移除已停用的旧 GlobalSign R2 与部分泛域名受信根）                    | 若 KMS、OIDC、LDAP、etcd、Webhook 或复制对端使用老旧 TLS 实现或旧私有 CA，需提前在 `certs/CAs/` 补齐根证书并实测握手                                                                                                                   |
-| Go 模块嵌入与共享库路径                 | `20260903+` / `20261207`  | 通过 `github.com/minio/pkg/v3` 间接引用 → 服务端保留 `github.com/minio/minio` 模块名，但维护代码直接依赖 `github.com/pgsty/silo-pkg/v3`（当前 `v3.17.3`）                       | 仅影响在 Go 代码中直接 import 内部包的二次开发者；标准 S3 SDK 用户完全无感                                                                                                                                                             |
+| Go 模块嵌入与共享库路径                 | `20260903+` / `20261207`  | 通过 `github.com/minio/pkg/v3` 间接引用 → 服务端保留 `github.com/minio/minio` 模块名，但维护代码直接依赖 `github.com/pgsty/silo-pkg/v3`（当前 `v3.17.5`）                       | 仅影响在 Go 代码中直接 import 内部包的二次开发者；标准 S3 SDK 用户完全无感                                                                                                                                                             |
 {.wide .expand}
 
 ## 2. 认证、IAM、权限策略与代理信任 {#iam}
@@ -254,14 +282,14 @@ icon: fa-solid fa-scale-balanced
 
 ## 12. 内嵌与独立 Web Console {#console}
 
-| 场景                                                                                            | 引入版本              | 旧行为 → SILO 当前行为                                                                                                                                                                                                                                                                                                                                                                | 影响与处理建议                                                                                                                 |
-| :---------------------------------------------------------------------------------------------- | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------- |
-| 保留完整 Web 管理台（相对于上游精简版）                                                         | `v2.0.0+`             | 上游将社区版 Console 缩减为纯对象浏览器 → SILO 完整保留仪表盘、桶、对象、生命周期、复制、通知、分层、IAM 用户／组／服务账号／策略、IdP、KMS 与集群配置管理                                                                                                                                                                                                                            | 无需额外部署第三方管理界面；普通 S3 API 不受影响                                                                               |
-| 对象浏览器改为游标分页与当前页作用域                                                            | `v2.4.0+`             | 一次性拉取大量对象并在前端全量排序／全选 → 默认每页 100 条（可选 50–1,000），提供首页／上一页／下一页游标翻页；**排序、名称过滤与全选仅作用于当前页**；回溯与已删版本视图最多展示 1,000 条并提示截断                                                                                                                                                                                  | 目录超过单页大小时，大批量操作请改用 `mcli` 命令行而非网页“全选删除”                                                           |
-| 服务账号内联策略三态编辑器与校验（[SN-2026-025](/zh/about/security-advisories/#sn-2026-025)）   | `v2.7.1` / `v2.7.2`   | 编辑访问密钥描述或过期时间时可能把继承的母账号策略固化为内联副本，或接受空策略变体 → 区分“继承母账号策略”与“内联限制策略”；仅修改元数据保持继承不变；关闭 **Restrict beyond user policy** 发送空策略恢复继承（需配合 `Server 20261112`）；开启限制时阻止保存 `{}` / 空 `Statement` 并在弹窗内直接展示错误                                                                             | 独立部署 Console 的用户请将 Console 升至 `v2.7.2` 并配合 `Server 20261112` 使用                                                |
-| 权限感知界面、显式治理绕过开关与错误保真                                                        | `v2.4.1+`–`v2.7.2`    | 无权限按钮点击后报错模糊、网络抖动易误踢登出、删除或版本暂停错误被吞 → 按会话有效权限展示操作，提供显式 Governance 绕过开关，区分临时网络／后端错误与 `401` 会话过期，保留底层 S3 错误码（如锁阻止暂停版本控制时返回 `InvalidBucketState`）                                                                                                                                           | 排障信息更直观；调用 Console REST API 的脚本可解析新增的 `accountAccessKey` 与 `size: 0` 字段                                  |
-| 分享下载代理收紧与原生流式打包下载（[SN-2026-014](/zh/about/security-advisories/#sn-2026-014)） | `v2.4.1+` / `v2.5.1+` | 匿名分享下载代理解析外部 URL 边界较宽 → 严格校验目标归属本集群配置端点；多对象打包下载支持有界原生流式 ZIP，首字节前失败保留真实 S3 错误状态码                                                                                                                                                                                                                                        | 若反向代理改写了对外分享域名，确保正确配置 Console 外部 URL 设置                                                               |
-| 实时桶列表、有界文件夹大小统计、`1 MiB` 文本预览与十语种 UI                                     | `v2.5.1+`–`v2.7.2`    | 新建／删桶后刷新偶发读到旧缓存列表；无有界目录统计；仅英中双语 → `account-info` 读取实时桶清单（需 `Server 20261026+`）；新增可取消的文件夹／桶用量扫描（含普通 HTTP 下可用与可选 `usage-worker`）；安全文本预览上限 `1 MiB`；支持含阿拉伯语 RTL 在内的十种界面语言；修复 `--host 0.0.0.0` 下 `CONSOLE_SECURE_TLS_REDIRECT` 跳转至 `0.0.0.0` 的问题、OIDC 数组组声明与 UTF-8 凭据导出 | 若启用了独立 `console usage-worker`，升级前先停齐旧 worker 再启动新版本；详见 [Console 兼容性说明](/zh/compatibility/console/) |
+| 场景                                                                                            | 引入版本              | 旧行为 → SILO 当前行为                                                                                                                                                                                                                                                                                                                                                                | 影响与处理建议                                                                                                                      |
+| :---------------------------------------------------------------------------------------------- | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------- |
+| 保留完整 Web 管理台（相对于上游精简版）                                                         | `v2.0.0+`             | 上游将社区版 Console 缩减为纯对象浏览器 → SILO 完整保留仪表盘、桶、对象、生命周期、复制、通知、分层、IAM 用户／组／服务账号／策略、IdP、KMS 与集群配置管理                                                                                                                                                                                                                            | 无需额外部署第三方管理界面；普通 S3 API 不受影响                                                                                    |
+| 对象浏览器改为游标分页与当前页作用域                                                            | `v2.4.0+`             | 一次性拉取大量对象并在前端全量排序／全选 → 默认每页 100 条（可选 50–1,000），提供首页／上一页／下一页游标翻页；**排序、名称过滤与全选仅作用于当前页**；回溯与已删版本视图最多展示 1,000 条并提示截断                                                                                                                                                                                  | 目录超过单页大小时，大批量操作请改用 `mcli` 命令行而非网页“全选删除”                                                                |
+| 服务账号内联策略三态编辑器与校验（[SN-2026-025](/zh/about/security-advisories/#sn-2026-025)）   | `v2.7.1` / `v2.7.2`   | 编辑访问密钥描述或过期时间时可能把继承的母账号策略固化为内联副本，或接受空策略变体 → 区分“继承母账号策略”与“内联限制策略”；仅修改元数据保持继承不变；关闭 **Restrict beyond user policy** 发送空策略恢复继承（需配合 `Server 20261112`）；开启限制时阻止保存 `{}` / 空 `Statement` 并在弹窗内直接展示错误                                                                             | 独立部署 Console 的用户请将 Console 升至 `v2.7.2` 并配合 `Server 20261112` 使用                                                     |
+| 权限感知界面、显式治理绕过开关与错误保真                                                        | `v2.4.1+`–`v2.7.2`    | 无权限按钮点击后报错模糊、网络抖动易误踢登出、删除或版本暂停错误被吞 → 按会话有效权限展示操作，提供显式 Governance 绕过开关，区分临时网络／后端错误与 `401` 会话过期，保留底层 S3 错误码（如锁阻止暂停版本控制时返回 `InvalidBucketState`）                                                                                                                                           | 排障信息更直观；调用 Console REST API 的脚本可解析新增的 `accountAccessKey` 与 `size: 0` 字段                                       |
+| 分享下载代理收紧与原生流式打包下载（[SN-2026-014](/zh/about/security-advisories/#sn-2026-014)） | `v2.4.1+` / `v2.5.1+` | 匿名分享下载代理解析外部 URL 边界较宽 → 严格校验目标归属本集群配置端点；多对象打包下载支持有界原生流式 ZIP，首字节前失败保留真实 S3 错误状态码                                                                                                                                                                                                                                        | 若反向代理改写了对外分享域名，确保正确配置 Console 外部 URL 设置                                                                    |
+| 实时桶列表、有界文件夹大小统计、`1 MiB` 文本预览与十语种 UI                                     | `v2.5.1+`–`v2.7.2`    | 新建／删桶后刷新偶发读到旧缓存列表；无有界目录统计；仅英中双语 → `account-info` 读取实时桶清单（需 `Server 20261026+`）；新增可取消的文件夹／桶用量扫描（含普通 HTTP 下可用与可选 `usage-worker`）；安全文本预览上限 `1 MiB`；支持含阿拉伯语 RTL 在内的十种界面语言；修复 `--host 0.0.0.0` 下 `CONSOLE_SECURE_TLS_REDIRECT` 跳转至 `0.0.0.0` 的问题、OIDC 数组组声明与 UTF-8 凭据导出 | 若启用了独立 `silo-console usage-worker`，升级前先停齐旧 worker 再启动新版本；详见 [Console 兼容性说明](/zh/compatibility/console/) |
 {.wide .expand}
 
 ## 13. 已撤回实验特性与不承诺事项 {#limits}
@@ -278,13 +306,13 @@ icon: fa-solid fa-scale-balanced
 
 ## 14. 切换前核查与回滚准备清单 {#upgrade}
 
-准备将生产 MinIO 或早期 SILO 集群切换到 **SILO `20261207`** 时，按以下 5 步执行：
+按以下顺序停机切换到 **SILO 20261216**。
 
-1. **确认磁盘格式、仲裁健康与拓扑切换方式**：以只读方式检查 `.minio.sys/format.json` 确认为 `xl` 或 `xl-single`，通过 `mcli admin info` 确认所有池与纠删集具备健康读仲裁。分布式集群跨版本升级统一安排**全集群一次性同时（或近同时）协调重启**（不支持逐节点滚动升级）；从上游 MinIO 迁移，或单池跨 ≥ 18 台主机（不同纠删集跨不同主机集合）从 `≤ 20261026` 升级时，须**先确认全部旧进程退出再启动新进程**；多池集群切换窗口内排空并发 S3 写入。
-2. **排空后台作业并留存离线一致恢复点**：停止提交新 Batch 作业，等待运行中／排队／暂停的 Batch 作业完成或主动取消；记录当前镜像 digest／二进制版本、systemd／Compose／Helm 渲染结果，导出 IAM 与桶元数据备份（`mcli admin cluster iam export`、`mcli admin cluster bucket export`），并在停机切流后保留 `.minio.sys` 与配置文件的一致恢复点。
-3. **完成配置与策略预审**：将硬编码 `/usr/bin/minio` 改为 `silo`，Helm `--reuse-values` 显式附带 `--set-string image.tag=RELEASE.2026-12-07T07-00-00Z --set-string mcImage.tag=RELEASE.2026-12-07T07-00-00Z`；核查自定义策略中的 `arn:minio:kms:::<key>` KMS 密钥资源、12 个桶级写动作（裸桶 ARN）、`s3:DeleteObjectVersion`、`admin:ChangeMyPassword`、严格 JSON 语法与服务账号内联策略；确认 OIDC 使用非对称 JWKS（RSA ≤ 4096 位）、PostgreSQL/MySQL 通知已改用连接串、`MINIO_API_TRUSTED_PROXIES` 与外部 TLS 根证书配置无误。
-4. **原子切换并逐节点验证真实 S3 数据面**：启动新版本后，除确认 `silo healthcheck ready` 通过外，务必**直连每一个节点**执行一次有界签名 S3 写入、读取、条件请求与历史对象抽检（覆盖加密对象、分片对象、压缩对象 `Range` 读取），再验证 Console 登录、代表性子账号权限、复制队列与事件通知。
-5. **在全站升齐后收尾后台任务与策略复核**：确认全部节点与复制对端站点均已稳定运行 `20261207` 后，再重新提交 Batch 作业、恢复归档 `POST ?restore` 请求，并复核多站点服务账号策略是否符合预期。
+1. **检查存储并暂停任务**。只读检查 `.minio.sys/format.json` 中的 `xl` 或 `xl-single`，用 `mcli admin info` 确认所有池和纠删集的健康状态。暂停双向镜像，排空或取消未完成的 Batch 作业。启动前用独立清单核对[对象、版本、过期规则与配额](/zh/release/silo/20261216/#before-upgrade)。
+2. **保留离线恢复点**。排空流量并停止写入。记录镜像摘要或程序版本，保存部署清单与加密配置，用 `mcli admin cluster iam export` 和 `mcli admin cluster bucket export` 导出 IAM 及桶元数据。停齐旧进程，对全部卷的数据、`.minio.sys` 与配置做一致性备份。仅靠 IAM 导出无法完整恢复撤销历史。
+3. **完成配置与策略预审**：将硬编码 `/usr/bin/minio` 改为 `silo`，Helm `--reuse-values` 显式附带 `--set-string image.tag=RELEASE.2026-12-16T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`；核查自定义策略中的 `arn:minio:kms:::<key>` KMS 密钥资源、12 个桶级写动作（裸桶 ARN）、`s3:DeleteObjectVersion`、`admin:ChangeMyPassword`、严格 JSON 语法与服务账号内联策略；确认 OIDC 使用非对称 JWKS（RSA ≤ 4096 位）、PostgreSQL/MySQL 通知已改用连接串、`MINIO_API_TRUSTED_PROXIES` 与外部 TLS 根证书配置无误。
+4. **启动新版并逐节点验证**。待 `silo healthcheck ready` 通过，直连每个端点验证签名写入、读取和条件请求。抽查历史版本，以及分片、加密、压缩对象的 `Range` 读取。再检查 Console 登录、子账号操作、通知与复制队列。
+5. **分别恢复流量与任务**。所有节点通过检查后恢复业务流量。核对各站点版本和策略、源端与目标端的清单，以及每个任务实际使用的 mcli 版本。确认预期变化后再恢复镜像。重新提交 Batch 作业并验证全站 `POST ?restore`。
 {.steps}
 
 > [!CAUTION] 关于降级与回滚的硬边界
@@ -293,6 +321,6 @@ icon: fa-solid fa-scale-balanced
 ## 15. 核查范围与延伸参考 {#references}
 
 - **分叉对照起点**：服务端 [`minio/minio@27742d469462`](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2)（`2025-12-03`），客户端 [`minio/mc@77f82e18b540`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88)，控制台 [`silo-console@feff71e48e39`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563)。
-- **当前发布基线（`2026-12-07`）**：[SILO Server 20261207](/zh/release/silo/20261207/)、[Console v2.8.2](/zh/release/console/2.8.2/)、[mcli 20261207](/zh/release/mc/20261207/)、[silo-pkg v3.17.3](/zh/release/pkg/3.17.3/)、[KES 20261207](/zh/release/kes/20261207/)；上一版基线为 [SILO Server 20261112](/zh/release/silo/20261112/)（[`44e848fedf8c`](https://github.com/pgsty/silo/commit/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b)）。
+- **当前正式版** · [SILO Server 20261216](/zh/release/silo/20261216/) · [Console v2.8.5](/zh/release/console/2.8.5/) · [mcli 20261216](/zh/release/mc/20261216/) · [silo-pkg v3.17.5](/zh/release/pkg/3.17.5/) · [KES 20261216](/zh/release/kes/20261216/)
+- **此前版本** · [20261207](/zh/release/silo/20261207/) · [20261112](/zh/release/silo/20261112/)（[`44e848fedf8c`](https://github.com/pgsty/silo/commit/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b)）
 - **配套深入文档**：[三层兼容性总览](/zh/compatibility/) · [组件版本矩阵](/zh/compatibility/versions/) · [迁移操作指南](/zh/compatibility/migration/) · [原生软件包迁移](/zh/compatibility/binary/) · [服务端源码审计台账](/zh/compatibility/server/) · [mcli 兼容性](/zh/compatibility/mcli/) · [Console 兼容性](/zh/compatibility/console/) · [安全公告汇总](/zh/about/security-advisories/)。
-

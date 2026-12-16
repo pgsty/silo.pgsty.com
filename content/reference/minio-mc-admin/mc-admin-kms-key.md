@@ -12,7 +12,7 @@ upstream_modified: true
 
 ## Description {#description}
 
-The [`mc admin kms key`](#command-mc.admin.kms.key) command performs cryptographic key management operations through the MinIO Key Encryption Service (KES).
+Use [`mcli admin kms key`](#command-mc.admin.kms.key) to create, list or check master keys through the SILO server’s configured KMS. Pass a SILO alias in `TARGET`. For [PGSTY KES](/operations/server-side-encryption/configure-minio-kes/), SILO contacts the configured KES endpoints on your behalf.
 
 > [!NOTE]
 > **Server compatibility**
@@ -23,9 +23,7 @@ The [`mc admin kms key`](#command-mc.admin.kms.key) command performs cryptograph
 
 #### `mc admin kms key create` {#mc.admin.kms.key.create}
 
-*mc-cmd*
-
-Creates a new master key on a Key Management System (KMS).
+Ask SILO to create a master key in its configured KMS. Supply a name for the new key. The backend must support key creation.
 
 The command has the following syntax:
 
@@ -37,23 +35,17 @@ The command accepts the following arguments:
 
 #### `TARGET` {#mc.admin.kms.key.create.TARGET}
 
-*mc-cmd*
-
-Specify the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of a configured MinIO deployment.
-
-The `TARGET` deployment **must** include a configured MinIO Key Encryption Service (KES) server.
+Specify the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of the configured SILO deployment.
 
 #### `KEY_NAME` {#mc.admin.kms.key.create.KEY_NAME}
-
-*mc-cmd*
 
 Specify the name of the new master key.
 
 #### `mc admin kms key status` {#mc.admin.kms.key.status}
 
-*mc-cmd*
+In [Server 20261216](/release/silo/20261216/#configuration), KES endpoint status also reflects whether the backing store is reachable and available. Use the key status command below to check the chosen key, then [verify both an old encrypted read and a new write](/release/kes/20261216/#upgrade).
 
-Requests information on a Key Management System (KMS) master key.
+Ask the server to test the master key. Check both the key generation and decryption results.
 
 The command has the following syntax:
 
@@ -65,25 +57,17 @@ The command accepts the following arguments:
 
 #### `TARGET` {#mc.admin.kms.key.status.TARGET}
 
-*mc-cmd*
-
-Specify the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of a configured MinIO deployment.
-
-The `TARGET` deployment **must** include a configured MinIO Key Encryption Service (KES) server.
+Specify the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of the configured SILO deployment.
 
 #### `KEY_NAME` {#mc.admin.kms.key.status.KEY_NAME}
 
-*mc-cmd*
-
 Specify the name of a master key on the KMS.
 
-Omit this argument to return the default master key on the [`TARGET`](#mc.admin.kms.key.status.TARGET) deployment.
+Omit this argument to check the default master key on the [`TARGET`](#mc.admin.kms.key.status.TARGET) deployment.
 
 #### `mc admin kms key list` {#mc.admin.kms.key.list}
 
-*mc-cmd*
-
-List all Key Management System (KMS) keys for a MinIO instance.
+List KMS keys returned by SILO that the caller is authorized to see. The result can be a subset of the backend inventory.
 
 The command has the following syntax:
 
@@ -95,8 +79,4 @@ The command accepts the following argument:
 
 #### `TARGET` {#mc.admin.kms.key.list.TARGET}
 
-*mc-cmd*
-
-Specify the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of a configured MinIO deployment.
-
-The `TARGET` deployment **must** include a configured MinIO Key Encryption Service (KES) server.
+Specify the [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of the configured SILO deployment.

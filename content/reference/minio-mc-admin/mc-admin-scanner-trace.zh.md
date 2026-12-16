@@ -17,9 +17,9 @@ upstream_modified: true
 [`mc admin scanner trace`](#command-mc.admin.scanner.trace) 命令会显示目标 MinIO 部署上发生的 [scanner](/zh/operations/concepts/scanner/#minio-concepts-scanner) 相关 API 操作。
 
 > [!NOTE]
-> **仅在 MinIO 部署上使用 `mc admin`**
+> **服务端兼容性**
 >
-> MinIO 不支持将 [`mc admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 命令用于其他 S3 兼容服务， 无论这些服务声称与 MinIO 部署具有何种兼容性。
+> [`mcli admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 的正式支持对象是 SILO。对未修改的上游 MinIO 尽最大努力兼容。其他 S3 服务未必提供这些管理 API。
 
 {{< tabs group="tab1-tab2" >}}
 {{< tab label="示例" value="tab1" >}}

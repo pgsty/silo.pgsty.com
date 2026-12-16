@@ -3,7 +3,7 @@ title: "mc legalhold info"
 url: "/zh/reference/minio-mc/mc-legalhold-info/"
 weight: 20
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-legalhold-info.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-legalhold-info"></a>
@@ -29,10 +29,11 @@ mc legalhold info --recursive myminio/mydata
 该命令语法如下：
 
 ```shell
-mc [GLOBALFLAGS] legalhold info  \
-                 [--recursive]   \
-                 [--rewind]      \
-                 [--version-id]  \
+mc [GLOBALFLAGS] legalhold info    \
+                 [--recursive]     \
+                 [--rewind TIME]   \
+                 [--versions]      \
+                 [--version-id ID] \
                  ALIAS
 ```
 
@@ -48,9 +49,7 @@ mc [GLOBALFLAGS] legalhold info  \
 
 ##### `ALIAS` {#mc.legalhold.info.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 MinIO [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 以及要为其启用 legal hold 的对象路径（或多个对象路径）。例如：
 
@@ -60,17 +59,13 @@ mc legalhold info play/mybucket/myobjects/objects.txt
 
 ##### `--recursive, r` {#mc.legalhold.info.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 返回 [`ALIAS`](#mc.legalhold.info.ALIAS) 中存储桶或存储桶前缀下全部对象的 legal hold 状态。
 
 ##### `--rewind` {#mc.legalhold.info.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc legalhold info`](#command-mc.legalhold.info) 仅对指定时间点存在的对象版本执行操作。
 
@@ -79,11 +74,13 @@ mc legalhold info play/mybucket/myobjects/objects.txt
 
 [`--rewind`](#mc.legalhold.info.-rewind) 要求指定的 [`ALIAS`](#mc.legalhold.info.ALIAS) 指向支持 [存储桶版本控制](/zh/administration/object-management/object-versioning/#minio-bucket-versioning) 的 S3 兼容服务。对于 MinIO 部署， 请使用 [`mc version`](/zh/reference/minio-mc/mc-version/#command-mc.version) 启用或禁用存储桶版本控制。
 
+##### `--versions` {#mc.legalhold.info.-versions}
+
+选择对象的多个版本。此模式下请省略 `--version-id`。变更法律保留前请先[核对选中的版本](/zh/release/mc/20261216/#versions)。
+
 ##### `--version-id, vid` {#mc.legalhold.info.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc legalhold info`](#command-mc.legalhold.info) 仅对指定的对象版本执行操作。
 
@@ -110,6 +107,4 @@ mc legalhold clear [--recursive] ALIAS/PATH
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

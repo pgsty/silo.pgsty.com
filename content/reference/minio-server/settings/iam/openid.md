@@ -3,7 +3,7 @@ title: "OpenID Identity Management Settings"
 url: "/reference/minio-server/settings/iam/openid/"
 weight: 20
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-server/settings/iam/openid.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="openid-identity-management-settings"></a>
@@ -320,6 +320,8 @@ Specify this option as `on` to direct the MinIO Console to use the `Host` header
 Allow MinIO to fetch claims from the [UserInfo Endpoint](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo) for the authenticated user.
 
 Valid values are `on` or `off`.
+
+**20261216.** With `claim_userinfo=on`, both the ID token and the UserInfo response must contain the same nonempty `sub`. A missing or mismatched subject causes sign-in to fail. Check the provider’s attribute mapping with an ordinary user before enabling the setting.
 
 ### Vendor {#vendor}
 

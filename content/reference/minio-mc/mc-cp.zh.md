@@ -18,6 +18,8 @@ upstream_modified: true
 
 ## 语法 {#syntax}
 
+**[mcli 20261216](/zh/release/mc/20261216/#versions)** 多个显式来源映射到同一个目标时，客户端在复制前拒绝任务。递归复制较晚遇到冲突时，部分键可能已完成。请同时检查退出码和目标清单。指定历史版本时使用该版本的元数据与标签。源 ETag 变化可能导致服务端复制中断。
+
 [`mc cp`](#command-mc.cp) 命令用于在 MinIO 部署与本地文件系统之间复制对象， 其中源端可以是 MinIO *或* 本地文件系统。
 
 你也可以将 [`mc cp`](#command-mc.cp) 用于本地文件系统，达到与 `cp` 命令行工具 类似的效果。
@@ -48,6 +50,7 @@ mc [GLOBALFLAGS] cp                                                        \
                  [--legal-hold "on"]                                       \
                  [--limit-download string]                                 \
                  [--limit-upload string]                                   \
+                 [--max-workers N]                                         \
                  [--md5]                                                   \
                  [--newer-than "string"]                                   \
                  [--older-than "string"]                                   \
@@ -77,9 +80,7 @@ mc [GLOBALFLAGS] cp                                                        \
 
 ##### `SOURCE` {#mc.cp.SOURCE}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 要复制的对象。
 
@@ -105,9 +106,7 @@ mc cp ~/mydata/object.txt play/mybucket/object.txt
 
 ##### `TARGET` {#mc.cp.TARGET}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 [`mc cp`](#command-mc.cp) 复制对象的目标完整路径。
 
@@ -125,17 +124,13 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--attr` {#mc.cp.-attr}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为对象添加自定义元数据。键值对之间用分号分隔，并引用整个参数，例如 `--attr 'key1=value1;key2=value2;key3=value3'`。自 [mcli 20261109](/zh/release/mc/20261109/) 起，允许空条目（包括末尾和连续分号），不含任何键值条目的输入仍然报错，且 [mcli](/zh/compatibility/mcli/#current-release) 会在开始传输前拒绝非法属性。
 
 ##### `--checksum` {#mc.cp.-checksum}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **新增: RELEASE.2024-10-02T08-27-28Z**
@@ -148,15 +143,11 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--disable-multipart` {#mc.cp.-disable-multipart}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为本次复制会话禁用分片上传。
 
 ##### `--enc-kms` {#mc.cp.-enc-kms}
-
-*mc-cmd*
 
 使用客户端管理的密钥，通过服务端 [SSE-KMS 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -191,9 +182,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--enc-s3` {#mc.cp.-enc-s3}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用 KMS 管理的密钥，通过服务端 [SSE-S3 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。 指定对象的完整路径，格式为 `alias/bucket/prefix/object`。
 
@@ -217,9 +206,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--enc-c` {#mc.cp.-enc-c}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 使用客户端管理的密钥，通过服务端 [SSE-C 加密](/zh/administration/server-side-encryption/#minio-sse) 对对象进行加密或解密。
 
@@ -265,9 +252,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--legal-hold` {#mc.cp.-legal-hold}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为复制后的对象启用无限期的 [legal hold](/zh/administration/object-management/object-retention/#minio-object-locking-legalhold) 对象锁定。
 
@@ -275,9 +260,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--limit-download` {#mc.cp.-limit-download}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将客户端侧下载速率限制为不超过指定值，单位可以是 KiB/s、MiB/s 或 GiB/s。 这只影响下载到运行 MinIO Client 的本地设备的速度。 有效单位包括：
 
@@ -301,9 +284,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--limit-upload` {#mc.cp.-limit-upload}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将客户端侧上传速率限制为不超过指定值，单位可以是 KiB/s、MiB/s 或 GiB/s。 这只影响从运行 MinIO Client 的本地设备发起的上传速度。 有效单位包括：
 
@@ -325,11 +306,13 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 如果未指定，MinIO 将使用不受限制的上传速率。
 
+##### `--max-workers` {#mc.cp.-max-workers}
+
+限制并发复制的任务数。默认值 `0` 表示由 mcli 自动选择并发数。
+
 ##### `--md5` {#mc.cp.-md5}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 > [!NOTE]
 > **变更: RELEASE.2024-10-02T08-27-28Z**
@@ -340,9 +323,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--newer-than` {#mc.cp.-newer-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 复制比指定天数更新的对象。 以 `#d#hh#mm#ss` 格式指定字符串。 例如：`--older-than 1d2hh3mm4ss`
 
@@ -350,9 +331,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--older-than` {#mc.cp.-older-than}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 复制早于指定时间限制的对象。 以 `#d#hh#mm#ss` 格式指定字符串。 例如：`--older-than 1d2hh3mm4ss`
 
@@ -360,25 +339,19 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--preserve, a` {#mc.cp.-preserve}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 在 [`TARGET`](#mc.cp.TARGET) 存储桶中保留来自 [`SOURCE`](#mc.cp.SOURCE) 目录、存储桶和对象的文件系统属性及存储桶策略规则。
 
 ##### `--recursive, r` {#mc.cp.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 将每个 [`SOURCE`](#mc.cp.SOURCE) 存储桶或目录中的内容递归复制到 [`TARGET`](#mc.cp.TARGET) 存储桶。
 
 ##### `--retention-duration` {#mc.cp.-retention-duration}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 要应用于复制对象的 [WORM retention mode](/zh/administration/object-management/object-retention/#minio-object-locking-retention-modes) 持续时间。
 
@@ -388,9 +361,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--retention-mode` {#mc.cp.-retention-mode}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 在复制对象上启用 [object locking mode](/zh/administration/object-management/object-retention/#minio-object-locking-retention-modes)。 支持以下取值：
 
@@ -401,9 +372,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--rewind` {#mc.cp.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc cp`](#command-mc.cp) 仅对指定时间点存在的对象版本执行操作。
 
@@ -414,9 +383,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--storage-class, sc` {#mc.cp.-storage-class}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为 [`TARGET`](#mc.cp.TARGET) 上的新对象设置存储类。
 
@@ -424,9 +391,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--tags` {#mc.cp.-tags}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为复制后的对象应用一个或多个标签。
 
@@ -434,9 +399,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--version-id, vid` {#mc.cp.-version-id}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc cp`](#command-mc.cp) 仅对指定的对象版本执行操作。
 
@@ -444,9 +407,7 @@ mc cp play/mybucket/object.txt ~/mydata/object.txt
 
 ##### `--zip` {#mc.cp.-zip}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 在复制期间，从 *.zip* 归档中提取文件。 仅当源归档文件位于 MinIO 部署中时生效。
 

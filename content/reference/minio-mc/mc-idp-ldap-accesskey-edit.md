@@ -53,8 +53,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.idp.ldap.accesskey.edit.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) of the MinIO deployment configured for AD/LDAP.
@@ -67,23 +65,17 @@ mc idp ldap accesskey ls minio
 
 ##### `KEY` {#mc.idp.ldap.accesskey.edit.KEY}
 
-*mc-cmd*
-
 *Required*
 
 The configured access key to delete.
 
 ##### `--description` {#mc.idp.ldap.accesskey.edit.-description}
 
-*mc-cmd*
-
 *Optional*
 
 Add a description for the service account. For example, you might specify the reason the access key exists.
 
 ##### `--expiry` {#mc.idp.ldap.accesskey.edit.-expiry}
-
-*mc-cmd*
 
 *Optional*
 
@@ -95,8 +87,6 @@ Mutually exclusive with [`--expiry-duration`](#mc.idp.ldap.accesskey.edit.-expir
 
 ##### `--expiry-duration` {#mc.idp.ldap.accesskey.edit.-expiry-duration}
 
-*mc-cmd*
-
 *Optional*
 
 Length of time the access key pair should remain valid for use in `#d#h#s` format.
@@ -107,15 +97,11 @@ Mutually exclusive with [`--expiry`](#mc.idp.ldap.accesskey.edit.-expiry).
 
 ##### `--name` {#mc.idp.ldap.accesskey.edit.-name}
 
-*mc-cmd*
-
 *Optional*
 
 A human-readable name to use for the account.
 
 ##### `--policy` {#mc.idp.ldap.accesskey.edit.-policy}
-
-*mc-cmd*
 
 *Optional*
 
@@ -124,8 +110,6 @@ File path to the JSON-formatted policy to use for the account.
 The new policy overwrites any previously attached policy. Omitting `--policy` preserves the existing inline policy; to remove an attached inline policy and revert the access key to inheriting the authenticated user's policies, pass a file containing an empty policy document (`{}` or `{"Version":"2012-10-17","Statement":[]}`).
 
 ##### `--secret-key` {#mc.idp.ldap.accesskey.edit.-secret-key}
-
-*mc-cmd*
 
 *Optional*
 
@@ -146,7 +130,7 @@ mc idp ldap accesskey edit myminio/ mykey --secret-key 'xxxxxxx'
 Modify the expiration duration for the access key `mykey` on the `minio` deployment.
 
 ```shell
-mc idp ldap accesskey edit myminio/ mykey ---expiry-duration 24h
+mc idp ldap accesskey edit myminio/ mykey --expiry-duration 24h
 ```
 
 ### Global Flags {#global-flags}

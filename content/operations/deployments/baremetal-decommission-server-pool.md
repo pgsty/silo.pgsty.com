@@ -131,6 +131,12 @@ Remove the pool from configuration and retire it only after its status is `Compl
 
 ## Behavior {#behavior}
 
+### Restarting an interrupted decommission in 20261216 {#resume-20261216}
+
+Keep the source pool attached and restore unavailable drives before resuming. SILO records progress before retiring verified source versions. After a restart, it counts only confirmed moves. A resumed job may need to reconcile source metadata and destination data before progress changes.
+
+A narrow two-pool, single-version case can resume after checking residual source metadata and reading back inline destination data. Unresolved entries still need investigation. Verify **both** the completed administrative status and data on the destination before removing the source. An active pool alone does not indicate a failed retirement. See [Server storage changes](/release/silo/20261216/#writes) and [mcli status reporting](/release/mc/20261216/#deployment).
+
 ### SILO 20261112 Multi-Pass Drain and Progress Accounting {#candidate-progress}
 
 Server 20261109 can leave a child key behind when a physical listing first encounters its parent as an object ([#334](https://github.com/pgsty/silo/issues/334), [PR #335](https://github.com/pgsty/silo/pull/335)). [SILO 20261112](/release/silo/20261112/) (`RELEASE.2026-11-12T00-00-00Z`) rescans the bucket after verified source removals expose more keys. This resolves the historical listing limitation without treating a logical NotFound response as proof that the source disks are empty.

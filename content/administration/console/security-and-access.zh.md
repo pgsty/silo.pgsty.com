@@ -7,7 +7,9 @@ upstream_modified: true
 ---
 
 > [!NOTE]
-> **SILO 20261207 与 Console v2.8.2 更新：**
+> **[Console 2.8.5](/zh/release/console/2.8.5/)。** 请通过实际代理核对 [LDAP 登录](#ldap)。内嵌和独立控制台的登录流程有所区别。
+>
+> **此前版本已引入的变化**
 > - **入站 HTTPS TLS 密钥交换组与 KMS/IAM 策略对齐（[Console v2.8.2](/zh/release/console/2.8.2/)、[SILO 20261207](/zh/release/silo/20261207/)）：** 基于 Go `1.27.4` 构建（修复 `GO-2026-6859`），Console 入站 HTTPS 监听器遵循 Go 默认 TLS 密钥交换组（[`silo-console#104`](https://github.com/pgsty/silo-console/pull/104)），策略校验升级对齐 [`silo-pkg v3.17.3`](/zh/release/pkg/3.17.3/) 的 KMS 密钥 ARN 字面范围（`arn:minio:kms:::<key-pattern>`）及裸桶 `Resource`/`NotResource` 匹配；不传内联策略的服务账号元数据编辑保留既有内联会话策略（`SN-2026-021`，自 `SILO 20261112` / `Console v2.7.2` 起）。
 > - **启用 LDAP 时的 Console root 登录（[#272](https://github.com/pgsty/silo/issues/272)，自 `20261109` 起）：** 启用 Active Directory / LDAP 后，`root` 用户仍可登录内嵌 Console。
 > - **多盘纠删集上的长 DN LDAP 登录（[#271](https://github.com/pgsty/silo/issues/271)，自 `20261109` 起）：** 规范化 DN 单段超过 255 字节的 LDAP 用户可在多盘纠删码集合部署上正常登录。
@@ -143,6 +145,8 @@ OpenID provider 的示例包括：
 <a id="minio-console-admin-identity-ldap"></a>
 
 ### LDAP {#ldap}
+
+**[Console 2.8.5](/zh/release/console/2.8.5/#ldap) 的 LDAP 登录。** 配合对应的服务端，内嵌控制台可将浏览器地址用于 LDAP 登录。请通过实际部署的[代理配置](/zh/reference/minio-server/settings/console/#trusted-proxies)使用普通账户核实识别出的地址。独立控制台沿用自身登录流程。
 
 MinIO 支持使用 [Active Directory 或 LDAP (AD/LDAP)](/zh/administration/identity-access-management/ad-ldap-access-management/#minio-external-identity-management-ad-ldap) 服务对用户身份进行外部管理。 配置外部身份提供者 (IDP) 后即可启用 Single-Sign On (SSO) 工作流，应用程序会先针对外部 IDP 完成认证，然后再访问 MinIO。
 

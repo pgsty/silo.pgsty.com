@@ -53,9 +53,7 @@ mc [GLOBALFLAGS] idp ldap accesskey rm                        \
 
 ##### `ALIAS` {#mc.idp.ldap.accesskey.edit.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 已配置 AD/LDAP 的 MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)。
 
@@ -67,25 +65,19 @@ mc idp ldap accesskey ls minio
 
 ##### `KEY` {#mc.idp.ldap.accesskey.edit.KEY}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 要删除的已配置 access key。
 
 ##### `--description` {#mc.idp.ldap.accesskey.edit.-description}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 为服务账户添加描述。 例如，可说明该 access key 的用途。
 
 ##### `--expiry` {#mc.idp.ldap.accesskey.edit.-expiry}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 access key 的过期日期。 请输入 YYYY-MM-DD 格式的日期。
 
@@ -95,9 +87,7 @@ access key 的过期日期。 请输入 YYYY-MM-DD 格式的日期。
 
 ##### `--expiry-duration` {#mc.idp.ldap.accesskey.edit.-expiry-duration}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 access key 保持有效的时长，格式为 `#d#h#s`。
 
@@ -107,17 +97,13 @@ access key 保持有效的时长，格式为 `#d#h#s`。
 
 ##### `--name` {#mc.idp.ldap.accesskey.edit.-name}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 账号的人类可读名称。
 
 ##### `--policy` {#mc.idp.ldap.accesskey.edit.-policy}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 账号使用的 JSON 格式策略文件路径。
 
@@ -125,9 +111,7 @@ access key 保持有效的时长，格式为 `#d#h#s`。
 
 ##### `--secret-key` {#mc.idp.ldap.accesskey.edit.-secret-key}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 账号使用的 secret。
 
@@ -146,7 +130,7 @@ mc idp ldap accesskey edit myminio/ mykey --secret-key 'xxxxxxx'
 在 `minio` 部署上修改 access key `mykey` 的过期时长。
 
 ```shell
-mc idp ldap accesskey edit myminio/ mykey ---expiry-duration 24h
+mc idp ldap accesskey edit myminio/ mykey --expiry-duration 24h
 ```
 
 ### 全局参数 {#id5}

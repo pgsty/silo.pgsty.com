@@ -11,9 +11,9 @@ upstream_modified: true
 
 <a id="command-mc.admin"></a>
 
-Silo 客户端 [`mc`](/zh/reference/minio-mc/#command-mc) 提供 [`mc admin`](#command-mc.admin) 命令，用于在 Silo 与兼容的 MinIO 部署上执行管理任务。
+SILO 客户端 [`mc`](/zh/reference/minio-mc/#command-mc) 提供 [`mc admin`](#command-mc.admin) 命令，用于管理 SILO。对未修改的上游 MinIO 尽最大努力兼容。
 
-虽然 [`mc`](/zh/reference/minio-mc/#command-mc) 支持通用 S3 兼容服务，但 [`mc admin`](#command-mc.admin) 使用 MinIO 专用管理 API，因此仅支持 Silo 或兼容的 MinIO 部署。
+对象读写使用 S3 接口。`mc admin` 另外需要服务端管理 API，仅支持 S3 并不代表可以使用这些命令。
 
 [`mc admin`](#command-mc.admin) 语法如下：
 
@@ -108,8 +108,7 @@ MinIO PBAC 使用与 IAM 兼容的策略 JSON 文档来定义访问 MinIO 服务
     </tr>
     <tr>
       <td><p><a href="/zh/reference/minio-mc-admin/mc-admin-update/#command-mc.admin.update"><code>mc admin update</code></a></p></td>
-      <td><p><a href="/zh/reference/minio-mc-admin/mc-admin-update/#command-mc.admin.update"><code>mc admin update</code></a> 命令会更新部署中的所有 MinIO 服务器。
-该命令还支持使用私有镜像服务器，适用于部署环境无法访问公网的场景。</p></td>
+      <td><p><a href="/zh/reference/minio-mc-admin/mc-admin-update/#command-mc.admin.update"><code>mc admin update</code></a> 保留了上游更新命令的语法。SILO 永久禁用原地自更新，请使用已核验的软件包、二进制文件或镜像统一升级。</p></td>
     </tr>
     <tr>
       <td><p><a href="/zh/reference/minio-mc-admin/mc-admin-user/#command-mc.admin.user"><code>mc admin user</code></a></p></td>

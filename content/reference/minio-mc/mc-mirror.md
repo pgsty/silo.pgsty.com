@@ -7,10 +7,26 @@ upstream_modified: true
 ---
 
 > [!NOTE]
-> **Since mcli 20260916:** Per-object permission errors are reported while later objects continue; a finite mirror with failures exits 1. This includes unreadable sources, rejected destination writes and failed local destination removals. `--skip-errors` is not required for these permission errors. In watch mode, listing/watcher failures retain their existing retry behavior. Failed jobs suppress normal success statistics; explicit `--summary` JSON has `status: failure`. Text errors go to stderr; check the exit code, not progress counters. [Release behavior](/compatibility/mcli/#current-release).
+> Since mcli 20260916, per-object permission errors are recorded and processing continues, even without `--skip-errors`. A finite job with a recorded transfer failure exits 1. In watch mode, listing and watcher errors retain their retry behavior. Explicit `--summary` JSON reports `status: failure` for failed jobs. Text errors go to stderr.
+>
+> In [mcli 20261216](/release/mc/20261216/#upgrade), a conflict such as `Overwrite not allowed` can leave the destination unchanged and still return exit code 0. Check the error records and compare the inventories before relying on the copy.
 >
 > **In [mcli 20261207](/release/mc/20261207/):** Empty source directories mirror to S3 targets (`pgsty/mc#83`); finite `mirror --remove` reconciles against the full diff plan without aborting early on partial removal errors, preserves retained S3 versions cleanly, and fixes Unicode-normalized and local atomic replacement paths (`pgsty/mc#88`); and ordinary local downloads stage writes under a signed `restore-target` lock, reclaim copy-only leftover backups on retry while refusing unsigned shells, and recheck destination identity (`LocalID`) before deleting backups (`pgsty/mc#90`). See [mcli Mirror & Removal Safety](/blog/design/mcli-mirror-and-removal-safety/).
 
+
+## Checking inventory differences {#inventory-checks}
+
+When `reports` and `reports/2025.csv` coexist, two sites may return different inventories for the CSV. An older client can treat an omitted key as absent. Pause mirrors before switching endpoints, reconcile both complete inventories and confirm any differences before resuming. See [upgrade checks](/compatibility/migration/#stored-parents).
+
+In [mcli 20261216](/release/mc/20261216/#mirror), `--remove` checks the exact S3 source key before deleting a target-only entry from the inventory. If the key exists or its status is inconclusive, mcli retains the destination. Create-only transfers use a destination condition on PUT, COPY or multipart completion. If the destination does not advertise conditional COPY on the HEAD miss, a single copy streams through the client. A cross-site check and deletion cannot be atomic. A key omitted by both listings remains undiscovered.
+
+These checks are absent from mcli 20261207, whose `--dry-run` can omit planned removals. With `--active-active`, upgrade both directions together and check the [replication grants for object and bucket replay](/release/mc/20261216/#active-active).
+
+A one-way S3-to-S3 `--watch --overwrite --remove` can negotiate a new inventory after a source peer disconnects. [Other modes need a separate comparison after a gap](/release/mc/20261216/#watch).
+
+**Overwrite policy.** In a one-way job, `--overwrite` lets the source replace a differing destination. Adding `--preserve` preserves supported attributes and bucket policies. It does not choose the newest copy. Verify destination-only changes and version history before running a job with both options. A filesystem cannot store `reports` as a file and `reports/` as a directory at the same path.
+
+**Preview the whole plan.** With [mcli 20261216](/release/mc/20261216/#upgrade), a whole-site `--remove --dry-run` can include every version and delete marker of a destination-only bucket, followed by removal of the bucket. Check `versionId`, `isDeleteMarker` and `eventType` in JSON output. Omit `--summary` to inspect individual actions. An overwrite conflict can be logged even when the process returns 0.
 
 <a id="mc-mirror"></a>
 
@@ -55,6 +71,7 @@ mc [GLOBALFLAGS] mirror                            \
                  [--exclude-storageclass "string"] \
                  [--limit-download string]         \
                  [--limit-upload string]           \
+                 [--max-workers N]                 \
                  [--md5]                           \
                  [--monitoring-address "string"]   \
                  [--newer-than "string"]           \
@@ -84,8 +101,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `SOURCE` {#mc.mirror.SOURCE}
 
-*mc-cmd*
-
 *Required*
 
 The file(s) or object(s) to synchronize to the [`TARGET`](#mc.mirror.TARGET) S3 host.
@@ -111,8 +126,6 @@ In mcli builds containing commit `59e05d3b`, the scan also copies empty local di
 
 ##### `TARGET` {#mc.mirror.TARGET}
 
-*mc-cmd*
-
 *Required*
 
 The full path to bucket to which [`mc mirror`](#command-mc.mirror) synchronizes SOURCE objects. Specify the `TARGET` as `ALIAS/PATH`, where:
@@ -127,8 +140,6 @@ mc mirror SOURCE play/mybucket
 [`mc mirror`](#command-mc.mirror) uses the object or file names from the [`SOURCE`](#mc.mirror.SOURCE) when synchronizing to the `TARGET` bucket.
 
 ##### `--active-active` {#mc.mirror.-active-active}
-
-*mc-cmd*
 
 *Optional*
 
@@ -150,15 +161,11 @@ mc mirror --active-active siteB siteA
 
 ##### `--attr` {#mc.mirror.-attr}
 
-*mc-cmd*
-
 *Optional*
 
 Add custom metadata for mirrored objects. Specify key-value pairs as `KEY=VALUE\;`. For example, `--attr key1=value1\;key2=value2\;key3=value3`. In [`mcli 20261109`](/release/mc/20261109/) ([pgsty/mc#76](https://github.com/pgsty/mc/pull/76)), `mc mirror` ignores empty metadata entries from trailing or repeated `;` separators instead of failing the mirror operation.
 
 ##### `--checksum` {#mc.mirror.-checksum}
-
-*mc-cmd*
 
 *Optional*
 
@@ -173,23 +180,17 @@ The flag requires server trailing headers and works with AWS or MinIO targets.
 
 ##### `--disable-multipart` {#mc.mirror.-disable-multipart}
 
-*mc-cmd*
-
 *Optional*
 
 Disables multipart upload for the synchronization session.
 
 ##### `--dry-run` {#mc.mirror.-dry-run}
 
-*mc-cmd*
-
 *Optional*
 
 Perform a mock mirror operation. Use this operation to test that the [`mc mirror`](#command-mc.mirror) operation will only mirror the desired objects or buckets.
 
 ##### `--enc-kms` {#mc.mirror.-enc-kms}
-
-*mc-cmd*
 
 Encrypt or decrypt objects using server-side [SSE-KMS encryption](/administration/server-side-encryption/#minio-sse) with client-managed keys.
 
@@ -224,8 +225,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--enc-s3` {#mc.mirror.-enc-s3}
 
-*mc-cmd*
-
 *Optional*
 
 Encrypt or decrypt objects using server-side [SSE-S3 encryption](/administration/server-side-encryption/#minio-sse) with KMS-managed keys. Specify the full path to the object as `alias/bucket/prefix/object`.
@@ -249,8 +248,6 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 ```
 
 ##### `--enc-c` {#mc.mirror.-enc-c}
-
-*mc-cmd*
 
 *Optional*
 
@@ -297,15 +294,11 @@ Specify the path to a prefix to apply encryption to all matching objects at that
 
 ##### `--exclude` {#mc.mirror.-exclude}
 
-*mc-cmd*
-
 *Optional*
 
 Exclude object(s) in the [`SOURCE`](#mc.mirror.SOURCE) path that match the specified object [name pattern](/reference/minio-mc/#minio-wildcard-matching).
 
 ##### `--exclude-bucket` {#mc.mirror.-exclude-bucket}
-
-*mc-cmd*
 
 *Optional*
 
@@ -318,8 +311,6 @@ Exclude bucket(s) in the [`SOURCE`](#mc.mirror.SOURCE) path that match the speci
 
 ##### `--exclude-storageclass` {#mc.mirror.-exclude-storageclass}
 
-*mc-cmd*
-
 *Optional*
 
 Exclude object(s) on the [`SOURCE`](#mc.mirror.SOURCE) that have the specified storage class. You can use this flag multiple times in a command to exclude objects from more than one storage class.
@@ -327,8 +318,6 @@ Exclude object(s) on the [`SOURCE`](#mc.mirror.SOURCE) that have the specified s
 Use this to exclude objects with storage classes that require rehydration or restoration of objects, such as migrating from an AWS S3 bucket where some objects have the `GLACIER` or `DEEP_ARCHIVE` storage classes.
 
 ##### `--limit-download` {#mc.mirror.-limit-download}
-
-*mc-cmd*
 
 *Optional*
 
@@ -354,8 +343,6 @@ If not specified, MinIO uses an unlimited download rate.
 
 ##### `--limit-upload` {#mc.mirror.-limit-upload}
 
-*mc-cmd*
-
 *Optional*
 
 Limit client-side upload rates to no more than the specified rate in KiB/s, MiB/s, or GiB/s. This affects only the upload from the local device running the MinIO Client. Valid units include:
@@ -378,9 +365,11 @@ For example, to limit upload rates to no more than 1 GiB/s, use the following:
 
 If not specified, MinIO uses an unlimited upload rate.
 
-##### `--md5` {#mc.mirror.-md5}
+##### `--max-workers` {#mc.mirror.-max-workers}
 
-*mc-cmd*
+Limit the number of concurrent copies. The default, `0`, lets mcli select a worker count automatically.
+
+##### `--md5` {#mc.mirror.-md5}
 
 *Optional*
 
@@ -388,23 +377,17 @@ Forces all uploads to calculate MD5 checksums.
 
 ##### `--monitoring-address` {#mc.mirror.-monitoring-address}
 
-*mc-cmd*
-
 *Optional*
 
 Creates a [Prometheus](https://prometheus.io/) endpoint for monitoring mirroring activity. Specify the local network adapter and port address on which to create the scraping endpoint. Defaults to `localhost:8081`).
 
 ##### `--newer-than` {#mc.mirror.-newer-than}
 
-*mc-cmd*
-
 *Optional*
 
 Mirror object(s) newer than the specified number of days. Specify a string in `#d#hh#mm#ss` format For example: `--newer-than 1d2hh3mm4ss`.
 
 ##### `--older-than` {#mc.mirror.-older-than}
-
-*mc-cmd*
 
 *Optional*
 
@@ -413,8 +396,6 @@ Mirror object(s) older than the specified time limit. Specify a string in `#d#hh
 Defaults to `0` (all objects).
 
 ##### `--overwrite` {#mc.mirror.-overwrite}
-
-*mc-cmd*
 
 *Optional*
 
@@ -428,15 +409,11 @@ Without `--overwrite`, if an object already exists on the Destination, the mirro
 
 ##### `--preserve, a` {#mc.mirror.-preserve}
 
-*mc-cmd*
-
 *Optional*
 
 Preserve file system attributes and bucket policy rules of the [`SOURCE`](#mc.mirror.SOURCE) on the [`TARGET`](#mc.mirror.TARGET).
 
 ##### `--region` {#mc.mirror.-region}
-
-*mc-cmd*
 
 *Optional*
 
@@ -445,8 +422,6 @@ Specify the `string` region when creating new bucket(s) on the target.
 Defaults to `"us-east-1"`.
 
 ##### `--remove` {#mc.mirror.-remove}
-
-*mc-cmd*
 
 *Optional*
 
@@ -481,15 +456,11 @@ After the action, only objects A, B, and C exist on both the Source and the Targ
 
 ##### `--retry` {#mc.mirror.-retry}
 
-*mc-cmd*
-
 *Optional*
 
 In case of errors during mirror process, retry on each errored object.
 
 ##### `--storage-class, sc` {#mc.mirror.-storage-class}
-
-*mc-cmd*
 
 *Optional*
 
@@ -498,8 +469,6 @@ Set the storage class for the new object(s) on the [`TARGET`](#mc.mirror.TARGET)
 See the Amazon documentation on [Storage Classes](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html) for more information on S3 storage classses.
 
 ##### `--skip-errors` {#mc.mirror.-skip-errors}
-
-*mc-cmd*
 
 *Optional*
 
@@ -512,15 +481,11 @@ Continue after per-object errors; recorded failures still make a finite mirror e
 
 ##### `--summary` {#mc.mirror.-summary}
 
-*mc-cmd*
-
 *Optional*
 
 Output final statistics, including failed runs. In mcli 20260916 JSON summaries use `status: failure` on failure; without this flag a failed quiet/JSON mirror emits no trailing statistics record.
 
 ##### `--watch, w` {#mc.mirror.-watch}
-
-*mc-cmd*
 
 *Optional*
 

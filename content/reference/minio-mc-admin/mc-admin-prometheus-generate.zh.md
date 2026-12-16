@@ -21,9 +21,9 @@ upstream_modified: true
 MinIO 建议新部署使用 [version 3 (v3)](/zh/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts)。 现有部署可以继续使用 [metrics version 2](/zh/operations/monitoring/metrics-v2/#minio-metrics-v2)
 
 > [!NOTE]
-> **仅在 MinIO 部署上使用 `mc admin`**
+> **服务端兼容性**
 >
-> MinIO 不支持将 [`mc admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 命令用于其他 S3 兼容服务， 无论这些服务声称与 MinIO 部署具有何种兼容性。
+> [`mcli admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 的正式支持对象是 SILO。对未修改的上游 MinIO 尽最大努力兼容。其他 S3 服务未必提供这些管理 API。
 
 {{< tabs group="tab1-tab2" >}}
 {{< tab label="示例" value="tab1" >}}
@@ -56,27 +56,21 @@ mc [GLOBALFLAGS] admin prometheus generate                                      
 
 ##### `ALIAS` {#mc.admin.prometheus.generate.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 已配置 MinIO 部署的 [`alias`](/zh/reference/minio-mc/mc-alias/#command-mc.alias)，该命令会为该部署生成与 Prometheus 兼容的配置文件。
 
 ##### `--api-version` {#mc.admin.prometheus.generate.-api-version}
 
-*mc-cmd*
+*可选*
 
-*Optional*
-
-要为 [v3 metrics](/zh/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts) 生成抓取配置，请添加 `--api-version v3` 参数。 SILO mcli 20261026 接受 `v2`（默认值）与 `v3`。
+要为 [v3 metrics](/zh/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts) 生成抓取配置，请添加 `--api-version v3` 参数。 SILO mcli 20261216 接受 `v2`（默认值）与 `v3`。
 
 省略 `--api-version` 可生成 [v2 metrics](/zh/operations/monitoring/metrics-v2/#minio-metrics-v2) 配置。
 
 ##### `--bucket` {#mc.admin.prometheus.generate.-bucket}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 仅适用于 v3 指标。
 
@@ -95,9 +89,7 @@ mc admin prometheus generate ALIAS api --bucket mybucket --api-version v3
 
 ##### `TYPE` {#mc.admin.prometheus.generate.TYPE}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 要抓取的指标类型。
 

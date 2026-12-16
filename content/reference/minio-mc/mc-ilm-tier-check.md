@@ -13,6 +13,8 @@ upstream_modified: true
 
 ## Description {#description}
 
+**[Server 20261216](/release/silo/20261216/#before-upgrade).** If the remote policy names the exact test key `probeobject`, allow reads, writes and deletes on `probeobject-*` under the configured tier prefix. S3 and MinIO tiers reuse a bounded set of names. A bucket with suspended versioning can retain a `null` delete marker after a probe.
+
 The [`mc ilm tier check`](#command-mc.ilm.tier.check) command displays the configuration for remote tier on a deployment.
 
 ## Syntax {#syntax}
@@ -48,15 +50,11 @@ The command accepts the following arguments:
 
 ##### `TARGET` {#mc.ilm.tier.check.TARGET}
 
-*mc-cmd*
-
 *Required*
 
 The [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of a configured MinIO deployment on which the desired tier exists.
 
 ##### `TIER_NAME` {#mc.ilm.tier.check.TIER_NAME}
-
-*mc-cmd*
 
 *Required*
 

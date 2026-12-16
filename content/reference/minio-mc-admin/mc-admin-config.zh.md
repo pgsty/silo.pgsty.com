@@ -3,7 +3,7 @@ title: "mc admin config"
 url: "/zh/reference/minio-mc-admin/mc-admin-config/"
 weight: 40
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc-admin/mc-admin-config.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-admin-config"></a>
@@ -16,9 +16,9 @@ upstream_modified: false
 [`mc admin config`](#command-mc.admin.config) 命令用于管理 [`minio`](/zh/reference/minio-server/#command-minio) 服务器的配置设置。
 
 > [!NOTE]
-> **仅在 MinIO 部署上使用 `mc admin`**
+> **服务端兼容性**
 >
-> MinIO 不支持将 [`mc admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 命令用于其他 S3 兼容服务， 无论这些服务声称与 MinIO 部署具有何种兼容性。
+> [`mcli admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 的正式支持对象是 SILO。对未修改的上游 MinIO 尽最大努力兼容。其他 S3 服务未必提供这些管理 API。
 
 ## 示例 {#id3}
 

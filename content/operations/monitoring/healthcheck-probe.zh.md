@@ -29,7 +29,7 @@ silo healthcheck [FLAGS] [live|ready|cluster|cluster-read]
 - `--timeout` 设置探测总超时（`live` 与 `ready` 默认 `5s`；`cluster` 与 `cluster-read` 默认 `15s`）。
 - 全局参数 `--certs-dir`、`--json` 与 `--quiet` 控制证书查找与输出格式。探测健康时退出码为 `0`，其余情况均为 `1`。
 
-`silo healthcheck ready` 调用 `/minio/health/ready`。该端点检查 HTTP 请求队列容量以及已配置的 KMS 和 `etcd` 可达性，在存储层和 IAM 完成加载前也可能返回 `200 OK`。这一行为保证了分布式节点的启动互联；Kubernetes 无头服务必须保留 `publishNotReadyAddresses: true`。不要将 `cluster` 配置为容器存活探针或节点互联的前置条件。
+`silo healthcheck ready` 调用本节点的 `/minio/health/ready`。请按[对应版本的就绪条件](#node-readiness)解读结果。Kubernetes 用于发现对端的无头 Service 必须保留 `publishNotReadyAddresses: true`。应用流量应使用单独的 Service。请勿将 `cluster` 用作容器存活探针或节点互联的前置条件。
 
 `-distroless` 容器镜像将内置 `HEALTHCHECK` 配置为 `/usr/bin/silo healthcheck ready`。因此，Docker Compose 的 `depends_on: condition: service_healthy` 仅确认该就绪探针通过，不代表 S3 数据面已可读写。即使改查 `cluster`，仍存在下文说明的远端磁盘重连窗口。需要立即访问对象的依赖应用必须执行有界超时的签名 S3 写入与回读检查，并在失败时中止启动或升级流程。请使用专用存储桶和唯一探测对象键，并在校验完成后清理。
 
@@ -57,7 +57,9 @@ curl -I https://minio.example.net:9000/minio/health/ready
 
 将 `https://minio.example.net:9000` 替换为待检查服务端的 DNS 主机名和端口。
 
-`/minio/health/ready` 检查与 `/minio/health/live` 相同的 HTTP 请求队列容量，并在配置了 KMS 或 `etcd` 时进一步验证 KMS 密钥生成与 `etcd` 健康读写。未配置 KMS 和 `etcd` 时，`/minio/health/ready` 与 `/minio/health/live` 走相同的检查路径。与 `/minio/health/live` 一样，`/minio/health/ready` 在对象层或 IAM 完成加载前也可返回 `200 OK`（附带 `x-minio-server-status: offline`），以便集群启动阶段完成对端节点发现。
+所有版本均检查 HTTP 请求队列容量以及已配置的 KMS 和 `etcd`。SILO 20261207 在对象层或 IAM 加载完成之前也可能返回 `200 OK`，即使响应头显示 `x-minio-server-status: offline`。
+
+**SILO 20261216** 还会等待对象层、桶元数据和 IAM 初始加载完成，并检查服务是否已解冻。接收请求的节点需要能连接到每个纠删组所需的写入磁盘数。分布式部署还需要足够的锁服务连接。条件未满足时返回 `503`。可查看 `x-minio-server-status` 区分 `iam-loading`、`frozen` 和 `storage-offline`。探针读取已有连接状态，不向磁盘写入对象。节点互联仍可在启动期间建立。
 
 <a id="id3" data-td-print-local></a>
 
@@ -116,15 +118,21 @@ curl -I https://minio.example.net:9000/minio/health/cluster?maintenance=true
 
 [SILO 20261109](/zh/release/silo/20261109/) 保留这一机制：[集群健康检查实现](https://github.com/pgsty/silo/blob/d998292387ccf1d2907749e0fb1575ef5fb93fda/cmd/erasure-server-pool.go#L3162)根据各对端节点上报的磁盘状态评估仲裁。恢复业务流量前，请先检查两个集群端点，再验证真实 S3 读写。完整的探针规格见[健康检查探针语义](/zh/compatibility/feature/healthcheck/)。
 
-上述 HTTP 健康端点均不能证明收到请求的节点在重启后已能立即服务对象读写。每个节点通过后台监控循环连接对端节点的远端纠删码磁盘。启动时未能连上的远端磁盘会在本节点保持未挂载状态，直到后续轮次重连成功。监控循环在每轮结束后等待 15 秒，因此 15 秒只是两次重连尝试之间的最短间隔，而非恢复耗时上限。
+在 SILO 20261207 上，每个节点汇报本地磁盘状态。刚重启的节点可能尚未连上足够的远端磁盘，即使集群已满足仲裁、`ready` 也成功，写入仍可能返回 `503 SlowDownWrite`。SILO 20261216 增加了节点本地检查。Kubernetes 的 Service 路由和外部负载均衡器仍可能晚于 Pod 就绪。
 
-在远端磁盘尚未重连期间，该节点的 `/minio/health/live`、`/minio/health/ready`、两个 `/minio/health/cluster*` 端点、`mc admin info` 与 `mcli ready` 都可能报告健康。这是因为集群端点汇总各节点对自身本地磁盘的上报结果，而不检查当前接收节点已挂载哪些远端磁盘。在此窗口内，经由该节点的 `PUT` 可能返回 `503 SlowDownWrite`，读取其他节点刚写入的对象也可能在远端磁盘重连完成前失败。
+切换前执行两轮连续成功的端到端检查。
 
-升级与故障切换自动化流程必须以有界超时的 S3 数据面检查作为放行门槛，而不能仅依赖 HTTP 健康端点：
+1. 使用专用探测桶，设置固定的总截止时间。禁用 SDK 自动重试，按剩余时间限制每次请求。
+2. 通过每个重启节点和应用实际使用的入口，分别签名写入一个小对象。每轮、每个入口使用不同的键。
+3. 从每个入口回读所有已确认的对象，核对正文和版本 ID（如已启用版本控制）。扩容后用 LIST 核对已有的已知对象。
+4. 连接失败或返回可重试的 `503` 时，短暂退避后重新开始两轮检查。超时、内容不符或漏列时保持流量关闭，检查 Service 后端地址和各节点状态。核对超时写入可能留下的版本，按探测桶的生命周期策略清理。
 
-1. 设置固定的总截止时间，并禁用 SDK 自动重试。
-2. 经由每个重启节点各写入一个签名探测小对象，按剩余截止时间分配单次请求超时。
-3. 经由每个节点回读所有已确认写入的探测对象，校验字节内容和版本 ID。
-4. 将“首次可用 S3 I/O 耗时”与 HTTP 探针就绪状态分开记录，并在校验完成后清理探测对象。
+分别记录探针就绪和应用入口读写成功的时间。这一抽查只覆盖探测键所在的纠删组。
 
-该检查可验证探测对象键所命中纠删集在当时的抽样 S3 读写路径，但不证明所有纠删集磁盘均已齐全或具备再次容忍节点丢失的余量。HTTP 健康端点仍应用于其设计用途：进程存活、外部依赖就绪与上报仲裁检查。
+### 停下一台节点前
+
+四节点集群有三台在线时可能已经能读写。此时再停一台，部分纠删组就可能失去写仲裁。滚动维护时，每次只停一台，等上一个节点恢复后再做以下检查。
+
+1. 通过各节点的直连别名执行 `mcli admin info ALIAS`，对照部署清单，确认预期的节点和磁盘全部在线，离线盘为零。
+2. 重复上面的两轮跨节点读写。检查期间如果节点或磁盘再次离线，从第一步重新开始。
+3. 对下一台准备停机的节点直连执行[维护检查](#cluster-maintenance-check)。仅在返回 `200` 时继续。升级失败需要回退时也执行相同的检查。

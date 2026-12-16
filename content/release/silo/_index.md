@@ -16,6 +16,8 @@ aliases:
   - /tags/silo/
 ---
 
-This section tracks every public release of **SILO Server** ([`pgsty/silo`](https://github.com/pgsty/silo)), including the `silo` binary, RPM/DEB/APK packages, `docker.io/pgsty/silo` standard and distroless container images, embedded Console, and the standalone `helm/silo` Kubernetes chart.
+**[SILO Server 20261216](/release/silo/20261216/) is available.** Review [existing expiration rules and mirror jobs](/release/silo/20261216/#upgrade) before restarting any node.
 
-The current server release is **[SILO Server 20261207](/release/silo/20261207/)** (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`). Review the [Component Matrix](/compatibility/versions/), [Server Upgrade Notes](/compatibility/server/), [Security Advisories](/about/security-advisories/), and [Downloads](/download/#server) before upgrading.
+This section covers releases of **SILO Server** ([`pgsty/silo`](https://github.com/pgsty/silo)), including the `silo` binary, RPM/DEB/APK packages, `docker.io/pgsty/silo` standard and distroless container images, embedded Console, and the standalone `helm/silo` Kubernetes chart.
+
+The release tag is `RELEASE.2026-12-16T00-00-00Z` and the package version is `20261216000000.0.0`. Review the [Component Matrix](/compatibility/versions/), [Server Upgrade Notes](/compatibility/server/), [Security Advisories](/about/security-advisories/), and [Downloads](/download/#server) before upgrading.

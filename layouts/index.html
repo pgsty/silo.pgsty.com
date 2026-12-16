@@ -28,7 +28,7 @@
         <p class="hero-news anim" style="--d:0">
           <a class="hero-news-badge" href="{{ relLangURL (printf "release/silo/%s/" $serverVer) }}" aria-label="{{ if $zh }}SILO {{ $serverVer }}{{ if $serverPublished }} 已发布{{ else }} 发布准备{{ end }}，阅读版本说明{{ else }}SILO {{ $serverVer }} {{ if $serverPublished }}released{{ else }}release preparation{{ end }}, read the release notes{{ end }}">
             <span class="hero-news-tag">NEWS</span>
-            <span class="hero-news-text">{{ $serverVer }} {{ if $serverPublished }}{{ if $zh }}已发布！{{ else }}Released!{{ end }}{{ else }}{{ if $zh }}发布准备{{ else }}Release Preparation{{ end }}{{ end }}</span>
+            <span class="hero-news-text">SILO {{ $serverVer }} {{ if $serverPublished }}{{ if $zh }}已发布{{ else }}released{{ end }}{{ else }}{{ if $zh }}发布准备{{ else }}Release Preparation{{ end }}{{ end }}</span>
             <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
         </p>
@@ -47,7 +47,7 @@
             <p class="hero-sub anim" style="--d:2">
               {{ if $zh }}
               <span>PGSTY SILO 是一个 MinIO 分支，由 <a href="https://pigsty.cc" target="_blank" rel="noopener">PGSTY</a> 维护</span>
-              <span>提供管理控制台，二进制软件制品与持续安全更新</span>
+              <span>提供管理控制台、安装包、容器镜像与持续安全更新</span>
               {{ else }}
               <span>PGSTY SILO is a MinIO fork maintained by <a href="https://pigsty.io" target="_blank" rel="noopener">PGSTY</a></span>
               <span>Provides packages, images, Console, and CVE fixes.</span>
@@ -211,14 +211,14 @@
         <div class="module-row" id="releases" data-reveal>
           <div class="module-content">
             <p class="module-ref silkscreen">{{ if $zh }}发行制品{{ else }}RELEASE ARTIFACTS{{ end }}</p>
-            <h3 class="module-title"><a href="{{ relLangURL "download/" }}">{{ if $zh }}真正能下载的制品{{ else }}Prebuilt, signed binaries{{ end }}</a></h3>
+            <h3 class="module-title"><a href="{{ relLangURL "download/" }}">{{ if $zh }}下载 SILO{{ else }}Download SILO{{ end }} {{ replace $installServer.date "-" "" }}</a></h3>
             <p class="module-motto"><span aria-hidden="true">▦</span> {{ if $zh }}从源码到签名、可运行的软件包{{ else }}Packages you can install without building anything{{ end }}</p>
             <ul class="module-list">
               <li>{{ if $zh }}无需自行构建，也不必绕道闭源商业下载{{ else }}Every release ships binaries, packages, and images. No build step{{ end }}</li>
               <li>{{ if $zh }}版本化二进制、<strong>RPM / DEB / APK</strong> 与多架构容器镜像{{ else }}Versioned binaries, <strong>RPM / DEB / APK</strong>, and multi-arch container images{{ end }}</li>
-              <li>{{ if $zh }}GPG 签名软件包，附公开校验和{{ else }}GPG signatures, SHA-256 checksums, SBOMs, and build provenance{{ end }}</li>
+              <li>{{ if $zh }}RPM 签名、SHA-256 校验和、软件物料清单与构建证明{{ else }}Signed RPMs, SHA-256 checksums, SBOMs, and build provenance{{ end }}</li>
             </ul>
-            <p class="module-value">{{ if $zh }}交付面，持续维护{{ else }}Download it and run it{{ end }}</p>
+            <p class="module-value"><a href="{{ relLangURL $installServer.notes }}">{{ if $zh }}查看版本说明与升级清单{{ else }}Release notes and upgrade checklist{{ end }} →</a></p>
           </div>
           <div class="module-visual">
             <a href="{{ relLangURL "download/" }}" class="artifact-plate" aria-label="{{ if $zh }}浏览发行制品{{ else }}Browse release artifacts{{ end }}">

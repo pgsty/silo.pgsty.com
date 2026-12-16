@@ -23,10 +23,14 @@ sidebar_expanded: false
 {{< /card >}}
 {{< /cards >}}
 
-**当前服务端正式版本为 [SILO 20261207](/zh/release/silo/20261207/)。** 请先阅读 [20261207 升级要求](/zh/release/silo/20261207/#upgrade)以及 [20261112](/zh/release/silo/20261112/#upgrade) 和 [20261109](/zh/release/silo/20261109/#upgrade) 升级清单，核对全集群协调重启、KMS 密钥级鉴权、IAM 桶级匹配、多存储池 `.minio.sys` 一致性、服务账号策略保留与重置、严格策略 JSON 校验、锁域切换、batch 记录边界、归档恢复与 S3 就绪检查。本页汇总分叉以来的源码与配套组件变化，标明各项修复首次发布的版本。当前组件组合与旧版缺失的修复见[组件版本矩阵](/zh/compatibility/versions/)。
+**当前正式版为 [SILO 20261216](/zh/release/silo/20261216/)。** 请先阅读[升级检查清单](/zh/release/silo/20261216/#upgrade)，核对[组件版本](/zh/compatibility/versions/)。跨版本升级时，还要逐一确认所跨版本引入的要求，包括 [20261207](/zh/release/silo/20261207/#upgrade)、[20261112](/zh/release/silo/20261112/#upgrade) 和 [20261109](/zh/release/silo/20261109/#upgrade)。下文按首次交付的版本说明各项变化。
 
-> [!TIP] 需要完整的行为差异对照或存量集群接管判定？
-> 请查阅 **[SILO 与 MinIO 用户可感知行为变化](/zh/compatibility/behavior-changes/)**：包含存量数据卷接管与混跑判定矩阵、按起点版本筛选的速查页签，以及覆盖分叉以来至 `20261207` 的 12 大领域完整行为变化清单。
+> [!TIP] 从 MinIO 最后正式版或旧版 SILO 升级？
+> [行为对照](/zh/compatibility/behavior-changes/)说明如何接管原数据卷、统一停机切换和评估回退条件。先读 [20261216 的变化](/zh/compatibility/behavior-changes/#release-20261216)，再按起点版本核对截至 20261207 的 12 类行为差异。
+
+## 20261216 版本变化 {#maintenance-20261216}
+
+[Server 20261216](/zh/compatibility/server/#maintenance-20261216) 能列出旧版可能漏掉的对象。启动前先检查过期规则和配额，暂停两端的 [mcli 镜像](/zh/compatibility/mcli/#release-20261216)，切换后从第一页重新盘点。无法确认最新版本时，读取可能返回 `503`。请复核[行为变化](/zh/compatibility/behavior-changes/#release-20261216)和[升级顺序](/zh/compatibility/migration/#cutover-20261216)，包括 [Console](/zh/compatibility/console/#release-285) 与可选的 [KES](/zh/release/kes/20261216/#upgrade)。
 
 ## 20261207 正式版变化 {#maintenance-20261207}
 

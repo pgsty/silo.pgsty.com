@@ -6,98 +6,86 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [Server 20261026](/zh/release/silo/20261026/) 为蓝本，现已公开发布；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo/20261026/#upgrade)。
+本页介绍如何把 Certbot 签发的证书用于 [SILO Server 20261216](/zh/release/silo/20261216/)。示例使用单机和独立的数据目录。现有部署请先阅读[升级清单](/zh/release/silo/20261216/#upgrade)，保留原有用户、挂载点和配置。
 
 <a id="certbot-minio-let-s-encrypt"></a>
 
-[![Slack](https://slack.min.io/slack?type=svg)](https://slack.min.io)
-
-[Let’s Encrypt](https://letsencrypt.org/) 是一个新的免费、自动化且开源的证书颁发机构（Certificate Authority）。
-
-[Certbot](https://certbot.eff.org/) 是一个基于控制台的 Let’s Encrypt 证书生成工具。
-
-在本教程中，我们将使用 Certbot 生成 Let’s Encypt 证书。随后将把该证书部署到 MinIO Server 中使用。
-
 ## 1. 前置条件 {#id1}
 
-- 按照 [Red Hat Linux 部署指南](https://silo.pgsty.com/zh/operations/deployments/baremetal-deploy-minio-on-redhat-linux/#procedure) 安装 MinIO Server。
-- 从 [Certbot 官网](https://certbot.eff.org/) 安装 Certbot。
+从[下载页](/zh/download/)获取 `silo` 或使用下方容器命令。以运行 SILO 的普通用户登录 Linux 主机，准备好自己的域名。仅在申请和读取证书等需要特权的步骤使用 `sudo`。
 
-## 2. 依赖要求 {#id2}
+## 2. 域名和端口 {#id2}
 
-- 在执行 `certbot` 时，https 使用的 443 端口需要处于开放且可用状态。
-- Certbot 执行时需要 root 访问权限，因为只有 root 可以绑定 1024 以下的端口。
-- 本教程将使用我们自己的域名 `myminio.com` 作为示例。请在你的环境中替换为你自己的域名。
+将下文的 `silo.example.com` 换成解析到这台主机的域名。[Certbot 独立模式](https://eff-certbot.readthedocs.io/en/stable/using.html#standalone)需要占用 TCP 80 端口完成 HTTP-01 验证。确保外部能访问该端口。下方服务端示例使用 HTTPS 9000 端口，容器示例将其映射到主机的 443 端口。
 
-## 3. 操作步骤 {#id3}
+## 3. 配置步骤 {#id3}
 
-### 第 1 步：安装 Certbot {#certbot}
+### 第 1 步 安装 Certbot {#certbot}
 
-请按照 <https://certbot.eff.org/> 上的文档安装 Certbot。
+按 [Certbot 安装指南](https://certbot.eff.org/)选择操作系统并安装 Certbot。
 
-### 第 2 步：生成 Let’s Encrypt 证书 {#let-s-encrypt}
+### 第 2 步 申请证书 {#let-s-encrypt}
 
-```sh
-# certbot certonly --standalone -d myminio.com --staple-ocsp -m test@yourdomain.io --agree-tos
+用同一个终端完成以下步骤。在提示时确认域名、联系邮箱和服务条款。
 
+```shell
+domain=silo.example.com
+sudo certbot certonly --standalone -d "$domain"
 ```
 
-### 第 3 步：验证证书 {#id4}
+### 第 3 步 确认证书路径 {#id4}
 
-列出保存在 `/etc/letsencrypt/live/myminio.com` 目录中的证书。
+查看以下输出中的证书链和私钥路径。如果证书名称带有编号，请在下一步使用实际目录。
 
-```sh
-$ ls -l /etc/letsencrypt/live/myminio.com
-total 4
-lrwxrwxrwx 1 root root  37 Aug  2 09:58 cert.pem -> ../../archive/myminio.com/cert4.pem
-lrwxrwxrwx 1 root root  38 Aug  2 09:58 chain.pem -> ../../archive/myminio.com/chain4.pem
-lrwxrwxrwx 1 root root  42 Aug  2 09:58 fullchain.pem -> ../../archive/myminio.com/fullchain4.pem
-lrwxrwxrwx 1 root root  40 Aug  2 09:58 privkey.pem -> ../../archive/myminio.com/privkey4.pem
--rw-r--r-- 1 root root 543 May 10 22:07 README
-
+```shell
+sudo certbot certificates
 ```
 
-### 第 4 步：使用证书在 MinIO Server 上配置 SSL。 {#minio-server-ssl}
+### 第 4 步 准备服务端证书目录 {#minio-server-ssl}
 
-通过 Certbot 生成的证书和密钥需要放置在用户的主目录中。
+这里显式指定证书目录，以免依赖镜像中的主目录。已有部署请使用原来的证书目录。
 
-```sh
-$ cp /etc/letsencrypt/live/myminio.com/fullchain.pem /home/user/.minio/certs/public.crt
-$ cp /etc/letsencrypt/live/myminio.com/privkey.pem /home/user/.minio/certs/private.key
-
+```shell
+src="/etc/letsencrypt/live/$domain"
+certs="$HOME/.silo/certs"
+install -d -m 0700 "$certs"
 ```
 
-### 第 5 步：更改证书的所有权。 {#id5}
+### 第 5 步 复制证书并设置权限 {#id5}
 
-```sh
-$ sudo chown user:user /home/user/.minio/certs/private.key
-$ sudo chown user:user /home/user/.minio/certs/public.crt
+SILO 需要 `public.crt` 和 `private.key`。证书链来自 `fullchain.pem`。私钥仅供服务账户读取。
 
+```shell
+sudo install -o "$(id -u)" -g "$(id -g)" -m 0644 "$src/fullchain.pem" "$certs/public.crt"
+sudo install -o "$(id -u)" -g "$(id -g)" -m 0600 "$src/privkey.pem" "$certs/private.key"
 ```
 
-### 第 6 步：使用 HTTPS 启动 MinIO Server。 {#https-minio-server}
+### 第 6 步 启动 SILO {#https-minio-server}
 
-如果你不打算以 `root` 权限运行 MinIO，则需要通过以下命令为 MinIO 赋予监听小于 1024 端口的能力：
+先通过部署环境设置 `MINIO_ROOT_USER` 和 `MINIO_ROOT_PASSWORD`。下列两种方式任选其一。直接运行二进制时使用 `https://silo.example.com:9000`。
 
-```sh
-sudo setcap 'cap_net_bind_service=+ep' ./minio
-
+```shell
+silo server --certs-dir "$certs" --address ":9000" "$HOME/data"
 ```
 
-现在，你可以在 “443” 端口上启动 MinIO Server。
+使用 Docker 时，以运行 SILO 的用户身份只读挂载证书，并将主机的 443 端口映射到容器内的 9000 端口。
 
-```sh
-$ ./minio server --address ":443" /mnt/data
-
+```shell
+mkdir -p "$HOME/data"
+docker run -d --name silo -p 443:9000 \
+  --user "$(id -u):$(id -g)" \
+  -e MINIO_ROOT_USER -e MINIO_ROOT_PASSWORD \
+  -v "$certs:/certs:ro" -v "$HOME/data:/data" \
+  docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z \
+  server --certs-dir /certs --address ":9000" /data
 ```
 
-如果你使用的是 MinIO 的 dockerized 版本，那么你需要
+### 第 7 步 验证 HTTPS 和续期 {#https-myminio-com}
 
-```sh
-$ sudo docker run -p 443:443 -v /home/user/.minio:/root/.minio/ -v /home/user/data:/data docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z server --address ":443" /data
+从另一个终端验证容器的 HTTPS 就绪接口。直接运行二进制时在域名后加 `:9000`。另请使用 mcli 实测对象的写入和读回。
 
+```shell
+curl -fsSI https://silo.example.com/minio/health/ready
 ```
 
-### 第 7 步：在浏览器中访问 [https://myminio.com](https://myminio.com)。 {#https-myminio-com}
-
-![Letsencrypt](https://github.com/minio/cookbook/blob/master/docs/screenshots/letsencrypt-certbot-minio.jpg?raw=true)
+Certbot 续期后，复制出的证书文件需要同步更新。可用 [Certbot 的部署钩子](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates)按第 5 步更新两份文件，保持原服务账户的所有权，并核对线上证书的到期时间。

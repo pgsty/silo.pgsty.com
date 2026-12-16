@@ -6,7 +6,15 @@ weight: 25
 icon: fa-solid fa-user-shield
 ---
 
-**当前正式升级目标为 [SILO 20261207](/zh/release/silo/20261207/)。** 下述 20260916、20261018、20261026、20261109 与 20261112 的撤销历史及授权要求继续适用。在 [SILO 20261207](/zh/release/silo/20261207/) 中，KMS 密钥管理动作强制执行密钥 ARN 字面范围鉴权（`1dfbdd27a`、`silo-pkg v3.17.3`），桶级策略统一处理裸桶 `Resource`/`NotResource` 匹配，且多池 `.minio.sys` 配置读写一致性与受控分布式锁法定多数共同避免配置脑裂（[#384](https://github.com/pgsty/silo/pull/384)、[#387](https://github.com/pgsty/silo/pull/387)）。在 [SILO 20261112](/zh/release/silo/20261112/) 中，不传策略的服务账号元数据编辑会保留内联会话策略（`SN-2026-021`），IAM 导入会恢复已禁用服务账号与组的状态（`SN-2026-025`），策略写入强制执行严格 JSON 解码（`silo-pkg v3.16.1`）。在 [SILO 20261109](/zh/release/silo/20261109/) 中，IAM 拒绝不完整的策略加载（[#316](https://github.com/pgsty/silo/issues/316)），在惰性加载期间保持缓存认证可用（[#317](https://github.com/pgsty/silo/issues/317)），并直接基于持久化记录执行 IAM 编辑、LDAP 组刷新与服务账户创建，使陈旧对等节点无法恢复旧凭据或复活已删除身份（[#321](https://github.com/pgsty/silo/issues/321)–[#323](https://github.com/pgsty/silo/issues/323)）。从 `20261109` 之前版本升级前，请按[批处理清单](/zh/administration/batch-framework/#upgrade-20261109)排空或取消未完成作业，并按[组件矩阵](/zh/compatibility/versions/)协调所有参与节点。
+**准备升级到 [Server 20261216](/zh/release/silo/20261216/#operations)。** 添加站点前请比较各站点的内置策略定义、本地覆盖与重置历史。冲突可能阻止加入。对账期间保留原状态，统一切换后重新核对普通用户访问。下方旧版本的升级要求仍然适用。
+
+**已发布的基线版本为 [SILO 20261216](/zh/release/silo/20261216/)。** 下述 20260916、20261018、20261026、20261109 与 20261112 的撤销历史及授权要求继续适用。20261216 选用 [silo-pkg v3.17.5](/zh/release/pkg/3.17.5/)。
+
+自 [SILO 20261207](/zh/release/silo/20261207/#upgrade) 起，KMS 密钥管理动作强制执行密钥 ARN 字面范围鉴权（`1dfbdd27a`、`silo-pkg v3.17.3`），桶级策略统一处理裸桶 `Resource`/`NotResource` 匹配，且多池 `.minio.sys` 配置读写一致性与受控分布式锁法定多数共同避免配置脑裂（[#384](https://github.com/pgsty/silo/pull/384)、[#387](https://github.com/pgsty/silo/pull/387)）。
+
+在 [SILO 20261112](/zh/release/silo/20261112/) 中，不传策略的服务账号元数据编辑会保留内联会话策略（`SN-2026-021`），IAM 导入会恢复已禁用服务账号与组的状态（`SN-2026-025`），策略写入强制执行严格 JSON 解码（`silo-pkg v3.16.1`）。
+
+在 [SILO 20261109](/zh/release/silo/20261109/) 中，IAM 拒绝不完整的策略加载（[#316](https://github.com/pgsty/silo/issues/316)），在惰性加载期间保持缓存认证可用（[#317](https://github.com/pgsty/silo/issues/317)），并直接基于持久化记录执行 IAM 编辑、LDAP 组刷新与服务账户创建，使陈旧对等节点无法恢复旧凭据或复活已删除身份（[#321](https://github.com/pgsty/silo/issues/321)–[#323](https://github.com/pgsty/silo/issues/323)）。从 `20261109` 之前版本升级前，请按[批处理清单](/zh/administration/batch-framework/#upgrade-20261109)排空或取消未完成作业，并按[组件矩阵](/zh/compatibility/versions/)协调所有参与节点。
 
 **STS 撤销验证：**20261018 同时补齐[持久枚举与撤销传播](/zh/blog/design/iam-revocations/#scoped-sts-20261018)。用实际父身份／令牌类型撤销后，逐个节点与站点确认旧令牌被拒绝、新令牌仍可用，并覆盖离线节点重连。请求集群未曾收到的孤立站点令牌不在撤销快照中；不要据一次成功响应推断分区中的全局瞬时失效。
 

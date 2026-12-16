@@ -33,7 +33,7 @@ mc ilm rule add --expire-delete-marker myminio/mydata
 
 mc ilm rule add --transition-days 30 --transition-tier "COLDTIER" myminio/mydata
 
-mc ilm rule add --noncurrent-transition-days 7 --noncurrent-transition-tier "COLDTIER"
+mc ilm rule add --noncurrent-transition-days 7 --noncurrent-transition-tier "COLDTIER" myminio/mydata
 ```
 
 The configured rules have the following effect:
@@ -60,7 +60,7 @@ mc [GLOBALFLAGS] ilm rule add                               \
                  [--noncurrent-expire-newer "integer"]      \
                  [--noncurrent-transition-days "integer"]   \
                  [--noncurrent-transition-tier "string"]    \
-                 [--site-gt "string"]                       \
+                 [--size-gt "string"]                       \
                  [--size-lt "string"]                       \
                  ALIAS
 ```
@@ -77,8 +77,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.ilm.rule.add.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [alias](/reference/minio-mc/mc-alias-set/#alias) and bucket on the MinIO deployment to which to add the object lifecycle management rule.
@@ -90,8 +88,6 @@ mc ilm rule add myminio/mydata
 ```
 
 ##### `--prefix` {#mc.ilm.rule.add.-prefix}
-
-*mc-cmd*
 
 *Optional*
 
@@ -107,8 +103,6 @@ The command creates a rule that expires objects in the `mydata` bucket of the `m
 
 ##### `--tags` {#mc.ilm.rule.add.-tags}
 
-*mc-cmd*
-
 *Optional*
 
 One or more ampersand `&`-delimited key-value pairs describing the object tags to use for filtering objects to which the lifecycle configuration rule applies.
@@ -118,8 +112,6 @@ This option is mutually exclusive with the following option:
 - [`--expire-delete-marker`](#mc.ilm.rule.add.-expire-delete-marker)
 
 ##### `--expire-all-object-versions` {#mc.ilm.rule.add.-expire-all-object-versions}
-
-*mc-cmd*
 
 *Optional*
 
@@ -141,8 +133,6 @@ This flag *only* applies to objects that do **not** have a delete marker as the 
 
 ##### `--expire-days` {#mc.ilm.rule.add.-expire-days}
 
-*mc-cmd*
-
 *Optional*
 
 The number of days to retain an object after being created. MinIO marks the object for deletion after the specified number of days pass. Specify the number of days as an integer, for example `30` for 30 days.
@@ -159,8 +149,6 @@ For more complete documentation on object expiration, see [Object Expiration](/a
 
 ##### `--expire-delete-marker` {#mc.ilm.rule.add.-expire-delete-marker}
 
-*mc-cmd*
-
 *Optional*
 
 Specify this option to direct MinIO to remove delete markers for objects with no remaining object versions. Specifically, the delete marker is the *only* remaining “version” of the given object.
@@ -176,8 +164,6 @@ For more complete documentation on object expiration, see [Object Expiration](/a
 
 ##### `--transition-days` {#mc.ilm.rule.add.-transition-days}
 
-*mc-cmd*
-
 *Optional*
 
 The number of calendar days from object creation after which MinIO marks an object as eligible for transition. MinIO transitions the object to the configured remote tier specified to the [`--transition-tier`](#mc.ilm.rule.add.-transition-tier). Specify the number of days as an integer, e.g. `30` for 30 days. If the remote tier is another MinIO deployment, you can set the value to `0` to mark new objects as immediately eligible for transition to the remote tier.
@@ -192,8 +178,6 @@ For more complete documentation on object transition, see [Object Transition (�
 
 ##### `--transition-tier` {#mc.ilm.rule.add.-transition-tier}
 
-*mc-cmd*
-
 *Optional*
 
 The remote tier to which MinIO [transition objects](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-tiering). Specify an existing remote tier created by [`mc ilm tier add`](/reference/minio-mc/mc-ilm-tier-add/#command-mc.ilm.tier.add).
@@ -201,8 +185,6 @@ The remote tier to which MinIO [transition objects](/administration/object-manag
 Required if specifying [`--transition-days`](#mc.ilm.rule.add.-transition-days).
 
 ##### `--noncurrent-expire-days` {#mc.ilm.rule.add.-noncurrent-expire-days}
-
-*mc-cmd*
 
 *Optional*
 
@@ -213,8 +195,6 @@ This option has the same behavior as the S3 `NoncurrentVersionExpiration` action
 MinIO uses a [scanner process](/operations/concepts/scanner/#minio-concepts-scanner) to check objects against all configured lifecycle management rules. Slow scanning due to high IO workloads or limited system resources may delay application of lifecycle management rules. See [Lifecycle Management Object Scanner](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-scanner) for more information.
 
 ##### `--noncurrent-transition-days` {#mc.ilm.rule.add.-noncurrent-transition-days}
-
-*mc-cmd*
 
 *Optional*
 
@@ -228,15 +208,11 @@ MinIO uses a [scanner process](/operations/concepts/scanner/#minio-concepts-scan
 
 ##### `--noncurrent-transition-tier` {#mc.ilm.rule.add.-noncurrent-transition-tier}
 
-*mc-cmd*
-
 *Optional*
 
 The remote tier to which MinIO [transitions noncurrent objects versions](/administration/object-management/object-lifecycle-management/#minio-lifecycle-management-tiering). Specify a remote tier created by [`mc ilm tier add`](/reference/minio-mc/mc-ilm-tier-add/#command-mc.ilm.tier.add).
 
 ##### `--noncurrent-expire-newer` {#mc.ilm.rule.add.-noncurrent-expire-newer}
-
-*mc-cmd*
 
 *Optional*
 
@@ -281,8 +257,6 @@ MinIO uses a [scanner process](/operations/concepts/scanner/#minio-concepts-scan
 
 ##### `--size-gt` {#mc.ilm.rule.add.-size-gt}
 
-*mc-cmd*
-
 *Optional*
 
 > [!NOTE]
@@ -306,8 +280,6 @@ Valid units include:
 | `ti`   | TiB (Tebibyte, 1024 Gibibytes) |
 
 ##### `--size-lt` {#mc.ilm.rule.add.-size-lt}
-
-*mc-cmd*
 
 *Optional*
 

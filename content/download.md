@@ -1,6 +1,6 @@
 ---
 title: "Download & Install SILO"
-description: "Download SILO Server, mcli, Console and KES: Docker images, Linux packages, Windows ZIP archives and macOS installation with Homebrew."
+description: "Download SILO 20261216, mcli, Console 2.8.5 and KES. Get Linux packages, Docker images, the Helm chart, Windows ZIP archives and macOS installation instructions."
 url: "/download/"
 type: download
 layout: single

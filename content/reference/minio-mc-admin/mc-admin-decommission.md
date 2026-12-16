@@ -13,6 +13,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#deployment)** Pool discovery is read-only. An active pool is a normal state. An incomplete response is insufficient to confirm retirement. After an interruption, [keep source drives attached](/operations/deployments/baremetal-decommission-server-pool/#resume-20261216) until status and destination verification both pass.
+
 The [`mc admin decommission`](#command-mc.admin.decommission) command starts the decommissioning process for a MinIO [server pools](/operations/concepts/#minio-intro-server-pool). Decommissioning is designed for removing an older server pool whose hardware is no longer sufficient or performant compared to the pools in the deployment. MinIO automatically migrates data from the decommissioned pool to the remaining pools in the deployment based on the ratio of free space available in each pool.
 
 See [Decommission Server Pools](/operations/deployments/baremetal-decommission-server-pool/#minio-decommissioning) for a complete procedure on decommissioning a server pool.
@@ -32,15 +34,11 @@ mc admin [GLOBALFLAGS] decommission start|status|cancel ALIAS TARGET
 
 ##### `start` {#mc.admin.decommission.start}
 
-*mc-cmd*
-
 *Required* Starts the decommissioning process for the server pool specified to [`TARGET`](#mc.admin.decommission.TARGET).
 
 Requires specifying [`TARGET`](#mc.admin.decommission.TARGET)
 
 ##### `status` {#mc.admin.decommission.status}
-
-*mc-cmd*
 
 *Required* Returns the decommissioning status of all server pools on the specified [`ALIAS`](#mc.admin.decommission.ALIAS):
 
@@ -53,8 +51,6 @@ If the command includes a [`TARGET`](#mc.admin.decommission.TARGET), the command
 
 ##### `cancel` {#mc.admin.decommission.cancel}
 
-*mc-cmd*
-
 *Required* Cancels an ongoing decommissioning process on the pool specified to [`TARGET`](#mc.admin.decommission.TARGET).
 
 Requires specifying [`TARGET`](#mc.admin.decommission.TARGET).
@@ -63,13 +59,9 @@ Cancelling a decommissioning process does not return the pool to an active state
 
 ##### `ALIAS` {#mc.admin.decommission.ALIAS}
 
-*mc-cmd*
-
 *Required* The [alias](/reference/minio-mc/mc-alias-set/#alias) of the MinIO deployment on which to start the decommissioning process.
 
 ##### `TARGET` {#mc.admin.decommission.TARGET}
-
-*mc-cmd*
 
 The full description of the server pool on which the command operates. For example:
 

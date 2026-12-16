@@ -108,18 +108,10 @@ MinIO recommends using a Linux operating system with an XFS based filesystem for
 
 ### Conflicting Objects {#conflicting-objects}
 
-Applications must assign non-conflicting, unique keys for all objects. This includes avoiding creating objects where the name can collide with that of a parent or sibling object. MinIO returns an empty set for LIST operations at the location of the collision.
+A bucket can contain both `reports` and `reports/2025.csv`. The first key has no trailing slash. A folder marker `reports/` alongside `reports/2025.csv` does not create this conflict. Neither do `reports` and `reports-old/2025.csv`.
 
-For example, the following operations create a namespace conflicts
+In SILO 20261207 and affected MinIO versions, both PUT requests can succeed in either order. GET and HEAD can still find each object while LIST omits the child. On a recursive walk of the same erasure set, an older server can stop at the stored parent. A delete marker on the parent can leave enough version metadata to trigger the same omission.
 
-```text
-PUT data/invoices/2024/january/vendors.csv
-PUT data/invoices/2024/january <- collides with existing object prefix
-```
+[SILO 20261216](/release/silo/20261216/#listing) lists both live objects ([#396](https://github.com/pgsty/silo/pull/396)). A root listing with delimiter `/` returns `reports` in `Contents` and `reports/` in `CommonPrefixes`. Listing with `Prefix=reports/` returns the child. The background scanner also visits previously skipped objects. Review the [inventory, mirror and expiration checks](/compatibility/migration/#stored-parents) before upgrading.
 
-```text
-PUT data/invoices/2024/january
-PUT data/invoices/2024/january/vendors.csv <- collides with existing object
-```
-
-While you can perform GET or HEAD operations against these objects, the name collision causes LIST operations to return an empty result set at the `/invoices/2024/january` path.
+For filesystem backups or compatibility with older endpoints, consider naming the index `reports/index.json` or `reports.json`. A regular filesystem cannot store a file named `reports` and a directory named `reports/` at the same location. Do not delete a parent object to make an older server list its children.

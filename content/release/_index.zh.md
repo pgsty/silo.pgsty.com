@@ -1,7 +1,7 @@
 ---
 title: 发布注记
 linkTitle: 发布
-description: SILO 技术栈（silo、mc、pkg、kes、console）正式发布日志与历史版本记录。
+description: "SILO 20261216 正式版及 Server、mcli、Console、KES 和 silo-pkg 的正式发布记录。"
 weight: 35
 type: blog
 icon: fa-solid fa-tags
@@ -32,11 +32,15 @@ aliases:
   - /tags/release/
 ---
 
-| 子栏目                              | 组件与源码仓库                           | 最新版本                                    | 职责范围                                                      |
-| ----------------------------------- | ---------------------------------------- | ------------------------------------------- | ------------------------------------------------------------- |
-| **[silo](/zh/release/silo/)**       | SILO Server（`pgsty/silo`）              | [SILO 20261207](/zh/release/silo/20261207/) | 对象存储服务端、内嵌控制台、系统包、容器镜像与 `helm/silo`    |
-| **[mc](/zh/release/mc/)**           | MCLI 客户端（`pgsty/mc`，制品名 `mcli`） | [mcli 20261207](/zh/release/mc/20261207/)   | S3 与集群管理命令行工具（`mcli` 软件包、`pgsty/mc` 镜像）     |
-| **[pkg](/zh/release/pkg/)**         | 共享 Go 基础库（`pgsty/silo-pkg`）       | [pkg 3.17.3](/zh/release/pkg/3.17.3/)       | `github.com/pgsty/silo-pkg/v3` 策略、S3 条件、KMS 与 TLS 引擎 |
-| **[kes](/zh/release/kes/)**         | 密钥加密服务（`pgsty/kes`）              | [KES 20261207](/zh/release/kes/20261207/)   | 可选外部 SSE-KMS 密钥代理，对接 OpenBao 与云端密钥存储        |
-| **[console](/zh/release/console/)** | SILO Console（`pgsty/silo-console`）     | [Console 2.8.2](/zh/release/console/2.8.2/) | 完整恢复的 Web 管理控制台（随服务端内嵌及独立部署）           |
+**[SILO 20261216](/zh/release/silo/20261216/) 于 2026 年 12 月 16 日正式发布。** 本版修正了对象名与目录前缀重合时的漏列。升级前请核对哪些存量对象可能触发过期规则，并暂停镜像任务。切换后重新核对两端清单，再恢复任务。
+
+[下载与安装](/zh/download/) · [升级检查清单](/zh/release/silo/20261216/#upgrade) · [组件版本与镜像摘要](/zh/compatibility/versions/#server-20261216)
+
+| 组件                             | 当前正式版                             | 上个正式版                             | 重点核对                       |
+| -------------------------------- | -------------------------------------- | -------------------------------------- | ------------------------------ |
+| [SILO Server](/zh/release/silo/) | [20261216](/zh/release/silo/20261216/) | [20261207](/zh/release/silo/20261207/) | 对象清单、过期规则、仲裁与上传 |
+| [mcli](/zh/release/mc/)          | [20261216](/zh/release/mc/20261216/)   | [20261207](/zh/release/mc/20261207/)   | 镜像、历史版本与脚本           |
+| [Console](/zh/release/console/)  | [2.8.5](/zh/release/console/2.8.5/)    | [2.8.2](/zh/release/console/2.8.2/)    | 用量扫描与内嵌 LDAP 登录       |
+| [KES](/zh/release/kes/)          | [20261216](/zh/release/kes/20261216/)  | [20261207](/zh/release/kes/20261207/)  | 密钥列举、迁移与后端可用性     |
+| [silo-pkg](/zh/release/pkg/)     | [3.17.5](/zh/release/pkg/3.17.5/)      | [3.17.3](/zh/release/pkg/3.17.3/)      | TLS 证书轮换与 SFTP 构建       |
 {.wide .expand}

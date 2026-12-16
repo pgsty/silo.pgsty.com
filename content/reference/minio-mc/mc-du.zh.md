@@ -3,7 +3,7 @@ title: "mc du"
 url: "/zh/reference/minio-mc/mc-du/"
 weight: 80
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-du.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-du"></a>
@@ -12,6 +12,8 @@ upstream_modified: false
 <a id="command-mc.du"></a>
 
 ## 语法 {#id2}
+
+**[mcli 20261216](/zh/release/mc/20261216/#scripting)** 未完成的遍历会将统计标为部分结果，并以非零状态退出。用于计费或配额管理时请同时检查两项。S3 键保留原始路径。
 
 [`mc du`](#command-mc.du) 命令用于汇总存储桶和文件夹的磁盘使用量。 你也可以对本地文件系统使用 [`du`](#command-mc.du)，以生成与 `du` 命令类似的结果。
 
@@ -53,9 +55,7 @@ mc [GLOBALFLAGS] du                    \
 
 ##### `ALIAS` {#mc.du.ALIAS}
 
-*mc-cmd*
-
-*Required*
+*必填*
 
 MinIO 部署的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias) 以及文件夹的完整路径。例如：
 
@@ -79,25 +79,19 @@ mc du ~/data/images
 
 ##### `--depth, d` {#mc.du.-depth}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 打印命令中指定路径下 N 层及以内所有文件夹的总计值。默认值为 0，仅统计指定路径本身。
 
 ##### `--recursive, r` {#mc.du.-recursive}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 递归打印每个存储桶或子文件夹的总计值。
 
 ##### `--rewind` {#mc.du.-rewind}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc du`](#command-mc.du) 仅对指定时间点存在的对象版本执行操作。
 
@@ -110,9 +104,7 @@ mc du ~/data/images
 
 ##### `--versions` {#mc.du.-versions}
 
-*mc-cmd*
-
-*Optional*
+*可选*
 
 指示 [`mc du`](#command-mc.du) 对存储桶中存在的所有对象版本执行操作。
 
@@ -169,6 +161,4 @@ mc du --recursive ALIAS/PATH
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

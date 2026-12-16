@@ -1,76 +1,108 @@
-# Application releases retain their independently verified versions below.
-# Keep the Windows format tied to each published version. Switch a component
-# to zip only when its new Windows assets have been published and verified.
+# Source and verified delivery records for each component.
+# Keep published_* at the last public release when preparing a new version.
 server:
-  tag: RELEASE.2026-12-07T07-00-00Z
-  build: 20261207070000.0.0
-  date: "2026-12-07"
   published: true
-  go_version: "1.27.4"
-  embedded_console: v2.8.2
-  embedded_mcli: RELEASE.2026-12-07T07-00-00Z
-  helm_chart: "7.3.0"
+  date: '2026-12-16'
+  go_version: 1.27.5
+  source: 863e1f307ed264f79dbb4a54f49e31d99c9c9e2e
+  notes: release/silo/20261216/
+  embedded_console: v2.8.5
+  embedded_mcli: RELEASE.2026-12-16T00-00-00Z
+  helm_chart: 7.3.5
+  console_module: v0.0.0-20261215200819-3d4dd70b50a6
+  client_module: v0.0.0-20261215195441-7b509c194670
+  shared_pkg: v3.17.5
+  helm_server: RELEASE.2026-12-16T00-00-00Z
+  tag: RELEASE.2026-12-16T00-00-00Z
+  build: 20261216000000.0.0
   windows_archive_format: zip
-  source: ce33110a0f5b7a16a162846ade0e1b07117266c8
 published_server:
-  tag: RELEASE.2026-12-07T07-00-00Z
-  build: 20261207070000.0.0
-  date: "2026-12-07"
   published: true
-  go_version: "1.27.4"
-  embedded_console: v2.8.2
-  embedded_mcli: RELEASE.2026-12-07T07-00-00Z
-  helm_chart: "7.3.0"
+  date: '2026-12-16'
+  go_version: 1.27.5
+  source: 863e1f307ed264f79dbb4a54f49e31d99c9c9e2e
+  notes: release/silo/20261216/
+  embedded_console: v2.8.5
+  embedded_mcli: RELEASE.2026-12-16T00-00-00Z
+  helm_chart: 7.3.5
+  console_module: v0.0.0-20261215200819-3d4dd70b50a6
+  client_module: v0.0.0-20261215195441-7b509c194670
+  shared_pkg: v3.17.5
+  helm_server: RELEASE.2026-12-16T00-00-00Z
+  tag: RELEASE.2026-12-16T00-00-00Z
+  build: 20261216000000.0.0
   windows_archive_format: zip
-  source: ce33110a0f5b7a16a162846ade0e1b07117266c8
+
 client:
   published: true
-  tag: RELEASE.2026-12-07T07-00-00Z
-  go_version: "1.27.4"
-  build: 20261207070000.0.0
+  date: '2026-12-16'
+  go_version: 1.27.5
+  source: 7b509c194670952f3635c6a5985f3d2368388a0b
+  notes: release/mc/20261216/
+  tag: RELEASE.2026-12-16T00-00-00Z
+  build: 20261216000000.0.0
   windows_archive_format: zip
-  date: "2026-12-07"
-  source: 3713ca1e713edd143c588bc6d97167fe07b00e99
 published_client:
   published: true
-  tag: RELEASE.2026-12-07T07-00-00Z
-  go_version: "1.27.4"
-  build: 20261207070000.0.0
+  date: '2026-12-16'
+  go_version: 1.27.5
+  source: 7b509c194670952f3635c6a5985f3d2368388a0b
+  notes: release/mc/20261216/
+  tag: RELEASE.2026-12-16T00-00-00Z
+  build: 20261216000000.0.0
   windows_archive_format: zip
-  date: "2026-12-07"
-  source: 3713ca1e713edd143c588bc6d97167fe07b00e99
+
 console:
   published: true
-  tag: v2.8.2
-  build: 2.8.2
+  tag: v2.8.5
+  build: 2.8.5
+  go_version: 1.27.5
   windows_archive_format: zip
-  source: 2e9e7c17f5efe584b9119f51d498b7284eaa2f5e
-  notes: "release/console/2.8.2/"
+  source: 3d4dd70b50a6d21316ca5df0c6a3026c05826071
+  notes: release/console/2.8.5/
+  date: '2026-12-16'
+published_console:
+  published: true
+  tag: v2.8.5
+  build: 2.8.5
+  go_version: 1.27.5
+  windows_archive_format: zip
+  source: 3d4dd70b50a6d21316ca5df0c6a3026c05826071
+  notes: release/console/2.8.5/
+  date: '2026-12-16'
+
 pkg:
-  tag: v3.17.3
-  source: 69d06355f82ba891824278f25721edfa9e29d69f
-  go_version: "1.27.4"
-  notes: release/pkg/3.17.3/
+  tag: v3.17.5
+  source: 9f986555c937113bfa7a7f08af8b09a6ae064dab
+  go_version: 1.27.5
+  notes: release/pkg/3.17.5/
+  published: true
+  date: '2026-12-16'
+published_pkg:
+  tag: v3.17.5
+  source: 9f986555c937113bfa7a7f08af8b09a6ae064dab
+  go_version: 1.27.5
+  notes: release/pkg/3.17.5/
+  published: true
+  date: '2026-12-16'
+
 kes:
   published: true
-  tag: RELEASE.2026-12-07T07-00-00Z
-  build: 20261207070000.0.0
+  date: '2026-12-16'
+  go_version: 1.27.5
+  source: 06faf065b5a9a718d1f19a73a9b77d8adc32bfdc
+  notes: release/kes/20261216/
+  tag: RELEASE.2026-12-16T00-00-00Z
+  build: 20261216000000.0.0
   windows_archive_format: zip
-  date: "2026-12-07"
-  source: 227f3239e0d13592ab7cced8f31c8e455e38aaf9
-  notes: "release/kes/20261207/"
-  docker_tag: RELEASE.2026-12-07T07-00-00Z
-published_console:
-  tag: v2.8.2
-  build: 2.8.2
-  windows_archive_format: zip
-  source: 2e9e7c17f5efe584b9119f51d498b7284eaa2f5e
-  notes: "release/console/2.8.2/"
+  docker_tag: RELEASE.2026-12-16T00-00-00Z
 published_kes:
-  tag: RELEASE.2026-12-07T07-00-00Z
-  build: 20261207070000.0.0
+  published: true
+  date: '2026-12-16'
+  go_version: 1.27.5
+  source: 06faf065b5a9a718d1f19a73a9b77d8adc32bfdc
+  notes: release/kes/20261216/
+  tag: RELEASE.2026-12-16T00-00-00Z
+  build: 20261216000000.0.0
   windows_archive_format: zip
-  date: "2026-12-07"
-  source: 227f3239e0d13592ab7cced8f31c8e455e38aaf9
-  notes: "release/kes/20261207/"
-  docker_tag: RELEASE.2026-12-07T07-00-00Z
+  docker_tag: RELEASE.2026-12-16T00-00-00Z

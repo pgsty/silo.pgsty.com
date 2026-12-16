@@ -12,6 +12,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#scripting)** Summary counts honor filters and version selection. Use `--storage-class CLASS` to filter by storage class and `--zip` for an archive listing on compatible servers. After a server cutover, restart [full inventories](/release/silo/20261216/#listing) from the first page.
+
 The [`mc ls`](#command-mc.ls) command lists buckets and objects on MinIO or another S3-compatible service.
 
 You can also use [`mc ls`](#command-mc.ls) against the local filesystem to produce similar results as the `ls` command.
@@ -61,8 +63,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.ls.ALIAS}
 
-*mc-cmd*
-
 *Required* The object or objects to copy.
 
 For listing objects on MinIO, specify the [alias](/reference/minio-mc/mc-alias-set/#alias) and the full path to that object (e.g. bucket and path to object). For example:
@@ -81,19 +81,13 @@ If you specify a directory or bucket to [`ALIAS`](#mc.ls.ALIAS), you must also s
 
 ##### `incomplete, -I` {#mc.ls.incomplete}
 
-*mc-cmd*
-
 *Optional* Returns any incomplete uploads on the specified [`ALIAS`](#mc.ls.ALIAS) bucket.
 
 ##### `--recursive, r` {#mc.ls.-recursive}
 
-*mc-cmd*
-
 *Optional* Recursively lists the contents of each bucket or directory in the [`ALIAS`](#mc.ls.ALIAS).
 
 ##### `--rewind` {#mc.ls.-rewind}
-
-*mc-cmd*
 
 *Optional*
 
@@ -107,8 +101,6 @@ Directs [`mc ls`](#command-mc.ls) to operate only on the object version(s) that 
 Use [`--rewind`](#mc.ls.-rewind) and [`--versions`](#mc.ls.-versions) together to display on those object versions which existed at a specific point in time.
 
 ##### `--versions` {#mc.ls.-versions}
-
-*mc-cmd*
 
 *Optional*
 
@@ -135,8 +127,6 @@ The client buffers all matching entries for one target in memory before printing
 If a later page fails, the client still prints the entries it received, in size order. Any summary covers only the entries received. The command exits with a nonzero status. With `--json`, an error record can appear before the first sorted entry.
 
 ##### `--summarize` {#mc.ls.-summarize}
-
-*mc-cmd*
 
 *Optional* Displays summarized information for the specified `ALIAS` path.
 

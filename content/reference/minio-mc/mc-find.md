@@ -17,6 +17,8 @@ upstream_modified: true
 
 ## Syntax {#syntax}
 
+**[mcli 20261216](/release/mc/20261216/#scripting)** Depth and path matching are relative to the search root. Watch mode excludes sibling keys that only share a string prefix. In scripts, check the final exit status even when results were printed.
+
 The [`mc find`](#command-mc.find) command supports searching for objects on a MinIO deployment. You can also use the command to search for files on a filesystem.
 
 {{< tabs group="example-syntax" >}}
@@ -62,8 +64,6 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.find.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 For objects on MinIO or an S3-compatible host, specify the [alias](/reference/minio-mc/mc-alias-set/#alias) and the full path to search (e.g. bucket and prefixes). For example:
@@ -82,15 +82,11 @@ Issuing [`mc find ALIAS`](#mc.find.ALIAS) with no other arguments returns a list
 
 ##### `--exec` {#mc.find.-exec}
 
-*mc-cmd*
-
 *Optional*
 
 Spawns an external process for each object returned by [`mc find`](#command-mc.find). Supports [substitution formatting](#mc-find-substitution-format) of the output.
 
 ##### `--ignore` {#mc.find.-ignore}
-
-*mc-cmd*
 
 *Optional*
 
@@ -98,23 +94,17 @@ Exclude objects whose names match the specified [wildcard pattern](/reference/mi
 
 ##### `--larger` {#mc.find.-larger}
 
-*mc-cmd*
-
 *Optional*
 
 Match all objects larger than the specified size in [units](#mc-find-units).
 
 ##### `--maxdepth` {#mc.find.-maxdepth}
 
-*mc-cmd*
-
 *Optional*
 
 Limits directory navigation to the specified depth.
 
 ##### `--metadata` {#mc.find.-metadata}
-
-*mc-cmd*
 
 *Optional*
 
@@ -133,15 +123,11 @@ You can use the flag multiple times to match objects for additional metadata key
 
 ##### `--name` {#mc.find.-name}
 
-*mc-cmd*
-
 *Optional*
 
 Return objects whose names match the specified [wildcard pattern](/reference/minio-mc/#minio-wildcard-matching).
 
 ##### `--newer-than` {#mc.find.-newer-than}
-
-*mc-cmd*
 
 *Optional*
 
@@ -153,8 +139,6 @@ Mirror object(s) newer than the specified number of days. Specify a string in `#
 > The datetime may also be specified in absolute time of `YYYY-MM-DD HH:MM:SS TMZ` format. For example, `mc find --newer-than="2025-01-22 09:57:00 CET" minioalias/mybucket`.
 
 ##### `--older-than` {#mc.find.-older-than}
-
-*mc-cmd*
 
 *Optional*
 
@@ -169,15 +153,11 @@ Defaults to `0` (all objects).
 
 ##### `--path` {#mc.find.-path}
 
-*mc-cmd*
-
 *Optional*
 
 Return the contents of directories whose names match the specified [wildcard pattern](/reference/minio-mc/#minio-wildcard-matching).
 
 ##### `--print` {#mc.find.-print}
-
-*mc-cmd*
 
 *Optional*
 
@@ -185,15 +165,11 @@ Prints results to `STDOUT`. Supports [substitution formatting](#mc-find-substitu
 
 ##### `--regex` {#mc.find.-regex}
 
-*mc-cmd*
-
 *Optional*
 
 Returns objects or the contents of directories whose names match the specified PCRE regex pattern.
 
 ##### `--tags` {#mc.find.-tags}
-
-*mc-cmd*
 
 *Optional*
 
@@ -212,23 +188,17 @@ You can use the flag multiple times to match objects for additional tags. To ret
 
 ##### `--smaller` {#mc.find.-smaller}
 
-*mc-cmd*
-
 *Optional*
 
 Match all objects smaller than the specified size in [units](#mc-find-units).
 
 ##### `--versions` {#mc.find.-versions}
 
-*mc-cmd*
-
 *Optional*
 
 Include all object versions in the results.
 
 ##### `--watch` {#mc.find.-watch}
-
-*mc-cmd*
 
 *Optional*
 
@@ -284,7 +254,7 @@ mc find --watch FILEPATH --name "*.EXTENSION" --exec "mc cp {} ALIAS/PATH"
 > [!NOTE]
 > **Note**
 >
-> Tag matching is only available for use on MinIO deployments.
+> Tag matching is supported on SILO. Compatibility with upstream MinIO is best effort. Other S3 services may lack this feature.
 
 ```shell
 mc find --tags="key=v*" ALIAS/BUCKET/
@@ -302,7 +272,7 @@ You can add additional `--tags="key=RegExpression"` flags to match. Matching obj
 > [!NOTE]
 > **Note**
 >
-> Metadata matching is only available for use on MinIO deployments.
+> Metadata matching is supported on SILO. Compatibility with upstream MinIO is best effort. Other S3 services may lack this feature.
 
 ```shell
 mc find --json --metadata="content-type=text/csv" ALIAS/BUCKET/

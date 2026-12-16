@@ -3,7 +3,7 @@ title: "mc admin group"
 url: "/zh/reference/minio-mc-admin/mc-admin-group/"
 weight: 60
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc-admin/mc-admin-group.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-admin-group"></a>
@@ -17,9 +17,9 @@ upstream_modified: false
 [组](/zh/administration/identity-access-management/minio-group-management/#minio-groups) 是 [用户](/zh/administration/identity-access-management/minio-user-management/#minio-users) 的集合。每个组都可以分配一个或多个 [策略](/zh/administration/identity-access-management/policy-based-access-control/#minio-policy)，用于明确列出允许或拒绝组成员访问的 操作和资源。对于具有相同访问模式和工作负载的用户，组提供了一种 简化的共享权限管理方式。
 
 > [!NOTE]
-> **仅在 MinIO 部署上使用 `mc admin`**
+> **服务端兼容性**
 >
-> MinIO 不支持将 [`mc admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 命令用于其他 S3 兼容服务， 无论这些服务声称与 MinIO 部署具有何种兼容性。
+> [`mcli admin`](/zh/reference/minio-mc-admin/#command-mc.admin) 的正式支持对象是 SILO。对未修改的上游 MinIO 尽最大努力兼容。其他 S3 服务未必提供这些管理 API。
 
 ### 组与基于策略的访问控制 {#id3}
 

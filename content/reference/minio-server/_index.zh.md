@@ -151,7 +151,8 @@ SILO 至少使用 2 个驱动器或目录端点即可启用 [纠删码](/zh/oper
 
 有效键如下：
 
-- `address`，用于指定服务器使用的单个端口，通常为 `8021`
+- `address` 设置本地控制连接的监听地址与端口，例如 `--ftp="address=:8021"`。
+- [SILO 20261216](/zh/release/silo/20261216/#configuration) 支持可选的 `public-ip`。在 NAT 后部署时，用它设置 PASV 应答通告的外部 IPv4 地址，例如 `--ftp="public-ip=192.0.2.10"`。请将示例地址替换为客户端可达的地址。EPSV 应答只包含端口。另行映射被动模式的端口范围。
 - *(Optional)* `passive-port-range`，用于限制服务器可用于传输数据的端口范围，例如防火墙规则较严格、限制 FTP 服务器可为连接请求端口时
 - *(Optional)* `tls-private-key`，用于指定用户私钥路径，以便通过 TLS 访问 MinIO 部署
 
@@ -355,13 +356,15 @@ silo healthcheck [FLAGS] [CHECK]
 
 选择要探测的健康检查端点。省略时，`silo healthcheck` 默认执行 `live` 检查。
 
-| 检查项         | 端点                         | 说明                                                           |
-| -------------- | ---------------------------- | -------------------------------------------------------------- |
-| `live`         | `/minio/health/live`         | 默认检查项。确认 HTTP 监听器正在处理请求，不访问任何外部系统。 |
-| `ready`        | `/minio/health/ready`        | 检查存活状态，并在已配置 KMS 与 `etcd` 时检查其可达性。        |
-| `cluster`      | `/minio/health/cluster`      | 检查所有纠删码集合上的集群级写仲裁状态。                       |
-| `cluster-read` | `/minio/health/cluster/read` | 检查所有纠删码集合上的集群级读仲裁状态。                       |
+| 检查项         | 端点                         | 说明                                                                              |
+| -------------- | ---------------------------- | --------------------------------------------------------------------------------- |
+| `live`         | `/minio/health/live`         | 默认检查项。确认 HTTP 监听器正在处理请求，不访问任何外部系统。                    |
+| `ready`        | `/minio/health/ready`        | 检查本节点及已配置的 KMS 和 `etcd`。20261216 还检查初始化状态及本地写入与锁仲裁。 |
+| `cluster`      | `/minio/health/cluster`      | 检查所有纠删码集合上的集群级写仲裁状态。                                          |
+| `cluster-read` | `/minio/health/cluster/read` | 检查所有纠删码集合上的集群级读仲裁状态。                                          |
 {.wide .expand}
+
+[20261216 的就绪检查](/zh/operations/monitoring/healthcheck-probe/#node-readiness)中，`live` 用于存活探测，`ready` 用于决定是否接入业务流量。请逐台直连检查。维护期间停止下一台节点前，还要检查磁盘恢复情况、维护探测结果和实际业务读写。单独通过 `ready` 无法确认剩余冗余。
 
 ##### `--address` {#silo.healthcheck.-address}
 

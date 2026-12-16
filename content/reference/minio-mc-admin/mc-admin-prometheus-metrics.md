@@ -18,7 +18,7 @@ The output includes additional information about each metric, such as if its val
 
 For more complete documentation on using MinIO with Prometheus, see [How to monitor MinIO server with Prometheus](/operations/monitoring/collect-minio-metrics-using-prometheus/#minio-metrics-collect-using-prometheus)
 
-Starting with MinIO Server [RELEASE.2024-07-15T19-02-30Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-07-15T19-02-30Z) and MinIO Client [RELEASE.2024-07-11T18-01-28Z](https://github.com/minio/mc/releases/tag/RELEASE.2024-07-11T18-01-28Z), [metrics version 3 (v3)](/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts) provides additional endpoints and metrics. To print v3 metrics use the `--api_version v3` option.
+Starting with MinIO Server [RELEASE.2024-07-15T19-02-30Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-07-15T19-02-30Z) and MinIO Client [RELEASE.2024-07-11T18-01-28Z](https://github.com/minio/mc/releases/tag/RELEASE.2024-07-11T18-01-28Z), [metrics version 3 (v3)](/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts) provides additional endpoints and metrics. To print v3 metrics use the `--api-version v3` option.
 
 MinIO recommends new deployments use [version 3 (v3)](/operations/monitoring/metrics-and-alerts/#minio-metrics-and-alerts). Existing deployments can continue to use [metrics version 2](/operations/monitoring/metrics-v2/#minio-metrics-v2)
 
@@ -42,7 +42,7 @@ The command has the following syntax:
 mc [GLOBALFLAGS] admin prometheus metrics  \
                                   ALIAS                                           \
                                   [TYPE]                                          \
-                                  [--api_version v3]                              \
+                                  [--api-version v3]                              \
                                   [--bucket <bucket name>]
 ```
 
@@ -58,15 +58,11 @@ Copy the example to a text editor and modify as-needed before running the comman
 
 ##### `ALIAS` {#mc.admin.prometheus.metrics.ALIAS}
 
-*mc-cmd*
-
 *Required*
 
 The [`alias`](/reference/minio-mc/mc-alias/#command-mc.alias) of a configured MinIO deployment for which the command prints metrics.
 
 ##### `--api-version` {#mc.admin.prometheus.metrics.-api-version}
-
-*mc-cmd*
 
 *Optional*
 
@@ -75,8 +71,6 @@ To print [version 3 (v3)](/operations/monitoring/metrics-and-alerts/#minio-metri
 Omit `--api-version` to print [version 2 (v2)](/operations/monitoring/metrics-v2/#minio-metrics-v2) metrics.
 
 ##### `--bucket` {#mc.admin.prometheus.metrics.-bucket}
-
-*mc-cmd*
 
 *Optional*
 
@@ -94,8 +88,6 @@ mc admin prometheus metrics ALIAS api --bucket mybucket --api-version v3
 ```
 
 ##### `TYPE` {#mc.admin.prometheus.metrics.TYPE}
-
-*mc-cmd*
 
 *Optional*
 

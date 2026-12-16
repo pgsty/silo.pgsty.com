@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and illustrative output target [Server 20261207](/release/silo/20261207/) (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`). See [downloads](/download/) and the [release upgrade requirements](/release/silo/20261207/#upgrade).
+**Version scope:** commands and illustrative output target [Server 20261216](/release/silo/20261216/) (`RELEASE.2026-12-16T00-00-00Z`, package `20261216000000.0.0`). See [downloads](/download/) and the [release upgrade requirements](/release/silo/20261216/#upgrade).
 
 <a id="deploy-minio-on-macos"></a>
 <a id="deploy-minio-macos"></a>
@@ -40,15 +40,15 @@ While you can change erasure parity settings at any time, objects written with a
 
 ### 1. Download the Silo Binary {#download-the-minio-binary}
 
-Choose the `20261207070000.0.0` Intel (`darwin_amd64`) or Apple Silicon (`darwin_arm64`) archive from [Download & Install](/download/#server). Verify the archive against the SHA-256 checksum published with the same release, extract it, and install the `silo` binary:
+Choose the `20261216000000.0.0` Intel (`darwin_amd64`) or Apple Silicon (`darwin_arm64`) archive from [Download & Install](/download/#server). Verify the archive against the SHA-256 checksum published with the same release, extract it, and install the `silo` binary:
 
 ```shell
-tar -xzf silo_20261207070000.0.0_darwin_*.tar.gz
+tar -xzf silo_20261216000000.0.0_darwin_*.tar.gz
 sudo install -m 0755 ./silo /usr/local/bin/silo
 silo --version
 ```
 
-The old Homebrew commands on this page installed the upstream MinIO formula, not Silo, and have therefore been removed.
+For a Homebrew installation, check `brew info pgsty/infra/silo` first. If the formula still lists an earlier release, use the archive above to install `20261216`.
 
 ### 2. Enable TLS Connectivity {#enable-tls-connectivity}
 
@@ -181,7 +181,7 @@ Silo Object Storage Server
 Copyright: 2015-2025 MinIO, Inc.
 Modifications: Copyright 2025-2026 PGSTY
 License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
-Version: RELEASE.2026-12-07T07-00-00Z (go1.27.4 darwin/arm64)
+Version: RELEASE.2026-12-16T00-00-00Z (go1.27.5 darwin/arm64)
 
 API: https://minio-1.example.net:9000 https://203.0.113.10:9000 https://127.0.0.1:9000
    RootUser: minioadmin

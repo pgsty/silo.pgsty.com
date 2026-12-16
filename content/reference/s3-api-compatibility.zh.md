@@ -7,7 +7,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**SILO 20261207 契约：** 本页继承 S3 API 目录，当前目标为 [SILO 20261207](/zh/release/silo/20261207/)（`RELEASE.2026-12-07T07-00-00Z`），包括严格列举分页游标校验（[PR #379](https://github.com/pgsty/silo/pull/379)）、重复带锁 `CreateBucket` 持久化保护核查（[PR #375](https://github.com/pgsty/silo/pull/375)）、显式 SSE-KMS 上传请求条件求值（[PR #381](https://github.com/pgsty/silo/pull/381)）、持锁串行批量版本清除、两阶段恢复、跨池生命周期仲裁检查以及按当前对象求值的分片条件。[普通 LIST 分页](/zh/blog/design/list-pagination-markers/)、[Object Lock](/zh/release/silo/20261109/#authorization) 和[分片列表](/zh/blog/design/list-multipart-uploads/#implementation)仍有文档列出的限定与错误行为。校验和消息可能改变，错误码契约见[校验和说明](/zh/blog/design/complete-multipart-checksum-errors/#october-errors)。
+本页以 [SILO 20261216](/zh/release/silo/20261216/) 为当前版本。与 [20261207](/zh/release/silo/20261207/) 相比有变化的行为单独标注。使用新行为前，请确认各端点都已升级。
 
 <a id="s3-api"></a>
 
@@ -21,6 +21,21 @@ upstream_modified: true
 <a id="api" data-td-print-local></a>
 
 ## 对象 API {#object-apis}
+
+### 20261216 应用检查 {#object-changes-20261216}
+
+| 操作                           | 预期行为                                                                                                                                                                                                               |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ListObjects`、`ListObjectsV2` | 平铺列举可同时返回 `reports` 与 `reports/2025.csv`。设置 `Delimiter=/` 后，根目录可以在 `Contents` 返回 `reports`，在 `CommonPrefixes` 返回 `reports/`。升级后[从第一页重建清单](/zh/release/silo/20261216/#listing)。 |
+| `ListObjectVersions`           | 仅提供 `version-id-marker`、缺少 `key-marker` 时返回 `400 InvalidArgument`。续页使用服务端返回的一对标记。                                                                                                             |
+| `GetObject`、`HeadObject`      | 副本记录有分歧时，读取最新版本或可变版本可能返回 `503`。恢复连通后再试。集群健康检查无法单独确认某个键的状态。                                                                                                         |
+| `CopyObject`                   | 指定 `If-None-Match: *` 且目标已存在时返回 `412`。指定 `If-Match: *` 且目标不存在时返回 `404`。重试前先核对目标。另见[条件复制与桶联邦](/zh/release/silo/20261216/#mirror)。                                           |
+| `CopyObject`、`UploadPartCopy` | `x-amz-copy-source-if-match` 匹配时优先于 `x-amz-copy-source-if-unmodified-since`，其他独立条件仍然生效。                                                                                                              |
+| `DeleteObject`                 | 对不存在的 `dir/` 目录标记，不指定版本 ID 且带 `If-Match: *` 时返回 `404 NoSuchKey`。无条件删除仍返回 `204`。                                                                                                          |
+| 表单 POST 与扇出上传           | 遇到 `429` 时降低并发。扇出条目使用[表单或桶的保留策略](/zh/release/silo/20261216/#imports)，重试前逐项核对结果。                                                                                                      |
+{.wide .expand}
+
+### API 目录 {#object-catalog}
 
 - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
   - **SILO 20261109：** 单池写入与删除统一在对象所属纠删码集合内加锁（[#298](https://github.com/pgsty/silo/issues/298)），修复规范化路径别名导致的自锁死锁（[#299](https://github.com/pgsty/silo/issues/299)），并消除等待源对象期间的目标锁饥饿（[#300](https://github.com/pgsty/silo/issues/300)）。
@@ -76,6 +91,8 @@ PutObjectAcl
 
 ### 多部分上传 {#multipart-uploads}
 
+**20261216。** 有效上传尚无分段时，`ListParts` 返回空清单。某个分段无法取得唯一仲裁结果而收到 `503` 时，保留上传 ID 并退避重试。收到 `NoSuchUpload` 时，核对该上传是否已完成、被中止或已过期清理。[完成上传](/zh/release/silo/20261216/#writes)时按选中的分段合计检查配额。带范围的 `UploadPartCopy` 按请求的字节数检查。
+
 - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
 - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
   - **SILO 20261109：** 普通分段上传完成（`CompleteMultipartUpload`）尝试失败后，原上传仍保持可用并可继续重试（[#327](https://github.com/pgsty/silo/issues/327)）。
@@ -93,7 +110,7 @@ PutObjectAcl
 - 已发布的 Server 20260903：`ListMultipartUploads` 将非空 `prefix` 当成精确对象名；空 prefix 使用节点本地易失缓存，不具备完整分页、marker 和 delimiter 语义。
 - Server 20260916 以可选 strict 模式增加持久扫描，默认仍保留 legacy 精确键／缓存行为。运行该版本时仍适用其[历史升级契约](/zh/blog/design/list-multipart-uploads/#implementation-20260916)。
 - **[SILO 20261207](/zh/release/silo/20261207/)（自 Server 20261018 起）：** 撤回默认持久扫描，公开列表恢复无 prefix 的节点缓存和非空 prefix 的精确对象查找（[#79](https://github.com/pgsty/silo/issues/79)）；重启漏项、真正前缀筛选及缓存分页缺陷仍然存在。模式开关被忽略并告警，旧共享配置键被容忍；已有 strict 用户会失去可选持久列表和严格取消。诊断扫描保留资源限制但不控制业务入口。身份字段、安全校验、默认尽力取消和后台清理修复保留。见[决策、容量与限制](/zh/blog/design/list-multipart-uploads/#decision-20261018)。
-- `PutBucketLifecycle` 不支持 `AbortIncompleteMultipartUpload` 生命周期动作。
+- **20261216。** `PutBucketLifecycleConfiguration` 支持按整桶或键名前缀配置 [`AbortIncompleteMultipartUpload`](#bucket-lifecycle)。这项改动影响清理行为，`ListMultipartUploads` 的发现方式另见上文。
 
 <a id="id6" data-td-print-local></a>
 
@@ -127,6 +144,8 @@ PutObjectAcl
 <a id="id8" data-td-print-local></a>
 
 ### 存储桶生命周期 {#bucket-lifecycle}
+
+**20261216。** [未完成上传清理](/zh/administration/object-management/create-lifecycle-management-expiration-rule/#abort-incomplete)接受正整数 `DaysAfterInitiation` 与可选前缀。匹配规则优先于全局超时。写入后请回读规则。即时转换会显式返回 `<Days>0</Days>`，按日期转换的规则保留原日期。
 
 - [GetBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycle.html)
 - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)

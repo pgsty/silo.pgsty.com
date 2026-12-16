@@ -11,7 +11,9 @@ upstream_modified: true
 body_class: landing-page
 ---
 
-本站面向 **[SILO 20261112](/zh/release/silo/20261112/)**（内嵌与独立版 **[Console 2.7.2](/zh/release/console/2.7.2/)**、**[mcli 20261112](/zh/release/mc/20261112/)**、**[silo-pkg 3.16.1](/zh/release/pkg/3.16.1/)**，Go 1.27.4）以及可选外部密钥服务 **[KES 20261026](/zh/release/silo/20261026/#kes)**。升级前请核对[组件版本矩阵](/zh/compatibility/versions/)与 [20261112 升级检查](/zh/compatibility/server/#maintenance-20261112)（单独升级独立版 `mcli` 或 Console 不会替换旧版 Server 内嵌的组件）。
+**[SILO 20261216 已正式发布](/zh/release/silo/20261216/)。** 可直接[下载安装](/zh/download/)，已有集群请先阅读[升级清单](/zh/release/silo/20261216/#upgrade)。旧版遗漏的对象可能首次进入清单和生命周期扫描。重启前请核对过期规则与配额，暂停镜像任务并保留可恢复的备份。
+
+下方示例使用已发布的 [Server 20261216](/zh/release/silo/20261216/)，配套 [Console 2.8.5](/zh/release/console/2.8.5/)、[mcli 20261216](/zh/release/mc/20261216/) 与 [silo-pkg 3.17.5](/zh/release/pkg/3.17.5/)。可选的 [KES 20261216](/zh/release/kes/20261216/) 单独部署。具体构建见[组件矩阵](/zh/compatibility/versions/#server-20261216)。
 
 > [!WARNING]
 > **SILO 是由 Pigsty 社区维护的 MinIO 分支。** 本项目并非 MinIO, Inc. 的关联项目，也未获得其认可、赞助或背书。“MinIO” 是 MinIO, Inc. 的商标，此处仅用于标识上游项目。源码与许可信息详见[归属与署名](/zh/about/attribution/)。
@@ -24,7 +26,7 @@ SILO 在保留 S3 API、配置与磁盘存储契约的同时，为现有 MinIO �
 
 {{< tabs group="quickstart" >}}
 {{< tab label="Docker" value="docker" >}}
-以下命令固定使用已公开发布的 [Server 20261112](/zh/release/silo/20261112/#delivery)。示例凭据仅用于本地评估。
+以下命令固定使用已公开发布的 [Server 20261216](/zh/release/silo/20261216/#delivery)。示例凭据仅用于本地评估。
 
 {{% steps %}}
 
@@ -36,7 +38,7 @@ docker run -d --name silo \
   -e MINIO_ROOT_USER=silo-admin \
   -e MINIO_ROOT_PASSWORD=replace-with-a-strong-secret \
   -v silo-data:/data \
-  docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z \
+  docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z \
   server /data --console-address :9001
 ```
 
@@ -46,9 +48,13 @@ docker run -d --name silo \
 docker exec silo silo healthcheck ready
 docker exec silo mcli alias set local http://127.0.0.1:9000 silo-admin replace-with-a-strong-secret
 docker exec silo mcli mb local/demo
+printf 'silo-ok\n' | docker exec -i silo mcli pipe local/demo/hello.txt
+docker exec silo mcli cat local/demo/hello.txt
 ```
 
-`silo healthcheck ready` 检查本地 HTTP 监听与已配置的 KMS / etcd 状态，可能在存储或 IAM 完成加载前返回 `0`，详见[健康检查探针](/zh/operations/monitoring/healthcheck-probe/#native-probe)。通过内置 `mcli` 创建或读取存储桶可进一步确认 S3 数据路径已就绪。
+最后一条命令应输出 `silo-ok`。示例使用新建的演示桶。
+
+SILO 20261216 的 `silo healthcheck ready` 会检查[启动状态与仲裁](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)。继续用 mcli 验证建桶和实际对象读写。
 
 ### 打开管理控制台 {#quickstart-console}
 
@@ -64,9 +70,24 @@ docker exec silo mcli mb local/demo
 原生软件包将服务端安装为 `/usr/bin/silo`，并沿用 `MINIO_*` 环境变量契约。替换现有 `minio` 软件包前，请阅读[二进制与软件包兼容说明](/zh/compatibility/binary/)。
 {{< /tab >}}
 {{< tab label="现有 MinIO" value="minio" >}}
-替换镜像或二进制前，请先阅读[迁移指南](/zh/compatibility/migration/)与 [20261112 升级检查](/zh/compatibility/server/#maintenance-20261112)。保留数据卷与配置，排空未完成的批处理任务，停止所有运行旧二进制的节点，再统一启动同一固定版本的 SILO。切勿对需要保留的数据卷执行 `docker compose down -v`。
+替换镜像或二进制前，请先阅读[迁移指南](/zh/compatibility/migration/)与 [20261216 升级检查](/zh/compatibility/server/#maintenance-20261216)。保留数据卷与配置，排空未完成的批处理任务，停止所有运行旧二进制的节点，再统一启动同一固定版本的 SILO。切勿对需要保留的数据卷执行 `docker compose down -v`。
 {{< /tab >}}
 {{< tab label="Kubernetes" value="kubernetes" >}}
-可使用仓库维护的独立 [`helm/silo` Chart（`7.0.5`）](https://github.com/pgsty/silo/tree/RELEASE.2026-11-12T00-00-00Z/helm/silo)直接部署，默认拉取 `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` 与 `pgsty/mc:RELEASE.2026-11-12T00-00-00Z`（执行 `helm upgrade --reuse-values` 时请显式传入 `--set image.tag=RELEASE.2026-11-12T00-00-00Z`）。若使用已归档的 MinIO Operator `v7.1.1`，请遵循 [Tenant Helm 指南](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/)覆盖租户镜像，并将该 Operator 版本视为冻结的兼容基线。
+使用 Helm 3.8 或更高版本，在空目录中下载 [SILO Chart 7.3.5](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart)。
+
+```shell
+helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5
+helm show values ./silo-7.3.5.tgz > silo-values.yaml
+```
+
+先按实际环境修改 `silo-values.yaml` 中的副本数（默认 16）、存储、资源和凭据。确认配置后，再执行以下命令创建新集群。
+
+```shell
+helm install silo ./silo-7.3.5.tgz \
+  --namespace silo --create-namespace --values silo-values.yaml
+kubectl -n silo get pods,pvc
+```
+
+升级已有集群前请查看[整组切换流程](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#standalone-chart)。已使用 MinIO Operator 的站点请参考 [Tenant 指南](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#overview)。
 {{< /tab >}}
 {{< /tabs >}}

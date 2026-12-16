@@ -3,7 +3,7 @@ title: "mc diff"
 url: "/zh/reference/minio-mc/mc-diff/"
 weight: 70
 upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e2c7026d2dd/source/reference/minio-mc/mc-diff.rst
-upstream_modified: false
+upstream_modified: true
 ---
 
 <a id="mc-diff"></a>
@@ -12,6 +12,8 @@ upstream_modified: false
 <a id="command-mc.diff"></a>
 
 ## 语法 {#id2}
+
+**[mcli 20261216](/zh/release/mc/20261216/#scripting)** 仅发现普通差异时返回 0。比较未完成时可能先输出部分结果，再以非零状态退出。仅凭输出文件为空，无法确认两端一致。
 
 [`mc diff`](#command-mc.diff) 命令用于计算两个文件系统目录或 MinIO 存储桶之间的差异。 [`mc diff`](#command-mc.diff) 仅列出缺失的对象或大小不同的对象。[`mc diff`](#command-mc.diff) **不会** 比较对象内容。
 
@@ -42,8 +44,6 @@ mc [GLOBALFLAGS] diff SOURCE TARGET
 
 ##### `SOURCE` {#mc.diff.SOURCE}
 
-*mc-cmd*
-
 *必需* 要与 `TARGET` 比较的对象。
 
 对于来自 MinIO 的对象， 指定 [`alias`](/zh/reference/minio-mc/mc-alias/#command-mc.alias) 以及该对象的完整路径 （例如存储桶和对象路径）。例如：
@@ -59,8 +59,6 @@ mc diff ~/mydata/object.txt play/mybucket/object.txt
 ```
 
 ##### `TARGET` {#mc.diff.TARGET}
-
-*mc-cmd*
 
 *必需* 要与 `SOURCE` 比较的对象。
 
@@ -104,6 +102,4 @@ FIRST ! SECOND - FIRST 中存在较新的对象
 
 ### S3 兼容性 {#s3}
 
-**`mc`** 命令行工具以兼容 AWS S3 API 为目标构建，并针对 MinIO 和 AWS S3 进行了测试，以验证预期的功能与行为。
-
-对于其他 S3 兼容服务，MinIO 不提供任何保证，因为这些服务的 S3 API 实现未知， 因此不在支持范围内。虽然 **`mc`** 命令 *可能* 仍能按文档说明工作，但此类 用法需要你自行承担风险。
+PGSTY mcli 正式支持 SILO 服务端。对上游 MinIO 和其他 S3 服务[尽最大努力兼容](/zh/reference/minio-mc/#command-mc)。

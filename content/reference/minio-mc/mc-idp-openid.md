@@ -20,7 +20,7 @@ upstream_modified: true
 
 The [`mc idp openid`](#command-mc.idp.openid) commands allow you to manage configurations to 3rd party [OpenID Identity and Access Management (IAM) integrations](/administration/identity-access-management/oidc-access-management/#minio-external-identity-management-openid).
 
-Define configuration settings as an alternative to using environment variables when [setting up an OpenID connection](/operations/external-iam/configure-openid-external-identity-management/#minio-external-identity-management-openid-configure). The [`mc idp openid`](#command-mc.idp.openid) commands are only supported against MinIO deployments.
+Define configuration settings as an alternative to using environment variables when [setting up an OpenID connection](/operations/external-iam/configure-openid-external-identity-management/#minio-external-identity-management-openid-configure). The [`mc idp openid`](#command-mc.idp.openid) commands use SILO administration APIs. Compatibility with unmodified upstream MinIO is best effort.
 
 > [!NOTE]
 > **Note**
@@ -49,8 +49,6 @@ For a more detailed explanation of the configuration parameters, refer to the [c
 ## Syntax {#syntax}
 
 #### `add` {#mc.idp.openid.add}
-
-*mc-cmd*
 
 Create a new set of configurations for an OpenID provider.
 
@@ -91,8 +89,6 @@ mc [GLOBALFLAGS] idp openid add               \
 
 #### `update` {#mc.idp.openid.update}
 
-*mc-cmd*
-
 Modify an existing set of configurations for an OpenID provider.
 
 {{< tabs group="example-syntax" >}}
@@ -126,8 +122,6 @@ mc [GLOBALFLAGS] idp openid update           \
 
 #### `rm, remove` {#mc.idp.openid.rm}
 
-*mc-cmd*
-
 Remove an existing set of configurations for an OpenID provider.
 
 {{< tabs group="example-syntax" >}}
@@ -154,8 +148,6 @@ mc [GLOBALFLAGS] idp openid rm          \
 
 #### `ls, list` {#mc.idp.openid.ls}
 
-*mc-cmd*
-
 Outputs a list of existing configuration sets for OpenID providers.
 
 {{< tabs group="example-syntax" >}}
@@ -178,8 +170,6 @@ mc [GLOBALFLAGS] idp openid ls ALIAS
 {{< /tabs >}}
 
 #### `info` {#mc.idp.openid.info}
-
-*mc-cmd*
 
 Outputs the set of values defined for an existing set of server configurations for an OpenID provider.
 
@@ -206,8 +196,6 @@ mc [GLOBALFLAGS] idp openid info        \
 {{< /tabs >}}
 
 #### `enable` {#mc.idp.openid.enable}
-
-*mc-cmd*
 
 Begin using an existing set of configurations for an OpenID provider.
 
@@ -236,8 +224,6 @@ mc [GLOBALFLAGS] idp openid enable     \
 {{< /tabs >}}
 
 #### `disable` {#mc.idp.openid.disable}
-
-*mc-cmd*
 
 Stop using a set of configurations for an OpenID provider.
 
