@@ -13,7 +13,7 @@ icon: fa-solid fa-users
 
 {{< contributor-cards >}}
 
-截至 **2026-12-07**，SILO 及相关项目的公开名册共收录 **124 位贡献者**。代码与共同署名提交、各种状态的 PR（含私有 PR）、issue、评审、讨论和已获准署名的安全报告均计入名册。每人一个卡号。
+截至 **2026-12-16**，SILO 及相关项目的公开名册共收录 **141 位贡献者**。代码与共同署名提交、各种状态的 PR（含私有 PR）、issue、评审、讨论和已获准署名的安全报告均计入名册。每人一个卡号。
 
 首批卡号按首次可核实的项目参与时间（UTC）分配，同一时刻按 GitHub 用户名排序。缺少报告日期时，卡片注明首次致谢日期。已发卡号永久保留。
 
@@ -51,10 +51,13 @@ icon: fa-solid fa-users
 <a href="https://github.com/lroehrs"><img src="/images/contributors/lroehrs.svg" width="60" height="60" alt="@lroehrs" title="@lroehrs — 修复自愈过程中的空响应崩溃，并报告分裂覆盖写入后的对象列举故障"></a>
 <a href="https://github.com/agonizerq"><img src="/images/contributors/agonizerq.svg" width="60" height="60" alt="@agonizerq" title="@agonizerq — 修复清理遗留数据时未持久化内联数据清理结果的问题"></a>
 <a href="https://github.com/lingyicute"><img src="/images/contributors/lingyicute.svg" width="60" height="60" alt="@lingyicute" title="@lingyicute — 规整 aws-chunked Content-Encoding 中的空白与大小写差异"></a>
-<a href="https://github.com/wildhi"><img src="/images/contributors/wildhi.svg" width="60" height="60" alt="@wildhi" title="@wildhi — 修复 Console 存储桶表格按可用容器宽度自适应列宽"></a>
-<a href="https://github.com/veteranbv"><img src="/images/contributors/veteranbv.svg" width="60" height="60" alt="@veteranbv" title="@veteranbv — 修复入站 HTTPS Console 监听器沿用 Go 默认 TLS 密钥交换组"></a>
+<a href="https://github.com/thebrownhuman"><img src="/images/contributors/thebrownhuman.svg" width="60" height="60" alt="@thebrownhuman" title="@thebrownhuman — 实现 S3 CopyObject 目标端前置条件校验，并修复失败时重复返回错误的问题"></a>
+<a href="https://github.com/wildhi"><img src="/images/contributors/wildhi.svg" width="60" height="60" alt="@wildhi" title="@wildhi — 让 Console 存储桶表格根据可用宽度调整列宽"></a>
+<a href="https://github.com/MansurPro"><img src="/images/contributors/MansurPro.svg" width="60" height="60" alt="@MansurPro" title="@MansurPro — 修复 CopyObject 源条件优先级和 ListObjectVersions 标记校验，并为建桶失败补充测试用例"></a>
+<a href="https://github.com/veteranbv"><img src="/images/contributors/veteranbv.svg" width="60" height="60" alt="@veteranbv" title="@veteranbv — 让 Console HTTPS 监听器沿用 Go 默认的 TLS 密钥交换组"></a>
 <a href="https://github.com/klauspost"><img src="/images/contributors/klauspost.svg" width="48" height="48" alt="@klauspost" title="@klauspost — 共同编写共享包中的策略求值改动"></a>
 <a href="https://github.com/jakub-zeman-scala"><img src="/images/contributors/jakub-zeman-scala.svg" width="48" height="48" alt="@jakub-zeman-scala" title="@jakub-zeman-scala — 更新 SILO Server 与 mcli 的 UBI 9 基础镜像摘要"></a>
+<a href="https://github.com/cniackz"><img src="/images/contributors/cniackz.svg" width="48" height="48" alt="@cniackz" title="@cniackz — 共同编写策略条件中的 SSE-KMS 密钥名比对逻辑"></a>
 <a href="https://github.com/magicxor"><img src="/images/contributors/magicxor.svg" width="60" height="60" alt="@magicxor" title="@magicxor — 报告并提交 DELETE If-Match 条件请求支持方案"></a>
 <a href="https://github.com/davinkevin"><img src="/images/contributors/davinkevin.svg" width="60" height="60" alt="@davinkevin" title="@davinkevin — 提交 distroless 容器镜像与依赖自动更新方案"></a>
 <a href="https://github.com/metaneutrons"><img src="/images/contributors/metaneutrons.svg" width="60" height="60" alt="@metaneutrons" title="@metaneutrons — 报告并提交显式版本删除鉴权方案"></a>
@@ -62,10 +65,11 @@ icon: fa-solid fa-users
 <a href="https://github.com/sulin37392"><img src="/images/contributors/sulin37392.svg" width="48" height="48" alt="@sulin37392" title="@sulin37392 — 提交依赖更新"></a>
 <a href="https://github.com/lem21h"><img src="/images/contributors/lem21h.svg" width="48" height="48" alt="@lem21h" title="@lem21h — 提交健壮性与 goroutine 改进"></a>
 <a href="https://github.com/liubin07"><img src="/images/contributors/liubin07.svg" width="48" height="48" alt="@liubin07" title="@liubin07 — 提交可选的对象命名模式，支持同名对象与前缀共存"></a>
-<a href="https://github.com/thebrownhuman"><img src="/images/contributors/thebrownhuman.svg" width="48" height="48" alt="@thebrownhuman" title="@thebrownhuman — 提交 S3 CopyObject 目标端前置条件校验方案"></a>
-<a href="https://github.com/MansurPro"><img src="/images/contributors/MansurPro.svg" width="48" height="48" alt="@MansurPro" title="@MansurPro — 提交建桶元数据写入失败回滚与 CopyObject 源条件优先级方案"></a>
 <a href="https://github.com/zepinos"><img src="/images/contributors/zepinos.svg" width="48" height="48" alt="@zepinos" title="@zepinos — 提交 SILO Console 韩语界面翻译"></a>
-<a href="https://github.com/vampywiz17"><img src="/images/contributors/vampywiz17.svg" width="60" height="60" alt="@vampywiz17" title="@vampywiz17 — 报告 LDAP TLS 与 Console 登录回归"></a>
+<a href="https://github.com/yelhouti"><img src="/images/contributors/yelhouti.svg" width="48" height="48" alt="@yelhouti" title="@yelhouti — 建议先发布新版本的 Helm Chart，再打标签"></a>
+<a href="https://github.com/DmytroBurianovddscai"><img src="/images/contributors/DmytroBurianovddscai.svg" width="48" height="48" alt="@DmytroBurianovddscai" title="@DmytroBurianovddscai — 提交了用 mcli 管理 S3 存储桶清单配置的命令方案"></a>
+<a href="https://github.com/huguesgr"><img src="/images/contributors/huguesgr.svg" width="48" height="48" alt="@huguesgr" title="@huguesgr — 为 Helm Chart 提出选择器、无头服务、卷申领模板和 Pod 网络配置选项"></a>
+<a href="https://github.com/vampywiz17"><img src="/images/contributors/vampywiz17.svg" width="60" height="60" alt="@vampywiz17" title="@vampywiz17 — 报告 LDAP TLS 与 Console 登录回归，并验证了调整租户配置的解决办法"></a>
 <a href="https://github.com/kh0mka"><img src="/images/contributors/kh0mka.svg" width="60" height="60" alt="@kh0mka" title="@kh0mka — 报告节点间 I/O 超时、OIDC 配置拉取失败，以及 Console 建桶配额丢失问题"></a>
 <a href="https://github.com/orenyomtov"><img src="/images/contributors/orenyomtov.svg" width="60" height="60" alt="@orenyomtov" title="@orenyomtov — 报告未签名头导致的 CopyObject 跨对象读取（SN-2026-011）"></a>
 <a href="https://github.com/jiri-pejchal"><img src="/images/contributors/jiri-pejchal.svg" width="60" height="60" alt="@jiri-pejchal" title="@jiri-pejchal — 报告 RabbitMQ 客户端漏洞，以及 Console 分享代理暴露内部指标的问题"></a>
@@ -74,14 +78,15 @@ icon: fa-solid fa-users
 <a href="https://github.com/szopi00"><img src="/images/contributors/szopi00.svg" width="60" height="60" alt="@szopi00" title="@szopi00 — 报告 Object Lock GOVERNANCE 保留期鉴权绕过问题"></a>
 <a href="https://github.com/nik0xFF"><img src="/images/contributors/nik0xFF.svg" width="60" height="60" alt="@nik0xFF" title="@nik0xFF — 通过邮件私下报告安全问题"></a>
 <a href="https://github.com/GhaziTriki"><img src="/images/contributors/GhaziTriki.svg" width="60" height="60" alt="@GhaziTriki" title="@GhaziTriki — 调查策略查询与 Console 性能变慢，并定位客户端 mirror 任务重叠问题"></a>
-<a href="https://github.com/MikeVL"><img src="/images/contributors/MikeVL.svg" width="60" height="60" alt="@MikeVL" title="@MikeVL — 报告 resync 吞吐量溢出与 JSON 状态无输出，两项均在 mcli 20261026 修复"></a>
-<a href="https://github.com/haf"><img src="/images/contributors/haf.svg" width="60" height="60" alt="@haf" title="@haf — 报告配置重载后其他节点停止投递审计与日志 Webhook 的问题"></a>
+<a href="https://github.com/MikeVL"><img src="/images/contributors/MikeVL.svg" width="60" height="60" alt="@MikeVL" title="@MikeVL — 报告 Console 的 CORS 设置丢失，以及 mcli resync 吞吐量溢出和 JSON 状态无输出的问题"></a>
+<a href="https://github.com/haf"><img src="/images/contributors/haf.svg" width="60" height="60" alt="@haf" title="@haf — 报告配置重载后其他节点停止投递 Webhook，并验证 Operator sidecar 退出补丁"></a>
 <a href="https://github.com/sun1024"><img src="/images/contributors/sun1024.svg" width="60" height="60" alt="@sun1024" title="@sun1024 — 通过私密渠道报告 SILO 安全问题"></a>
 <a href="https://github.com/adrian-doyensec"><img src="/images/contributors/adrian-doyensec.svg" width="60" height="60" alt="@adrian-doyensec" title="@adrian-doyensec — 报告节点间 ReadMultiple msgpack 路径穿越漏洞（CVE-2026-42600）"></a>
 <a href="https://github.com/ddd"><img src="/images/contributors/ddd.svg" width="60" height="60" alt="@ddd" title="@ddd — 发现 Snowball 自动解包与无签名尾标查询参数认证绕过漏洞（CVE-2026-40344、CVE-2026-41145）"></a>
 <a href="https://github.com/KoreaSecurity"><img src="/images/contributors/KoreaSecurity.svg" width="60" height="60" alt="@KoreaSecurity" title="@KoreaSecurity — 发现 OIDC JWT 算法混淆漏洞（CVE-2026-33322）"></a>
 <a href="https://github.com/SimeonPoot"><img src="/images/contributors/SimeonPoot.svg" width="60" height="60" alt="@SimeonPoot" title="@SimeonPoot — 发现服务账号与 STS 会话策略权限提升漏洞（CVE-2025-62506）"></a>
 <a href="https://github.com/XlabAITeam"><img src="/images/contributors/XlabAITeam.svg" width="60" height="60" alt="@XlabAITeam" title="@XlabAITeam — 发现 S3 Select 超大记录内存耗尽漏洞（CVE-2026-39414）"></a>
+<a href="https://github.com/gasparg1"><img src="/images/contributors/gasparg1.svg" width="60" height="60" alt="@gasparg1" title="@gasparg1 — 通过私密渠道报告 SILO 安全问题"></a>
 <a href="https://github.com/mosesdd"><img src="/images/contributors/mosesdd.svg" width="48" height="48" alt="@mosesdd" title="@mosesdd — 提出维护 Helm Chart 的需求"></a>
 <a href="https://github.com/Xavier-777"><img src="/images/contributors/Xavier-777.svg" width="48" height="48" alt="@Xavier-777" title="@Xavier-777 — 报告 Console 生命周期管理与文件预览缺失"></a>
 <a href="https://github.com/jiadzh"><img src="/images/contributors/jiadzh.svg" width="48" height="48" alt="@jiadzh" title="@jiadzh — 提出 Windows 构建指导需求"></a>
@@ -102,7 +107,7 @@ icon: fa-solid fa-users
 <a href="https://github.com/int3cd"><img src="/images/contributors/int3cd.svg" width="48" height="48" alt="@int3cd" title="@int3cd — 提出社区分支 Helm chart 配置问题"></a>
 <a href="https://github.com/adminkk"><img src="/images/contributors/adminkk.svg" width="48" height="48" alt="@adminkk" title="@adminkk — 为功能请求补充用户反馈"></a>
 <a href="https://github.com/11notes"><img src="/images/contributors/11notes.svg" width="48" height="48" alt="@11notes" title="@11notes — 就 distroless 镜像提出建议，并帮助诊断 CPU 指令集要求"></a>
-<a href="https://github.com/chalukyaj"><img src="/images/contributors/chalukyaj.svg" width="48" height="48" alt="@chalukyaj" title="@chalukyaj — 提出改善 SILO Operator 可发现性的建议"></a>
+<a href="https://github.com/chalukyaj"><img src="/images/contributors/chalukyaj.svg" width="48" height="48" alt="@chalukyaj" title="@chalukyaj — 建议提供更易查找的社区 Operator 入口，并测试了 sidecar 退出补丁"></a>
 <a href="https://github.com/ddhh8023"><img src="/images/contributors/ddhh8023.svg" width="48" height="48" alt="@ddhh8023" title="@ddhh8023 — 报告 JSON 预览缺失并提供版本对照"></a>
 <a href="https://github.com/jvasile"><img src="/images/contributors/jvasile.svg" width="48" height="48" alt="@jvasile" title="@jvasile — 报告 Debian 包缺少用户、用户组与默认配置"></a>
 <a href="https://github.com/Kesavaambati"><img src="/images/contributors/Kesavaambati.svg" width="48" height="48" alt="@Kesavaambati" title="@Kesavaambati — 提出社区支持与容器镜像维护问题"></a>
@@ -133,17 +138,29 @@ icon: fa-solid fa-users
 <a href="https://github.com/siyahkut"><img src="/images/contributors/siyahkut.svg" width="48" height="48" alt="@siyahkut" title="@siyahkut — 提出土耳其语支持需求"></a>
 <a href="https://github.com/seumasdunlop"><img src="/images/contributors/seumasdunlop.svg" width="48" height="48" alt="@seumasdunlop" title="@seumasdunlop — 报告 Helm Chart 默认服务端镜像标签过期的问题"></a>
 <a href="https://github.com/alirezatsh"><img src="/images/contributors/alirezatsh.svg" width="48" height="48" alt="@alirezatsh" title="@alirezatsh — 提出按需扫描单个桶的需求"></a>
-<a href="https://github.com/RodrigoAS28"><img src="/images/contributors/RodrigoAS28.svg" width="48" height="48" alt="@RodrigoAS28" title="@RodrigoAS28 — 定位 Console 深层链接白屏的静态资源路径问题"></a>
+<a href="https://github.com/RodrigoAS28"><img src="/images/contributors/RodrigoAS28.svg" width="48" height="48" alt="@RodrigoAS28" title="@RodrigoAS28 — 报告未登录时打开 Console 深层链接出现白屏和登录重定向循环，并更正了最初的原因判断"></a>
 <a href="https://github.com/bjarnoldus"><img src="/images/contributors/bjarnoldus.svg" width="48" height="48" alt="@bjarnoldus" title="@bjarnoldus — 报告打开桶链接时出现的登录重定向循环"></a>
-<a href="https://github.com/michael-p-exn"><img src="/images/contributors/michael-p-exn.svg" width="48" height="48" alt="@michael-p-exn" title="@michael-p-exn — 报告集群重启后创建桶时出现的元数据问题"></a>
-<a href="https://github.com/abjoseph"><img src="/images/contributors/abjoseph.svg" width="48" height="48" alt="@abjoseph" title="@abjoseph — 报告 Console 的 LDAP 配置表布局问题"></a>
-<a href="https://github.com/luckcolors"><img src="/images/contributors/luckcolors.svg" width="48" height="48" alt="@luckcolors" title="@luckcolors — 报告 32 位 x86 平台的构建失败"></a>
-<a href="https://github.com/sagiba"><img src="/images/contributors/sagiba.svg" width="48" height="48" alt="@sagiba" title="@sagiba — 报告使用续列参数时 S3 提前结束对象列表的问题"></a>
-<a href="https://github.com/Kinny2000"><img src="/images/contributors/Kinny2000.svg" width="48" height="48" alt="@Kinny2000" title="@Kinny2000 — 提出跨域资源共享（CORS）需求"></a>
+<a href="https://github.com/michael-p-exn"><img src="/images/contributors/michael-p-exn.svg" width="48" height="48" alt="@michael-p-exn" title="@michael-p-exn — 报告集群重启后建桶失败可能留下缺少对象锁元数据的桶"></a>
+<a href="https://github.com/abjoseph"><img src="/images/contributors/abjoseph.svg" width="48" height="48" alt="@abjoseph" title="@abjoseph — 报告设置环境变量后 Console 的 LDAP 配置表内容重叠"></a>
+<a href="https://github.com/luckcolors"><img src="/images/contributors/luckcolors.svg" width="48" height="48" alt="@luckcolors" title="@luckcolors — 定位 32 位 x86 和 ARM 上的构建与原子操作对齐问题"></a>
+<a href="https://github.com/sagiba"><img src="/images/contributors/sagiba.svg" width="48" height="48" alt="@sagiba" title="@sagiba — 提供可复现的分页用例，报告从指定位置续列或遇到目录标记时 S3 对象列表提前结束的问题"></a>
+<a href="https://github.com/Kinny2000"><img src="/images/contributors/Kinny2000.svg" width="48" height="48" alt="@Kinny2000" title="@Kinny2000 — 询问如何为单个桶配置 CORS 规则"></a>
 <a href="https://github.com/cod3mas0n"><img src="/images/contributors/cod3mas0n.svg" width="48" height="48" alt="@cod3mas0n" title="@cod3mas0n — 报告对象详情侧栏中的长名称溢出问题"></a>
 <a href="https://github.com/andrey-embarklabs"><img src="/images/contributors/andrey-embarklabs.svg" width="48" height="48" alt="@andrey-embarklabs" title="@andrey-embarklabs — 提供经测试的 Operator sidecar 退出修复方案"></a>
 <a href="https://github.com/mixer904"><img src="/images/contributors/mixer904.svg" width="48" height="48" alt="@mixer904" title="@mixer904 — 提出读取进行中分片上传数据的需求"></a>
 <a href="https://github.com/zhanggc2019"><img src="/images/contributors/zhanggc2019.svg" width="48" height="48" alt="@zhanggc2019" title="@zhanggc2019 — 提出在 Console 登录页填写服务端地址的需求"></a>
+<a href="https://github.com/dknight-bg"><img src="/images/contributors/dknight-bg.svg" width="48" height="48" alt="@dknight-bg" title="@dknight-bg — 提出恢复发布 KES 二进制文件的需求"></a>
+<a href="https://github.com/scotCW"><img src="/images/contributors/scotCW.svg" width="48" height="48" alt="@scotCW" title="@scotCW — 主动提出协助测试 PR 和维护 SILO"></a>
+<a href="https://github.com/mibar-me"><img src="/images/contributors/mibar-me.svg" width="48" height="48" alt="@mibar-me" title="@mibar-me — 反馈使用 SILO Docker 镜像配置 HTTPS 时遇到的问题"></a>
+<a href="https://github.com/MohammadThabetHassan"><img src="/images/contributors/MohammadThabetHassan.svg" width="48" height="48" alt="@MohammadThabetHassan" title="@MohammadThabetHassan — 复现 Docker 部署的 HTTPS 问题，定位到 TLS 私钥文件名错误"></a>
+<a href="https://github.com/dotansela"><img src="/images/contributors/dotansela.svg" width="48" height="48" alt="@dotansela" title="@dotansela — 提出从 Kubernetes 上的 MinIO 迁移到 SILO 时的部署问题"></a>
+<a href="https://github.com/jdfesa"><img src="/images/contributors/jdfesa.svg" width="48" height="48" alt="@jdfesa" title="@jdfesa — 为 Kubernetes 用户解释 Helm 部署选择和迁移检查步骤"></a>
+<a href="https://github.com/Ankurmpkp"><img src="/images/contributors/Ankurmpkp.svg" width="48" height="48" alt="@Ankurmpkp" title="@Ankurmpkp — 询问移除首个存储池对配置和 IAM 数据的影响"></a>
+<a href="https://github.com/ctheship"><img src="/images/contributors/ctheship.svg" width="48" height="48" alt="@ctheship" title="@ctheship — 报告从 11 月版滚动升级到 12 月版时遇到的版本检查限制"></a>
+<a href="https://github.com/LF3551"><img src="/images/contributors/LF3551.svg" width="48" height="48" alt="@LF3551" title="@LF3551 — 讨论首个存储池退役时如何保留配置和 IAM 数据"></a>
+<a href="https://github.com/jerryliau"><img src="/images/contributors/jerryliau.svg" width="48" height="48" alt="@jerryliau" title="@jerryliau — 报告存储池退役时反复处理同一用量缓存、无法结束的问题"></a>
+<a href="https://github.com/pruiz"><img src="/images/contributors/pruiz.svg" width="48" height="48" alt="@pruiz" title="@pruiz — 报告重复 DELETE 可能导致待复制的删除标记丢失"></a>
+<a href="https://github.com/mimicria"><img src="/images/contributors/mimicria.svg" width="48" height="48" alt="@mimicria" title="@mimicria — 建议 mcli diff 支持校验和比对，并反馈镜像后的时间戳差异"></a>
 </div>
 
 ## 代码贡献 {#merged-prs}
@@ -167,19 +184,25 @@ icon: fa-solid fa-users
 
 **pgsty/silo**
 
-已合并 PR: [#44](https://github.com/pgsty/silo/pull/44), [#45](https://github.com/pgsty/silo/pull/45), [#56](https://github.com/pgsty/silo/pull/56), [#66](https://github.com/pgsty/silo/pull/66), [#69](https://github.com/pgsty/silo/pull/69), [#70](https://github.com/pgsty/silo/pull/70), [#72](https://github.com/pgsty/silo/pull/72), [#73](https://github.com/pgsty/silo/pull/73), [#74](https://github.com/pgsty/silo/pull/74), [#80](https://github.com/pgsty/silo/pull/80), [#81](https://github.com/pgsty/silo/pull/81), [#85](https://github.com/pgsty/silo/pull/85), [#86](https://github.com/pgsty/silo/pull/86), [#87](https://github.com/pgsty/silo/pull/87), [#88](https://github.com/pgsty/silo/pull/88), [#89](https://github.com/pgsty/silo/pull/89), [#90](https://github.com/pgsty/silo/pull/90), [#91](https://github.com/pgsty/silo/pull/91), [#92](https://github.com/pgsty/silo/pull/92), [#93](https://github.com/pgsty/silo/pull/93), [#94](https://github.com/pgsty/silo/pull/94), [#95](https://github.com/pgsty/silo/pull/95), [#96](https://github.com/pgsty/silo/pull/96), [#97](https://github.com/pgsty/silo/pull/97), [#98](https://github.com/pgsty/silo/pull/98), [#101](https://github.com/pgsty/silo/pull/101), [#103](https://github.com/pgsty/silo/pull/103), [#104](https://github.com/pgsty/silo/pull/104), [#121](https://github.com/pgsty/silo/pull/121), [#122](https://github.com/pgsty/silo/pull/122), [#123](https://github.com/pgsty/silo/pull/123), [#124](https://github.com/pgsty/silo/pull/124), [#126](https://github.com/pgsty/silo/pull/126), [#127](https://github.com/pgsty/silo/pull/127), [#128](https://github.com/pgsty/silo/pull/128), [#129](https://github.com/pgsty/silo/pull/129), [#130](https://github.com/pgsty/silo/pull/130), [#131](https://github.com/pgsty/silo/pull/131), [#134](https://github.com/pgsty/silo/pull/134), [#135](https://github.com/pgsty/silo/pull/135), [#138](https://github.com/pgsty/silo/pull/138), [#140](https://github.com/pgsty/silo/pull/140), [#142](https://github.com/pgsty/silo/pull/142), [#143](https://github.com/pgsty/silo/pull/143), [#145](https://github.com/pgsty/silo/pull/145), [#146](https://github.com/pgsty/silo/pull/146), [#149](https://github.com/pgsty/silo/pull/149), [#156](https://github.com/pgsty/silo/pull/156), [#157](https://github.com/pgsty/silo/pull/157), [#159](https://github.com/pgsty/silo/pull/159), [#161](https://github.com/pgsty/silo/pull/161), [#162](https://github.com/pgsty/silo/pull/162), [#163](https://github.com/pgsty/silo/pull/163), [#164](https://github.com/pgsty/silo/pull/164), [#173](https://github.com/pgsty/silo/pull/173), [#174](https://github.com/pgsty/silo/pull/174), [#175](https://github.com/pgsty/silo/pull/175), [#177](https://github.com/pgsty/silo/pull/177), [#178](https://github.com/pgsty/silo/pull/178), [#179](https://github.com/pgsty/silo/pull/179), [#180](https://github.com/pgsty/silo/pull/180), [#181](https://github.com/pgsty/silo/pull/181), [#182](https://github.com/pgsty/silo/pull/182), [#188](https://github.com/pgsty/silo/pull/188), [#189](https://github.com/pgsty/silo/pull/189), [#190](https://github.com/pgsty/silo/pull/190), [#191](https://github.com/pgsty/silo/pull/191), [#192](https://github.com/pgsty/silo/pull/192), [#193](https://github.com/pgsty/silo/pull/193), [#194](https://github.com/pgsty/silo/pull/194), [#196](https://github.com/pgsty/silo/pull/196), [#205](https://github.com/pgsty/silo/pull/205), [#206](https://github.com/pgsty/silo/pull/206), [#207](https://github.com/pgsty/silo/pull/207), [#208](https://github.com/pgsty/silo/pull/208), [#209](https://github.com/pgsty/silo/pull/209), [#211](https://github.com/pgsty/silo/pull/211), [#212](https://github.com/pgsty/silo/pull/212), [#213](https://github.com/pgsty/silo/pull/213), [#214](https://github.com/pgsty/silo/pull/214), [#216](https://github.com/pgsty/silo/pull/216), [#234](https://github.com/pgsty/silo/pull/234), [#235](https://github.com/pgsty/silo/pull/235), [#237](https://github.com/pgsty/silo/pull/237), [#238](https://github.com/pgsty/silo/pull/238), [#239](https://github.com/pgsty/silo/pull/239), [#242](https://github.com/pgsty/silo/pull/242), [#243](https://github.com/pgsty/silo/pull/243), [#244](https://github.com/pgsty/silo/pull/244), [#258](https://github.com/pgsty/silo/pull/258), [#267](https://github.com/pgsty/silo/pull/267), [#276](https://github.com/pgsty/silo/pull/276), [#295](https://github.com/pgsty/silo/pull/295), [#328](https://github.com/pgsty/silo/pull/328), [#329](https://github.com/pgsty/silo/pull/329), [#330](https://github.com/pgsty/silo/pull/330), [#331](https://github.com/pgsty/silo/pull/331), [#332](https://github.com/pgsty/silo/pull/332), [#333](https://github.com/pgsty/silo/pull/333), [#357](https://github.com/pgsty/silo/pull/357), [#358](https://github.com/pgsty/silo/pull/358), [#359](https://github.com/pgsty/silo/pull/359), [#362](https://github.com/pgsty/silo/pull/362), [#371](https://github.com/pgsty/silo/pull/371), [#372](https://github.com/pgsty/silo/pull/372), [#374](https://github.com/pgsty/silo/pull/374), [#375](https://github.com/pgsty/silo/pull/375), [#376](https://github.com/pgsty/silo/pull/376), [#377](https://github.com/pgsty/silo/pull/377), [#378](https://github.com/pgsty/silo/pull/378), [#379](https://github.com/pgsty/silo/pull/379), [#380](https://github.com/pgsty/silo/pull/380), [#381](https://github.com/pgsty/silo/pull/381), [#384](https://github.com/pgsty/silo/pull/384), [#385](https://github.com/pgsty/silo/pull/385), [#387](https://github.com/pgsty/silo/pull/387)
+已合并 PR: [#44](https://github.com/pgsty/silo/pull/44), [#45](https://github.com/pgsty/silo/pull/45), [#56](https://github.com/pgsty/silo/pull/56), [#66](https://github.com/pgsty/silo/pull/66), [#69](https://github.com/pgsty/silo/pull/69), [#70](https://github.com/pgsty/silo/pull/70), [#72](https://github.com/pgsty/silo/pull/72), [#73](https://github.com/pgsty/silo/pull/73), [#74](https://github.com/pgsty/silo/pull/74), [#80](https://github.com/pgsty/silo/pull/80), [#81](https://github.com/pgsty/silo/pull/81), [#85](https://github.com/pgsty/silo/pull/85), [#86](https://github.com/pgsty/silo/pull/86), [#87](https://github.com/pgsty/silo/pull/87), [#88](https://github.com/pgsty/silo/pull/88), [#89](https://github.com/pgsty/silo/pull/89), [#90](https://github.com/pgsty/silo/pull/90), [#91](https://github.com/pgsty/silo/pull/91), [#92](https://github.com/pgsty/silo/pull/92), [#93](https://github.com/pgsty/silo/pull/93), [#94](https://github.com/pgsty/silo/pull/94), [#95](https://github.com/pgsty/silo/pull/95), [#96](https://github.com/pgsty/silo/pull/96), [#97](https://github.com/pgsty/silo/pull/97), [#98](https://github.com/pgsty/silo/pull/98), [#101](https://github.com/pgsty/silo/pull/101), [#103](https://github.com/pgsty/silo/pull/103), [#104](https://github.com/pgsty/silo/pull/104), [#121](https://github.com/pgsty/silo/pull/121), [#122](https://github.com/pgsty/silo/pull/122), [#123](https://github.com/pgsty/silo/pull/123), [#124](https://github.com/pgsty/silo/pull/124), [#126](https://github.com/pgsty/silo/pull/126), [#127](https://github.com/pgsty/silo/pull/127), [#128](https://github.com/pgsty/silo/pull/128), [#129](https://github.com/pgsty/silo/pull/129), [#130](https://github.com/pgsty/silo/pull/130), [#131](https://github.com/pgsty/silo/pull/131), [#134](https://github.com/pgsty/silo/pull/134), [#135](https://github.com/pgsty/silo/pull/135), [#138](https://github.com/pgsty/silo/pull/138), [#140](https://github.com/pgsty/silo/pull/140), [#142](https://github.com/pgsty/silo/pull/142), [#143](https://github.com/pgsty/silo/pull/143), [#145](https://github.com/pgsty/silo/pull/145), [#146](https://github.com/pgsty/silo/pull/146), [#149](https://github.com/pgsty/silo/pull/149), [#156](https://github.com/pgsty/silo/pull/156), [#157](https://github.com/pgsty/silo/pull/157), [#159](https://github.com/pgsty/silo/pull/159), [#161](https://github.com/pgsty/silo/pull/161), [#162](https://github.com/pgsty/silo/pull/162), [#163](https://github.com/pgsty/silo/pull/163), [#164](https://github.com/pgsty/silo/pull/164), [#173](https://github.com/pgsty/silo/pull/173), [#174](https://github.com/pgsty/silo/pull/174), [#175](https://github.com/pgsty/silo/pull/175), [#177](https://github.com/pgsty/silo/pull/177), [#178](https://github.com/pgsty/silo/pull/178), [#179](https://github.com/pgsty/silo/pull/179), [#180](https://github.com/pgsty/silo/pull/180), [#181](https://github.com/pgsty/silo/pull/181), [#182](https://github.com/pgsty/silo/pull/182), [#188](https://github.com/pgsty/silo/pull/188), [#189](https://github.com/pgsty/silo/pull/189), [#190](https://github.com/pgsty/silo/pull/190), [#191](https://github.com/pgsty/silo/pull/191), [#192](https://github.com/pgsty/silo/pull/192), [#193](https://github.com/pgsty/silo/pull/193), [#194](https://github.com/pgsty/silo/pull/194), [#196](https://github.com/pgsty/silo/pull/196), [#205](https://github.com/pgsty/silo/pull/205), [#206](https://github.com/pgsty/silo/pull/206), [#207](https://github.com/pgsty/silo/pull/207), [#208](https://github.com/pgsty/silo/pull/208), [#209](https://github.com/pgsty/silo/pull/209), [#211](https://github.com/pgsty/silo/pull/211), [#212](https://github.com/pgsty/silo/pull/212), [#213](https://github.com/pgsty/silo/pull/213), [#214](https://github.com/pgsty/silo/pull/214), [#216](https://github.com/pgsty/silo/pull/216), [#234](https://github.com/pgsty/silo/pull/234), [#235](https://github.com/pgsty/silo/pull/235), [#237](https://github.com/pgsty/silo/pull/237), [#238](https://github.com/pgsty/silo/pull/238), [#239](https://github.com/pgsty/silo/pull/239), [#242](https://github.com/pgsty/silo/pull/242), [#243](https://github.com/pgsty/silo/pull/243), [#244](https://github.com/pgsty/silo/pull/244), [#258](https://github.com/pgsty/silo/pull/258), [#267](https://github.com/pgsty/silo/pull/267), [#276](https://github.com/pgsty/silo/pull/276), [#295](https://github.com/pgsty/silo/pull/295), [#328](https://github.com/pgsty/silo/pull/328), [#329](https://github.com/pgsty/silo/pull/329), [#330](https://github.com/pgsty/silo/pull/330), [#331](https://github.com/pgsty/silo/pull/331), [#332](https://github.com/pgsty/silo/pull/332), [#333](https://github.com/pgsty/silo/pull/333), [#357](https://github.com/pgsty/silo/pull/357), [#358](https://github.com/pgsty/silo/pull/358), [#359](https://github.com/pgsty/silo/pull/359), [#362](https://github.com/pgsty/silo/pull/362), [#371](https://github.com/pgsty/silo/pull/371), [#372](https://github.com/pgsty/silo/pull/372), [#374](https://github.com/pgsty/silo/pull/374), [#375](https://github.com/pgsty/silo/pull/375), [#376](https://github.com/pgsty/silo/pull/376), [#377](https://github.com/pgsty/silo/pull/377), [#378](https://github.com/pgsty/silo/pull/378), [#379](https://github.com/pgsty/silo/pull/379), [#380](https://github.com/pgsty/silo/pull/380), [#381](https://github.com/pgsty/silo/pull/381), [#384](https://github.com/pgsty/silo/pull/384), [#385](https://github.com/pgsty/silo/pull/385), [#387](https://github.com/pgsty/silo/pull/387), [#392](https://github.com/pgsty/silo/pull/392), [#393](https://github.com/pgsty/silo/pull/393), [#394](https://github.com/pgsty/silo/pull/394), [#395](https://github.com/pgsty/silo/pull/395), [#396](https://github.com/pgsty/silo/pull/396), [#398](https://github.com/pgsty/silo/pull/398), [#401](https://github.com/pgsty/silo/pull/401), [#404](https://github.com/pgsty/silo/pull/404), [#405](https://github.com/pgsty/silo/pull/405), [#406](https://github.com/pgsty/silo/pull/406), [#407](https://github.com/pgsty/silo/pull/407), [#408](https://github.com/pgsty/silo/pull/408), [#409](https://github.com/pgsty/silo/pull/409), [#414](https://github.com/pgsty/silo/pull/414), [#417](https://github.com/pgsty/silo/pull/417), [#419](https://github.com/pgsty/silo/pull/419), [#420](https://github.com/pgsty/silo/pull/420), [#423](https://github.com/pgsty/silo/pull/423), [#425](https://github.com/pgsty/silo/pull/425), [#426](https://github.com/pgsty/silo/pull/426), [#427](https://github.com/pgsty/silo/pull/427), [#430](https://github.com/pgsty/silo/pull/430)
 
 未直接合并的已关闭 PR: [#155](https://github.com/pgsty/silo/pull/155), [#195](https://github.com/pgsty/silo/pull/195)
 
-已关闭 issue: [#22](https://github.com/pgsty/silo/issues/22), [#23](https://github.com/pgsty/silo/issues/23), [#24](https://github.com/pgsty/silo/issues/24), [#25](https://github.com/pgsty/silo/issues/25), [#26](https://github.com/pgsty/silo/issues/26), [#27](https://github.com/pgsty/silo/issues/27), [#28](https://github.com/pgsty/silo/issues/28), [#46](https://github.com/pgsty/silo/issues/46), [#47](https://github.com/pgsty/silo/issues/47), [#48](https://github.com/pgsty/silo/issues/48), [#49](https://github.com/pgsty/silo/issues/49), [#50](https://github.com/pgsty/silo/issues/50), [#52](https://github.com/pgsty/silo/issues/52), [#53](https://github.com/pgsty/silo/issues/53), [#55](https://github.com/pgsty/silo/issues/55), [#63](https://github.com/pgsty/silo/issues/63), [#64](https://github.com/pgsty/silo/issues/64), [#65](https://github.com/pgsty/silo/issues/65), [#67](https://github.com/pgsty/silo/issues/67), [#68](https://github.com/pgsty/silo/issues/68), [#75](https://github.com/pgsty/silo/issues/75), [#76](https://github.com/pgsty/silo/issues/76), [#77](https://github.com/pgsty/silo/issues/77), [#78](https://github.com/pgsty/silo/issues/78), [#82](https://github.com/pgsty/silo/issues/82), [#83](https://github.com/pgsty/silo/issues/83), [#84](https://github.com/pgsty/silo/issues/84), [#99](https://github.com/pgsty/silo/issues/99), [#100](https://github.com/pgsty/silo/issues/100), [#102](https://github.com/pgsty/silo/issues/102), [#105](https://github.com/pgsty/silo/issues/105), [#109](https://github.com/pgsty/silo/issues/109), [#110](https://github.com/pgsty/silo/issues/110), [#111](https://github.com/pgsty/silo/issues/111), [#112](https://github.com/pgsty/silo/issues/112), [#113](https://github.com/pgsty/silo/issues/113), [#114](https://github.com/pgsty/silo/issues/114), [#115](https://github.com/pgsty/silo/issues/115), [#116](https://github.com/pgsty/silo/issues/116), [#117](https://github.com/pgsty/silo/issues/117), [#118](https://github.com/pgsty/silo/issues/118), [#119](https://github.com/pgsty/silo/issues/119), [#120](https://github.com/pgsty/silo/issues/120), [#133](https://github.com/pgsty/silo/issues/133), [#136](https://github.com/pgsty/silo/issues/136), [#137](https://github.com/pgsty/silo/issues/137), [#139](https://github.com/pgsty/silo/issues/139), [#141](https://github.com/pgsty/silo/issues/141), [#144](https://github.com/pgsty/silo/issues/144), [#147](https://github.com/pgsty/silo/issues/147), [#148](https://github.com/pgsty/silo/issues/148), [#158](https://github.com/pgsty/silo/issues/158), [#165](https://github.com/pgsty/silo/issues/165), [#166](https://github.com/pgsty/silo/issues/166), [#167](https://github.com/pgsty/silo/issues/167), [#168](https://github.com/pgsty/silo/issues/168), [#169](https://github.com/pgsty/silo/issues/169), [#170](https://github.com/pgsty/silo/issues/170), [#171](https://github.com/pgsty/silo/issues/171), [#199](https://github.com/pgsty/silo/issues/199), [#200](https://github.com/pgsty/silo/issues/200), [#201](https://github.com/pgsty/silo/issues/201), [#202](https://github.com/pgsty/silo/issues/202), [#203](https://github.com/pgsty/silo/issues/203), [#204](https://github.com/pgsty/silo/issues/204), [#218](https://github.com/pgsty/silo/issues/218), [#246](https://github.com/pgsty/silo/issues/246), [#284](https://github.com/pgsty/silo/issues/284), [#297](https://github.com/pgsty/silo/issues/297), [#298](https://github.com/pgsty/silo/issues/298), [#299](https://github.com/pgsty/silo/issues/299), [#300](https://github.com/pgsty/silo/issues/300), [#301](https://github.com/pgsty/silo/issues/301), [#302](https://github.com/pgsty/silo/issues/302), [#303](https://github.com/pgsty/silo/issues/303), [#304](https://github.com/pgsty/silo/issues/304), [#305](https://github.com/pgsty/silo/issues/305), [#306](https://github.com/pgsty/silo/issues/306), [#307](https://github.com/pgsty/silo/issues/307), [#308](https://github.com/pgsty/silo/issues/308), [#309](https://github.com/pgsty/silo/issues/309), [#310](https://github.com/pgsty/silo/issues/310), [#311](https://github.com/pgsty/silo/issues/311), [#312](https://github.com/pgsty/silo/issues/312), [#313](https://github.com/pgsty/silo/issues/313), [#314](https://github.com/pgsty/silo/issues/314), [#315](https://github.com/pgsty/silo/issues/315), [#316](https://github.com/pgsty/silo/issues/316), [#317](https://github.com/pgsty/silo/issues/317), [#318](https://github.com/pgsty/silo/issues/318), [#319](https://github.com/pgsty/silo/issues/319), [#320](https://github.com/pgsty/silo/issues/320), [#321](https://github.com/pgsty/silo/issues/321), [#322](https://github.com/pgsty/silo/issues/322), [#323](https://github.com/pgsty/silo/issues/323), [#324](https://github.com/pgsty/silo/issues/324), [#325](https://github.com/pgsty/silo/issues/325), [#326](https://github.com/pgsty/silo/issues/326), [#327](https://github.com/pgsty/silo/issues/327), [#336](https://github.com/pgsty/silo/issues/336), [#337](https://github.com/pgsty/silo/issues/337), [#338](https://github.com/pgsty/silo/issues/338), [#339](https://github.com/pgsty/silo/issues/339), [#340](https://github.com/pgsty/silo/issues/340), [#341](https://github.com/pgsty/silo/issues/341), [#342](https://github.com/pgsty/silo/issues/342), [#343](https://github.com/pgsty/silo/issues/343), [#344](https://github.com/pgsty/silo/issues/344), [#345](https://github.com/pgsty/silo/issues/345), [#346](https://github.com/pgsty/silo/issues/346), [#347](https://github.com/pgsty/silo/issues/347), [#348](https://github.com/pgsty/silo/issues/348), [#386](https://github.com/pgsty/silo/issues/386)
+已关闭 issue: [#22](https://github.com/pgsty/silo/issues/22), [#23](https://github.com/pgsty/silo/issues/23), [#24](https://github.com/pgsty/silo/issues/24), [#25](https://github.com/pgsty/silo/issues/25), [#26](https://github.com/pgsty/silo/issues/26), [#27](https://github.com/pgsty/silo/issues/27), [#28](https://github.com/pgsty/silo/issues/28), [#46](https://github.com/pgsty/silo/issues/46), [#47](https://github.com/pgsty/silo/issues/47), [#48](https://github.com/pgsty/silo/issues/48), [#49](https://github.com/pgsty/silo/issues/49), [#50](https://github.com/pgsty/silo/issues/50), [#52](https://github.com/pgsty/silo/issues/52), [#53](https://github.com/pgsty/silo/issues/53), [#55](https://github.com/pgsty/silo/issues/55), [#63](https://github.com/pgsty/silo/issues/63), [#64](https://github.com/pgsty/silo/issues/64), [#65](https://github.com/pgsty/silo/issues/65), [#67](https://github.com/pgsty/silo/issues/67), [#68](https://github.com/pgsty/silo/issues/68), [#75](https://github.com/pgsty/silo/issues/75), [#76](https://github.com/pgsty/silo/issues/76), [#77](https://github.com/pgsty/silo/issues/77), [#78](https://github.com/pgsty/silo/issues/78), [#82](https://github.com/pgsty/silo/issues/82), [#83](https://github.com/pgsty/silo/issues/83), [#84](https://github.com/pgsty/silo/issues/84), [#99](https://github.com/pgsty/silo/issues/99), [#100](https://github.com/pgsty/silo/issues/100), [#102](https://github.com/pgsty/silo/issues/102), [#105](https://github.com/pgsty/silo/issues/105), [#109](https://github.com/pgsty/silo/issues/109), [#110](https://github.com/pgsty/silo/issues/110), [#111](https://github.com/pgsty/silo/issues/111), [#112](https://github.com/pgsty/silo/issues/112), [#113](https://github.com/pgsty/silo/issues/113), [#114](https://github.com/pgsty/silo/issues/114), [#115](https://github.com/pgsty/silo/issues/115), [#116](https://github.com/pgsty/silo/issues/116), [#117](https://github.com/pgsty/silo/issues/117), [#118](https://github.com/pgsty/silo/issues/118), [#119](https://github.com/pgsty/silo/issues/119), [#120](https://github.com/pgsty/silo/issues/120), [#133](https://github.com/pgsty/silo/issues/133), [#136](https://github.com/pgsty/silo/issues/136), [#137](https://github.com/pgsty/silo/issues/137), [#139](https://github.com/pgsty/silo/issues/139), [#141](https://github.com/pgsty/silo/issues/141), [#144](https://github.com/pgsty/silo/issues/144), [#147](https://github.com/pgsty/silo/issues/147), [#148](https://github.com/pgsty/silo/issues/148), [#158](https://github.com/pgsty/silo/issues/158), [#165](https://github.com/pgsty/silo/issues/165), [#166](https://github.com/pgsty/silo/issues/166), [#167](https://github.com/pgsty/silo/issues/167), [#168](https://github.com/pgsty/silo/issues/168), [#169](https://github.com/pgsty/silo/issues/169), [#170](https://github.com/pgsty/silo/issues/170), [#171](https://github.com/pgsty/silo/issues/171), [#199](https://github.com/pgsty/silo/issues/199), [#200](https://github.com/pgsty/silo/issues/200), [#201](https://github.com/pgsty/silo/issues/201), [#202](https://github.com/pgsty/silo/issues/202), [#203](https://github.com/pgsty/silo/issues/203), [#204](https://github.com/pgsty/silo/issues/204), [#218](https://github.com/pgsty/silo/issues/218), [#246](https://github.com/pgsty/silo/issues/246), [#284](https://github.com/pgsty/silo/issues/284), [#297](https://github.com/pgsty/silo/issues/297), [#298](https://github.com/pgsty/silo/issues/298), [#299](https://github.com/pgsty/silo/issues/299), [#300](https://github.com/pgsty/silo/issues/300), [#301](https://github.com/pgsty/silo/issues/301), [#302](https://github.com/pgsty/silo/issues/302), [#303](https://github.com/pgsty/silo/issues/303), [#304](https://github.com/pgsty/silo/issues/304), [#305](https://github.com/pgsty/silo/issues/305), [#306](https://github.com/pgsty/silo/issues/306), [#307](https://github.com/pgsty/silo/issues/307), [#308](https://github.com/pgsty/silo/issues/308), [#309](https://github.com/pgsty/silo/issues/309), [#310](https://github.com/pgsty/silo/issues/310), [#311](https://github.com/pgsty/silo/issues/311), [#312](https://github.com/pgsty/silo/issues/312), [#313](https://github.com/pgsty/silo/issues/313), [#314](https://github.com/pgsty/silo/issues/314), [#315](https://github.com/pgsty/silo/issues/315), [#316](https://github.com/pgsty/silo/issues/316), [#317](https://github.com/pgsty/silo/issues/317), [#318](https://github.com/pgsty/silo/issues/318), [#319](https://github.com/pgsty/silo/issues/319), [#320](https://github.com/pgsty/silo/issues/320), [#321](https://github.com/pgsty/silo/issues/321), [#322](https://github.com/pgsty/silo/issues/322), [#323](https://github.com/pgsty/silo/issues/323), [#324](https://github.com/pgsty/silo/issues/324), [#325](https://github.com/pgsty/silo/issues/325), [#326](https://github.com/pgsty/silo/issues/326), [#327](https://github.com/pgsty/silo/issues/327), [#336](https://github.com/pgsty/silo/issues/336), [#337](https://github.com/pgsty/silo/issues/337), [#338](https://github.com/pgsty/silo/issues/338), [#339](https://github.com/pgsty/silo/issues/339), [#340](https://github.com/pgsty/silo/issues/340), [#341](https://github.com/pgsty/silo/issues/341), [#342](https://github.com/pgsty/silo/issues/342), [#343](https://github.com/pgsty/silo/issues/343), [#344](https://github.com/pgsty/silo/issues/344), [#345](https://github.com/pgsty/silo/issues/345), [#346](https://github.com/pgsty/silo/issues/346), [#347](https://github.com/pgsty/silo/issues/347), [#348](https://github.com/pgsty/silo/issues/348), [#386](https://github.com/pgsty/silo/issues/386), [#399](https://github.com/pgsty/silo/issues/399), [#400](https://github.com/pgsty/silo/issues/400), [#403](https://github.com/pgsty/silo/issues/403), [#410](https://github.com/pgsty/silo/issues/410), [#412](https://github.com/pgsty/silo/issues/412), [#415](https://github.com/pgsty/silo/issues/415), [#416](https://github.com/pgsty/silo/issues/416)
 
-未关闭 issue: [#217](https://github.com/pgsty/silo/issues/217), [#349](https://github.com/pgsty/silo/issues/349)
+未关闭 issue: [#217](https://github.com/pgsty/silo/issues/217), [#349](https://github.com/pgsty/silo/issues/349), [#411](https://github.com/pgsty/silo/issues/411), [#418](https://github.com/pgsty/silo/issues/418), [#421](https://github.com/pgsty/silo/issues/421), [#422](https://github.com/pgsty/silo/issues/422), [#424](https://github.com/pgsty/silo/issues/424)
 
 [提交 d4cd4b433](https://github.com/pgsty/silo/commit/d4cd4b433797e1cdcd2e46cc72df45b0897bdc0a)
 
 [评审 pgsty/silo#12](https://github.com/pgsty/silo/pull/12)
 
 [讨论 pgsty/silo#3](https://github.com/pgsty/silo/issues/3#issuecomment-4053740912)
+
+[社区讨论 pgsty/silo#16](https://github.com/pgsty/silo/discussions/16)
+
+[社区讨论 pgsty/silo#29](https://github.com/pgsty/silo/discussions/29)
+
+[社区讨论 pgsty/silo#54](https://github.com/pgsty/silo/discussions/54)
 
 **pgsty/silo-console**
 
@@ -201,11 +224,9 @@ icon: fa-solid fa-users
 
 维护 mcli 的修复、测试、打包与发行
 
-已合并 PR: [#1](https://github.com/pgsty/mc/pull/1), [#2](https://github.com/pgsty/mc/pull/2), [#3](https://github.com/pgsty/mc/pull/3), [#4](https://github.com/pgsty/mc/pull/4), [#8](https://github.com/pgsty/mc/pull/8), [#9](https://github.com/pgsty/mc/pull/9), [#10](https://github.com/pgsty/mc/pull/10), [#11](https://github.com/pgsty/mc/pull/11), [#13](https://github.com/pgsty/mc/pull/13), [#22](https://github.com/pgsty/mc/pull/22), [#24](https://github.com/pgsty/mc/pull/24), [#27](https://github.com/pgsty/mc/pull/27), [#32](https://github.com/pgsty/mc/pull/32), [#33](https://github.com/pgsty/mc/pull/33), [#34](https://github.com/pgsty/mc/pull/34), [#35](https://github.com/pgsty/mc/pull/35), [#36](https://github.com/pgsty/mc/pull/36), [#37](https://github.com/pgsty/mc/pull/37), [#38](https://github.com/pgsty/mc/pull/38), [#39](https://github.com/pgsty/mc/pull/39), [#40](https://github.com/pgsty/mc/pull/40), [#41](https://github.com/pgsty/mc/pull/41), [#42](https://github.com/pgsty/mc/pull/42), [#43](https://github.com/pgsty/mc/pull/43), [#46](https://github.com/pgsty/mc/pull/46), [#47](https://github.com/pgsty/mc/pull/47), [#55](https://github.com/pgsty/mc/pull/55), [#74](https://github.com/pgsty/mc/pull/74), [#76](https://github.com/pgsty/mc/pull/76), [#77](https://github.com/pgsty/mc/pull/77), [#83](https://github.com/pgsty/mc/pull/83), [#84](https://github.com/pgsty/mc/pull/84), [#85](https://github.com/pgsty/mc/pull/85), [#86](https://github.com/pgsty/mc/pull/86), [#87](https://github.com/pgsty/mc/pull/87), [#88](https://github.com/pgsty/mc/pull/88), [#91](https://github.com/pgsty/mc/pull/91), [#92](https://github.com/pgsty/mc/pull/92), [#93](https://github.com/pgsty/mc/pull/93)
+已合并 PR: [#1](https://github.com/pgsty/mc/pull/1), [#2](https://github.com/pgsty/mc/pull/2), [#3](https://github.com/pgsty/mc/pull/3), [#4](https://github.com/pgsty/mc/pull/4), [#8](https://github.com/pgsty/mc/pull/8), [#9](https://github.com/pgsty/mc/pull/9), [#10](https://github.com/pgsty/mc/pull/10), [#11](https://github.com/pgsty/mc/pull/11), [#13](https://github.com/pgsty/mc/pull/13), [#22](https://github.com/pgsty/mc/pull/22), [#24](https://github.com/pgsty/mc/pull/24), [#27](https://github.com/pgsty/mc/pull/27), [#32](https://github.com/pgsty/mc/pull/32), [#33](https://github.com/pgsty/mc/pull/33), [#34](https://github.com/pgsty/mc/pull/34), [#35](https://github.com/pgsty/mc/pull/35), [#36](https://github.com/pgsty/mc/pull/36), [#37](https://github.com/pgsty/mc/pull/37), [#38](https://github.com/pgsty/mc/pull/38), [#39](https://github.com/pgsty/mc/pull/39), [#40](https://github.com/pgsty/mc/pull/40), [#41](https://github.com/pgsty/mc/pull/41), [#42](https://github.com/pgsty/mc/pull/42), [#43](https://github.com/pgsty/mc/pull/43), [#46](https://github.com/pgsty/mc/pull/46), [#47](https://github.com/pgsty/mc/pull/47), [#55](https://github.com/pgsty/mc/pull/55), [#74](https://github.com/pgsty/mc/pull/74), [#76](https://github.com/pgsty/mc/pull/76), [#77](https://github.com/pgsty/mc/pull/77), [#83](https://github.com/pgsty/mc/pull/83), [#84](https://github.com/pgsty/mc/pull/84), [#85](https://github.com/pgsty/mc/pull/85), [#86](https://github.com/pgsty/mc/pull/86), [#87](https://github.com/pgsty/mc/pull/87), [#88](https://github.com/pgsty/mc/pull/88), [#91](https://github.com/pgsty/mc/pull/91), [#92](https://github.com/pgsty/mc/pull/92), [#93](https://github.com/pgsty/mc/pull/93), [#175](https://github.com/pgsty/mc/pull/175), [#180](https://github.com/pgsty/mc/pull/180), [#182](https://github.com/pgsty/mc/pull/182), [#183](https://github.com/pgsty/mc/pull/183), [#188](https://github.com/pgsty/mc/pull/188), [#193](https://github.com/pgsty/mc/pull/193), [#195](https://github.com/pgsty/mc/pull/195), [#196](https://github.com/pgsty/mc/pull/196)
 
-已关闭 issue: [#5](https://github.com/pgsty/mc/issues/5), [#6](https://github.com/pgsty/mc/issues/6), [#7](https://github.com/pgsty/mc/issues/7), [#12](https://github.com/pgsty/mc/issues/12), [#14](https://github.com/pgsty/mc/issues/14), [#15](https://github.com/pgsty/mc/issues/15), [#16](https://github.com/pgsty/mc/issues/16), [#17](https://github.com/pgsty/mc/issues/17), [#18](https://github.com/pgsty/mc/issues/18), [#19](https://github.com/pgsty/mc/issues/19), [#20](https://github.com/pgsty/mc/issues/20), [#21](https://github.com/pgsty/mc/issues/21), [#23](https://github.com/pgsty/mc/issues/23), [#25](https://github.com/pgsty/mc/issues/25), [#28](https://github.com/pgsty/mc/issues/28), [#29](https://github.com/pgsty/mc/issues/29), [#30](https://github.com/pgsty/mc/issues/30), [#31](https://github.com/pgsty/mc/issues/31), [#50](https://github.com/pgsty/mc/issues/50), [#51](https://github.com/pgsty/mc/issues/51), [#52](https://github.com/pgsty/mc/issues/52), [#53](https://github.com/pgsty/mc/issues/53), [#54](https://github.com/pgsty/mc/issues/54), [#56](https://github.com/pgsty/mc/issues/56), [#57](https://github.com/pgsty/mc/issues/57), [#58](https://github.com/pgsty/mc/issues/58), [#59](https://github.com/pgsty/mc/issues/59), [#60](https://github.com/pgsty/mc/issues/60), [#61](https://github.com/pgsty/mc/issues/61), [#62](https://github.com/pgsty/mc/issues/62), [#63](https://github.com/pgsty/mc/issues/63), [#64](https://github.com/pgsty/mc/issues/64), [#65](https://github.com/pgsty/mc/issues/65), [#66](https://github.com/pgsty/mc/issues/66), [#67](https://github.com/pgsty/mc/issues/67), [#68](https://github.com/pgsty/mc/issues/68), [#69](https://github.com/pgsty/mc/issues/69), [#70](https://github.com/pgsty/mc/issues/70), [#71](https://github.com/pgsty/mc/issues/71), [#72](https://github.com/pgsty/mc/issues/72), [#73](https://github.com/pgsty/mc/issues/73), [#75](https://github.com/pgsty/mc/issues/75), [#78](https://github.com/pgsty/mc/issues/78), [#89](https://github.com/pgsty/mc/issues/89)
-
-未关闭 issue: [#90](https://github.com/pgsty/mc/issues/90)
+已关闭 issue: [#5](https://github.com/pgsty/mc/issues/5), [#6](https://github.com/pgsty/mc/issues/6), [#7](https://github.com/pgsty/mc/issues/7), [#12](https://github.com/pgsty/mc/issues/12), [#14](https://github.com/pgsty/mc/issues/14), [#15](https://github.com/pgsty/mc/issues/15), [#16](https://github.com/pgsty/mc/issues/16), [#17](https://github.com/pgsty/mc/issues/17), [#18](https://github.com/pgsty/mc/issues/18), [#19](https://github.com/pgsty/mc/issues/19), [#20](https://github.com/pgsty/mc/issues/20), [#21](https://github.com/pgsty/mc/issues/21), [#23](https://github.com/pgsty/mc/issues/23), [#25](https://github.com/pgsty/mc/issues/25), [#28](https://github.com/pgsty/mc/issues/28), [#29](https://github.com/pgsty/mc/issues/29), [#30](https://github.com/pgsty/mc/issues/30), [#31](https://github.com/pgsty/mc/issues/31), [#50](https://github.com/pgsty/mc/issues/50), [#51](https://github.com/pgsty/mc/issues/51), [#52](https://github.com/pgsty/mc/issues/52), [#53](https://github.com/pgsty/mc/issues/53), [#54](https://github.com/pgsty/mc/issues/54), [#56](https://github.com/pgsty/mc/issues/56), [#57](https://github.com/pgsty/mc/issues/57), [#58](https://github.com/pgsty/mc/issues/58), [#59](https://github.com/pgsty/mc/issues/59), [#60](https://github.com/pgsty/mc/issues/60), [#61](https://github.com/pgsty/mc/issues/61), [#62](https://github.com/pgsty/mc/issues/62), [#63](https://github.com/pgsty/mc/issues/63), [#64](https://github.com/pgsty/mc/issues/64), [#65](https://github.com/pgsty/mc/issues/65), [#66](https://github.com/pgsty/mc/issues/66), [#67](https://github.com/pgsty/mc/issues/67), [#68](https://github.com/pgsty/mc/issues/68), [#69](https://github.com/pgsty/mc/issues/69), [#70](https://github.com/pgsty/mc/issues/70), [#71](https://github.com/pgsty/mc/issues/71), [#72](https://github.com/pgsty/mc/issues/72), [#73](https://github.com/pgsty/mc/issues/73), [#75](https://github.com/pgsty/mc/issues/75), [#78](https://github.com/pgsty/mc/issues/78), [#89](https://github.com/pgsty/mc/issues/89), [#90](https://github.com/pgsty/mc/issues/90), [#94](https://github.com/pgsty/mc/issues/94), [#95](https://github.com/pgsty/mc/issues/95), [#96](https://github.com/pgsty/mc/issues/96), [#97](https://github.com/pgsty/mc/issues/97), [#98](https://github.com/pgsty/mc/issues/98), [#99](https://github.com/pgsty/mc/issues/99), [#100](https://github.com/pgsty/mc/issues/100), [#101](https://github.com/pgsty/mc/issues/101), [#102](https://github.com/pgsty/mc/issues/102), [#103](https://github.com/pgsty/mc/issues/103), [#104](https://github.com/pgsty/mc/issues/104), [#105](https://github.com/pgsty/mc/issues/105), [#106](https://github.com/pgsty/mc/issues/106), [#107](https://github.com/pgsty/mc/issues/107), [#108](https://github.com/pgsty/mc/issues/108), [#109](https://github.com/pgsty/mc/issues/109), [#110](https://github.com/pgsty/mc/issues/110), [#111](https://github.com/pgsty/mc/issues/111), [#112](https://github.com/pgsty/mc/issues/112), [#113](https://github.com/pgsty/mc/issues/113), [#114](https://github.com/pgsty/mc/issues/114), [#115](https://github.com/pgsty/mc/issues/115), [#116](https://github.com/pgsty/mc/issues/116), [#117](https://github.com/pgsty/mc/issues/117), [#118](https://github.com/pgsty/mc/issues/118), [#119](https://github.com/pgsty/mc/issues/119), [#120](https://github.com/pgsty/mc/issues/120), [#121](https://github.com/pgsty/mc/issues/121), [#122](https://github.com/pgsty/mc/issues/122), [#123](https://github.com/pgsty/mc/issues/123), [#124](https://github.com/pgsty/mc/issues/124), [#125](https://github.com/pgsty/mc/issues/125), [#126](https://github.com/pgsty/mc/issues/126), [#127](https://github.com/pgsty/mc/issues/127), [#128](https://github.com/pgsty/mc/issues/128), [#129](https://github.com/pgsty/mc/issues/129), [#130](https://github.com/pgsty/mc/issues/130), [#131](https://github.com/pgsty/mc/issues/131), [#132](https://github.com/pgsty/mc/issues/132), [#133](https://github.com/pgsty/mc/issues/133), [#134](https://github.com/pgsty/mc/issues/134), [#135](https://github.com/pgsty/mc/issues/135), [#136](https://github.com/pgsty/mc/issues/136), [#137](https://github.com/pgsty/mc/issues/137), [#138](https://github.com/pgsty/mc/issues/138), [#139](https://github.com/pgsty/mc/issues/139), [#140](https://github.com/pgsty/mc/issues/140), [#141](https://github.com/pgsty/mc/issues/141), [#142](https://github.com/pgsty/mc/issues/142), [#143](https://github.com/pgsty/mc/issues/143), [#144](https://github.com/pgsty/mc/issues/144), [#145](https://github.com/pgsty/mc/issues/145), [#146](https://github.com/pgsty/mc/issues/146), [#147](https://github.com/pgsty/mc/issues/147), [#148](https://github.com/pgsty/mc/issues/148), [#149](https://github.com/pgsty/mc/issues/149), [#150](https://github.com/pgsty/mc/issues/150), [#151](https://github.com/pgsty/mc/issues/151), [#152](https://github.com/pgsty/mc/issues/152), [#153](https://github.com/pgsty/mc/issues/153), [#154](https://github.com/pgsty/mc/issues/154), [#155](https://github.com/pgsty/mc/issues/155), [#156](https://github.com/pgsty/mc/issues/156), [#157](https://github.com/pgsty/mc/issues/157), [#158](https://github.com/pgsty/mc/issues/158), [#159](https://github.com/pgsty/mc/issues/159), [#160](https://github.com/pgsty/mc/issues/160), [#161](https://github.com/pgsty/mc/issues/161), [#162](https://github.com/pgsty/mc/issues/162), [#163](https://github.com/pgsty/mc/issues/163), [#164](https://github.com/pgsty/mc/issues/164), [#165](https://github.com/pgsty/mc/issues/165), [#166](https://github.com/pgsty/mc/issues/166), [#167](https://github.com/pgsty/mc/issues/167), [#168](https://github.com/pgsty/mc/issues/168), [#169](https://github.com/pgsty/mc/issues/169), [#170](https://github.com/pgsty/mc/issues/170), [#171](https://github.com/pgsty/mc/issues/171), [#172](https://github.com/pgsty/mc/issues/172), [#173](https://github.com/pgsty/mc/issues/173), [#174](https://github.com/pgsty/mc/issues/174), [#176](https://github.com/pgsty/mc/issues/176), [#177](https://github.com/pgsty/mc/issues/177), [#178](https://github.com/pgsty/mc/issues/178), [#179](https://github.com/pgsty/mc/issues/179), [#181](https://github.com/pgsty/mc/issues/181), [#184](https://github.com/pgsty/mc/issues/184), [#185](https://github.com/pgsty/mc/issues/185), [#186](https://github.com/pgsty/mc/issues/186), [#187](https://github.com/pgsty/mc/issues/187), [#189](https://github.com/pgsty/mc/issues/189), [#190](https://github.com/pgsty/mc/issues/190), [#191](https://github.com/pgsty/mc/issues/191), [#192](https://github.com/pgsty/mc/issues/192)
 
 [提交 d13a15fed](https://github.com/pgsty/mc/commit/d13a15fed5d308b643d637e27d4b95f463cd99a1)
 
@@ -225,13 +246,15 @@ icon: fa-solid fa-users
 
 **pgsty/kes**
 
+维护 KES 的构建、集成测试与发行
+
 已合并 PR: [#1](https://github.com/pgsty/kes/pull/1), [#2](https://github.com/pgsty/kes/pull/2)
 
 [提交 dcfe7927c](https://github.com/pgsty/kes/commit/dcfe7927cb8c75076ff2e9ad0c07fa63e8860efa)
 
 **pgsty/silo.pgsty.com**
 
-已合并 PR: [#2](https://github.com/pgsty/silo.pgsty.com/pull/2), [#3](https://github.com/pgsty/silo.pgsty.com/pull/3), [#5](https://github.com/pgsty/silo.pgsty.com/pull/5), [#6](https://github.com/pgsty/silo.pgsty.com/pull/6), [#7](https://github.com/pgsty/silo.pgsty.com/pull/7), [#8](https://github.com/pgsty/silo.pgsty.com/pull/8), [#9](https://github.com/pgsty/silo.pgsty.com/pull/9), [#10](https://github.com/pgsty/silo.pgsty.com/pull/10), [#11](https://github.com/pgsty/silo.pgsty.com/pull/11), [#13](https://github.com/pgsty/silo.pgsty.com/pull/13), [#14](https://github.com/pgsty/silo.pgsty.com/pull/14), [#15](https://github.com/pgsty/silo.pgsty.com/pull/15), [#16](https://github.com/pgsty/silo.pgsty.com/pull/16), [#17](https://github.com/pgsty/silo.pgsty.com/pull/17), [#19](https://github.com/pgsty/silo.pgsty.com/pull/19), [#20](https://github.com/pgsty/silo.pgsty.com/pull/20), [#21](https://github.com/pgsty/silo.pgsty.com/pull/21), [#22](https://github.com/pgsty/silo.pgsty.com/pull/22), [#23](https://github.com/pgsty/silo.pgsty.com/pull/23), [#24](https://github.com/pgsty/silo.pgsty.com/pull/24), [#25](https://github.com/pgsty/silo.pgsty.com/pull/25), [#26](https://github.com/pgsty/silo.pgsty.com/pull/26), [#27](https://github.com/pgsty/silo.pgsty.com/pull/27), [#28](https://github.com/pgsty/silo.pgsty.com/pull/28), [#29](https://github.com/pgsty/silo.pgsty.com/pull/29), [#30](https://github.com/pgsty/silo.pgsty.com/pull/30), [#31](https://github.com/pgsty/silo.pgsty.com/pull/31), [#32](https://github.com/pgsty/silo.pgsty.com/pull/32), [#33](https://github.com/pgsty/silo.pgsty.com/pull/33), [#34](https://github.com/pgsty/silo.pgsty.com/pull/34), [#35](https://github.com/pgsty/silo.pgsty.com/pull/35), [#37](https://github.com/pgsty/silo.pgsty.com/pull/37), [#38](https://github.com/pgsty/silo.pgsty.com/pull/38), [#39](https://github.com/pgsty/silo.pgsty.com/pull/39), [#40](https://github.com/pgsty/silo.pgsty.com/pull/40), [#41](https://github.com/pgsty/silo.pgsty.com/pull/41), [#42](https://github.com/pgsty/silo.pgsty.com/pull/42), [#43](https://github.com/pgsty/silo.pgsty.com/pull/43), [#44](https://github.com/pgsty/silo.pgsty.com/pull/44), [#45](https://github.com/pgsty/silo.pgsty.com/pull/45), [#46](https://github.com/pgsty/silo.pgsty.com/pull/46), [#47](https://github.com/pgsty/silo.pgsty.com/pull/47), [#48](https://github.com/pgsty/silo.pgsty.com/pull/48), [#49](https://github.com/pgsty/silo.pgsty.com/pull/49), [#50](https://github.com/pgsty/silo.pgsty.com/pull/50), [#51](https://github.com/pgsty/silo.pgsty.com/pull/51), [#52](https://github.com/pgsty/silo.pgsty.com/pull/52), [#53](https://github.com/pgsty/silo.pgsty.com/pull/53), [#54](https://github.com/pgsty/silo.pgsty.com/pull/54), [#55](https://github.com/pgsty/silo.pgsty.com/pull/55), [#56](https://github.com/pgsty/silo.pgsty.com/pull/56), [#57](https://github.com/pgsty/silo.pgsty.com/pull/57), [#58](https://github.com/pgsty/silo.pgsty.com/pull/58), [#59](https://github.com/pgsty/silo.pgsty.com/pull/59), [#62](https://github.com/pgsty/silo.pgsty.com/pull/62), [#63](https://github.com/pgsty/silo.pgsty.com/pull/63), [#64](https://github.com/pgsty/silo.pgsty.com/pull/64), [#65](https://github.com/pgsty/silo.pgsty.com/pull/65), [#66](https://github.com/pgsty/silo.pgsty.com/pull/66)
+已合并 PR: [#2](https://github.com/pgsty/silo.pgsty.com/pull/2), [#3](https://github.com/pgsty/silo.pgsty.com/pull/3), [#5](https://github.com/pgsty/silo.pgsty.com/pull/5), [#6](https://github.com/pgsty/silo.pgsty.com/pull/6), [#7](https://github.com/pgsty/silo.pgsty.com/pull/7), [#8](https://github.com/pgsty/silo.pgsty.com/pull/8), [#9](https://github.com/pgsty/silo.pgsty.com/pull/9), [#10](https://github.com/pgsty/silo.pgsty.com/pull/10), [#11](https://github.com/pgsty/silo.pgsty.com/pull/11), [#13](https://github.com/pgsty/silo.pgsty.com/pull/13), [#14](https://github.com/pgsty/silo.pgsty.com/pull/14), [#15](https://github.com/pgsty/silo.pgsty.com/pull/15), [#16](https://github.com/pgsty/silo.pgsty.com/pull/16), [#17](https://github.com/pgsty/silo.pgsty.com/pull/17), [#19](https://github.com/pgsty/silo.pgsty.com/pull/19), [#20](https://github.com/pgsty/silo.pgsty.com/pull/20), [#21](https://github.com/pgsty/silo.pgsty.com/pull/21), [#22](https://github.com/pgsty/silo.pgsty.com/pull/22), [#23](https://github.com/pgsty/silo.pgsty.com/pull/23), [#24](https://github.com/pgsty/silo.pgsty.com/pull/24), [#25](https://github.com/pgsty/silo.pgsty.com/pull/25), [#26](https://github.com/pgsty/silo.pgsty.com/pull/26), [#27](https://github.com/pgsty/silo.pgsty.com/pull/27), [#28](https://github.com/pgsty/silo.pgsty.com/pull/28), [#29](https://github.com/pgsty/silo.pgsty.com/pull/29), [#30](https://github.com/pgsty/silo.pgsty.com/pull/30), [#31](https://github.com/pgsty/silo.pgsty.com/pull/31), [#32](https://github.com/pgsty/silo.pgsty.com/pull/32), [#33](https://github.com/pgsty/silo.pgsty.com/pull/33), [#34](https://github.com/pgsty/silo.pgsty.com/pull/34), [#35](https://github.com/pgsty/silo.pgsty.com/pull/35), [#37](https://github.com/pgsty/silo.pgsty.com/pull/37), [#38](https://github.com/pgsty/silo.pgsty.com/pull/38), [#39](https://github.com/pgsty/silo.pgsty.com/pull/39), [#40](https://github.com/pgsty/silo.pgsty.com/pull/40), [#41](https://github.com/pgsty/silo.pgsty.com/pull/41), [#42](https://github.com/pgsty/silo.pgsty.com/pull/42), [#43](https://github.com/pgsty/silo.pgsty.com/pull/43), [#44](https://github.com/pgsty/silo.pgsty.com/pull/44), [#45](https://github.com/pgsty/silo.pgsty.com/pull/45), [#46](https://github.com/pgsty/silo.pgsty.com/pull/46), [#47](https://github.com/pgsty/silo.pgsty.com/pull/47), [#48](https://github.com/pgsty/silo.pgsty.com/pull/48), [#49](https://github.com/pgsty/silo.pgsty.com/pull/49), [#50](https://github.com/pgsty/silo.pgsty.com/pull/50), [#51](https://github.com/pgsty/silo.pgsty.com/pull/51), [#52](https://github.com/pgsty/silo.pgsty.com/pull/52), [#53](https://github.com/pgsty/silo.pgsty.com/pull/53), [#54](https://github.com/pgsty/silo.pgsty.com/pull/54), [#55](https://github.com/pgsty/silo.pgsty.com/pull/55), [#56](https://github.com/pgsty/silo.pgsty.com/pull/56), [#57](https://github.com/pgsty/silo.pgsty.com/pull/57), [#58](https://github.com/pgsty/silo.pgsty.com/pull/58), [#59](https://github.com/pgsty/silo.pgsty.com/pull/59), [#62](https://github.com/pgsty/silo.pgsty.com/pull/62), [#63](https://github.com/pgsty/silo.pgsty.com/pull/63), [#64](https://github.com/pgsty/silo.pgsty.com/pull/64), [#65](https://github.com/pgsty/silo.pgsty.com/pull/65), [#66](https://github.com/pgsty/silo.pgsty.com/pull/66), [#68](https://github.com/pgsty/silo.pgsty.com/pull/68)
 
 待合并 PR: [#67](https://github.com/pgsty/silo.pgsty.com/pull/67)
 
@@ -240,6 +263,10 @@ icon: fa-solid fa-users
 已关闭 issue: [#60](https://github.com/pgsty/silo.pgsty.com/issues/60)
 
 [讨论 pgsty/silo.pgsty.com#59](https://github.com/pgsty/silo.pgsty.com/issues/59#issuecomment-6765036628)
+
+**pgsty/minio-docs**
+
+[讨论 pgsty/minio-docs#1](https://github.com/pgsty/minio-docs/issues/1#issuecomment-7372330585)
 
 </div></div></details></td>
 </tr>
@@ -309,6 +336,8 @@ icon: fa-solid fa-users
 [评审 pgsty/silo#37](https://github.com/pgsty/silo/pull/37)
 
 [讨论 pgsty/silo#37](https://github.com/pgsty/silo/issues/37#issuecomment-4902381225)
+
+[社区讨论 pgsty/silo#186](https://github.com/pgsty/silo/discussions/186)
 
 </div></div></details></td>
 </tr>
@@ -433,6 +462,8 @@ icon: fa-solid fa-users
 
 **pgsty/minio-docs**
 
+提交 Webhook 配置热重载的文档方案
+
 未直接合并的已关闭 PR: [#1](https://github.com/pgsty/minio-docs/pull/1)
 
 [#60](https://github.com/pgsty/silo/pull/60) 的访问频率功能合并后被移除；[#198](https://github.com/pgsty/silo/pull/198) 的分片列表贡献在补充持久发现与取消修复后随 Server 20260916 发布（默认 legacy，strict 可选启用），随后 strict 选项于 Server 20261018 退役。
@@ -529,9 +560,9 @@ icon: fa-solid fa-users
 
 已合并 PR: [#232](https://github.com/pgsty/silo/pull/232), [#233](https://github.com/pgsty/silo/pull/233)
 
-待合并 PR: [#240](https://github.com/pgsty/silo/pull/240), [#241](https://github.com/pgsty/silo/pull/241)
+待合并 PR: [#240](https://github.com/pgsty/silo/pull/240)
 
-未直接合并的已关闭 PR: [#184](https://github.com/pgsty/silo/pull/184)
+未直接合并的已关闭 PR: [#184](https://github.com/pgsty/silo/pull/184), [#241](https://github.com/pgsty/silo/pull/241)
 
 已关闭 issue: [#152](https://github.com/pgsty/silo/issues/152), [#153](https://github.com/pgsty/silo/issues/153)
 
@@ -539,7 +570,7 @@ icon: fa-solid fa-users
 
 [讨论 pgsty/silo#77](https://github.com/pgsty/silo/issues/77#issuecomment-5586957804)
 
-原 PR 未直接合并；其中的清理状态与恢复分析、修复方案、测试和文档帮助完善了 [#196](https://github.com/pgsty/silo/pull/196)，见[维护者致谢](https://github.com/pgsty/silo/pull/184#issuecomment-5689295222)。
+[#184](https://github.com/pgsty/silo/pull/184#issuecomment-5689295222) 中的清理状态分析、恢复方案、测试和文档帮助完善了 [#196](https://github.com/pgsty/silo/pull/196)。[#419](https://github.com/pgsty/silo/pull/419) 保留了处理过期建桶事件的[原始补丁署名](https://github.com/pgsty/silo/pull/241#issuecomment-7675871528)。
 
 </div></div></details></td>
 </tr>
@@ -972,17 +1003,40 @@ PR [#83](https://github.com/pgsty/silo-console/pull/83) 合并时保留了原始
 </div></div></details></td>
 </tr>
 <tr>
+<td><a href="/cards/zh/0121.svg">0121</a></td>
+<td><a href="https://github.com/thebrownhuman">@thebrownhuman</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>实现 S3 CopyObject 目标端前置条件校验，并修复失败时重复返回错误的问题</span></summary>
+<div class="roster-panel" id="record-0121" role="region" aria-labelledby="record-title-0121">
+<div class="roster-panel-head">
+<strong id="record-title-0121">@thebrownhuman · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">实现 S3 CopyObject 目标端前置条件校验，并修复失败时重复返回错误的问题</p>
+
+**pgsty/silo**
+
+已合并 PR: [#370](https://github.com/pgsty/silo/pull/370)
+
+[提交 b58ab7cd3](https://github.com/pgsty/silo/commit/b58ab7cd3f0f6e304fde33fb503ee36bde150080)
+
+[评审 pgsty/silo#370](https://github.com/pgsty/silo/pull/370)
+
+</div></div></details></td>
+</tr>
+<tr>
 <td><a href="/cards/zh/0123.svg">0123</a></td>
 <td><a href="https://github.com/wildhi">@wildhi</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>修复 Console 存储桶表格按可用容器宽度自适应列宽</span></summary>
+<summary class="roster-summary"><span>让 Console 存储桶表格根据可用宽度调整列宽</span></summary>
 <div class="roster-panel" id="record-0123" role="region" aria-labelledby="record-title-0123">
 <div class="roster-panel-head">
 <strong id="record-title-0123">@wildhi · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">修复 Console 存储桶表格按可用容器宽度自适应列宽</p>
+<p class="roster-full-summary">让 Console 存储桶表格根据可用宽度调整列宽</p>
 
 **pgsty/silo-console**
 
@@ -997,17 +1051,42 @@ PR [#83](https://github.com/pgsty/silo-console/pull/83) 合并时保留了原始
 </div></div></details></td>
 </tr>
 <tr>
+<td><a href="/cards/zh/0124.svg">0124</a></td>
+<td><a href="https://github.com/MansurPro">@MansurPro</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>修复 CopyObject 源条件优先级和 ListObjectVersions 标记校验，并为建桶失败补充测试用例</span></summary>
+<div class="roster-panel" id="record-0124" role="region" aria-labelledby="record-title-0124">
+<div class="roster-panel-head">
+<strong id="record-title-0124">@MansurPro · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">修复 CopyObject 源条件优先级和 ListObjectVersions 标记校验，并为建桶失败补充测试用例</p>
+
+**pgsty/silo**
+
+已合并 PR: [#383](https://github.com/pgsty/silo/pull/383), [#413](https://github.com/pgsty/silo/pull/413)
+
+未直接合并的已关闭 PR: [#382](https://github.com/pgsty/silo/pull/382)
+
+[提交 279f692e0](https://github.com/pgsty/silo/commit/279f692e031bc38541c25e8f259b05719c79dfe0)
+
+[#382](https://github.com/pgsty/silo/pull/382) 提供了 [#355](https://github.com/pgsty/silo/issues/355) 的回归测试。[#409](https://github.com/pgsty/silo/pull/409) 采用独立修复方案，并用该测试验证。
+
+</div></div></details></td>
+</tr>
+<tr>
 <td><a href="/cards/zh/0126.svg">0126</a></td>
 <td><a href="https://github.com/veteranbv">@veteranbv</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>修复入站 HTTPS Console 监听器沿用 Go 默认 TLS 密钥交换组</span></summary>
+<summary class="roster-summary"><span>让 Console HTTPS 监听器沿用 Go 默认的 TLS 密钥交换组</span></summary>
 <div class="roster-panel" id="record-0126" role="region" aria-labelledby="record-title-0126">
 <div class="roster-panel-head">
 <strong id="record-title-0126">@veteranbv · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">修复入站 HTTPS Console 监听器沿用 Go 默认 TLS 密钥交换组</p>
+<p class="roster-full-summary">让 Console HTTPS 监听器沿用 Go 默认的 TLS 密钥交换组</p>
 
 **pgsty/silo-console**
 
@@ -1062,6 +1141,27 @@ PR [#83](https://github.com/pgsty/silo-console/pull/83) 合并时保留了原始
 已合并 PR: [#79](https://github.com/pgsty/mc/pull/79)
 
 [提交 5eefe78cc](https://github.com/pgsty/mc/commit/5eefe78cc204884bb08f109ce99871d8358a9ace)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0133.svg">0133</a></td>
+<td><a href="https://github.com/cniackz">@cniackz</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>共同编写策略条件中的 SSE-KMS 密钥名比对逻辑</span></summary>
+<div class="roster-panel" id="record-0133" role="region" aria-labelledby="record-title-0133">
+<div class="roster-panel-head">
+<strong id="record-title-0133">@cniackz · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">共同编写策略条件中的 SSE-KMS 密钥名比对逻辑</p>
+
+**pgsty/silo-pkg**
+
+[提交 7301d038c](https://github.com/pgsty/silo-pkg/commit/7301d038c6059d3159dcba5932fe3fb5220b4147)
+
+相关改动经 [silo-pkg#16](https://github.com/pgsty/silo-pkg/pull/16) 移植到 SILO。
 
 </div></div></details></td>
 </tr>
@@ -1229,44 +1329,6 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 </div></div></details></td>
 </tr>
 <tr>
-<td><a href="/cards/zh/0121.svg">0121</a></td>
-<td><a href="https://github.com/thebrownhuman">@thebrownhuman</a></td>
-<td><details class="roster-entry">
-<summary class="roster-summary"><span>提交 S3 CopyObject 目标端前置条件校验方案</span></summary>
-<div class="roster-panel" id="record-0121" role="region" aria-labelledby="record-title-0121">
-<div class="roster-panel-head">
-<strong id="record-title-0121">@thebrownhuman · 贡献记录</strong>
-<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
-</div>
-<div class="roster-panel-body">
-<p class="roster-full-summary">提交 S3 CopyObject 目标端前置条件校验方案</p>
-
-**pgsty/silo**
-
-待合并 PR: [#370](https://github.com/pgsty/silo/pull/370)
-
-</div></div></details></td>
-</tr>
-<tr>
-<td><a href="/cards/zh/0124.svg">0124</a></td>
-<td><a href="https://github.com/MansurPro">@MansurPro</a></td>
-<td><details class="roster-entry">
-<summary class="roster-summary"><span>提交建桶元数据写入失败回滚与 CopyObject 源条件优先级方案</span></summary>
-<div class="roster-panel" id="record-0124" role="region" aria-labelledby="record-title-0124">
-<div class="roster-panel-head">
-<strong id="record-title-0124">@MansurPro · 贡献记录</strong>
-<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
-</div>
-<div class="roster-panel-body">
-<p class="roster-full-summary">提交建桶元数据写入失败回滚与 CopyObject 源条件优先级方案</p>
-
-**pgsty/silo**
-
-待合并 PR: [#382](https://github.com/pgsty/silo/pull/382), [#383](https://github.com/pgsty/silo/pull/383)
-
-</div></div></details></td>
-</tr>
-<tr>
 <td><a href="/cards/zh/0125.svg">0125</a></td>
 <td><a href="https://github.com/zepinos">@zepinos</a></td>
 <td><details class="roster-entry">
@@ -1285,6 +1347,67 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 
 </div></div></details></td>
 </tr>
+<tr>
+<td><a href="/cards/zh/0140.svg">0140</a></td>
+<td><a href="https://github.com/yelhouti">@yelhouti</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>建议先发布新版本的 Helm Chart，再打标签</span></summary>
+<div class="roster-panel" id="record-0140" role="region" aria-labelledby="record-title-0140">
+<div class="roster-panel-head">
+<strong id="record-title-0140">@yelhouti · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">建议先发布新版本的 Helm Chart，再打标签</p>
+
+**pgsty/silo**
+
+待合并 PR: [#397](https://github.com/pgsty/silo/pull/397)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0142.svg">0142</a></td>
+<td><a href="https://github.com/DmytroBurianovddscai">@DmytroBurianovddscai</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>提交了用 mcli 管理 S3 存储桶清单配置的命令方案</span></summary>
+<div class="roster-panel" id="record-0142" role="region" aria-labelledby="record-title-0142">
+<div class="roster-panel-head">
+<strong id="record-title-0142">@DmytroBurianovddscai · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">提交了用 mcli 管理 S3 存储桶清单配置的命令方案</p>
+
+**pgsty/mc**
+
+待合并 PR: [#194](https://github.com/pgsty/mc/pull/194)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0143.svg">0143</a></td>
+<td><a href="https://github.com/huguesgr">@huguesgr</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>为 Helm Chart 提出选择器、无头服务、卷申领模板和 Pod 网络配置选项</span></summary>
+<div class="roster-panel" id="record-0143" role="region" aria-labelledby="record-title-0143">
+<div class="roster-panel-head">
+<strong id="record-title-0143">@huguesgr · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">为 Helm Chart 提出选择器、无头服务、卷申领模板和 Pod 网络配置选项</p>
+
+**pgsty/silo**
+
+草稿 PR: [#429](https://github.com/pgsty/silo/pull/429)
+
+未直接合并的已关闭 PR: [#428](https://github.com/pgsty/silo/pull/428)
+
+草稿 [#429](https://github.com/pgsty/silo/pull/429) 取代了 [#428](https://github.com/pgsty/silo/pull/428)。
+
+</div></div></details></td>
+</tr>
 </tbody></table>
 
 ## 问题报告与社区讨论 {#issue-reports}
@@ -1297,20 +1420,20 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0022.svg">0022</a></td>
 <td><a href="https://github.com/vampywiz17">@vampywiz17</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>报告 LDAP TLS 与 Console 登录回归</span></summary>
+<summary class="roster-summary"><span>报告 LDAP TLS 与 Console 登录回归，并验证了调整租户配置的解决办法</span></summary>
 <div class="roster-panel" id="record-0022" role="region" aria-labelledby="record-title-0022">
 <div class="roster-panel-head">
 <strong id="record-title-0022">@vampywiz17 · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">报告 LDAP TLS 与 Console 登录回归</p>
+<p class="roster-full-summary">报告 LDAP TLS 与 Console 登录回归，并验证了调整租户配置的解决办法</p>
 
 **pgsty/silo**
 
 已关闭 issue: [#15](https://github.com/pgsty/silo/issues/15), [#108](https://github.com/pgsty/silo/issues/108)
 
-[讨论 pgsty/silo#108](https://github.com/pgsty/silo/issues/108#issuecomment-5775798975)
+[讨论 pgsty/silo#108](https://github.com/pgsty/silo/issues/108#issuecomment-7158524263)
 
 </div></div></details></td>
 </tr>
@@ -1486,20 +1609,24 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0085.svg">0085</a></td>
 <td><a href="https://github.com/MikeVL">@MikeVL</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>报告 resync 吞吐量溢出与 JSON 状态无输出，两项均在 mcli 20261026 修复</span></summary>
+<summary class="roster-summary"><span>报告 Console 的 CORS 设置丢失，以及 mcli resync 吞吐量溢出和 JSON 状态无输出的问题</span></summary>
 <div class="roster-panel" id="record-0085" role="region" aria-labelledby="record-title-0085">
 <div class="roster-panel-head">
 <strong id="record-title-0085">@MikeVL · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">报告 resync 吞吐量溢出与 JSON 状态无输出，两项均在 mcli 20261026 修复</p>
+<p class="roster-full-summary">报告 Console 的 CORS 设置丢失，以及 mcli resync 吞吐量溢出和 JSON 状态无输出的问题</p>
 
 **pgsty/silo-console**
+
+定位到 Console API 表单提交废弃复制字段导致 CORS 设置丢失的问题
 
 已关闭 issue: [#92](https://github.com/pgsty/silo-console/issues/92)
 
 **pgsty/mc**
+
+报告 resync 吞吐量溢出与 JSON 状态无输出，两项均在 mcli 20261026 修复
 
 已关闭 issue: [#48](https://github.com/pgsty/mc/issues/48), [#49](https://github.com/pgsty/mc/issues/49)
 
@@ -1509,18 +1636,20 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0086.svg">0086</a></td>
 <td><a href="https://github.com/haf">@haf</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>报告配置重载后其他节点停止投递审计与日志 Webhook 的问题</span></summary>
+<summary class="roster-summary"><span>报告配置重载后其他节点停止投递 Webhook，并验证 Operator sidecar 退出补丁</span></summary>
 <div class="roster-panel" id="record-0086" role="region" aria-labelledby="record-title-0086">
 <div class="roster-panel-head">
 <strong id="record-title-0086">@haf · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">报告配置重载后其他节点停止投递审计与日志 Webhook 的问题</p>
+<p class="roster-full-summary">报告配置重载后其他节点停止投递 Webhook，并验证 Operator sidecar 退出补丁</p>
 
 **pgsty/silo**
 
 已关闭 issue: [#259](https://github.com/pgsty/silo/issues/259)
+
+[讨论 pgsty/silo#30](https://github.com/pgsty/silo/issues/30#issuecomment-7393978975)
 
 该报告推动了 [0fa4a8c50](https://github.com/pgsty/silo/commit/0fa4a8c503941d94c60045dc7a4dbff4d93fca34) 与 [f3e84d54a](https://github.com/pgsty/silo/commit/f3e84d54a9c869d8baf53bab02b8bc2c81bd1dfb) 中的 Webhook 目标生命周期与队列恢复修复。
 
@@ -1625,6 +1754,23 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <p class="roster-full-summary">发现 S3 Select 超大记录内存耗尽漏洞（CVE-2026-39414）</p>
 
 上游 [GHSA-h749-fxx7-pwpg](https://github.com/advisories/GHSA-h749-fxx7-pwpg) 公开致谢发现者；SILO 在 [3252d5b7f 与 fd69c89d0](/zh/about/security-advisories/#cve-2026-39414) 中完成修复。
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0139.svg">0139</a></td>
+<td><a href="https://github.com/gasparg1">@gasparg1</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>通过私密渠道报告 SILO 安全问题</span></summary>
+<div class="roster-panel" id="record-0139" role="region" aria-labelledby="record-title-0139">
+<div class="roster-panel-head">
+<strong id="record-title-0139">@gasparg1 · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">通过私密渠道报告 SILO 安全问题</p>
+
+经报告者同意公开署名。
 
 </div></div></details></td>
 </tr>
@@ -2016,20 +2162,20 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0028.svg">0028</a></td>
 <td><a href="https://github.com/chalukyaj">@chalukyaj</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>提出改善 SILO Operator 可发现性的建议</span></summary>
+<summary class="roster-summary"><span>建议提供更易查找的社区 Operator 入口，并测试了 sidecar 退出补丁</span></summary>
 <div class="roster-panel" id="record-0028" role="region" aria-labelledby="record-title-0028">
 <div class="roster-panel-head">
 <strong id="record-title-0028">@chalukyaj · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">提出改善 SILO Operator 可发现性的建议</p>
+<p class="roster-full-summary">建议提供更易查找的社区 Operator 入口，并测试了 sidecar 退出补丁</p>
 
 **pgsty/silo**
 
 未关闭 issue: [#30](https://github.com/pgsty/silo/issues/30)
 
-[讨论 pgsty/silo#30](https://github.com/pgsty/silo/issues/30#issuecomment-4300320741)
+[讨论 pgsty/silo#30](https://github.com/pgsty/silo/issues/30#issuecomment-7732758609)
 
 </div></div></details></td>
 </tr>
@@ -2615,14 +2761,14 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0102.svg">0102</a></td>
 <td><a href="https://github.com/RodrigoAS28">@RodrigoAS28</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>定位 Console 深层链接白屏的静态资源路径问题</span></summary>
+<summary class="roster-summary"><span>报告未登录时打开 Console 深层链接出现白屏和登录重定向循环，并更正了最初的原因判断</span></summary>
 <div class="roster-panel" id="record-0102" role="region" aria-labelledby="record-title-0102">
 <div class="roster-panel-head">
 <strong id="record-title-0102">@RodrigoAS28 · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">定位 Console 深层链接白屏的静态资源路径问题</p>
+<p class="roster-full-summary">报告未登录时打开 Console 深层链接出现白屏和登录重定向循环，并更正了最初的原因判断</p>
 
 **pgsty/silo-console**
 
@@ -2655,18 +2801,20 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0108.svg">0108</a></td>
 <td><a href="https://github.com/michael-p-exn">@michael-p-exn</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>报告集群重启后创建桶时出现的元数据问题</span></summary>
+<summary class="roster-summary"><span>报告集群重启后建桶失败可能留下缺少对象锁元数据的桶</span></summary>
 <div class="roster-panel" id="record-0108" role="region" aria-labelledby="record-title-0108">
 <div class="roster-panel-head">
 <strong id="record-title-0108">@michael-p-exn · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">报告集群重启后创建桶时出现的元数据问题</p>
+<p class="roster-full-summary">报告集群重启后建桶失败可能留下缺少对象锁元数据的桶</p>
 
 **pgsty/silo**
 
-未关闭 issue: [#355](https://github.com/pgsty/silo/issues/355)
+已关闭 issue: [#355](https://github.com/pgsty/silo/issues/355)
+
+[#409](https://github.com/pgsty/silo/pull/409) 在新桶可见之前先保存保护设置。
 
 </div></div></details></td>
 </tr>
@@ -2674,14 +2822,14 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0109.svg">0109</a></td>
 <td><a href="https://github.com/abjoseph">@abjoseph</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>报告 Console 的 LDAP 配置表布局问题</span></summary>
+<summary class="roster-summary"><span>报告设置环境变量后 Console 的 LDAP 配置表内容重叠</span></summary>
 <div class="roster-panel" id="record-0109" role="region" aria-labelledby="record-title-0109">
 <div class="roster-panel-head">
 <strong id="record-title-0109">@abjoseph · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">报告 Console 的 LDAP 配置表布局问题</p>
+<p class="roster-full-summary">报告设置环境变量后 Console 的 LDAP 配置表内容重叠</p>
 
 **pgsty/silo-console**
 
@@ -2693,20 +2841,20 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0112.svg">0112</a></td>
 <td><a href="https://github.com/luckcolors">@luckcolors</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>报告 32 位 x86 平台的构建失败</span></summary>
+<summary class="roster-summary"><span>定位 32 位 x86 和 ARM 上的构建与原子操作对齐问题</span></summary>
 <div class="roster-panel" id="record-0112" role="region" aria-labelledby="record-title-0112">
 <div class="roster-panel-head">
 <strong id="record-title-0112">@luckcolors · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">报告 32 位 x86 平台的构建失败</p>
+<p class="roster-full-summary">定位 32 位 x86 和 ARM 上的构建与原子操作对齐问题</p>
 
 **pgsty/silo**
 
 已关闭 issue: [#356](https://github.com/pgsty/silo/issues/356)
 
-[讨论 pgsty/silo#356](https://github.com/pgsty/silo/issues/356#issuecomment-7123081776)
+[讨论 pgsty/silo#356](https://github.com/pgsty/silo/issues/356#issuecomment-7124981683)
 
 </div></div></details></td>
 </tr>
@@ -2714,18 +2862,20 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0114.svg">0114</a></td>
 <td><a href="https://github.com/sagiba">@sagiba</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>报告使用续列参数时 S3 提前结束对象列表的问题</span></summary>
+<summary class="roster-summary"><span>提供可复现的分页用例，报告从指定位置续列或遇到目录标记时 S3 对象列表提前结束的问题</span></summary>
 <div class="roster-panel" id="record-0114" role="region" aria-labelledby="record-title-0114">
 <div class="roster-panel-head">
 <strong id="record-title-0114">@sagiba · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">报告使用续列参数时 S3 提前结束对象列表的问题</p>
+<p class="roster-full-summary">提供可复现的分页用例，报告从指定位置续列或遇到目录标记时 S3 对象列表提前结束的问题</p>
 
 **pgsty/silo**
 
 已关闭 issue: [#363](https://github.com/pgsty/silo/issues/363), [#373](https://github.com/pgsty/silo/issues/373)
+
+[讨论 pgsty/silo#363](https://github.com/pgsty/silo/issues/363#issuecomment-7373774831)
 
 </div></div></details></td>
 </tr>
@@ -2733,14 +2883,14 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 <td><a href="/cards/zh/0117.svg">0117</a></td>
 <td><a href="https://github.com/Kinny2000">@Kinny2000</a></td>
 <td><details class="roster-entry">
-<summary class="roster-summary"><span>提出跨域资源共享（CORS）需求</span></summary>
+<summary class="roster-summary"><span>询问如何为单个桶配置 CORS 规则</span></summary>
 <div class="roster-panel" id="record-0117" role="region" aria-labelledby="record-title-0117">
 <div class="roster-panel-head">
 <strong id="record-title-0117">@Kinny2000 · 贡献记录</strong>
 <button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
 </div>
 <div class="roster-panel-body">
-<p class="roster-full-summary">提出跨域资源共享（CORS）需求</p>
+<p class="roster-full-summary">询问如何为单个桶配置 CORS 规则</p>
 
 **pgsty/silo**
 
@@ -2824,42 +2974,282 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 
 </div></div></details></td>
 </tr>
+<tr>
+<td><a href="/cards/zh/0127.svg">0127</a></td>
+<td><a href="https://github.com/dknight-bg">@dknight-bg</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>提出恢复发布 KES 二进制文件的需求</span></summary>
+<div class="roster-panel" id="record-0127" role="region" aria-labelledby="record-title-0127">
+<div class="roster-panel-head">
+<strong id="record-title-0127">@dknight-bg · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">提出恢复发布 KES 二进制文件的需求</p>
+
+**pgsty/silo**
+
+[讨论回复 pgsty/silo#16](https://github.com/pgsty/silo/discussions/16#discussioncomment-16307962)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0128.svg">0128</a></td>
+<td><a href="https://github.com/scotCW">@scotCW</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>主动提出协助测试 PR 和维护 SILO</span></summary>
+<div class="roster-panel" id="record-0128" role="region" aria-labelledby="record-title-0128">
+<div class="roster-panel-head">
+<strong id="record-title-0128">@scotCW · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">主动提出协助测试 PR 和维护 SILO</p>
+
+**pgsty/silo**
+
+[社区讨论 pgsty/silo#287](https://github.com/pgsty/silo/discussions/287)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0129.svg">0129</a></td>
+<td><a href="https://github.com/mibar-me">@mibar-me</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>反馈使用 SILO Docker 镜像配置 HTTPS 时遇到的问题</span></summary>
+<div class="roster-panel" id="record-0129" role="region" aria-labelledby="record-title-0129">
+<div class="roster-panel-head">
+<strong id="record-title-0129">@mibar-me · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">反馈使用 SILO Docker 镜像配置 HTTPS 时遇到的问题</p>
+
+**pgsty/silo**
+
+[社区讨论 pgsty/silo#353](https://github.com/pgsty/silo/discussions/353)
+
+[讨论回复 pgsty/silo#353](https://github.com/pgsty/silo/discussions/353#discussioncomment-19649804)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0130.svg">0130</a></td>
+<td><a href="https://github.com/MohammadThabetHassan">@MohammadThabetHassan</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>复现 Docker 部署的 HTTPS 问题，定位到 TLS 私钥文件名错误</span></summary>
+<div class="roster-panel" id="record-0130" role="region" aria-labelledby="record-title-0130">
+<div class="roster-panel-head">
+<strong id="record-title-0130">@MohammadThabetHassan · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">复现 Docker 部署的 HTTPS 问题，定位到 TLS 私钥文件名错误</p>
+
+**pgsty/silo**
+
+[讨论回复 pgsty/silo#353](https://github.com/pgsty/silo/discussions/353#discussioncomment-19649744)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0131.svg">0131</a></td>
+<td><a href="https://github.com/dotansela">@dotansela</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>提出从 Kubernetes 上的 MinIO 迁移到 SILO 时的部署问题</span></summary>
+<div class="roster-panel" id="record-0131" role="region" aria-labelledby="record-title-0131">
+<div class="roster-panel-head">
+<strong id="record-title-0131">@dotansela · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">提出从 Kubernetes 上的 MinIO 迁移到 SILO 时的部署问题</p>
+
+**pgsty/silo**
+
+[社区讨论 pgsty/silo#368](https://github.com/pgsty/silo/discussions/368)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0132.svg">0132</a></td>
+<td><a href="https://github.com/jdfesa">@jdfesa</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>为 Kubernetes 用户解释 Helm 部署选择和迁移检查步骤</span></summary>
+<div class="roster-panel" id="record-0132" role="region" aria-labelledby="record-title-0132">
+<div class="roster-panel-head">
+<strong id="record-title-0132">@jdfesa · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">为 Kubernetes 用户解释 Helm 部署选择和迁移检查步骤</p>
+
+**pgsty/silo**
+
+[讨论回复 pgsty/silo#368](https://github.com/pgsty/silo/discussions/368#discussioncomment-20037117)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0134.svg">0134</a></td>
+<td><a href="https://github.com/Ankurmpkp">@Ankurmpkp</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>询问移除首个存储池对配置和 IAM 数据的影响</span></summary>
+<div class="roster-panel" id="record-0134" role="region" aria-labelledby="record-title-0134">
+<div class="roster-panel-head">
+<strong id="record-title-0134">@Ankurmpkp · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">询问移除首个存储池对配置和 IAM 数据的影响</p>
+
+**pgsty/silo**
+
+[社区讨论 pgsty/silo#388](https://github.com/pgsty/silo/discussions/388)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0135.svg">0135</a></td>
+<td><a href="https://github.com/ctheship">@ctheship</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>报告从 11 月版滚动升级到 12 月版时遇到的版本检查限制</span></summary>
+<div class="roster-panel" id="record-0135" role="region" aria-labelledby="record-title-0135">
+<div class="roster-panel-head">
+<strong id="record-title-0135">@ctheship · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">报告从 11 月版滚动升级到 12 月版时遇到的版本检查限制</p>
+
+**pgsty/silo**
+
+已关闭 issue: [#389](https://github.com/pgsty/silo/issues/389)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0136.svg">0136</a></td>
+<td><a href="https://github.com/LF3551">@LF3551</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>讨论首个存储池退役时如何保留配置和 IAM 数据</span></summary>
+<div class="roster-panel" id="record-0136" role="region" aria-labelledby="record-title-0136">
+<div class="roster-panel-head">
+<strong id="record-title-0136">@LF3551 · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">讨论首个存储池退役时如何保留配置和 IAM 数据</p>
+
+**pgsty/silo**
+
+[讨论回复 pgsty/silo#388](https://github.com/pgsty/silo/discussions/388#discussioncomment-20236970)
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0137.svg">0137</a></td>
+<td><a href="https://github.com/jerryliau">@jerryliau</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>报告存储池退役时反复处理同一用量缓存、无法结束的问题</span></summary>
+<div class="roster-panel" id="record-0137" role="region" aria-labelledby="record-title-0137">
+<div class="roster-panel-head">
+<strong id="record-title-0137">@jerryliau · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">报告存储池退役时反复处理同一用量缓存、无法结束的问题</p>
+
+**pgsty/silo**
+
+已关闭 issue: [#390](https://github.com/pgsty/silo/issues/390)
+
+[#408](https://github.com/pgsty/silo/pull/408) 修复了这个问题，退役时跳过各纠删集的本地缓存。
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0138.svg">0138</a></td>
+<td><a href="https://github.com/pruiz">@pruiz</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>报告重复 DELETE 可能导致待复制的删除标记丢失</span></summary>
+<div class="roster-panel" id="record-0138" role="region" aria-labelledby="record-title-0138">
+<div class="roster-panel-head">
+<strong id="record-title-0138">@pruiz · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">报告重复 DELETE 可能导致待复制的删除标记丢失</p>
+
+**pgsty/silo**
+
+已关闭 issue: [#391](https://github.com/pgsty/silo/issues/391)
+
+[修复提交](https://github.com/pgsty/silo/commit/df15f57007f116f3cc9964adbc0923f3d89d0b1a) 保留了等待复制的删除标记。
+
+</div></div></details></td>
+</tr>
+<tr>
+<td><a href="/cards/zh/0141.svg">0141</a></td>
+<td><a href="https://github.com/mimicria">@mimicria</a></td>
+<td><details class="roster-entry">
+<summary class="roster-summary"><span>建议 mcli diff 支持校验和比对，并反馈镜像后的时间戳差异</span></summary>
+<div class="roster-panel" id="record-0141" role="region" aria-labelledby="record-title-0141">
+<div class="roster-panel-head">
+<strong id="record-title-0141">@mimicria · 贡献记录</strong>
+<button type="button" class="roster-close" aria-label="关闭记录" hidden>×</button>
+</div>
+<div class="roster-panel-body">
+<p class="roster-full-summary">建议 mcli diff 支持校验和比对，并反馈镜像后的时间戳差异</p>
+
+**pgsty/silo**
+
+未关闭 issue: [#402](https://github.com/pgsty/silo/issues/402)
+
+</div></div></details></td>
+</tr>
 </tbody></table>
 
 ## 统计范围 {#audit-scope}
 
-下表统计公开仓库各状态的全部 issue 和 PR，含自动化账号。 其中有 96 位公开 issue 或 PR 作者。名册另计私有 PR 1 个，并保留官网、历史文档和安全报告的既有致谢。
+下表统计公开仓库各状态的全部 issue 和 PR，含自动化账号。 其中有 103 位公开 issue 或 PR 作者。名册另计私有 PR 1 个，并保留官网、历史文档和安全报告的既有致谢。
 
 | 仓库                                                            |   Issue |      PR | 核对日期   |
 | :-------------------------------------------------------------- | ------: | ------: | :--------- |
-| [pgsty/silo](https://github.com/pgsty/silo)                     |     197 |     183 | 2026-12-07 |
-| [pgsty/silo-console](https://github.com/pgsty/silo-console)     |      49 |      55 | 2026-12-07 |
-| [pgsty/mc](https://github.com/pgsty/mc)                         |      49 |      44 | 2026-12-07 |
-| [pgsty/silo-pkg](https://github.com/pgsty/silo-pkg)             |       1 |      16 | 2026-12-07 |
-| [pgsty/silo-go](https://github.com/pgsty/silo-go)               |       0 |       0 | 2026-12-07 |
-| [pgsty/kes](https://github.com/pgsty/kes)                       |       0 |       2 | 2026-12-07 |
-| [pgsty/silo.pgsty.com](https://github.com/pgsty/silo.pgsty.com) |       2 |      62 | 2026-12-07 |
-| [pgsty/minio-docs](https://github.com/pgsty/minio-docs)         |       0 |       1 | 2026-12-07 |
-| **合计**                                                        | **298** | **363** |            |
+| [pgsty/silo](https://github.com/pgsty/silo)                     |     213 |     209 | 2026-12-16 |
+| [pgsty/silo-console](https://github.com/pgsty/silo-console)     |      49 |      55 | 2026-12-16 |
+| [pgsty/mc](https://github.com/pgsty/mc)                         |     143 |      53 | 2026-12-16 |
+| [pgsty/silo-pkg](https://github.com/pgsty/silo-pkg)             |       1 |      16 | 2026-12-16 |
+| [pgsty/silo-go](https://github.com/pgsty/silo-go)               |       0 |       0 | 2026-12-16 |
+| [pgsty/kes](https://github.com/pgsty/kes)                       |       0 |       2 | 2026-12-16 |
+| [pgsty/silo.pgsty.com](https://github.com/pgsty/silo.pgsty.com) |       2 |      63 | 2026-12-16 |
+| [pgsty/minio-docs](https://github.com/pgsty/minio-docs)         |       0 |       1 | 2026-12-16 |
+| **合计**                                                        | **408** | **399** |            |
 {.wide .expand}
 
 ## 维护者记录 {#maintainer-record}
 
 > [!DETAILS] @Vonng — 完整 issue / PR 记录
 >
-> 已合并 PR: [pgsty/silo#44](https://github.com/pgsty/silo/pull/44), [pgsty/silo#45](https://github.com/pgsty/silo/pull/45), [pgsty/silo#56](https://github.com/pgsty/silo/pull/56), [pgsty/silo#66](https://github.com/pgsty/silo/pull/66), [pgsty/silo#69](https://github.com/pgsty/silo/pull/69), [pgsty/silo#70](https://github.com/pgsty/silo/pull/70), [pgsty/silo#72](https://github.com/pgsty/silo/pull/72), [pgsty/silo#73](https://github.com/pgsty/silo/pull/73), [pgsty/silo#74](https://github.com/pgsty/silo/pull/74), [pgsty/silo#80](https://github.com/pgsty/silo/pull/80), [pgsty/silo#81](https://github.com/pgsty/silo/pull/81), [pgsty/silo#85](https://github.com/pgsty/silo/pull/85), [pgsty/silo#86](https://github.com/pgsty/silo/pull/86), [pgsty/silo#87](https://github.com/pgsty/silo/pull/87), [pgsty/silo#88](https://github.com/pgsty/silo/pull/88), [pgsty/silo#89](https://github.com/pgsty/silo/pull/89), [pgsty/silo#90](https://github.com/pgsty/silo/pull/90), [pgsty/silo#91](https://github.com/pgsty/silo/pull/91), [pgsty/silo#92](https://github.com/pgsty/silo/pull/92), [pgsty/silo#93](https://github.com/pgsty/silo/pull/93), [pgsty/silo#94](https://github.com/pgsty/silo/pull/94), [pgsty/silo#95](https://github.com/pgsty/silo/pull/95), [pgsty/silo#96](https://github.com/pgsty/silo/pull/96), [pgsty/silo#97](https://github.com/pgsty/silo/pull/97), [pgsty/silo#98](https://github.com/pgsty/silo/pull/98), [pgsty/silo#101](https://github.com/pgsty/silo/pull/101), [pgsty/silo#103](https://github.com/pgsty/silo/pull/103), [pgsty/silo#104](https://github.com/pgsty/silo/pull/104), [pgsty/silo#121](https://github.com/pgsty/silo/pull/121), [pgsty/silo#122](https://github.com/pgsty/silo/pull/122), [pgsty/silo#123](https://github.com/pgsty/silo/pull/123), [pgsty/silo#124](https://github.com/pgsty/silo/pull/124), [pgsty/silo#126](https://github.com/pgsty/silo/pull/126), [pgsty/silo#127](https://github.com/pgsty/silo/pull/127), [pgsty/silo#128](https://github.com/pgsty/silo/pull/128), [pgsty/silo#129](https://github.com/pgsty/silo/pull/129), [pgsty/silo#130](https://github.com/pgsty/silo/pull/130), [pgsty/silo#131](https://github.com/pgsty/silo/pull/131), [pgsty/silo#134](https://github.com/pgsty/silo/pull/134), [pgsty/silo#135](https://github.com/pgsty/silo/pull/135), [pgsty/silo#138](https://github.com/pgsty/silo/pull/138), [pgsty/silo#140](https://github.com/pgsty/silo/pull/140), [pgsty/silo#142](https://github.com/pgsty/silo/pull/142), [pgsty/silo#143](https://github.com/pgsty/silo/pull/143), [pgsty/silo#145](https://github.com/pgsty/silo/pull/145), [pgsty/silo#146](https://github.com/pgsty/silo/pull/146), [pgsty/silo#149](https://github.com/pgsty/silo/pull/149), [pgsty/silo#156](https://github.com/pgsty/silo/pull/156), [pgsty/silo#157](https://github.com/pgsty/silo/pull/157), [pgsty/silo#159](https://github.com/pgsty/silo/pull/159), [pgsty/silo#161](https://github.com/pgsty/silo/pull/161), [pgsty/silo#162](https://github.com/pgsty/silo/pull/162), [pgsty/silo#163](https://github.com/pgsty/silo/pull/163), [pgsty/silo#164](https://github.com/pgsty/silo/pull/164), [pgsty/silo#173](https://github.com/pgsty/silo/pull/173), [pgsty/silo#174](https://github.com/pgsty/silo/pull/174), [pgsty/silo#175](https://github.com/pgsty/silo/pull/175), [pgsty/silo#177](https://github.com/pgsty/silo/pull/177), [pgsty/silo#178](https://github.com/pgsty/silo/pull/178), [pgsty/silo#179](https://github.com/pgsty/silo/pull/179), [pgsty/silo#180](https://github.com/pgsty/silo/pull/180), [pgsty/silo#181](https://github.com/pgsty/silo/pull/181), [pgsty/silo#182](https://github.com/pgsty/silo/pull/182), [pgsty/silo#188](https://github.com/pgsty/silo/pull/188), [pgsty/silo#189](https://github.com/pgsty/silo/pull/189), [pgsty/silo#190](https://github.com/pgsty/silo/pull/190), [pgsty/silo#191](https://github.com/pgsty/silo/pull/191), [pgsty/silo#192](https://github.com/pgsty/silo/pull/192), [pgsty/silo#193](https://github.com/pgsty/silo/pull/193), [pgsty/silo#194](https://github.com/pgsty/silo/pull/194), [pgsty/silo#196](https://github.com/pgsty/silo/pull/196), [pgsty/silo#205](https://github.com/pgsty/silo/pull/205), [pgsty/silo#206](https://github.com/pgsty/silo/pull/206), [pgsty/silo#207](https://github.com/pgsty/silo/pull/207), [pgsty/silo#208](https://github.com/pgsty/silo/pull/208), [pgsty/silo#209](https://github.com/pgsty/silo/pull/209), [pgsty/silo#211](https://github.com/pgsty/silo/pull/211), [pgsty/silo#212](https://github.com/pgsty/silo/pull/212), [pgsty/silo#213](https://github.com/pgsty/silo/pull/213), [pgsty/silo#214](https://github.com/pgsty/silo/pull/214), [pgsty/silo#216](https://github.com/pgsty/silo/pull/216), [pgsty/silo#234](https://github.com/pgsty/silo/pull/234), [pgsty/silo#235](https://github.com/pgsty/silo/pull/235), [pgsty/silo#237](https://github.com/pgsty/silo/pull/237), [pgsty/silo#238](https://github.com/pgsty/silo/pull/238), [pgsty/silo#239](https://github.com/pgsty/silo/pull/239), [pgsty/silo#242](https://github.com/pgsty/silo/pull/242), [pgsty/silo#243](https://github.com/pgsty/silo/pull/243), [pgsty/silo#244](https://github.com/pgsty/silo/pull/244), [pgsty/silo#258](https://github.com/pgsty/silo/pull/258), [pgsty/silo#267](https://github.com/pgsty/silo/pull/267), [pgsty/silo#276](https://github.com/pgsty/silo/pull/276), [pgsty/silo#295](https://github.com/pgsty/silo/pull/295), [pgsty/silo#328](https://github.com/pgsty/silo/pull/328), [pgsty/silo#329](https://github.com/pgsty/silo/pull/329), [pgsty/silo#330](https://github.com/pgsty/silo/pull/330), [pgsty/silo#331](https://github.com/pgsty/silo/pull/331), [pgsty/silo#332](https://github.com/pgsty/silo/pull/332), [pgsty/silo#333](https://github.com/pgsty/silo/pull/333), [pgsty/silo#357](https://github.com/pgsty/silo/pull/357), [pgsty/silo#358](https://github.com/pgsty/silo/pull/358), [pgsty/silo#359](https://github.com/pgsty/silo/pull/359), [pgsty/silo#362](https://github.com/pgsty/silo/pull/362), [pgsty/silo#371](https://github.com/pgsty/silo/pull/371), [pgsty/silo#372](https://github.com/pgsty/silo/pull/372), [pgsty/silo#374](https://github.com/pgsty/silo/pull/374), [pgsty/silo#375](https://github.com/pgsty/silo/pull/375), [pgsty/silo#376](https://github.com/pgsty/silo/pull/376), [pgsty/silo#377](https://github.com/pgsty/silo/pull/377), [pgsty/silo#378](https://github.com/pgsty/silo/pull/378), [pgsty/silo#379](https://github.com/pgsty/silo/pull/379), [pgsty/silo#380](https://github.com/pgsty/silo/pull/380), [pgsty/silo#381](https://github.com/pgsty/silo/pull/381), [pgsty/silo#384](https://github.com/pgsty/silo/pull/384), [pgsty/silo#385](https://github.com/pgsty/silo/pull/385), [pgsty/silo#387](https://github.com/pgsty/silo/pull/387)
+> 已合并 PR: [pgsty/silo#44](https://github.com/pgsty/silo/pull/44), [pgsty/silo#45](https://github.com/pgsty/silo/pull/45), [pgsty/silo#56](https://github.com/pgsty/silo/pull/56), [pgsty/silo#66](https://github.com/pgsty/silo/pull/66), [pgsty/silo#69](https://github.com/pgsty/silo/pull/69), [pgsty/silo#70](https://github.com/pgsty/silo/pull/70), [pgsty/silo#72](https://github.com/pgsty/silo/pull/72), [pgsty/silo#73](https://github.com/pgsty/silo/pull/73), [pgsty/silo#74](https://github.com/pgsty/silo/pull/74), [pgsty/silo#80](https://github.com/pgsty/silo/pull/80), [pgsty/silo#81](https://github.com/pgsty/silo/pull/81), [pgsty/silo#85](https://github.com/pgsty/silo/pull/85), [pgsty/silo#86](https://github.com/pgsty/silo/pull/86), [pgsty/silo#87](https://github.com/pgsty/silo/pull/87), [pgsty/silo#88](https://github.com/pgsty/silo/pull/88), [pgsty/silo#89](https://github.com/pgsty/silo/pull/89), [pgsty/silo#90](https://github.com/pgsty/silo/pull/90), [pgsty/silo#91](https://github.com/pgsty/silo/pull/91), [pgsty/silo#92](https://github.com/pgsty/silo/pull/92), [pgsty/silo#93](https://github.com/pgsty/silo/pull/93), [pgsty/silo#94](https://github.com/pgsty/silo/pull/94), [pgsty/silo#95](https://github.com/pgsty/silo/pull/95), [pgsty/silo#96](https://github.com/pgsty/silo/pull/96), [pgsty/silo#97](https://github.com/pgsty/silo/pull/97), [pgsty/silo#98](https://github.com/pgsty/silo/pull/98), [pgsty/silo#101](https://github.com/pgsty/silo/pull/101), [pgsty/silo#103](https://github.com/pgsty/silo/pull/103), [pgsty/silo#104](https://github.com/pgsty/silo/pull/104), [pgsty/silo#121](https://github.com/pgsty/silo/pull/121), [pgsty/silo#122](https://github.com/pgsty/silo/pull/122), [pgsty/silo#123](https://github.com/pgsty/silo/pull/123), [pgsty/silo#124](https://github.com/pgsty/silo/pull/124), [pgsty/silo#126](https://github.com/pgsty/silo/pull/126), [pgsty/silo#127](https://github.com/pgsty/silo/pull/127), [pgsty/silo#128](https://github.com/pgsty/silo/pull/128), [pgsty/silo#129](https://github.com/pgsty/silo/pull/129), [pgsty/silo#130](https://github.com/pgsty/silo/pull/130), [pgsty/silo#131](https://github.com/pgsty/silo/pull/131), [pgsty/silo#134](https://github.com/pgsty/silo/pull/134), [pgsty/silo#135](https://github.com/pgsty/silo/pull/135), [pgsty/silo#138](https://github.com/pgsty/silo/pull/138), [pgsty/silo#140](https://github.com/pgsty/silo/pull/140), [pgsty/silo#142](https://github.com/pgsty/silo/pull/142), [pgsty/silo#143](https://github.com/pgsty/silo/pull/143), [pgsty/silo#145](https://github.com/pgsty/silo/pull/145), [pgsty/silo#146](https://github.com/pgsty/silo/pull/146), [pgsty/silo#149](https://github.com/pgsty/silo/pull/149), [pgsty/silo#156](https://github.com/pgsty/silo/pull/156), [pgsty/silo#157](https://github.com/pgsty/silo/pull/157), [pgsty/silo#159](https://github.com/pgsty/silo/pull/159), [pgsty/silo#161](https://github.com/pgsty/silo/pull/161), [pgsty/silo#162](https://github.com/pgsty/silo/pull/162), [pgsty/silo#163](https://github.com/pgsty/silo/pull/163), [pgsty/silo#164](https://github.com/pgsty/silo/pull/164), [pgsty/silo#173](https://github.com/pgsty/silo/pull/173), [pgsty/silo#174](https://github.com/pgsty/silo/pull/174), [pgsty/silo#175](https://github.com/pgsty/silo/pull/175), [pgsty/silo#177](https://github.com/pgsty/silo/pull/177), [pgsty/silo#178](https://github.com/pgsty/silo/pull/178), [pgsty/silo#179](https://github.com/pgsty/silo/pull/179), [pgsty/silo#180](https://github.com/pgsty/silo/pull/180), [pgsty/silo#181](https://github.com/pgsty/silo/pull/181), [pgsty/silo#182](https://github.com/pgsty/silo/pull/182), [pgsty/silo#188](https://github.com/pgsty/silo/pull/188), [pgsty/silo#189](https://github.com/pgsty/silo/pull/189), [pgsty/silo#190](https://github.com/pgsty/silo/pull/190), [pgsty/silo#191](https://github.com/pgsty/silo/pull/191), [pgsty/silo#192](https://github.com/pgsty/silo/pull/192), [pgsty/silo#193](https://github.com/pgsty/silo/pull/193), [pgsty/silo#194](https://github.com/pgsty/silo/pull/194), [pgsty/silo#196](https://github.com/pgsty/silo/pull/196), [pgsty/silo#205](https://github.com/pgsty/silo/pull/205), [pgsty/silo#206](https://github.com/pgsty/silo/pull/206), [pgsty/silo#207](https://github.com/pgsty/silo/pull/207), [pgsty/silo#208](https://github.com/pgsty/silo/pull/208), [pgsty/silo#209](https://github.com/pgsty/silo/pull/209), [pgsty/silo#211](https://github.com/pgsty/silo/pull/211), [pgsty/silo#212](https://github.com/pgsty/silo/pull/212), [pgsty/silo#213](https://github.com/pgsty/silo/pull/213), [pgsty/silo#214](https://github.com/pgsty/silo/pull/214), [pgsty/silo#216](https://github.com/pgsty/silo/pull/216), [pgsty/silo#234](https://github.com/pgsty/silo/pull/234), [pgsty/silo#235](https://github.com/pgsty/silo/pull/235), [pgsty/silo#237](https://github.com/pgsty/silo/pull/237), [pgsty/silo#238](https://github.com/pgsty/silo/pull/238), [pgsty/silo#239](https://github.com/pgsty/silo/pull/239), [pgsty/silo#242](https://github.com/pgsty/silo/pull/242), [pgsty/silo#243](https://github.com/pgsty/silo/pull/243), [pgsty/silo#244](https://github.com/pgsty/silo/pull/244), [pgsty/silo#258](https://github.com/pgsty/silo/pull/258), [pgsty/silo#267](https://github.com/pgsty/silo/pull/267), [pgsty/silo#276](https://github.com/pgsty/silo/pull/276), [pgsty/silo#295](https://github.com/pgsty/silo/pull/295), [pgsty/silo#328](https://github.com/pgsty/silo/pull/328), [pgsty/silo#329](https://github.com/pgsty/silo/pull/329), [pgsty/silo#330](https://github.com/pgsty/silo/pull/330), [pgsty/silo#331](https://github.com/pgsty/silo/pull/331), [pgsty/silo#332](https://github.com/pgsty/silo/pull/332), [pgsty/silo#333](https://github.com/pgsty/silo/pull/333), [pgsty/silo#357](https://github.com/pgsty/silo/pull/357), [pgsty/silo#358](https://github.com/pgsty/silo/pull/358), [pgsty/silo#359](https://github.com/pgsty/silo/pull/359), [pgsty/silo#362](https://github.com/pgsty/silo/pull/362), [pgsty/silo#371](https://github.com/pgsty/silo/pull/371), [pgsty/silo#372](https://github.com/pgsty/silo/pull/372), [pgsty/silo#374](https://github.com/pgsty/silo/pull/374), [pgsty/silo#375](https://github.com/pgsty/silo/pull/375), [pgsty/silo#376](https://github.com/pgsty/silo/pull/376), [pgsty/silo#377](https://github.com/pgsty/silo/pull/377), [pgsty/silo#378](https://github.com/pgsty/silo/pull/378), [pgsty/silo#379](https://github.com/pgsty/silo/pull/379), [pgsty/silo#380](https://github.com/pgsty/silo/pull/380), [pgsty/silo#381](https://github.com/pgsty/silo/pull/381), [pgsty/silo#384](https://github.com/pgsty/silo/pull/384), [pgsty/silo#385](https://github.com/pgsty/silo/pull/385), [pgsty/silo#387](https://github.com/pgsty/silo/pull/387), [pgsty/silo#392](https://github.com/pgsty/silo/pull/392), [pgsty/silo#393](https://github.com/pgsty/silo/pull/393), [pgsty/silo#394](https://github.com/pgsty/silo/pull/394), [pgsty/silo#395](https://github.com/pgsty/silo/pull/395), [pgsty/silo#396](https://github.com/pgsty/silo/pull/396), [pgsty/silo#398](https://github.com/pgsty/silo/pull/398), [pgsty/silo#401](https://github.com/pgsty/silo/pull/401), [pgsty/silo#404](https://github.com/pgsty/silo/pull/404), [pgsty/silo#405](https://github.com/pgsty/silo/pull/405), [pgsty/silo#406](https://github.com/pgsty/silo/pull/406), [pgsty/silo#407](https://github.com/pgsty/silo/pull/407), [pgsty/silo#408](https://github.com/pgsty/silo/pull/408), [pgsty/silo#409](https://github.com/pgsty/silo/pull/409), [pgsty/silo#414](https://github.com/pgsty/silo/pull/414), [pgsty/silo#417](https://github.com/pgsty/silo/pull/417), [pgsty/silo#419](https://github.com/pgsty/silo/pull/419), [pgsty/silo#420](https://github.com/pgsty/silo/pull/420), [pgsty/silo#423](https://github.com/pgsty/silo/pull/423), [pgsty/silo#425](https://github.com/pgsty/silo/pull/425), [pgsty/silo#426](https://github.com/pgsty/silo/pull/426), [pgsty/silo#427](https://github.com/pgsty/silo/pull/427), [pgsty/silo#430](https://github.com/pgsty/silo/pull/430)
 >
 > 未直接合并的已关闭 PR: [pgsty/silo#155](https://github.com/pgsty/silo/pull/155), [pgsty/silo#195](https://github.com/pgsty/silo/pull/195)
 >
-> 已关闭 issue: [pgsty/silo#22](https://github.com/pgsty/silo/issues/22), [pgsty/silo#23](https://github.com/pgsty/silo/issues/23), [pgsty/silo#24](https://github.com/pgsty/silo/issues/24), [pgsty/silo#25](https://github.com/pgsty/silo/issues/25), [pgsty/silo#26](https://github.com/pgsty/silo/issues/26), [pgsty/silo#27](https://github.com/pgsty/silo/issues/27), [pgsty/silo#28](https://github.com/pgsty/silo/issues/28), [pgsty/silo#46](https://github.com/pgsty/silo/issues/46), [pgsty/silo#47](https://github.com/pgsty/silo/issues/47), [pgsty/silo#48](https://github.com/pgsty/silo/issues/48), [pgsty/silo#49](https://github.com/pgsty/silo/issues/49), [pgsty/silo#50](https://github.com/pgsty/silo/issues/50), [pgsty/silo#52](https://github.com/pgsty/silo/issues/52), [pgsty/silo#53](https://github.com/pgsty/silo/issues/53), [pgsty/silo#55](https://github.com/pgsty/silo/issues/55), [pgsty/silo#63](https://github.com/pgsty/silo/issues/63), [pgsty/silo#64](https://github.com/pgsty/silo/issues/64), [pgsty/silo#65](https://github.com/pgsty/silo/issues/65), [pgsty/silo#67](https://github.com/pgsty/silo/issues/67), [pgsty/silo#68](https://github.com/pgsty/silo/issues/68), [pgsty/silo#75](https://github.com/pgsty/silo/issues/75), [pgsty/silo#76](https://github.com/pgsty/silo/issues/76), [pgsty/silo#77](https://github.com/pgsty/silo/issues/77), [pgsty/silo#78](https://github.com/pgsty/silo/issues/78), [pgsty/silo#82](https://github.com/pgsty/silo/issues/82), [pgsty/silo#83](https://github.com/pgsty/silo/issues/83), [pgsty/silo#84](https://github.com/pgsty/silo/issues/84), [pgsty/silo#99](https://github.com/pgsty/silo/issues/99), [pgsty/silo#100](https://github.com/pgsty/silo/issues/100), [pgsty/silo#102](https://github.com/pgsty/silo/issues/102), [pgsty/silo#105](https://github.com/pgsty/silo/issues/105), [pgsty/silo#109](https://github.com/pgsty/silo/issues/109), [pgsty/silo#110](https://github.com/pgsty/silo/issues/110), [pgsty/silo#111](https://github.com/pgsty/silo/issues/111), [pgsty/silo#112](https://github.com/pgsty/silo/issues/112), [pgsty/silo#113](https://github.com/pgsty/silo/issues/113), [pgsty/silo#114](https://github.com/pgsty/silo/issues/114), [pgsty/silo#115](https://github.com/pgsty/silo/issues/115), [pgsty/silo#116](https://github.com/pgsty/silo/issues/116), [pgsty/silo#117](https://github.com/pgsty/silo/issues/117), [pgsty/silo#118](https://github.com/pgsty/silo/issues/118), [pgsty/silo#119](https://github.com/pgsty/silo/issues/119), [pgsty/silo#120](https://github.com/pgsty/silo/issues/120), [pgsty/silo#133](https://github.com/pgsty/silo/issues/133), [pgsty/silo#136](https://github.com/pgsty/silo/issues/136), [pgsty/silo#137](https://github.com/pgsty/silo/issues/137), [pgsty/silo#139](https://github.com/pgsty/silo/issues/139), [pgsty/silo#141](https://github.com/pgsty/silo/issues/141), [pgsty/silo#144](https://github.com/pgsty/silo/issues/144), [pgsty/silo#147](https://github.com/pgsty/silo/issues/147), [pgsty/silo#148](https://github.com/pgsty/silo/issues/148), [pgsty/silo#158](https://github.com/pgsty/silo/issues/158), [pgsty/silo#165](https://github.com/pgsty/silo/issues/165), [pgsty/silo#166](https://github.com/pgsty/silo/issues/166), [pgsty/silo#167](https://github.com/pgsty/silo/issues/167), [pgsty/silo#168](https://github.com/pgsty/silo/issues/168), [pgsty/silo#169](https://github.com/pgsty/silo/issues/169), [pgsty/silo#170](https://github.com/pgsty/silo/issues/170), [pgsty/silo#171](https://github.com/pgsty/silo/issues/171), [pgsty/silo#199](https://github.com/pgsty/silo/issues/199), [pgsty/silo#200](https://github.com/pgsty/silo/issues/200), [pgsty/silo#201](https://github.com/pgsty/silo/issues/201), [pgsty/silo#202](https://github.com/pgsty/silo/issues/202), [pgsty/silo#203](https://github.com/pgsty/silo/issues/203), [pgsty/silo#204](https://github.com/pgsty/silo/issues/204), [pgsty/silo#218](https://github.com/pgsty/silo/issues/218), [pgsty/silo#246](https://github.com/pgsty/silo/issues/246), [pgsty/silo#284](https://github.com/pgsty/silo/issues/284), [pgsty/silo#297](https://github.com/pgsty/silo/issues/297), [pgsty/silo#298](https://github.com/pgsty/silo/issues/298), [pgsty/silo#299](https://github.com/pgsty/silo/issues/299), [pgsty/silo#300](https://github.com/pgsty/silo/issues/300), [pgsty/silo#301](https://github.com/pgsty/silo/issues/301), [pgsty/silo#302](https://github.com/pgsty/silo/issues/302), [pgsty/silo#303](https://github.com/pgsty/silo/issues/303), [pgsty/silo#304](https://github.com/pgsty/silo/issues/304), [pgsty/silo#305](https://github.com/pgsty/silo/issues/305), [pgsty/silo#306](https://github.com/pgsty/silo/issues/306), [pgsty/silo#307](https://github.com/pgsty/silo/issues/307), [pgsty/silo#308](https://github.com/pgsty/silo/issues/308), [pgsty/silo#309](https://github.com/pgsty/silo/issues/309), [pgsty/silo#310](https://github.com/pgsty/silo/issues/310), [pgsty/silo#311](https://github.com/pgsty/silo/issues/311), [pgsty/silo#312](https://github.com/pgsty/silo/issues/312), [pgsty/silo#313](https://github.com/pgsty/silo/issues/313), [pgsty/silo#314](https://github.com/pgsty/silo/issues/314), [pgsty/silo#315](https://github.com/pgsty/silo/issues/315), [pgsty/silo#316](https://github.com/pgsty/silo/issues/316), [pgsty/silo#317](https://github.com/pgsty/silo/issues/317), [pgsty/silo#318](https://github.com/pgsty/silo/issues/318), [pgsty/silo#319](https://github.com/pgsty/silo/issues/319), [pgsty/silo#320](https://github.com/pgsty/silo/issues/320), [pgsty/silo#321](https://github.com/pgsty/silo/issues/321), [pgsty/silo#322](https://github.com/pgsty/silo/issues/322), [pgsty/silo#323](https://github.com/pgsty/silo/issues/323), [pgsty/silo#324](https://github.com/pgsty/silo/issues/324), [pgsty/silo#325](https://github.com/pgsty/silo/issues/325), [pgsty/silo#326](https://github.com/pgsty/silo/issues/326), [pgsty/silo#327](https://github.com/pgsty/silo/issues/327), [pgsty/silo#336](https://github.com/pgsty/silo/issues/336), [pgsty/silo#337](https://github.com/pgsty/silo/issues/337), [pgsty/silo#338](https://github.com/pgsty/silo/issues/338), [pgsty/silo#339](https://github.com/pgsty/silo/issues/339), [pgsty/silo#340](https://github.com/pgsty/silo/issues/340), [pgsty/silo#341](https://github.com/pgsty/silo/issues/341), [pgsty/silo#342](https://github.com/pgsty/silo/issues/342), [pgsty/silo#343](https://github.com/pgsty/silo/issues/343), [pgsty/silo#344](https://github.com/pgsty/silo/issues/344), [pgsty/silo#345](https://github.com/pgsty/silo/issues/345), [pgsty/silo#346](https://github.com/pgsty/silo/issues/346), [pgsty/silo#347](https://github.com/pgsty/silo/issues/347), [pgsty/silo#348](https://github.com/pgsty/silo/issues/348), [pgsty/silo#386](https://github.com/pgsty/silo/issues/386)
+> 已关闭 issue: [pgsty/silo#22](https://github.com/pgsty/silo/issues/22), [pgsty/silo#23](https://github.com/pgsty/silo/issues/23), [pgsty/silo#24](https://github.com/pgsty/silo/issues/24), [pgsty/silo#25](https://github.com/pgsty/silo/issues/25), [pgsty/silo#26](https://github.com/pgsty/silo/issues/26), [pgsty/silo#27](https://github.com/pgsty/silo/issues/27), [pgsty/silo#28](https://github.com/pgsty/silo/issues/28), [pgsty/silo#46](https://github.com/pgsty/silo/issues/46), [pgsty/silo#47](https://github.com/pgsty/silo/issues/47), [pgsty/silo#48](https://github.com/pgsty/silo/issues/48), [pgsty/silo#49](https://github.com/pgsty/silo/issues/49), [pgsty/silo#50](https://github.com/pgsty/silo/issues/50), [pgsty/silo#52](https://github.com/pgsty/silo/issues/52), [pgsty/silo#53](https://github.com/pgsty/silo/issues/53), [pgsty/silo#55](https://github.com/pgsty/silo/issues/55), [pgsty/silo#63](https://github.com/pgsty/silo/issues/63), [pgsty/silo#64](https://github.com/pgsty/silo/issues/64), [pgsty/silo#65](https://github.com/pgsty/silo/issues/65), [pgsty/silo#67](https://github.com/pgsty/silo/issues/67), [pgsty/silo#68](https://github.com/pgsty/silo/issues/68), [pgsty/silo#75](https://github.com/pgsty/silo/issues/75), [pgsty/silo#76](https://github.com/pgsty/silo/issues/76), [pgsty/silo#77](https://github.com/pgsty/silo/issues/77), [pgsty/silo#78](https://github.com/pgsty/silo/issues/78), [pgsty/silo#82](https://github.com/pgsty/silo/issues/82), [pgsty/silo#83](https://github.com/pgsty/silo/issues/83), [pgsty/silo#84](https://github.com/pgsty/silo/issues/84), [pgsty/silo#99](https://github.com/pgsty/silo/issues/99), [pgsty/silo#100](https://github.com/pgsty/silo/issues/100), [pgsty/silo#102](https://github.com/pgsty/silo/issues/102), [pgsty/silo#105](https://github.com/pgsty/silo/issues/105), [pgsty/silo#109](https://github.com/pgsty/silo/issues/109), [pgsty/silo#110](https://github.com/pgsty/silo/issues/110), [pgsty/silo#111](https://github.com/pgsty/silo/issues/111), [pgsty/silo#112](https://github.com/pgsty/silo/issues/112), [pgsty/silo#113](https://github.com/pgsty/silo/issues/113), [pgsty/silo#114](https://github.com/pgsty/silo/issues/114), [pgsty/silo#115](https://github.com/pgsty/silo/issues/115), [pgsty/silo#116](https://github.com/pgsty/silo/issues/116), [pgsty/silo#117](https://github.com/pgsty/silo/issues/117), [pgsty/silo#118](https://github.com/pgsty/silo/issues/118), [pgsty/silo#119](https://github.com/pgsty/silo/issues/119), [pgsty/silo#120](https://github.com/pgsty/silo/issues/120), [pgsty/silo#133](https://github.com/pgsty/silo/issues/133), [pgsty/silo#136](https://github.com/pgsty/silo/issues/136), [pgsty/silo#137](https://github.com/pgsty/silo/issues/137), [pgsty/silo#139](https://github.com/pgsty/silo/issues/139), [pgsty/silo#141](https://github.com/pgsty/silo/issues/141), [pgsty/silo#144](https://github.com/pgsty/silo/issues/144), [pgsty/silo#147](https://github.com/pgsty/silo/issues/147), [pgsty/silo#148](https://github.com/pgsty/silo/issues/148), [pgsty/silo#158](https://github.com/pgsty/silo/issues/158), [pgsty/silo#165](https://github.com/pgsty/silo/issues/165), [pgsty/silo#166](https://github.com/pgsty/silo/issues/166), [pgsty/silo#167](https://github.com/pgsty/silo/issues/167), [pgsty/silo#168](https://github.com/pgsty/silo/issues/168), [pgsty/silo#169](https://github.com/pgsty/silo/issues/169), [pgsty/silo#170](https://github.com/pgsty/silo/issues/170), [pgsty/silo#171](https://github.com/pgsty/silo/issues/171), [pgsty/silo#199](https://github.com/pgsty/silo/issues/199), [pgsty/silo#200](https://github.com/pgsty/silo/issues/200), [pgsty/silo#201](https://github.com/pgsty/silo/issues/201), [pgsty/silo#202](https://github.com/pgsty/silo/issues/202), [pgsty/silo#203](https://github.com/pgsty/silo/issues/203), [pgsty/silo#204](https://github.com/pgsty/silo/issues/204), [pgsty/silo#218](https://github.com/pgsty/silo/issues/218), [pgsty/silo#246](https://github.com/pgsty/silo/issues/246), [pgsty/silo#284](https://github.com/pgsty/silo/issues/284), [pgsty/silo#297](https://github.com/pgsty/silo/issues/297), [pgsty/silo#298](https://github.com/pgsty/silo/issues/298), [pgsty/silo#299](https://github.com/pgsty/silo/issues/299), [pgsty/silo#300](https://github.com/pgsty/silo/issues/300), [pgsty/silo#301](https://github.com/pgsty/silo/issues/301), [pgsty/silo#302](https://github.com/pgsty/silo/issues/302), [pgsty/silo#303](https://github.com/pgsty/silo/issues/303), [pgsty/silo#304](https://github.com/pgsty/silo/issues/304), [pgsty/silo#305](https://github.com/pgsty/silo/issues/305), [pgsty/silo#306](https://github.com/pgsty/silo/issues/306), [pgsty/silo#307](https://github.com/pgsty/silo/issues/307), [pgsty/silo#308](https://github.com/pgsty/silo/issues/308), [pgsty/silo#309](https://github.com/pgsty/silo/issues/309), [pgsty/silo#310](https://github.com/pgsty/silo/issues/310), [pgsty/silo#311](https://github.com/pgsty/silo/issues/311), [pgsty/silo#312](https://github.com/pgsty/silo/issues/312), [pgsty/silo#313](https://github.com/pgsty/silo/issues/313), [pgsty/silo#314](https://github.com/pgsty/silo/issues/314), [pgsty/silo#315](https://github.com/pgsty/silo/issues/315), [pgsty/silo#316](https://github.com/pgsty/silo/issues/316), [pgsty/silo#317](https://github.com/pgsty/silo/issues/317), [pgsty/silo#318](https://github.com/pgsty/silo/issues/318), [pgsty/silo#319](https://github.com/pgsty/silo/issues/319), [pgsty/silo#320](https://github.com/pgsty/silo/issues/320), [pgsty/silo#321](https://github.com/pgsty/silo/issues/321), [pgsty/silo#322](https://github.com/pgsty/silo/issues/322), [pgsty/silo#323](https://github.com/pgsty/silo/issues/323), [pgsty/silo#324](https://github.com/pgsty/silo/issues/324), [pgsty/silo#325](https://github.com/pgsty/silo/issues/325), [pgsty/silo#326](https://github.com/pgsty/silo/issues/326), [pgsty/silo#327](https://github.com/pgsty/silo/issues/327), [pgsty/silo#336](https://github.com/pgsty/silo/issues/336), [pgsty/silo#337](https://github.com/pgsty/silo/issues/337), [pgsty/silo#338](https://github.com/pgsty/silo/issues/338), [pgsty/silo#339](https://github.com/pgsty/silo/issues/339), [pgsty/silo#340](https://github.com/pgsty/silo/issues/340), [pgsty/silo#341](https://github.com/pgsty/silo/issues/341), [pgsty/silo#342](https://github.com/pgsty/silo/issues/342), [pgsty/silo#343](https://github.com/pgsty/silo/issues/343), [pgsty/silo#344](https://github.com/pgsty/silo/issues/344), [pgsty/silo#345](https://github.com/pgsty/silo/issues/345), [pgsty/silo#346](https://github.com/pgsty/silo/issues/346), [pgsty/silo#347](https://github.com/pgsty/silo/issues/347), [pgsty/silo#348](https://github.com/pgsty/silo/issues/348), [pgsty/silo#386](https://github.com/pgsty/silo/issues/386), [pgsty/silo#399](https://github.com/pgsty/silo/issues/399), [pgsty/silo#400](https://github.com/pgsty/silo/issues/400), [pgsty/silo#403](https://github.com/pgsty/silo/issues/403), [pgsty/silo#410](https://github.com/pgsty/silo/issues/410), [pgsty/silo#412](https://github.com/pgsty/silo/issues/412), [pgsty/silo#415](https://github.com/pgsty/silo/issues/415), [pgsty/silo#416](https://github.com/pgsty/silo/issues/416)
 >
-> 未关闭 issue: [pgsty/silo#217](https://github.com/pgsty/silo/issues/217), [pgsty/silo#349](https://github.com/pgsty/silo/issues/349)
+> 未关闭 issue: [pgsty/silo#217](https://github.com/pgsty/silo/issues/217), [pgsty/silo#349](https://github.com/pgsty/silo/issues/349), [pgsty/silo#411](https://github.com/pgsty/silo/issues/411), [pgsty/silo#418](https://github.com/pgsty/silo/issues/418), [pgsty/silo#421](https://github.com/pgsty/silo/issues/421), [pgsty/silo#422](https://github.com/pgsty/silo/issues/422), [pgsty/silo#424](https://github.com/pgsty/silo/issues/424)
 >
 > [提交 d4cd4b433](https://github.com/pgsty/silo/commit/d4cd4b433797e1cdcd2e46cc72df45b0897bdc0a)
 >
 > [评审 pgsty/silo#12](https://github.com/pgsty/silo/pull/12)
 >
 > [讨论 pgsty/silo#3](https://github.com/pgsty/silo/issues/3#issuecomment-4053740912)
+>
+> [社区讨论 pgsty/silo#16](https://github.com/pgsty/silo/discussions/16)
+>
+> [社区讨论 pgsty/silo#29](https://github.com/pgsty/silo/discussions/29)
+>
+> [社区讨论 pgsty/silo#54](https://github.com/pgsty/silo/discussions/54)
 >
 > 已合并 PR: [pgsty/silo-console#9](https://github.com/pgsty/silo-console/pull/9), [pgsty/silo-console#10](https://github.com/pgsty/silo-console/pull/10), [pgsty/silo-console#11](https://github.com/pgsty/silo-console/pull/11), [pgsty/silo-console#38](https://github.com/pgsty/silo-console/pull/38), [pgsty/silo-console#39](https://github.com/pgsty/silo-console/pull/39), [pgsty/silo-console#40](https://github.com/pgsty/silo-console/pull/40), [pgsty/silo-console#41](https://github.com/pgsty/silo-console/pull/41), [pgsty/silo-console#42](https://github.com/pgsty/silo-console/pull/42), [pgsty/silo-console#43](https://github.com/pgsty/silo-console/pull/43), [pgsty/silo-console#44](https://github.com/pgsty/silo-console/pull/44), [pgsty/silo-console#45](https://github.com/pgsty/silo-console/pull/45), [pgsty/silo-console#46](https://github.com/pgsty/silo-console/pull/46), [pgsty/silo-console#47](https://github.com/pgsty/silo-console/pull/47), [pgsty/silo-console#48](https://github.com/pgsty/silo-console/pull/48), [pgsty/silo-console#49](https://github.com/pgsty/silo-console/pull/49), [pgsty/silo-console#50](https://github.com/pgsty/silo-console/pull/50), [pgsty/silo-console#51](https://github.com/pgsty/silo-console/pull/51), [pgsty/silo-console#53](https://github.com/pgsty/silo-console/pull/53), [pgsty/silo-console#54](https://github.com/pgsty/silo-console/pull/54), [pgsty/silo-console#55](https://github.com/pgsty/silo-console/pull/55), [pgsty/silo-console#56](https://github.com/pgsty/silo-console/pull/56), [pgsty/silo-console#57](https://github.com/pgsty/silo-console/pull/57), [pgsty/silo-console#58](https://github.com/pgsty/silo-console/pull/58), [pgsty/silo-console#59](https://github.com/pgsty/silo-console/pull/59), [pgsty/silo-console#60](https://github.com/pgsty/silo-console/pull/60), [pgsty/silo-console#61](https://github.com/pgsty/silo-console/pull/61), [pgsty/silo-console#62](https://github.com/pgsty/silo-console/pull/62), [pgsty/silo-console#64](https://github.com/pgsty/silo-console/pull/64), [pgsty/silo-console#65](https://github.com/pgsty/silo-console/pull/65), [pgsty/silo-console#66](https://github.com/pgsty/silo-console/pull/66), [pgsty/silo-console#67](https://github.com/pgsty/silo-console/pull/67), [pgsty/silo-console#68](https://github.com/pgsty/silo-console/pull/68), [pgsty/silo-console#69](https://github.com/pgsty/silo-console/pull/69), [pgsty/silo-console#71](https://github.com/pgsty/silo-console/pull/71), [pgsty/silo-console#74](https://github.com/pgsty/silo-console/pull/74), [pgsty/silo-console#79](https://github.com/pgsty/silo-console/pull/79), [pgsty/silo-console#80](https://github.com/pgsty/silo-console/pull/80), [pgsty/silo-console#81](https://github.com/pgsty/silo-console/pull/81), [pgsty/silo-console#82](https://github.com/pgsty/silo-console/pull/82), [pgsty/silo-console#84](https://github.com/pgsty/silo-console/pull/84), [pgsty/silo-console#85](https://github.com/pgsty/silo-console/pull/85), [pgsty/silo-console#86](https://github.com/pgsty/silo-console/pull/86), [pgsty/silo-console#87](https://github.com/pgsty/silo-console/pull/87), [pgsty/silo-console#88](https://github.com/pgsty/silo-console/pull/88), [pgsty/silo-console#94](https://github.com/pgsty/silo-console/pull/94), [pgsty/silo-console#95](https://github.com/pgsty/silo-console/pull/95), [pgsty/silo-console#96](https://github.com/pgsty/silo-console/pull/96), [pgsty/silo-console#99](https://github.com/pgsty/silo-console/pull/99), [pgsty/silo-console#103](https://github.com/pgsty/silo-console/pull/103)
 >
@@ -2873,11 +3263,9 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 >
 > [讨论 pgsty/silo-console#2](https://github.com/pgsty/silo-console/issues/2#issuecomment-5191037686)
 >
-> 已合并 PR: [pgsty/mc#1](https://github.com/pgsty/mc/pull/1), [pgsty/mc#2](https://github.com/pgsty/mc/pull/2), [pgsty/mc#3](https://github.com/pgsty/mc/pull/3), [pgsty/mc#4](https://github.com/pgsty/mc/pull/4), [pgsty/mc#8](https://github.com/pgsty/mc/pull/8), [pgsty/mc#9](https://github.com/pgsty/mc/pull/9), [pgsty/mc#10](https://github.com/pgsty/mc/pull/10), [pgsty/mc#11](https://github.com/pgsty/mc/pull/11), [pgsty/mc#13](https://github.com/pgsty/mc/pull/13), [pgsty/mc#22](https://github.com/pgsty/mc/pull/22), [pgsty/mc#24](https://github.com/pgsty/mc/pull/24), [pgsty/mc#27](https://github.com/pgsty/mc/pull/27), [pgsty/mc#32](https://github.com/pgsty/mc/pull/32), [pgsty/mc#33](https://github.com/pgsty/mc/pull/33), [pgsty/mc#34](https://github.com/pgsty/mc/pull/34), [pgsty/mc#35](https://github.com/pgsty/mc/pull/35), [pgsty/mc#36](https://github.com/pgsty/mc/pull/36), [pgsty/mc#37](https://github.com/pgsty/mc/pull/37), [pgsty/mc#38](https://github.com/pgsty/mc/pull/38), [pgsty/mc#39](https://github.com/pgsty/mc/pull/39), [pgsty/mc#40](https://github.com/pgsty/mc/pull/40), [pgsty/mc#41](https://github.com/pgsty/mc/pull/41), [pgsty/mc#42](https://github.com/pgsty/mc/pull/42), [pgsty/mc#43](https://github.com/pgsty/mc/pull/43), [pgsty/mc#46](https://github.com/pgsty/mc/pull/46), [pgsty/mc#47](https://github.com/pgsty/mc/pull/47), [pgsty/mc#55](https://github.com/pgsty/mc/pull/55), [pgsty/mc#74](https://github.com/pgsty/mc/pull/74), [pgsty/mc#76](https://github.com/pgsty/mc/pull/76), [pgsty/mc#77](https://github.com/pgsty/mc/pull/77), [pgsty/mc#83](https://github.com/pgsty/mc/pull/83), [pgsty/mc#84](https://github.com/pgsty/mc/pull/84), [pgsty/mc#85](https://github.com/pgsty/mc/pull/85), [pgsty/mc#86](https://github.com/pgsty/mc/pull/86), [pgsty/mc#87](https://github.com/pgsty/mc/pull/87), [pgsty/mc#88](https://github.com/pgsty/mc/pull/88), [pgsty/mc#91](https://github.com/pgsty/mc/pull/91), [pgsty/mc#92](https://github.com/pgsty/mc/pull/92), [pgsty/mc#93](https://github.com/pgsty/mc/pull/93)
+> 已合并 PR: [pgsty/mc#1](https://github.com/pgsty/mc/pull/1), [pgsty/mc#2](https://github.com/pgsty/mc/pull/2), [pgsty/mc#3](https://github.com/pgsty/mc/pull/3), [pgsty/mc#4](https://github.com/pgsty/mc/pull/4), [pgsty/mc#8](https://github.com/pgsty/mc/pull/8), [pgsty/mc#9](https://github.com/pgsty/mc/pull/9), [pgsty/mc#10](https://github.com/pgsty/mc/pull/10), [pgsty/mc#11](https://github.com/pgsty/mc/pull/11), [pgsty/mc#13](https://github.com/pgsty/mc/pull/13), [pgsty/mc#22](https://github.com/pgsty/mc/pull/22), [pgsty/mc#24](https://github.com/pgsty/mc/pull/24), [pgsty/mc#27](https://github.com/pgsty/mc/pull/27), [pgsty/mc#32](https://github.com/pgsty/mc/pull/32), [pgsty/mc#33](https://github.com/pgsty/mc/pull/33), [pgsty/mc#34](https://github.com/pgsty/mc/pull/34), [pgsty/mc#35](https://github.com/pgsty/mc/pull/35), [pgsty/mc#36](https://github.com/pgsty/mc/pull/36), [pgsty/mc#37](https://github.com/pgsty/mc/pull/37), [pgsty/mc#38](https://github.com/pgsty/mc/pull/38), [pgsty/mc#39](https://github.com/pgsty/mc/pull/39), [pgsty/mc#40](https://github.com/pgsty/mc/pull/40), [pgsty/mc#41](https://github.com/pgsty/mc/pull/41), [pgsty/mc#42](https://github.com/pgsty/mc/pull/42), [pgsty/mc#43](https://github.com/pgsty/mc/pull/43), [pgsty/mc#46](https://github.com/pgsty/mc/pull/46), [pgsty/mc#47](https://github.com/pgsty/mc/pull/47), [pgsty/mc#55](https://github.com/pgsty/mc/pull/55), [pgsty/mc#74](https://github.com/pgsty/mc/pull/74), [pgsty/mc#76](https://github.com/pgsty/mc/pull/76), [pgsty/mc#77](https://github.com/pgsty/mc/pull/77), [pgsty/mc#83](https://github.com/pgsty/mc/pull/83), [pgsty/mc#84](https://github.com/pgsty/mc/pull/84), [pgsty/mc#85](https://github.com/pgsty/mc/pull/85), [pgsty/mc#86](https://github.com/pgsty/mc/pull/86), [pgsty/mc#87](https://github.com/pgsty/mc/pull/87), [pgsty/mc#88](https://github.com/pgsty/mc/pull/88), [pgsty/mc#91](https://github.com/pgsty/mc/pull/91), [pgsty/mc#92](https://github.com/pgsty/mc/pull/92), [pgsty/mc#93](https://github.com/pgsty/mc/pull/93), [pgsty/mc#175](https://github.com/pgsty/mc/pull/175), [pgsty/mc#180](https://github.com/pgsty/mc/pull/180), [pgsty/mc#182](https://github.com/pgsty/mc/pull/182), [pgsty/mc#183](https://github.com/pgsty/mc/pull/183), [pgsty/mc#188](https://github.com/pgsty/mc/pull/188), [pgsty/mc#193](https://github.com/pgsty/mc/pull/193), [pgsty/mc#195](https://github.com/pgsty/mc/pull/195), [pgsty/mc#196](https://github.com/pgsty/mc/pull/196)
 >
-> 已关闭 issue: [pgsty/mc#5](https://github.com/pgsty/mc/issues/5), [pgsty/mc#6](https://github.com/pgsty/mc/issues/6), [pgsty/mc#7](https://github.com/pgsty/mc/issues/7), [pgsty/mc#12](https://github.com/pgsty/mc/issues/12), [pgsty/mc#14](https://github.com/pgsty/mc/issues/14), [pgsty/mc#15](https://github.com/pgsty/mc/issues/15), [pgsty/mc#16](https://github.com/pgsty/mc/issues/16), [pgsty/mc#17](https://github.com/pgsty/mc/issues/17), [pgsty/mc#18](https://github.com/pgsty/mc/issues/18), [pgsty/mc#19](https://github.com/pgsty/mc/issues/19), [pgsty/mc#20](https://github.com/pgsty/mc/issues/20), [pgsty/mc#21](https://github.com/pgsty/mc/issues/21), [pgsty/mc#23](https://github.com/pgsty/mc/issues/23), [pgsty/mc#25](https://github.com/pgsty/mc/issues/25), [pgsty/mc#28](https://github.com/pgsty/mc/issues/28), [pgsty/mc#29](https://github.com/pgsty/mc/issues/29), [pgsty/mc#30](https://github.com/pgsty/mc/issues/30), [pgsty/mc#31](https://github.com/pgsty/mc/issues/31), [pgsty/mc#50](https://github.com/pgsty/mc/issues/50), [pgsty/mc#51](https://github.com/pgsty/mc/issues/51), [pgsty/mc#52](https://github.com/pgsty/mc/issues/52), [pgsty/mc#53](https://github.com/pgsty/mc/issues/53), [pgsty/mc#54](https://github.com/pgsty/mc/issues/54), [pgsty/mc#56](https://github.com/pgsty/mc/issues/56), [pgsty/mc#57](https://github.com/pgsty/mc/issues/57), [pgsty/mc#58](https://github.com/pgsty/mc/issues/58), [pgsty/mc#59](https://github.com/pgsty/mc/issues/59), [pgsty/mc#60](https://github.com/pgsty/mc/issues/60), [pgsty/mc#61](https://github.com/pgsty/mc/issues/61), [pgsty/mc#62](https://github.com/pgsty/mc/issues/62), [pgsty/mc#63](https://github.com/pgsty/mc/issues/63), [pgsty/mc#64](https://github.com/pgsty/mc/issues/64), [pgsty/mc#65](https://github.com/pgsty/mc/issues/65), [pgsty/mc#66](https://github.com/pgsty/mc/issues/66), [pgsty/mc#67](https://github.com/pgsty/mc/issues/67), [pgsty/mc#68](https://github.com/pgsty/mc/issues/68), [pgsty/mc#69](https://github.com/pgsty/mc/issues/69), [pgsty/mc#70](https://github.com/pgsty/mc/issues/70), [pgsty/mc#71](https://github.com/pgsty/mc/issues/71), [pgsty/mc#72](https://github.com/pgsty/mc/issues/72), [pgsty/mc#73](https://github.com/pgsty/mc/issues/73), [pgsty/mc#75](https://github.com/pgsty/mc/issues/75), [pgsty/mc#78](https://github.com/pgsty/mc/issues/78), [pgsty/mc#89](https://github.com/pgsty/mc/issues/89)
->
-> 未关闭 issue: [pgsty/mc#90](https://github.com/pgsty/mc/issues/90)
+> 已关闭 issue: [pgsty/mc#5](https://github.com/pgsty/mc/issues/5), [pgsty/mc#6](https://github.com/pgsty/mc/issues/6), [pgsty/mc#7](https://github.com/pgsty/mc/issues/7), [pgsty/mc#12](https://github.com/pgsty/mc/issues/12), [pgsty/mc#14](https://github.com/pgsty/mc/issues/14), [pgsty/mc#15](https://github.com/pgsty/mc/issues/15), [pgsty/mc#16](https://github.com/pgsty/mc/issues/16), [pgsty/mc#17](https://github.com/pgsty/mc/issues/17), [pgsty/mc#18](https://github.com/pgsty/mc/issues/18), [pgsty/mc#19](https://github.com/pgsty/mc/issues/19), [pgsty/mc#20](https://github.com/pgsty/mc/issues/20), [pgsty/mc#21](https://github.com/pgsty/mc/issues/21), [pgsty/mc#23](https://github.com/pgsty/mc/issues/23), [pgsty/mc#25](https://github.com/pgsty/mc/issues/25), [pgsty/mc#28](https://github.com/pgsty/mc/issues/28), [pgsty/mc#29](https://github.com/pgsty/mc/issues/29), [pgsty/mc#30](https://github.com/pgsty/mc/issues/30), [pgsty/mc#31](https://github.com/pgsty/mc/issues/31), [pgsty/mc#50](https://github.com/pgsty/mc/issues/50), [pgsty/mc#51](https://github.com/pgsty/mc/issues/51), [pgsty/mc#52](https://github.com/pgsty/mc/issues/52), [pgsty/mc#53](https://github.com/pgsty/mc/issues/53), [pgsty/mc#54](https://github.com/pgsty/mc/issues/54), [pgsty/mc#56](https://github.com/pgsty/mc/issues/56), [pgsty/mc#57](https://github.com/pgsty/mc/issues/57), [pgsty/mc#58](https://github.com/pgsty/mc/issues/58), [pgsty/mc#59](https://github.com/pgsty/mc/issues/59), [pgsty/mc#60](https://github.com/pgsty/mc/issues/60), [pgsty/mc#61](https://github.com/pgsty/mc/issues/61), [pgsty/mc#62](https://github.com/pgsty/mc/issues/62), [pgsty/mc#63](https://github.com/pgsty/mc/issues/63), [pgsty/mc#64](https://github.com/pgsty/mc/issues/64), [pgsty/mc#65](https://github.com/pgsty/mc/issues/65), [pgsty/mc#66](https://github.com/pgsty/mc/issues/66), [pgsty/mc#67](https://github.com/pgsty/mc/issues/67), [pgsty/mc#68](https://github.com/pgsty/mc/issues/68), [pgsty/mc#69](https://github.com/pgsty/mc/issues/69), [pgsty/mc#70](https://github.com/pgsty/mc/issues/70), [pgsty/mc#71](https://github.com/pgsty/mc/issues/71), [pgsty/mc#72](https://github.com/pgsty/mc/issues/72), [pgsty/mc#73](https://github.com/pgsty/mc/issues/73), [pgsty/mc#75](https://github.com/pgsty/mc/issues/75), [pgsty/mc#78](https://github.com/pgsty/mc/issues/78), [pgsty/mc#89](https://github.com/pgsty/mc/issues/89), [pgsty/mc#90](https://github.com/pgsty/mc/issues/90), [pgsty/mc#94](https://github.com/pgsty/mc/issues/94), [pgsty/mc#95](https://github.com/pgsty/mc/issues/95), [pgsty/mc#96](https://github.com/pgsty/mc/issues/96), [pgsty/mc#97](https://github.com/pgsty/mc/issues/97), [pgsty/mc#98](https://github.com/pgsty/mc/issues/98), [pgsty/mc#99](https://github.com/pgsty/mc/issues/99), [pgsty/mc#100](https://github.com/pgsty/mc/issues/100), [pgsty/mc#101](https://github.com/pgsty/mc/issues/101), [pgsty/mc#102](https://github.com/pgsty/mc/issues/102), [pgsty/mc#103](https://github.com/pgsty/mc/issues/103), [pgsty/mc#104](https://github.com/pgsty/mc/issues/104), [pgsty/mc#105](https://github.com/pgsty/mc/issues/105), [pgsty/mc#106](https://github.com/pgsty/mc/issues/106), [pgsty/mc#107](https://github.com/pgsty/mc/issues/107), [pgsty/mc#108](https://github.com/pgsty/mc/issues/108), [pgsty/mc#109](https://github.com/pgsty/mc/issues/109), [pgsty/mc#110](https://github.com/pgsty/mc/issues/110), [pgsty/mc#111](https://github.com/pgsty/mc/issues/111), [pgsty/mc#112](https://github.com/pgsty/mc/issues/112), [pgsty/mc#113](https://github.com/pgsty/mc/issues/113), [pgsty/mc#114](https://github.com/pgsty/mc/issues/114), [pgsty/mc#115](https://github.com/pgsty/mc/issues/115), [pgsty/mc#116](https://github.com/pgsty/mc/issues/116), [pgsty/mc#117](https://github.com/pgsty/mc/issues/117), [pgsty/mc#118](https://github.com/pgsty/mc/issues/118), [pgsty/mc#119](https://github.com/pgsty/mc/issues/119), [pgsty/mc#120](https://github.com/pgsty/mc/issues/120), [pgsty/mc#121](https://github.com/pgsty/mc/issues/121), [pgsty/mc#122](https://github.com/pgsty/mc/issues/122), [pgsty/mc#123](https://github.com/pgsty/mc/issues/123), [pgsty/mc#124](https://github.com/pgsty/mc/issues/124), [pgsty/mc#125](https://github.com/pgsty/mc/issues/125), [pgsty/mc#126](https://github.com/pgsty/mc/issues/126), [pgsty/mc#127](https://github.com/pgsty/mc/issues/127), [pgsty/mc#128](https://github.com/pgsty/mc/issues/128), [pgsty/mc#129](https://github.com/pgsty/mc/issues/129), [pgsty/mc#130](https://github.com/pgsty/mc/issues/130), [pgsty/mc#131](https://github.com/pgsty/mc/issues/131), [pgsty/mc#132](https://github.com/pgsty/mc/issues/132), [pgsty/mc#133](https://github.com/pgsty/mc/issues/133), [pgsty/mc#134](https://github.com/pgsty/mc/issues/134), [pgsty/mc#135](https://github.com/pgsty/mc/issues/135), [pgsty/mc#136](https://github.com/pgsty/mc/issues/136), [pgsty/mc#137](https://github.com/pgsty/mc/issues/137), [pgsty/mc#138](https://github.com/pgsty/mc/issues/138), [pgsty/mc#139](https://github.com/pgsty/mc/issues/139), [pgsty/mc#140](https://github.com/pgsty/mc/issues/140), [pgsty/mc#141](https://github.com/pgsty/mc/issues/141), [pgsty/mc#142](https://github.com/pgsty/mc/issues/142), [pgsty/mc#143](https://github.com/pgsty/mc/issues/143), [pgsty/mc#144](https://github.com/pgsty/mc/issues/144), [pgsty/mc#145](https://github.com/pgsty/mc/issues/145), [pgsty/mc#146](https://github.com/pgsty/mc/issues/146), [pgsty/mc#147](https://github.com/pgsty/mc/issues/147), [pgsty/mc#148](https://github.com/pgsty/mc/issues/148), [pgsty/mc#149](https://github.com/pgsty/mc/issues/149), [pgsty/mc#150](https://github.com/pgsty/mc/issues/150), [pgsty/mc#151](https://github.com/pgsty/mc/issues/151), [pgsty/mc#152](https://github.com/pgsty/mc/issues/152), [pgsty/mc#153](https://github.com/pgsty/mc/issues/153), [pgsty/mc#154](https://github.com/pgsty/mc/issues/154), [pgsty/mc#155](https://github.com/pgsty/mc/issues/155), [pgsty/mc#156](https://github.com/pgsty/mc/issues/156), [pgsty/mc#157](https://github.com/pgsty/mc/issues/157), [pgsty/mc#158](https://github.com/pgsty/mc/issues/158), [pgsty/mc#159](https://github.com/pgsty/mc/issues/159), [pgsty/mc#160](https://github.com/pgsty/mc/issues/160), [pgsty/mc#161](https://github.com/pgsty/mc/issues/161), [pgsty/mc#162](https://github.com/pgsty/mc/issues/162), [pgsty/mc#163](https://github.com/pgsty/mc/issues/163), [pgsty/mc#164](https://github.com/pgsty/mc/issues/164), [pgsty/mc#165](https://github.com/pgsty/mc/issues/165), [pgsty/mc#166](https://github.com/pgsty/mc/issues/166), [pgsty/mc#167](https://github.com/pgsty/mc/issues/167), [pgsty/mc#168](https://github.com/pgsty/mc/issues/168), [pgsty/mc#169](https://github.com/pgsty/mc/issues/169), [pgsty/mc#170](https://github.com/pgsty/mc/issues/170), [pgsty/mc#171](https://github.com/pgsty/mc/issues/171), [pgsty/mc#172](https://github.com/pgsty/mc/issues/172), [pgsty/mc#173](https://github.com/pgsty/mc/issues/173), [pgsty/mc#174](https://github.com/pgsty/mc/issues/174), [pgsty/mc#176](https://github.com/pgsty/mc/issues/176), [pgsty/mc#177](https://github.com/pgsty/mc/issues/177), [pgsty/mc#178](https://github.com/pgsty/mc/issues/178), [pgsty/mc#179](https://github.com/pgsty/mc/issues/179), [pgsty/mc#181](https://github.com/pgsty/mc/issues/181), [pgsty/mc#184](https://github.com/pgsty/mc/issues/184), [pgsty/mc#185](https://github.com/pgsty/mc/issues/185), [pgsty/mc#186](https://github.com/pgsty/mc/issues/186), [pgsty/mc#187](https://github.com/pgsty/mc/issues/187), [pgsty/mc#189](https://github.com/pgsty/mc/issues/189), [pgsty/mc#190](https://github.com/pgsty/mc/issues/190), [pgsty/mc#191](https://github.com/pgsty/mc/issues/191), [pgsty/mc#192](https://github.com/pgsty/mc/issues/192)
 >
 > [提交 d13a15fed](https://github.com/pgsty/mc/commit/d13a15fed5d308b643d637e27d4b95f463cd99a1)
 >
@@ -2895,7 +3283,7 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 >
 > [提交 dcfe7927c](https://github.com/pgsty/kes/commit/dcfe7927cb8c75076ff2e9ad0c07fa63e8860efa)
 >
-> 已合并 PR: [pgsty/silo.pgsty.com#2](https://github.com/pgsty/silo.pgsty.com/pull/2), [pgsty/silo.pgsty.com#3](https://github.com/pgsty/silo.pgsty.com/pull/3), [pgsty/silo.pgsty.com#5](https://github.com/pgsty/silo.pgsty.com/pull/5), [pgsty/silo.pgsty.com#6](https://github.com/pgsty/silo.pgsty.com/pull/6), [pgsty/silo.pgsty.com#7](https://github.com/pgsty/silo.pgsty.com/pull/7), [pgsty/silo.pgsty.com#8](https://github.com/pgsty/silo.pgsty.com/pull/8), [pgsty/silo.pgsty.com#9](https://github.com/pgsty/silo.pgsty.com/pull/9), [pgsty/silo.pgsty.com#10](https://github.com/pgsty/silo.pgsty.com/pull/10), [pgsty/silo.pgsty.com#11](https://github.com/pgsty/silo.pgsty.com/pull/11), [pgsty/silo.pgsty.com#13](https://github.com/pgsty/silo.pgsty.com/pull/13), [pgsty/silo.pgsty.com#14](https://github.com/pgsty/silo.pgsty.com/pull/14), [pgsty/silo.pgsty.com#15](https://github.com/pgsty/silo.pgsty.com/pull/15), [pgsty/silo.pgsty.com#16](https://github.com/pgsty/silo.pgsty.com/pull/16), [pgsty/silo.pgsty.com#17](https://github.com/pgsty/silo.pgsty.com/pull/17), [pgsty/silo.pgsty.com#19](https://github.com/pgsty/silo.pgsty.com/pull/19), [pgsty/silo.pgsty.com#20](https://github.com/pgsty/silo.pgsty.com/pull/20), [pgsty/silo.pgsty.com#21](https://github.com/pgsty/silo.pgsty.com/pull/21), [pgsty/silo.pgsty.com#22](https://github.com/pgsty/silo.pgsty.com/pull/22), [pgsty/silo.pgsty.com#23](https://github.com/pgsty/silo.pgsty.com/pull/23), [pgsty/silo.pgsty.com#24](https://github.com/pgsty/silo.pgsty.com/pull/24), [pgsty/silo.pgsty.com#25](https://github.com/pgsty/silo.pgsty.com/pull/25), [pgsty/silo.pgsty.com#26](https://github.com/pgsty/silo.pgsty.com/pull/26), [pgsty/silo.pgsty.com#27](https://github.com/pgsty/silo.pgsty.com/pull/27), [pgsty/silo.pgsty.com#28](https://github.com/pgsty/silo.pgsty.com/pull/28), [pgsty/silo.pgsty.com#29](https://github.com/pgsty/silo.pgsty.com/pull/29), [pgsty/silo.pgsty.com#30](https://github.com/pgsty/silo.pgsty.com/pull/30), [pgsty/silo.pgsty.com#31](https://github.com/pgsty/silo.pgsty.com/pull/31), [pgsty/silo.pgsty.com#32](https://github.com/pgsty/silo.pgsty.com/pull/32), [pgsty/silo.pgsty.com#33](https://github.com/pgsty/silo.pgsty.com/pull/33), [pgsty/silo.pgsty.com#34](https://github.com/pgsty/silo.pgsty.com/pull/34), [pgsty/silo.pgsty.com#35](https://github.com/pgsty/silo.pgsty.com/pull/35), [pgsty/silo.pgsty.com#37](https://github.com/pgsty/silo.pgsty.com/pull/37), [pgsty/silo.pgsty.com#38](https://github.com/pgsty/silo.pgsty.com/pull/38), [pgsty/silo.pgsty.com#39](https://github.com/pgsty/silo.pgsty.com/pull/39), [pgsty/silo.pgsty.com#40](https://github.com/pgsty/silo.pgsty.com/pull/40), [pgsty/silo.pgsty.com#41](https://github.com/pgsty/silo.pgsty.com/pull/41), [pgsty/silo.pgsty.com#42](https://github.com/pgsty/silo.pgsty.com/pull/42), [pgsty/silo.pgsty.com#43](https://github.com/pgsty/silo.pgsty.com/pull/43), [pgsty/silo.pgsty.com#44](https://github.com/pgsty/silo.pgsty.com/pull/44), [pgsty/silo.pgsty.com#45](https://github.com/pgsty/silo.pgsty.com/pull/45), [pgsty/silo.pgsty.com#46](https://github.com/pgsty/silo.pgsty.com/pull/46), [pgsty/silo.pgsty.com#47](https://github.com/pgsty/silo.pgsty.com/pull/47), [pgsty/silo.pgsty.com#48](https://github.com/pgsty/silo.pgsty.com/pull/48), [pgsty/silo.pgsty.com#49](https://github.com/pgsty/silo.pgsty.com/pull/49), [pgsty/silo.pgsty.com#50](https://github.com/pgsty/silo.pgsty.com/pull/50), [pgsty/silo.pgsty.com#51](https://github.com/pgsty/silo.pgsty.com/pull/51), [pgsty/silo.pgsty.com#52](https://github.com/pgsty/silo.pgsty.com/pull/52), [pgsty/silo.pgsty.com#53](https://github.com/pgsty/silo.pgsty.com/pull/53), [pgsty/silo.pgsty.com#54](https://github.com/pgsty/silo.pgsty.com/pull/54), [pgsty/silo.pgsty.com#55](https://github.com/pgsty/silo.pgsty.com/pull/55), [pgsty/silo.pgsty.com#56](https://github.com/pgsty/silo.pgsty.com/pull/56), [pgsty/silo.pgsty.com#57](https://github.com/pgsty/silo.pgsty.com/pull/57), [pgsty/silo.pgsty.com#58](https://github.com/pgsty/silo.pgsty.com/pull/58), [pgsty/silo.pgsty.com#59](https://github.com/pgsty/silo.pgsty.com/pull/59), [pgsty/silo.pgsty.com#62](https://github.com/pgsty/silo.pgsty.com/pull/62), [pgsty/silo.pgsty.com#63](https://github.com/pgsty/silo.pgsty.com/pull/63), [pgsty/silo.pgsty.com#64](https://github.com/pgsty/silo.pgsty.com/pull/64), [pgsty/silo.pgsty.com#65](https://github.com/pgsty/silo.pgsty.com/pull/65), [pgsty/silo.pgsty.com#66](https://github.com/pgsty/silo.pgsty.com/pull/66)
+> 已合并 PR: [pgsty/silo.pgsty.com#2](https://github.com/pgsty/silo.pgsty.com/pull/2), [pgsty/silo.pgsty.com#3](https://github.com/pgsty/silo.pgsty.com/pull/3), [pgsty/silo.pgsty.com#5](https://github.com/pgsty/silo.pgsty.com/pull/5), [pgsty/silo.pgsty.com#6](https://github.com/pgsty/silo.pgsty.com/pull/6), [pgsty/silo.pgsty.com#7](https://github.com/pgsty/silo.pgsty.com/pull/7), [pgsty/silo.pgsty.com#8](https://github.com/pgsty/silo.pgsty.com/pull/8), [pgsty/silo.pgsty.com#9](https://github.com/pgsty/silo.pgsty.com/pull/9), [pgsty/silo.pgsty.com#10](https://github.com/pgsty/silo.pgsty.com/pull/10), [pgsty/silo.pgsty.com#11](https://github.com/pgsty/silo.pgsty.com/pull/11), [pgsty/silo.pgsty.com#13](https://github.com/pgsty/silo.pgsty.com/pull/13), [pgsty/silo.pgsty.com#14](https://github.com/pgsty/silo.pgsty.com/pull/14), [pgsty/silo.pgsty.com#15](https://github.com/pgsty/silo.pgsty.com/pull/15), [pgsty/silo.pgsty.com#16](https://github.com/pgsty/silo.pgsty.com/pull/16), [pgsty/silo.pgsty.com#17](https://github.com/pgsty/silo.pgsty.com/pull/17), [pgsty/silo.pgsty.com#19](https://github.com/pgsty/silo.pgsty.com/pull/19), [pgsty/silo.pgsty.com#20](https://github.com/pgsty/silo.pgsty.com/pull/20), [pgsty/silo.pgsty.com#21](https://github.com/pgsty/silo.pgsty.com/pull/21), [pgsty/silo.pgsty.com#22](https://github.com/pgsty/silo.pgsty.com/pull/22), [pgsty/silo.pgsty.com#23](https://github.com/pgsty/silo.pgsty.com/pull/23), [pgsty/silo.pgsty.com#24](https://github.com/pgsty/silo.pgsty.com/pull/24), [pgsty/silo.pgsty.com#25](https://github.com/pgsty/silo.pgsty.com/pull/25), [pgsty/silo.pgsty.com#26](https://github.com/pgsty/silo.pgsty.com/pull/26), [pgsty/silo.pgsty.com#27](https://github.com/pgsty/silo.pgsty.com/pull/27), [pgsty/silo.pgsty.com#28](https://github.com/pgsty/silo.pgsty.com/pull/28), [pgsty/silo.pgsty.com#29](https://github.com/pgsty/silo.pgsty.com/pull/29), [pgsty/silo.pgsty.com#30](https://github.com/pgsty/silo.pgsty.com/pull/30), [pgsty/silo.pgsty.com#31](https://github.com/pgsty/silo.pgsty.com/pull/31), [pgsty/silo.pgsty.com#32](https://github.com/pgsty/silo.pgsty.com/pull/32), [pgsty/silo.pgsty.com#33](https://github.com/pgsty/silo.pgsty.com/pull/33), [pgsty/silo.pgsty.com#34](https://github.com/pgsty/silo.pgsty.com/pull/34), [pgsty/silo.pgsty.com#35](https://github.com/pgsty/silo.pgsty.com/pull/35), [pgsty/silo.pgsty.com#37](https://github.com/pgsty/silo.pgsty.com/pull/37), [pgsty/silo.pgsty.com#38](https://github.com/pgsty/silo.pgsty.com/pull/38), [pgsty/silo.pgsty.com#39](https://github.com/pgsty/silo.pgsty.com/pull/39), [pgsty/silo.pgsty.com#40](https://github.com/pgsty/silo.pgsty.com/pull/40), [pgsty/silo.pgsty.com#41](https://github.com/pgsty/silo.pgsty.com/pull/41), [pgsty/silo.pgsty.com#42](https://github.com/pgsty/silo.pgsty.com/pull/42), [pgsty/silo.pgsty.com#43](https://github.com/pgsty/silo.pgsty.com/pull/43), [pgsty/silo.pgsty.com#44](https://github.com/pgsty/silo.pgsty.com/pull/44), [pgsty/silo.pgsty.com#45](https://github.com/pgsty/silo.pgsty.com/pull/45), [pgsty/silo.pgsty.com#46](https://github.com/pgsty/silo.pgsty.com/pull/46), [pgsty/silo.pgsty.com#47](https://github.com/pgsty/silo.pgsty.com/pull/47), [pgsty/silo.pgsty.com#48](https://github.com/pgsty/silo.pgsty.com/pull/48), [pgsty/silo.pgsty.com#49](https://github.com/pgsty/silo.pgsty.com/pull/49), [pgsty/silo.pgsty.com#50](https://github.com/pgsty/silo.pgsty.com/pull/50), [pgsty/silo.pgsty.com#51](https://github.com/pgsty/silo.pgsty.com/pull/51), [pgsty/silo.pgsty.com#52](https://github.com/pgsty/silo.pgsty.com/pull/52), [pgsty/silo.pgsty.com#53](https://github.com/pgsty/silo.pgsty.com/pull/53), [pgsty/silo.pgsty.com#54](https://github.com/pgsty/silo.pgsty.com/pull/54), [pgsty/silo.pgsty.com#55](https://github.com/pgsty/silo.pgsty.com/pull/55), [pgsty/silo.pgsty.com#56](https://github.com/pgsty/silo.pgsty.com/pull/56), [pgsty/silo.pgsty.com#57](https://github.com/pgsty/silo.pgsty.com/pull/57), [pgsty/silo.pgsty.com#58](https://github.com/pgsty/silo.pgsty.com/pull/58), [pgsty/silo.pgsty.com#59](https://github.com/pgsty/silo.pgsty.com/pull/59), [pgsty/silo.pgsty.com#62](https://github.com/pgsty/silo.pgsty.com/pull/62), [pgsty/silo.pgsty.com#63](https://github.com/pgsty/silo.pgsty.com/pull/63), [pgsty/silo.pgsty.com#64](https://github.com/pgsty/silo.pgsty.com/pull/64), [pgsty/silo.pgsty.com#65](https://github.com/pgsty/silo.pgsty.com/pull/65), [pgsty/silo.pgsty.com#66](https://github.com/pgsty/silo.pgsty.com/pull/66), [pgsty/silo.pgsty.com#68](https://github.com/pgsty/silo.pgsty.com/pull/68)
 >
 > 待合并 PR: [pgsty/silo.pgsty.com#67](https://github.com/pgsty/silo.pgsty.com/pull/67)
 >
@@ -2904,6 +3292,8 @@ distroless 方案由 [RELEASE.2026-08-06](https://github.com/pgsty/silo/releases
 > 已关闭 issue: [pgsty/silo.pgsty.com#60](https://github.com/pgsty/silo.pgsty.com/issues/60)
 >
 > [讨论 pgsty/silo.pgsty.com#59](https://github.com/pgsty/silo.pgsty.com/issues/59#issuecomment-6765036628)
+>
+> [讨论 pgsty/minio-docs#1](https://github.com/pgsty/minio-docs/issues/1#issuecomment-7372330585)
 
 > [!DETAILS] @botdeniska — 完整 issue / PR 记录
 >

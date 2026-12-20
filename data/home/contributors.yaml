@@ -1,41 +1,41 @@
 # Reviewed SILO contributors. Count each person once across components and private PRs.
 # cardNumber is permanent. The first batch follows firstContribution (UTC), then handle.
 # dateBasis: acknowledgement marks the first documented SILO credit when a report date is unknown.
-# Component evidence includes all authored public issues/PRs and representative commits, reviews or comments.
+# Component evidence includes all authored public issues/PRs and representative commits, reviews, comments and GitHub Discussions.
 # Publish private PR counts only. Credit private disclosures with permission.
 # Render records: python3 bin/contributors.py. Refresh avatars: python3 bin/contributor_avatars.py.
-updated: "2026-12-07T01:50:00+00:00"
+updated: "2026-12-16T01:33:05+00:00"
 repositories:
   - repo: "pgsty/silo"
-    updated: "2026-12-07T01:50:00+00:00"
-    issues: 197
-    pullRequests: 183
+    updated: "2026-12-16T01:33:05+00:00"
+    issues: 213
+    pullRequests: 209
   - repo: "pgsty/silo-console"
-    updated: "2026-12-07T01:50:00+00:00"
+    updated: "2026-12-16T01:33:05+00:00"
     issues: 49
     pullRequests: 55
   - repo: "pgsty/mc"
-    updated: "2026-12-07T01:50:00+00:00"
-    issues: 49
-    pullRequests: 44
+    updated: "2026-12-16T01:33:05+00:00"
+    issues: 143
+    pullRequests: 53
   - repo: "pgsty/silo-pkg"
-    updated: "2026-12-07T01:50:00+00:00"
+    updated: "2026-12-16T01:33:05+00:00"
     issues: 1
     pullRequests: 16
   - repo: "pgsty/silo-go"
-    updated: "2026-12-07T01:50:00+00:00"
+    updated: "2026-12-16T01:33:05+00:00"
     issues: 0
     pullRequests: 0
   - repo: "pgsty/kes"
-    updated: "2026-12-07T01:50:00+00:00"
+    updated: "2026-12-16T01:33:05+00:00"
     issues: 0
     pullRequests: 2
   - repo: "pgsty/silo.pgsty.com"
-    updated: "2026-12-07T01:50:00+00:00"
+    updated: "2026-12-16T01:33:05+00:00"
     issues: 2
-    pullRequests: 62
+    pullRequests: 63
   - repo: "pgsty/minio-docs"
-    updated: "2026-12-07T01:50:00+00:00"
+    updated: "2026-12-16T01:33:05+00:00"
     issues: 0
     pullRequests: 1
 bots:
@@ -51,13 +51,14 @@ code:
     firstContribution: "2025-12-15T08:39:39Z"
     activity:
       - repo: "pgsty/silo"
-        merged: [44, 45, 56, 66, 69, 70, 72, 73, 74, 80, 81, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 103, 104, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 134, 135, 138, 140, 142, 143, 145, 146, 149, 156, 157, 159, 161, 162, 163, 164, 173, 174, 175, 177, 178, 179, 180, 181, 182, 188, 189, 190, 191, 192, 193, 194, 196, 205, 206, 207, 208, 209, 211, 212, 213, 214, 216, 234, 235, 237, 238, 239, 242, 243, 244, 258, 267, 276, 295, 328, 329, 330, 331, 332, 333, 357, 358, 359, 362, 371, 372, 374, 375, 376, 377, 378, 379, 380, 381, 384, 385, 387]
+        merged: [44, 45, 56, 66, 69, 70, 72, 73, 74, 80, 81, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 103, 104, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 134, 135, 138, 140, 142, 143, 145, 146, 149, 156, 157, 159, 161, 162, 163, 164, 173, 174, 175, 177, 178, 179, 180, 181, 182, 188, 189, 190, 191, 192, 193, 194, 196, 205, 206, 207, 208, 209, 211, 212, 213, 214, 216, 234, 235, 237, 238, 239, 242, 243, 244, 258, 267, 276, 295, 328, 329, 330, 331, 332, 333, 357, 358, 359, 362, 371, 372, 374, 375, 376, 377, 378, 379, 380, 381, 384, 385, 387, 392, 393, 394, 395, 396, 398, 401, 404, 405, 406, 407, 408, 409, 414, 417, 419, 420, 423, 425, 426, 427, 430]
         closed: [155, 195]
-        issuesOpen: [217, 349]
-        issuesClosed: [22, 23, 24, 25, 26, 27, 28, 46, 47, 48, 49, 50, 52, 53, 55, 63, 64, 65, 67, 68, 75, 76, 77, 78, 82, 83, 84, 99, 100, 102, 105, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 133, 136, 137, 139, 141, 144, 147, 148, 158, 165, 166, 167, 168, 169, 170, 171, 199, 200, 201, 202, 203, 204, 218, 246, 284, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 386]
+        issuesOpen: [217, 349, 411, 418, 421, 422, 424]
+        issuesClosed: [22, 23, 24, 25, 26, 27, 28, 46, 47, 48, 49, 50, 52, 53, 55, 63, 64, 65, 67, 68, 75, 76, 77, 78, 82, 83, 84, 99, 100, 102, 105, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 133, 136, 137, 139, 141, 144, 147, 148, 158, 165, 166, 167, 168, 169, 170, 171, 199, 200, 201, 202, 203, 204, 218, 246, 284, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 386, 399, 400, 403, 410, 412, 415, 416]
         commit: "d4cd4b433797e1cdcd2e46cc72df45b0897bdc0a"
         review: 12
         comment: [3, 4053740912]
+        discussions: [16, 29, 54]
       - repo: "pgsty/silo-console"
         what: "Maintains SILO Console, including fixes, tests, releases, and documentation"
         whatZh: "维护 SILO Console 的修复、测试、发行与文档"
@@ -70,9 +71,8 @@ code:
       - repo: "pgsty/mc"
         what: "Maintains mcli, including fixes, tests, packaging, and releases"
         whatZh: "维护 mcli 的修复、测试、打包与发行"
-        merged: [1, 2, 3, 4, 8, 9, 10, 11, 13, 22, 24, 27, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 46, 47, 55, 74, 76, 77, 83, 84, 85, 86, 87, 88, 91, 92, 93]
-        issuesOpen: [90]
-        issuesClosed: [5, 6, 7, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 28, 29, 30, 31, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 75, 78, 89]
+        merged: [1, 2, 3, 4, 8, 9, 10, 11, 13, 22, 24, 27, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 46, 47, 55, 74, 76, 77, 83, 84, 85, 86, 87, 88, 91, 92, 93, 175, 180, 182, 183, 188, 193, 195, 196]
+        issuesClosed: [5, 6, 7, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 28, 29, 30, 31, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 75, 78, 89, 90, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 176, 177, 178, 179, 181, 184, 185, 186, 187, 189, 190, 191, 192]
         commit: "d13a15fed5d308b643d637e27d4b95f463cd99a1"
         comment: [5, 5459526116]
       - repo: "pgsty/silo-pkg"
@@ -83,14 +83,18 @@ code:
         commit: "b0c08a780383ee50f1f87b0ce4e2db9d133fc93a"
         comment: [11, 6243033535]
       - repo: "pgsty/kes"
+        what: "Maintains KES, including builds, integration tests, and releases"
+        whatZh: "维护 KES 的构建、集成测试与发行"
         merged: [1, 2]
         commit: "dcfe7927cb8c75076ff2e9ad0c07fa63e8860efa"
       - repo: "pgsty/silo.pgsty.com"
-        merged: [2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66]
+        merged: [2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66, 68]
         open: [67]
         closed: [36]
         issuesClosed: [60]
         comment: [59, 6765036628]
+      - repo: "pgsty/minio-docs"
+        comment: [1, 7372330585]
   - handle: "ZouhairCharef"
     cardNumber: "0024"
     featured: true
@@ -126,6 +130,7 @@ code:
         commit: "394d9db212835cb10852a2046f81768e905e2b00"
         review: 37
         comment: [37, 4902381225]
+        discussions: [186]
   - handle: "pinginfo"
     cardNumber: "0032"
     name: "ping"
@@ -195,6 +200,8 @@ code:
         merged: [44]
         commit: "7d154ca1aa5c9becabd670e486077d36359b093e"
       - repo: "pgsty/minio-docs"
+        what: "Proposed documentation for live webhook configuration reloads"
+        whatZh: "提交 Webhook 配置热重载的文档方案"
         closed: [1]
   - handle: "bagutzu"
     cardNumber: "0049"
@@ -242,14 +249,13 @@ code:
       \ and proposals"
     whatZh: "修复提交元数据缺失的错误处理与旧元数据复用，贡献复制问题报告和方案"
     firstContribution: "2026-09-07T12:57:34Z"
-    note: "The original PR was not merged directly. Its purge-state and recovery analysis, proposed fix, tests,\
-      \ and documentation helped shape [#196](https://github.com/pgsty/silo/pull/196); see the [maintainer acknowledgement](https://github.com/pgsty/silo/pull/184#issuecomment-5689295222)."
-    noteZh: "原 PR 未直接合并；其中的清理状态与恢复分析、修复方案、测试和文档帮助完善了 [#196](https://github.com/pgsty/silo/pull/196)，见[维护者致谢](https://github.com/pgsty/silo/pull/184#issuecomment-5689295222)。"
+    note: "The analysis, tests and documentation in [#184](https://github.com/pgsty/silo/pull/184#issuecomment-5689295222) helped shape [#196](https://github.com/pgsty/silo/pull/196). [#419](https://github.com/pgsty/silo/pull/419) credits the [original patch](https://github.com/pgsty/silo/pull/241#issuecomment-7675871528) for stale bucket creation events."
+    noteZh: "[#184](https://github.com/pgsty/silo/pull/184#issuecomment-5689295222) 中的清理状态分析、恢复方案、测试和文档帮助完善了 [#196](https://github.com/pgsty/silo/pull/196)。[#419](https://github.com/pgsty/silo/pull/419) 保留了处理过期建桶事件的[原始补丁署名](https://github.com/pgsty/silo/pull/241#issuecomment-7675871528)。"
     activity:
       - repo: "pgsty/silo"
         merged: [232, 233]
-        open: [240, 241]
-        closed: [184]
+        open: [240]
+        closed: [184, 241]
         issuesClosed: [152, 153]
         commit: "f480086b6bf8f78341324da7a165d18b10386674"
         comment: [77, 5586957804]
@@ -489,12 +495,24 @@ code:
       - repo: "pgsty/silo"
         merged: [365]
         commit: "840615c3576c4af0c7b1eec00dd241c4911a3410"
+  - handle: "thebrownhuman"
+    cardNumber: "0121"
+    name: "Shivansh Mishra"
+    featured: true
+    what: "Implemented destination preconditions for S3 CopyObject and fixed duplicate error responses"
+    whatZh: "实现 S3 CopyObject 目标端前置条件校验，并修复失败时重复返回错误的问题"
+    firstContribution: "2026-12-01T14:01:23Z"
+    activity:
+      - repo: "pgsty/silo"
+        merged: [370]
+        commit: "b58ab7cd3f0f6e304fde33fb503ee36bde150080"
+        review: 370
   - handle: "wildhi"
     cardNumber: "0123"
     name: "Marius Isele"
     featured: true
-    what: "Sized Console Buckets table columns to the available container width"
-    whatZh: "修复 Console 存储桶表格按可用容器宽度自适应列宽"
+    what: "Made the Console bucket table fit the available width"
+    whatZh: "让 Console 存储桶表格根据可用宽度调整列宽"
     firstContribution: "2026-12-03T11:00:29Z"
     note: "Integrated on `main` with its authored commit and stable scrollbar-gutter tests."
     noteZh: "保留原始提交署名合入主干，并补充滚动条槽位回归测试。"
@@ -503,12 +521,26 @@ code:
         closed: [98]
         commit: "0a6ef598b3ba7f12a21fb4ec987a46a4a69752ef"
         comment: [98, 7376162215]
+  - handle: "MansurPro"
+    cardNumber: "0124"
+    name: "Mansurbek"
+    featured: true
+    what: "Fixed CopyObject source condition precedence and ListObjectVersions marker validation, and tested a bucket creation failure"
+    whatZh: "修复 CopyObject 源条件优先级和 ListObjectVersions 标记校验，并为建桶失败补充测试用例"
+    firstContribution: "2026-12-05T00:12:00Z"
+    note: "[#382](https://github.com/pgsty/silo/pull/382) supplied a regression test for [#355](https://github.com/pgsty/silo/issues/355). The independent fix in [#409](https://github.com/pgsty/silo/pull/409) used that test."
+    noteZh: "[#382](https://github.com/pgsty/silo/pull/382) 提供了 [#355](https://github.com/pgsty/silo/issues/355) 的回归测试。[#409](https://github.com/pgsty/silo/pull/409) 采用独立修复方案，并用该测试验证。"
+    activity:
+      - repo: "pgsty/silo"
+        merged: [383, 413]
+        closed: [382]
+        commit: "279f692e031bc38541c25e8f259b05719c79dfe0"
   - handle: "veteranbv"
     cardNumber: "0126"
     name: "Henry Sowell"
     featured: true
-    what: "Honored Go default TLS key exchange groups on the inbound HTTPS Console listener"
-    whatZh: "修复入站 HTTPS Console 监听器沿用 Go 默认 TLS 密钥交换组"
+    what: "Restored Go’s default TLS key exchange groups for the Console HTTPS listener"
+    whatZh: "让 Console HTTPS 监听器沿用 Go 默认的 TLS 密钥交换组"
     firstContribution: "2026-12-05T13:30:10Z"
     note: "Integrated on `main` with its authored commit and hybrid post-quantum handshake regression tests."
     noteZh: "保留原始提交署名合入主干，并补充后量子混合握手回归测试。"
@@ -536,6 +568,16 @@ code:
       - repo: "pgsty/mc"
         merged: [79]
         commit: "5eefe78cc204884bb08f109ce99871d8358a9ace"
+  - handle: "cniackz"
+    cardNumber: "0133"
+    what: "Co-authored the SSE-KMS key name comparisons used in policy conditions"
+    whatZh: "共同编写策略条件中的 SSE-KMS 密钥名比对逻辑"
+    firstContribution: "2026-12-04T12:48:01Z"
+    note: "The changes were backported in [silo-pkg#16](https://github.com/pgsty/silo-pkg/pull/16)."
+    noteZh: "相关改动经 [silo-pkg#16](https://github.com/pgsty/silo-pkg/pull/16) 移植到 SILO。"
+    activity:
+      - repo: "pgsty/silo-pkg"
+        commit: "7301d038c6059d3159dcba5932fe3fb5220b4147"
 proposed:
   - handle: "magicxor"
     cardNumber: "0018"
@@ -618,24 +660,6 @@ proposed:
     activity:
       - repo: "pgsty/silo"
         closed: [260]
-  - handle: "thebrownhuman"
-    cardNumber: "0121"
-    name: "Shivansh Mishra"
-    what: "Proposed honoring destination preconditions on S3 CopyObject"
-    whatZh: "提交 S3 CopyObject 目标端前置条件校验方案"
-    firstContribution: "2026-12-01T14:01:23Z"
-    activity:
-      - repo: "pgsty/silo"
-        open: [370]
-  - handle: "MansurPro"
-    cardNumber: "0124"
-    name: "Mansurbek"
-    what: "Proposed MakeBucket rollback on metadata write failure and CopyObject source-condition precedence"
-    whatZh: "提交建桶元数据写入失败回滚与 CopyObject 源条件优先级方案"
-    firstContribution: "2026-12-05T00:12:00Z"
-    activity:
-      - repo: "pgsty/silo"
-        open: [382, 383]
   - handle: "zepinos"
     cardNumber: "0125"
     name: "Jonghwa Kim"
@@ -645,18 +669,46 @@ proposed:
     activity:
       - repo: "pgsty/silo-console"
         open: [102]
+  - handle: "yelhouti"
+    cardNumber: "0140"
+    what: "Proposed publishing new Helm chart versions before tagging them"
+    whatZh: "建议先发布新版本的 Helm Chart，再打标签"
+    firstContribution: "2026-12-11T22:59:34Z"
+    activity:
+      - repo: "pgsty/silo"
+        open: [397]
+  - handle: "DmytroBurianovddscai"
+    cardNumber: "0142"
+    name: "Dmytro Burianov"
+    what: "Proposed mcli commands to manage S3 bucket inventory configurations"
+    whatZh: "提交了用 mcli 管理 S3 存储桶清单配置的命令方案"
+    firstContribution: "2026-12-13T22:55:32Z"
+    activity:
+      - repo: "pgsty/mc"
+        open: [194]
+  - handle: "huguesgr"
+    cardNumber: "0143"
+    what: "Proposed Helm chart options for selectors, headless Services, volume claim templates, and pod networking"
+    whatZh: "为 Helm Chart 提出选择器、无头服务、卷申领模板和 Pod 网络配置选项"
+    firstContribution: "2026-12-15T21:01:29Z"
+    note: "Draft [#429](https://github.com/pgsty/silo/pull/429) supersedes [#428](https://github.com/pgsty/silo/pull/428)."
+    noteZh: "草稿 [#429](https://github.com/pgsty/silo/pull/429) 取代了 [#428](https://github.com/pgsty/silo/pull/428)。"
+    activity:
+      - repo: "pgsty/silo"
+        draft: [429]
+        closed: [428]
 reports:
   - handle: "vampywiz17"
     cardNumber: "0022"
     name: "Vamp"
     featured: true
-    what: "Reported LDAP TLS and Console login regressions"
-    whatZh: "报告 LDAP TLS 与 Console 登录回归"
+    what: "Reported LDAP TLS and Console login regressions and confirmed a tenant configuration workaround"
+    whatZh: "报告 LDAP TLS 与 Console 登录回归，并验证了调整租户配置的解决办法"
     firstContribution: "2026-03-23T14:49:40Z"
     activity:
       - repo: "pgsty/silo"
         issuesClosed: [15, 108]
-        comment: [108, 5775798975]
+        comment: [108, 7158524263]
   - handle: "kh0mka"
     cardNumber: "0044"
     name: "khomenokk"
@@ -760,20 +812,24 @@ reports:
   - handle: "MikeVL"
     cardNumber: "0085"
     featured: true
-    what: "Reported resync throughput overflow and missing JSON status, both fixed in mcli 20261026"
-    whatZh: "报告 resync 吞吐量溢出与 JSON 状态无输出，两项均在 mcli 20261026 修复"
+    what: "Reported lost Console CORS settings, mcli resync throughput overflow, and missing JSON status"
+    whatZh: "报告 Console 的 CORS 设置丢失，以及 mcli resync 吞吐量溢出和 JSON 状态无输出的问题"
     firstContribution: "2026-10-25T13:10:50Z"
     activity:
       - repo: "pgsty/silo-console"
+        what: "Traced lost CORS settings to obsolete replication fields in the Console API form"
+        whatZh: "定位到 Console API 表单提交废弃复制字段导致 CORS 设置丢失的问题"
         issuesClosed: [92]
       - repo: "pgsty/mc"
+        what: "Reported resync throughput overflow and missing JSON status, both fixed in mcli 20261026"
+        whatZh: "报告 resync 吞吐量溢出与 JSON 状态无输出，两项均在 mcli 20261026 修复"
         issuesClosed: [48, 49]
   - handle: "haf"
     cardNumber: "0086"
     name: "Henrik Feldt"
     featured: true
-    what: "Reported audit and logger webhook delivery stopping on peer nodes after configuration reload"
-    whatZh: "报告配置重载后其他节点停止投递审计与日志 Webhook 的问题"
+    what: "Reported stalled webhook delivery on peer nodes after reload and verified an operator sidecar shutdown patch"
+    whatZh: "报告配置重载后其他节点停止投递 Webhook，并验证 Operator sidecar 退出补丁"
     firstContribution: "2026-10-26T21:53:54Z"
     note: "The report led to webhook target lifetime and queue recovery repairs in [0fa4a8c50](https://github.com/pgsty/silo/commit/0fa4a8c503941d94c60045dc7a4dbff4d93fca34)\
       \ and [f3e84d54a](https://github.com/pgsty/silo/commit/f3e84d54a9c869d8baf53bab02b8bc2c81bd1dfb)."
@@ -782,6 +838,7 @@ reports:
     activity:
       - repo: "pgsty/silo"
         issuesClosed: [259]
+        comment: [30, 7393978975]
   - handle: "sun1024"
     cardNumber: "0089"
     name: "adminsun"
@@ -846,6 +903,15 @@ reports:
     dateBasis: "acknowledgement"
     note: "Publicly credited on upstream [GHSA-h749-fxx7-pwpg](https://github.com/advisories/GHSA-h749-fxx7-pwpg); remediated in SILO in [3252d5b7f and fd69c89d0](https://silo.pgsty.com/about/security-advisories/#cve-2026-39414)."
     noteZh: "上游 [GHSA-h749-fxx7-pwpg](https://github.com/advisories/GHSA-h749-fxx7-pwpg) 公开致谢发现者；SILO 在 [3252d5b7f 与 fd69c89d0](https://silo.pgsty.com/zh/about/security-advisories/#cve-2026-39414) 中完成修复。"
+    activity: []
+  - handle: "gasparg1"
+    cardNumber: "0139"
+    featured: true
+    what: "Privately reported a security issue in SILO"
+    whatZh: "通过私密渠道报告 SILO 安全问题"
+    firstContribution: "2026-12-10"
+    note: "Credited with the reporter’s permission."
+    noteZh: "经报告者同意公开署名。"
     activity: []
   - handle: "mosesdd"
     cardNumber: "0002"
@@ -1014,13 +1080,13 @@ reports:
         comment: [21, 4240303463]
   - handle: "chalukyaj"
     cardNumber: "0028"
-    what: "Proposed making the SILO Operator easier to discover"
-    whatZh: "提出改善 SILO Operator 可发现性的建议"
+    what: "Proposed making the community operator easier to find and tested a sidecar shutdown patch"
+    whatZh: "建议提供更易查找的社区 Operator 入口，并测试了 sidecar 退出补丁"
     firstContribution: "2026-04-19T22:28:33Z"
     activity:
       - repo: "pgsty/silo"
         issuesOpen: [30]
-        comment: [30, 4300320741]
+        comment: [30, 7732758609]
   - handle: "ddhh8023"
     cardNumber: "0029"
     what: "Reported missing JSON previews and supplied a version comparison"
@@ -1293,8 +1359,8 @@ reports:
         issuesOpen: [350]
   - handle: "RodrigoAS28"
     cardNumber: "0102"
-    what: "Traced blank Console deep links to the relative asset base path"
-    whatZh: "定位 Console 深层链接白屏的静态资源路径问题"
+    what: "Reported a blank page and login redirect loop on signed-out Console deep links, then corrected the initial diagnosis"
+    whatZh: "报告未登录时打开 Console 深层链接出现白屏和登录重定向循环，并更正了最初的原因判断"
     firstContribution: "2026-11-12T13:56:34Z"
     activity:
       - repo: "pgsty/silo-console"
@@ -1310,41 +1376,44 @@ reports:
         issuesClosed: [354]
   - handle: "michael-p-exn"
     cardNumber: "0108"
-    what: "Reported a bucket metadata failure after a cluster restart"
-    whatZh: "报告集群重启后创建桶时出现的元数据问题"
+    what: "Reported that a failed CreateBucket after a restart could leave a bucket without Object Lock metadata"
+    whatZh: "报告集群重启后建桶失败可能留下缺少对象锁元数据的桶"
     firstContribution: "2026-11-20T10:20:06Z"
+    note: "[#409](https://github.com/pgsty/silo/pull/409) saves the protection settings before exposing a new bucket."
+    noteZh: "[#409](https://github.com/pgsty/silo/pull/409) 在新桶可见之前先保存保护设置。"
     activity:
       - repo: "pgsty/silo"
-        issuesOpen: [355]
+        issuesClosed: [355]
   - handle: "abjoseph"
     cardNumber: "0109"
-    what: "Reported broken layout in the Console LDAP configuration table"
-    whatZh: "报告 Console 的 LDAP 配置表布局问题"
+    what: "Reported overlapping LDAP settings in Console when environment variables are set"
+    whatZh: "报告设置环境变量后 Console 的 LDAP 配置表内容重叠"
     firstContribution: "2026-11-21T11:04:23Z"
     activity:
       - repo: "pgsty/silo-console"
         issuesClosed: [93]
   - handle: "luckcolors"
     cardNumber: "0112"
-    what: "Reported build failures on 32-bit x86"
-    whatZh: "报告 32 位 x86 平台的构建失败"
+    what: "Diagnosed build and atomic alignment problems on 32-bit x86 and ARM"
+    whatZh: "定位 32 位 x86 和 ARM 上的构建与原子操作对齐问题"
     firstContribution: "2026-11-24T05:29:57Z"
     activity:
       - repo: "pgsty/silo"
         issuesClosed: [356]
-        comment: [356, 7123081776]
+        comment: [356, 7124981683]
   - handle: "sagiba"
     cardNumber: "0114"
-    what: "Reported premature end-of-list responses when resuming S3 listings"
-    whatZh: "报告使用续列参数时 S3 提前结束对象列表的问题"
+    what: "Reported truncated S3 listings on resume and after folder markers, with reproducible pagination cases"
+    whatZh: "提供可复现的分页用例，报告从指定位置续列或遇到目录标记时 S3 对象列表提前结束的问题"
     firstContribution: "2026-11-25T15:47:46Z"
     activity:
       - repo: "pgsty/silo"
         issuesClosed: [363, 373]
+        comment: [363, 7373774831]
   - handle: "Kinny2000"
     cardNumber: "0117"
-    what: "Requested CORS support"
-    whatZh: "提出跨域资源共享（CORS）需求"
+    what: "Asked how to configure CORS rules for individual buckets"
+    whatZh: "询问如何为单个桶配置 CORS 规则"
     firstContribution: "2026-11-29T04:39:40Z"
     activity:
       - repo: "pgsty/silo"
@@ -1382,3 +1451,104 @@ reports:
     activity:
       - repo: "pgsty/silo-console"
         issuesOpen: [97]
+  - handle: "dknight-bg"
+    cardNumber: "0127"
+    what: "Asked about restoring KES binary releases"
+    whatZh: "提出恢复发布 KES 二进制文件的需求"
+    firstContribution: "2026-03-25T10:52:43Z"
+    activity:
+      - repo: "pgsty/silo"
+        discussionComment: [16, 16307962]
+  - handle: "scotCW"
+    cardNumber: "0128"
+    what: "Offered to test pull requests and help maintain SILO"
+    whatZh: "主动提出协助测试 PR 和维护 SILO"
+    firstContribution: "2026-11-06T03:19:08Z"
+    activity:
+      - repo: "pgsty/silo"
+        discussions: [287]
+  - handle: "mibar-me"
+    cardNumber: "0129"
+    what: "Reported an HTTPS setup problem with the SILO Docker image"
+    whatZh: "反馈使用 SILO Docker 镜像配置 HTTPS 时遇到的问题"
+    firstContribution: "2026-11-16T08:33:25Z"
+    activity:
+      - repo: "pgsty/silo"
+        discussions: [353]
+        discussionComment: [353, 19649804]
+  - handle: "MohammadThabetHassan"
+    cardNumber: "0130"
+    what: "Reproduced the Docker HTTPS problem and identified the wrong TLS key filename"
+    whatZh: "复现 Docker 部署的 HTTPS 问题，定位到 TLS 私钥文件名错误"
+    firstContribution: "2026-11-16T08:37:28Z"
+    activity:
+      - repo: "pgsty/silo"
+        discussionComment: [353, 19649744]
+  - handle: "dotansela"
+    cardNumber: "0131"
+    what: "Asked about migrating MinIO deployments on Kubernetes to SILO"
+    whatZh: "提出从 Kubernetes 上的 MinIO 迁移到 SILO 时的部署问题"
+    firstContribution: "2026-11-30T13:30:11Z"
+    activity:
+      - repo: "pgsty/silo"
+        discussions: [368]
+  - handle: "jdfesa"
+    cardNumber: "0132"
+    what: "Explained Helm deployment choices and migration checks for Kubernetes users"
+    whatZh: "为 Kubernetes 用户解释 Helm 部署选择和迁移检查步骤"
+    firstContribution: "2026-11-30T21:20:43Z"
+    activity:
+      - repo: "pgsty/silo"
+        discussionComment: [368, 20037117]
+  - handle: "Ankurmpkp"
+    cardNumber: "0134"
+    what: "Asked how removing the first storage pool affects configuration and IAM data"
+    whatZh: "询问移除首个存储池对配置和 IAM 数据的影响"
+    firstContribution: "2026-12-08T14:27:33Z"
+    activity:
+      - repo: "pgsty/silo"
+        discussions: [388]
+  - handle: "ctheship"
+    cardNumber: "0135"
+    what: "Reported a blocked rolling upgrade between the November and December releases"
+    whatZh: "报告从 11 月版滚动升级到 12 月版时遇到的版本检查限制"
+    firstContribution: "2026-12-08T15:33:27Z"
+    activity:
+      - repo: "pgsty/silo"
+        issuesClosed: [389]
+  - handle: "LF3551"
+    cardNumber: "0136"
+    what: "Discussed how to preserve configuration and IAM data when retiring the first pool"
+    whatZh: "讨论首个存储池退役时如何保留配置和 IAM 数据"
+    firstContribution: "2026-12-08T15:52:07Z"
+    activity:
+      - repo: "pgsty/silo"
+        discussionComment: [388, 20236970]
+  - handle: "jerryliau"
+    cardNumber: "0137"
+    what: "Reported a pool decommission loop that kept processing the same usage cache"
+    whatZh: "报告存储池退役时反复处理同一用量缓存、无法结束的问题"
+    firstContribution: "2026-12-09T06:53:46Z"
+    note: "[#408](https://github.com/pgsty/silo/pull/408) excludes per-set caches from decommissioning."
+    noteZh: "[#408](https://github.com/pgsty/silo/pull/408) 修复了这个问题，退役时跳过各纠删集的本地缓存。"
+    activity:
+      - repo: "pgsty/silo"
+        issuesClosed: [390]
+  - handle: "pruiz"
+    cardNumber: "0138"
+    what: "Reported that a repeated DELETE could erase a delete marker awaiting replication"
+    whatZh: "报告重复 DELETE 可能导致待复制的删除标记丢失"
+    firstContribution: "2026-12-09T23:02:41Z"
+    note: "The [fix](https://github.com/pgsty/silo/commit/df15f57007f116f3cc9964adbc0923f3d89d0b1a) preserves the pending marker on repeated deletes."
+    noteZh: "[修复提交](https://github.com/pgsty/silo/commit/df15f57007f116f3cc9964adbc0923f3d89d0b1a) 保留了等待复制的删除标记。"
+    activity:
+      - repo: "pgsty/silo"
+        issuesClosed: [391]
+  - handle: "mimicria"
+    cardNumber: "0141"
+    what: "Requested checksum comparisons in mcli diff and reported timestamp differences after mirroring"
+    whatZh: "建议 mcli diff 支持校验和比对，并反馈镜像后的时间戳差异"
+    firstContribution: "2026-12-12T06:46:42Z"
+    activity:
+      - repo: "pgsty/silo"
+        issuesOpen: [402]

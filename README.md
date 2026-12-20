@@ -106,6 +106,10 @@ for integrated work and retain the original status of each PR.
 
 Refresh the complete paginated GitHub records for every repository listed in
 the data file (`gh api --paginate --slurp 'repos/pgsty/REPO/issues?state=all&per_page=100'`).
+Check PR reviews, issue comments, commit co-authors and GitHub Discussions separately.
+Use the GraphQL API to page through discussions, comments and replies. Store topic
+numbers in `discussions` and a representative reply as `discussionComment: [number, id]`.
+Discussion threads do not count toward issue or PR totals.
 Use the pulls endpoint for private collaboration forks, including forks with issues
 disabled. Record only the aggregate `privatePRs` on the public parent project.
 Keep private evidence outside Git. For a contributor with several accounts, use

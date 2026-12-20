@@ -61,7 +61,9 @@ Makefile 禁用本地 Go/Hugo workspace 与主题替换，验证 `go.mod` 固定
 
 `data/home/contributors.yaml` 中经核对的名单驱动首页展示，并生成中英文贡献者页面、五个软件仓库（Server、Console、mcli、silo-pkg 与 KES）的 `CONTRIBUTORS.md` 及其 README 章节。名册承认代码提交与共同署名、各种状态的 PR、issue、评审、讨论和获准署名的安全报告。通过 SILO 分支历史核对已纳入的工作，并保留原 PR 的实际状态。
 
-先拉取所列仓库的完整分页 GitHub 记录（`gh api --paginate --slurp 'repos/pgsty/REPO/issues?state=all&per_page=100'`）。私有协作仓库使用 pulls 接口，即使关闭了 issues 也能查询 PR。公开数据只在所属项目的 `privatePRs` 字段记录数量，私有证据保存在 Git 之外。同一人使用多个账号时，从原始贡献核实身份并沿用其署名。
+先拉取所列仓库的完整分页 GitHub 记录（`gh api --paginate --slurp 'repos/pgsty/REPO/issues?state=all&per_page=100'`）。另行核对 PR 评审、issue 评论、提交的共同作者和 GitHub Discussions。通过 GraphQL 分页读取讨论、评论和回复，在 `discussions` 中记录主题编号，用 `discussionComment: [主题编号, 评论 ID]` 记录代表性回复。讨论主题不计入 issue 或 PR 总数。
+
+私有协作仓库使用 pulls 接口，即使关闭了 issues 也能查询 PR。公开数据只在所属项目的 `privatePRs` 字段记录数量，私有证据保存在 Git 之外。同一人使用多个账号时，从原始贡献核实身份并沿用其署名。
 
 `cardNumber` 是永久保留的四位字符串。待确认公开署名者的卡号保存在维护者的私有记录中，获准后沿用预留卡号。新增贡献者按首次可核实的参与时间（UTC）、忽略大小写的 GitHub 用户名排序，从已分配和预留的最大卡号续编。报告日期缺失时使用 SILO 首次公开致谢日期，并标记 `dateBasis: acknowledgement`。Hugo 使用本地头像生成中英文可下载卡片。
 

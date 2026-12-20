@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+<defs><clipPath id="face"><circle cx="54" cy="54" r="48"/></clipPath><filter id="muted"><feColorMatrix type="saturate" values=".55"/></filter></defs>
+<image x="6" y="6" width="96" height="96" clip-path="url(#face)" filter="url(#muted)" opacity=".86" href="data:image/webp;base64,UklGRlgBAABXRUJQVlA4IEwBAACQEQCdASpgAGAAPkkcikUioaEer7wAKASEsgBmwPw/APxV14jg35R/wDizjv3dZegH4AfSE8ArEUJnpYS+ogO4Urjzq7TSyxxGwr5Ah1DhO1Mn9/DLykHNUC9uEz7T2nccoWp30aWlz6VeEC6bI3QYG/x3Wt9yKtaxc9zyjAtqNAv6TcQuxL7JxgAcUjpey9srOEKCAAD+/SQvzQinwwpECPJ3dCtlfBhSIEeTtkysBQfrBnSglkfpTCzLiHKmSt98GNKPhOpdcAW/EOVMlb7u4Xp7uJ6JPP/NBXz4AW5k73VzShk3YXGI+TLJbrULLwzl6UfRfsBGeI0DDZCqR0QzcuIe6sIHGLfSdrsZmW94M1YfvFOezTVAkhVbfEOatDyA0ExFyq67zBenmJ/M4yUGq+BclcNTrXGf2rLtVmZVAipkcOKBr+FltW4gAA=="/>
+<circle cx="54" cy="54" r="47.5" fill="none" stroke="#94b0d2" stroke-opacity=".32"/>
+</svg>
