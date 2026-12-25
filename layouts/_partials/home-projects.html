@@ -1,0 +1,23 @@
+{{- /* Resolve the homepage selection without copying labels, logos or sources. */ -}}
+{{- $projects := newScratch -}}
+{{- range hugo.Data.home.projects.rows -}}
+  {{- range . -}}
+    {{- if $projects.Get .name }}{{ errorf "Duplicate project in projects.yaml: %s" .name }}{{ end -}}
+    {{- $projects.Set .name . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $rows := slice -}}
+{{- range hugo.Data.home.wall.rows -}}
+  {{- $row := slice -}}
+  {{- range $name := . -}}
+    {{- with $projects.Get $name -}}
+      {{- $row = $row | append . -}}
+      {{- $projects.Delete $name -}}
+    {{- else -}}
+      {{- errorf "Unknown or repeated project in wall.yaml: %s" $name -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $rows = $rows | append (dict "items" $row) -}}
+{{- end -}}
+{{- return $rows -}}

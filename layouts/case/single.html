@@ -1,5 +1,4 @@
-{{- /* The Case page keeps the landing shell but turns the homepage's moving
-     evidence wall into a static, source-linked index. */ -}}
+{{- /* The case page includes every project, independently of the homepage selection. */ -}}
 {{ define "main" }}
 {{- $zh := eq .Site.Language.Lang "zh" -}}
 {{- $projects := hugo.Data.home.projects -}}
@@ -52,7 +51,7 @@
           <div class="section-head case-section-head" data-reveal>
             <p class="section-eyebrow"><span class="silkscreen">THE WALL / {{ $adoption.projects }} PROJECTS</span><span class="eyebrow-trace"></span></p>
             <h2 class="section-title" id="wall-title">{{ if $zh }}公开引用项目索引{{ else }}Public Adoption Index{{ end }}</h2>
-            <p class="section-subtitle">{{ if $zh }}每张卡片都链接到项目的配置、测试、打包配方、指南或讨论。图标来自项目或其维护者的公开资料。{{ else }}Each card links to a project's configuration, tests, package recipe, guide or discussion. Icons come from the projects and their maintainers.{{ end }}</p>
+            <p class="section-subtitle">{{ if $zh }}每张卡片都附有公开来源。部分项目仅在测试或示例中引用 SILO，或使用改名前的 pgsty/minio 镜像。{{ else }}Each card links to a public source. Some projects reference SILO only in tests or examples. Others use the earlier pgsty/minio image.{{ end }}</p>
           </div>
 
           <div class="case-wall-frame" data-reveal>
@@ -61,7 +60,7 @@
               <span class="case-wall-toolbar__count">{{ $adoption.projects }} / {{ if $zh }}全部记录{{ else }}ALL RECORDS{{ end }}</span>
             </div>
             <div class="case-wall-grid" role="list" aria-label="{{ if $zh }}公开使用与引用项目{{ else }}Public usage and reference projects{{ end }}">
-              {{/* Read across the homepage rows so their featured projects appear together. */}}
+              {{/* Read down each column of the catalog, including uneven rows. */}}
               {{- range $column, $_ := $longestRow -}}
                 {{- range $row := $projects.rows -}}
                   {{- if lt $column (len $row) -}}
@@ -84,7 +83,7 @@
           <div class="section-head case-section-head" data-reveal>
             <p class="section-eyebrow"><span class="silkscreen">FEATURED CASES / {{ $adoption.stories }}</span><span class="eyebrow-trace"></span></p>
             <h2 class="section-title" id="stories-title">{{ if $zh }}精选接入案例{{ else }}Featured Integrations{{ end }}</h2>
-            <p class="section-subtitle">{{ if $zh }}看看 Peaka 如何在升级后核对旧对象，普渡大学如何存放 Flyte 任务数据，以及 Scouterna 如何为 Loki 和 Thanos 分别建桶。{{ else }}See how Peaka checked its data after a Helm upgrade, how Purdue stores Flyte task data and how Scouterna sets up separate buckets for Loki and Thanos.{{ end }}</p>
+            <p class="section-subtitle">{{ if $zh }}了解 Typebot 如何共享文件、n8n 如何配置手动测试，以及 Eyevinn 如何提供托管服务。{{ else }}See how Typebot shares files, how n8n tests app storage and how Eyevinn hosts SILO instances.{{ end }}</p>
           </div>
 
           <div class="case-story-grid">

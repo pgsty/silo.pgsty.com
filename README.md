@@ -54,7 +54,9 @@ The homepage Docker Pulls card links to [`pgsty/silo`](https://hub.docker.com/r/
 Its counter combines the historical `pgsty/minio` and current `pgsty/silo` repositories.
 
 The homepage, case index and documentation count public project references from
-`data/home/projects.yaml`. The featured cases in `data/home/cases.yaml` are a subset of those projects.
+`data/home/projects.yaml`. The homepage logo wall selects projects by name in
+`data/home/wall.yaml`. Keep names unique across its six rows. The featured
+cases in `data/home/cases.yaml` are a separate selection from the full index.
 
 Before publishing, run `python3 bin/metrics.py`, review its generated metrics
 diff, then run `make check`. Cloudflare Pages deploys the `main` branch; verify

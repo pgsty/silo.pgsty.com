@@ -539,8 +539,7 @@
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
 }
-/* Eight rows travelling against each other — left, right, left, right... Durations
-   are staggered so the rows never lock step into a single moving block. */
+/* Stagger the six alternating rows so they scroll at slightly different speeds. */
 .key-metrics .adoption-logos {
   display: flex;
   flex-direction: column;
@@ -548,7 +547,7 @@
 }
 .adoption-logos .logos-marquee-content {
   gap: 0;
-  /* The original rows held 30 logos. Keep their pace as the catalog grows. */
+  /* Preserve the scrolling speed when the selection changes. */
   animation-duration: calc(var(--row-duration, 142s) * var(--evidence-count, 30) / 30);
 }
 .adoption-logos .logos-marquee-row:nth-of-type(2) { --row-duration: 158s; }
@@ -556,8 +555,10 @@
 .adoption-logos .logos-marquee-row:nth-of-type(4) { --row-duration: 166s; }
 .adoption-logos .logos-marquee-row:nth-of-type(5) { --row-duration: 152s; }
 .adoption-logos .logos-marquee-row:nth-of-type(6) { --row-duration: 162s; }
-.adoption-logos .logos-marquee-row:nth-of-type(7) { --row-duration: 146s; }
-.adoption-logos .logos-marquee-row:nth-of-type(8) { --row-duration: 156s; }
+.adoption-logos .logos-marquee-row:focus-within .logos-marquee-content { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .adoption-logos .evidence-logo-set[aria-hidden] { display: none; }
+}
 .evidence-logo-set {
   display: flex;
   align-items: center;

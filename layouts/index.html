@@ -8,7 +8,7 @@
 {{- $description := .Description | default .Site.Params.description -}}
 {{- $locale := default .Site.Language.Lang .Site.Language.Locale -}}
 {{- $metrics := hugo.Data.home.metrics -}}
-{{- $evidenceProjects := hugo.Data.home.projects -}}
+{{- $wall := partial "home-projects.html" . -}}
 {{- $adoption := partial "adoption-counts.html" . -}}
 {{- $voices := hugo.Data.home.voices -}}
 {{- $contributors := hugo.Data.home.contributors -}}
@@ -101,7 +101,7 @@
         <div class="section-head section-head--compact" data-reveal>
           <p class="section-eyebrow"><span class="silkscreen">KEY METRICS</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
           <h2 class="section-title section-title--sm" id="metrics-title">{{ if $zh }}持续维护，广泛采用{{ else }}Maintained in public, visible at a glance{{ end }}</h2>
-          <p class="section-subtitle">{{ if $zh }}案例库收录了 <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#wall">{{ $adoption.projects }} 个公开使用或引用 SILO 的项目</a>，其中 <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#stories">{{ $adoption.stories }} 个精选案例</a>介绍了具体用法。{{ else }}The index links to <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#wall">{{ $adoption.projects }} projects that publicly use or reference SILO</a>, with <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#stories">{{ $adoption.stories }} featured cases</a> drawn from those projects.{{ end }}</p>
+          <p class="section-subtitle">{{ if $zh }}浏览全部 <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#wall">{{ $adoption.projects }} 个公开使用或引用 SILO 的项目</a>和 <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#stories">{{ $adoption.stories }} 篇接入案例</a>。{{ else }}Explore all <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#wall">{{ $adoption.projects }} projects that publicly use or reference SILO</a> and read <a class="metrics-proof-link" href="{{ relLangURL "case/" }}#stories">{{ $adoption.stories }} integration stories</a>.{{ end }}</p>
         </div>
 
         <div class="stats-grid" data-reveal>
@@ -125,28 +125,21 @@
           </a>
         </div>
 
-        <div class="logos-marquee adoption-logos" data-reveal aria-label="{{ if $zh }}公开使用或引用 PGSTY 对象存储的项目{{ else }}Projects with public PGSTY object storage usage or references{{ end }}">
-          {{ range $i, $row := $evidenceProjects.rows }}
-          <div class="logos-marquee-row" style="--evidence-count: {{ len $row }}" data-direction="{{ cond (eq (mod $i 2) 0) "left" "right" }}">
+        <div class="logos-marquee adoption-logos" role="group" data-reveal aria-label="{{ if $zh }}部分公开使用或引用 SILO 的项目{{ else }}Selected projects that use or reference SILO{{ end }}">
+          {{ range $i, $row := $wall }}
+          <div class="logos-marquee-row" style="--evidence-count: {{ len $row.items }}" data-direction="{{ cond (eq (mod $i 2) 0) "left" "right" }}">
             <div class="logos-marquee-content">
-              <div class="evidence-logo-set">
-                {{ range $row }}
-                <a class="logo-item evidence-logo-item" href="{{ .href }}" target="_blank" rel="noopener" aria-label="{{ .name }} — {{ if $zh }}查看使用或引用证据{{ else }}view usage or reference evidence{{ end }}">
-                  <img src="{{ .logo | relURL }}" alt="" loading="lazy">
-                  <span class="evidence-logo-copy"><strong>{{ .name }}</strong><small>{{ if $zh }}{{ .kindZh }}{{ else }}{{ .kind }}{{ end }}</small></span>
+              {{/* Both halves scroll into view. Only the first is in the tab order. */}}
+              {{ range $copy := slice false true }}
+              <div class="evidence-logo-set"{{ if $copy }} aria-hidden="true"{{ end }}>
+                {{ range $row.items }}
+                <a class="logo-item evidence-logo-item" href="{{ .href }}" target="_blank" rel="noopener"{{ if $copy }} tabindex="-1"{{ end }}>
+                  <img src="{{ .logo | relURL }}" alt="" fetchpriority="low">
+                  <span class="evidence-logo-copy"><strong>{{ .name }}</strong> <small>{{ if $zh }}{{ .kindZh }}{{ else }}{{ .kind }}{{ end }}</small></span>
                 </a>
                 {{ end }}
               </div>
-              {{/* The duplicated half is hidden from assistive tech, but it is on
-                   screen half the time, so it still has to be clickable. */}}
-              <div class="evidence-logo-set" aria-hidden="true">
-                {{ range $row }}
-                <a class="logo-item evidence-logo-item" href="{{ .href }}" target="_blank" rel="noopener" tabindex="-1">
-                  <img src="{{ .logo | relURL }}" alt="" loading="lazy">
-                  <span class="evidence-logo-copy"><strong>{{ .name }}</strong><small>{{ if $zh }}{{ .kindZh }}{{ else }}{{ .kind }}{{ end }}</small></span>
-                </a>
-                {{ end }}
-              </div>
+              {{ end }}
             </div>
           </div>
           {{ end }}

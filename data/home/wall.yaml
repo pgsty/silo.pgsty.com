@@ -1,0 +1,9 @@
+# Homepage only. Each name resolves to a single record in projects.yaml.
+# Put the most recognizable projects near the start of each scrolling row.
+rows:
+  - [Maxun, RAGFlow, n8n, NVIDIA AI Blueprints, Typebot, Civitai, Tencent WeKnora, Milvus Operator, Helicone, Feast]
+  - [Laradock, GitLab Runner, Moby BuildKit, Argo Workflows, Testcontainers Java, Rust Release Infra, Mozilla sccache, Apache Maven Resolver, Open VSX, F-Droid Server]
+  - [PeerDB, ClickHouse, Grafana Loki, PrestoDB, DataHub, Dragonfly, Apache OpenDAL, lakeFS, GreptimeDB, Percona Backup for MongoDB]
+  - [Huly, Stirling PDF, Plane, Appwrite, Ente, Buzz (Block), NetBird, Omnivore, Plausible Analytics, OpenCTI]
+  - [Dokploy, Coolify, 1Panel, TrueNAS Community Apps, nixpkgs, Arch Linux AUR, Proxmox VE Helper-Scripts, Umbrel App Store, OpenNebula Apps, Easypanel]
+  - [Wikibase Suite, Nextcloud Helm, DigitalOcean 1-Clicks, Purdue Analysis Facility, Eyevinn Open Source Cloud, Code.org Developer Stack, NIST O-RAN Testbed Automation, UpCloud Terraform Provider, PostHog HogLake, La Suite Docs]
