@@ -34,7 +34,8 @@ jobs:
 
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: latest
+          # OINK 1.9.1 reads FileInfo.Meta.Module, which Hugo 0.173.0 blocks.
+          hugo-version: "0.172.1"
 
       - name: Record build tool versions
         run: |

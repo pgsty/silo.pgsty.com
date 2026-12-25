@@ -45,7 +45,7 @@ Server 20261216 修正了同名前缀下的对象漏列，调整了就绪检查�
 
 ## 本地开发与校验
 
-使用 Hugo Extended、Go 1.27.4 或兼容的补丁版本、Git 与支持 venv 的 Python 3.10+。Hugo 内置 LibSass，无需另装 Sass 编译器或 Node.js。CI 使用 Go 1.27.4 和最新版 Hugo。复现构建时请记录两者的版本。20261216 文档在本地使用 Hugo 0.172.1 和 Go 1.27.5 校验。保留构建诊断，当前接受上游 LibSass 弃用警告，不启用 `--panicOnWarning`。
+使用 Hugo Extended、Go 1.27.4 或兼容的补丁版本、Git 与支持 venv 的 Python 3.10+。Hugo 内置 LibSass，无需另装 Sass 编译器或 Node.js。CI 使用 Go 1.27.4 和 Hugo 0.172.1。Hugo 0.173.0 禁止 OINK 1.9.1 模板访问 `FileInfo.Meta.Module`。复现构建时请记录两者的版本。20261216 文档在本地使用 Hugo 0.172.1 和 Go 1.27.5 校验。保留构建诊断，当前接受上游 LibSass 弃用警告，不启用 `--panicOnWarning`。
 
 ```bash
 make dev     # 内存预览

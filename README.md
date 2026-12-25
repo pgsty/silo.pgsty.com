@@ -66,7 +66,7 @@ its commit check and the live English/Chinese pages after publication.
 
 Use Hugo Extended, Go 1.27.4 or a compatible patch release, Git, and Python 3.10 or newer with `venv` support. Hugo's built-in LibSass compiles the styles, and OINK vendors the browser and styling assets. No separate Sass compiler or Node.js toolchain is needed.
 
-CI uses Go 1.27.4 and the latest Hugo. Record both tool versions when reproducing a build. The 20261216 documentation was checked locally with Hugo 0.172.1 and Go 1.27.5. Keep build diagnostics visible and review them. The upstream LibSass deprecation warning is expected.
+CI uses Go 1.27.4 and Hugo 0.172.1. Hugo 0.173.0 blocks access to `FileInfo.Meta.Module` in OINK 1.9.1 templates. Record both tool versions when reproducing a build. The 20261216 documentation was checked locally with Hugo 0.172.1 and Go 1.27.5. Keep build diagnostics visible and review them. The upstream LibSass deprecation warning is expected.
 
 The Make targets use the published OINK version in `go.mod`, with local module replacements and workspaces disabled.
 
