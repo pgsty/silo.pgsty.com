@@ -114,7 +114,7 @@ Any MinIO deployment in the site replication configuration can resynchronize dam
 >
 > - **Retry limit (`RELEASE.2023-07-18T17-49-40Z`):** Site replication retries failed operations up to three (3) times before dequeuing them. The [scanner](/operations/concepts/scanner/#minio-concepts-scanner) later picks up affected objects and requeues them for replication.
 > - **Read-triggered requeue (`RELEASE.2022-08-11T04-37-28Z`):** Failed or pending replications requeue automatically during `GET` or `HEAD` requests (for example, running [`mc stat`](/reference/minio-mc/mc-stat/#command-mc.stat), [`mc cat`](/reference/minio-mc/mc-cat/#command-mc.cat), or [`mc ls`](/reference/minio-mc/mc-ls/#command-mc.ls) after a site returns online).
-> - **Active resynchronization (`RELEASE.2022-12-02T23-48-47Z`):** If one site loses data, run [`mc admin replicate resync`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.resync) to resynchronize from a healthy peer site immediately without waiting for the passive [scanner](/operations/concepts/scanner/#minio-concepts-scanner).
+> - **Active resynchronization (`RELEASE.2022-12-02T23-48-47Z`):** If one site loses data, run [`mcli admin replicate resync`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.resync) to resynchronize from a healthy peer site immediately without waiting for the passive [scanner](/operations/concepts/scanner/#minio-concepts-scanner).
 
 You can adjust how MinIO balances the scanner performance with read/write operations using either the [`MINIO_SCANNER_SPEED`](/reference/minio-server/settings/core/#envvar.MINIO_SCANNER_SPEED) environment variable or the [`scanner speed`](/reference/minio-server/settings/core/#mc-conf.scanner.speed) configuration setting.
 
@@ -126,7 +126,7 @@ With asynchronous replication, MinIO completes the originating `PUT` operation *
 
 With synchronous replication, MinIO attempts to replicate the object *prior* to completing the originating `PUT` operation. MinIO returns a successful `PUT` operation whether or not the replication attempt succeeds. This reduces the risk of slow write operations at a possible cost of stale or missing objects on the remote location.
 
-MinIO strongly recommends using the default asynchronous site replication. Synchronous site replication performance depends strongly on latency between sites, where higher latency can result in lower PUT performance and replication lag. To configure synchronous site replication use [`mc admin replicate update`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update) with the [`--mode`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update.-mode) option.
+MinIO strongly recommends using the default asynchronous site replication. Synchronous site replication performance depends strongly on latency between sites, where higher latency can result in lower PUT performance and replication lag. To configure synchronous site replication use [`mcli admin replicate update`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update) with the [`--mode`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update.-mode) option.
 
 ### Proxy to Other Sites {#proxy-to-other-sites}
 
@@ -213,26 +213,28 @@ The three sites use aliases, `minio1`, `minio2`, and `minio3`, and only `minio1`
 
    For example, for three MinIO sites, you might create aliases `minio1`, `minio2`, and `minio3`.
 
-   Use [`mc alias set`](/reference/minio-mc/mc-alias-set/#command-mc.alias.set) to define the hostname or IP of the load balancer managing connections to the site.
+   Use [`mcli alias set`](/reference/minio-mc/mc-alias-set/#command-mc.alias.set) to define the hostname or IP of the load balancer managing connections to the site.
+
+   Replace each example URL with the HTTPS endpoint for that site. Run one command at a time and enter the site’s access key and secret key when prompted. Protect the client configuration directory that stores the credentials.
 
    ```shell
-   mc alias set minio1 https://minio1.example.com:9000 adminuser adminpassword
-   mc alias set minio2 https://minio2.example.com:9000 adminuser adminpassword
-   mc alias set minio3 https://minio3.example.com:9000 adminuser adminpassword
+   mcli alias set minio1 https://minio1.example.com:9000
    ```
-
-   or define environment variables
 
    ```shell
-   export MC_HOST_minio1=https://adminuser:adminpassword@minio1.example.com
-   export MC_HOST_minio2=https://adminuser:adminpassword@minio2.example.com
-   export MC_HOST_minio3=https://adminuser:adminpassword@minio3.example.com
+   mcli alias set minio2 https://minio2.example.com:9000
    ```
+
+   ```shell
+   mcli alias set minio3 https://minio3.example.com:9000
+   ```
+
+   Alternatively, use a trusted secret manager to inject `MC_HOST_minio1`, `MC_HOST_minio2`, `MC_HOST_minio3` into the environment. Percent-encode the credentials in each URL and keep them out of command history and scripts.
 
 3. Add site replication configuration
 
    ```shell
-   mc admin replicate add minio1 minio2 minio3
+   mcli admin replicate add minio1 minio2 minio3
    ```
 
    If all sites are empty, the order of the aliases does not matter. If one of the sites contains any [replicable data](#minio-site-replication-what-replicates), you must list it first.
@@ -241,14 +243,14 @@ The three sites use aliases, `minio1`, `minio2`, and `minio3`, and only `minio1`
 4. Query the site replication configuration to verify
 
    ```shell
-   mc admin replicate info minio1
+   mcli admin replicate info minio1
    ```
 
    You can use the alias for any peer site in the site replication configuration.
 5. Query the site replication status to confirm any initial data has replicated to all peer sites.
 
    ```shell
-   mc admin replicate status minio1
+   mcli admin replicate status minio1
    ```
 
    You can use the alias for any of the peer sites in the site replication configuration. The output should say that all [replicable data](#minio-site-replication-what-replicates) is in sync.
@@ -291,54 +293,52 @@ The new site must meet the following requirements:
 
    MinIO recommends against using a single node hostname for a peer site. This creates a single point of failure: if that node goes offline, replication fails.
 
-   To check the existing aliases, use [`mc alias list`](/reference/minio-mc/mc-alias-list/#command-mc.alias.list).
+   To check the existing aliases, use [`mcli alias list`](/reference/minio-mc/mc-alias-list/#command-mc.alias.list).
 
-   Use [`mc alias set`](/reference/minio-mc/mc-alias-set/#command-mc.alias.set) to define the hostname or IP of the load balancer managing connections to the new site(s).
+   Use [`mcli alias set`](/reference/minio-mc/mc-alias-set/#command-mc.alias.set) to define the hostname or IP of the load balancer managing connections to the new site(s).
 
-   ```shell
-   mc alias set minio4 https://minio4.example.com:9000 adminuser adminpassword
-   ```
-
-   or define environment variables
+   Replace each example URL with the HTTPS endpoint for that site. Run one command at a time and enter the site’s access key and secret key when prompted. Protect the client configuration directory that stores the credentials.
 
    ```shell
-   export MC_HOST_minio4=https://adminuser:adminpassword@minio4.example.com
+   mcli alias set minio4 https://minio4.example.com:9000
    ```
+
+   Alternatively, use a trusted secret manager to inject `MC_HOST_minio4` into the environment. Percent-encode the credentials in each URL and keep them out of command history and scripts.
 
 3. Add site replication configuration
 
-   Use the [`mc admin replicate add`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.add) command to expand the site replication configuration with the new peer site. Specify the alias of *all* existing peer sites, then the alias of the new site to add.
+   Use the [`mcli admin replicate add`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.add) command to expand the site replication configuration with the new peer site. Specify the alias of *all* existing peer sites, then the alias of the new site to add.
 
    For example, the following command adds the new peer site `minio4` to an existing site replication configuration that includes the existing sites `minio1`, `minio2`, and `minio3`.
 
    ```shell
-   mc admin replicate add minio1 minio2 minio3 minio4
+   mcli admin replicate add minio1 minio2 minio3 minio4
    ```
 
    > [!NOTE]
    > **Note**
    >
-   > If any of the sites are unreachable or permanently lost, you **must** first remove the unreachable site(s) with [`mc admin replicate rm`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.rm) before expanding with the new site.
+   > If any of the sites are unreachable or permanently lost, you **must** first remove the unreachable site(s) with [`mcli admin replicate rm`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.rm) before expanding with the new site.
 4. Query the site replication configuration to verify
 
    ```shell
-   mc admin replicate info minio1
+   mcli admin replicate info minio1
    ```
 
 ### Modify a Site’s Endpoint {#modify-a-site-s-endpoint}
 
 If a peer site changes its hostname, you can modify the replication configuration to reflect the new hostname.
 
-1. Obtain the site’s Deployment ID with [`mc admin replicate info`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.info)
+1. Obtain the site’s Deployment ID with [`mcli admin replicate info`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.info)
 
    ```shell
-   mc admin replicate info <ALIAS>
+   mcli admin replicate info <ALIAS>
    ```
 
-2. Update the site’s endpoint with [`mc admin replicate update`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update)
+2. Update the site’s endpoint with [`mcli admin replicate update`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update)
 
    ```shell
-   mc admin replicate update ALIAS --deployment-id [DEPLOYMENT-ID] --endpoint [NEW-ENDPOINT]
+   mcli admin replicate update ALIAS --deployment-id [DEPLOYMENT-ID] --endpoint [NEW-ENDPOINT]
    ```
 
    Replace \[DEPLOYMENT-ID\] with the deployment ID of the site to update.
@@ -353,10 +353,10 @@ If a peer site changes its hostname, you can modify the replication configuratio
 
 You can remove a site from replication at any time. You can re-add the site at a later date, but you must first completely wipe bucket and object data from the site.
 
-Use [`mc admin replicate rm`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.rm):
+Use [`mcli admin replicate rm`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.rm):
 
 ```shell
-mc admin replicate rm ALIAS PEER_TO_REMOVE --force
+mcli admin replicate rm ALIAS PEER_TO_REMOVE --force
 ```
 
 - Replace `ALIAS` with the [alias](/reference/minio-mc/mc-alias-set/#alias) of any peer site in the replication configuration.
@@ -374,15 +374,15 @@ MinIO provides information on replication across the sites for users, groups, po
 
 The summary information includes the number of **Synced** and **Failed** items for each category.
 
-Use [`mc admin replicate status`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.status):
+Use [`mcli admin replicate status`](/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.status):
 
 ```shell
-mc admin replicate status <ALIAS> --<flag> <value>
+mcli admin replicate status <ALIAS> --<flag> <value>
 ```
 
 For example:
 
-- `mc admin replicate status minio3 --bucket images`
+- `mcli admin replicate status minio3 --bucket images`
 
   Displays the replication status for the `images` bucket on the `minio3` site.
 
@@ -400,7 +400,7 @@ For example:
   Replication     | ✔               | ✔               | ✔
   ```
 
-- `mc admin replicate status minio3 --all`
+- `mcli admin replicate status minio3 --all`
 
   Displays the replication status summary for all replication sites of which `minio3` is part.
 

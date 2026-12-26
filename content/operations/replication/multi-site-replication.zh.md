@@ -114,7 +114,7 @@ upstream_modified: true
 >
 > - **重试上限（`RELEASE.2023-07-18T17-49-40Z`）：** 站点复制操作在移出队列前最多重试三（3）次；[scanner](/zh/operations/concepts/scanner/#minio-concepts-scanner) 会在稍后重新扫描受影响对象并将其重新加入复制队列。
 > - **读取触发重新入队（`RELEASE.2022-08-11T04-37-28Z`）：** 执行任意 `GET` 或 `HEAD` API 请求时，失败或待处理的复制会自动重新入队（例如站点恢复在线后执行 [`mc stat`](/zh/reference/minio-mc/mc-stat/#command-mc.stat)、[`mc cat`](/zh/reference/minio-mc/mc-cat/#command-mc.cat) 或 [`mc ls`](/zh/reference/minio-mc/mc-ls/#command-mc.ls)）。
-> - **主动重同步（`RELEASE.2022-12-02T23-48-47Z`）：** 若某个站点丢失数据，可执行 [`mc admin replicate resync`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.resync) 立即从健康对等站点重新同步数据，而无需等待被动的 [MinIO scanner](/zh/operations/concepts/scanner/#minio-concepts-scanner)。
+> - **主动重同步（`RELEASE.2022-12-02T23-48-47Z`）：** 若某个站点丢失数据，可执行 [`mcli admin replicate resync`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.resync) 立即从健康对等站点重新同步数据，而无需等待被动的 [MinIO scanner](/zh/operations/concepts/scanner/#minio-concepts-scanner)。
 
 你可以使用 [`MINIO_SCANNER_SPEED`](/zh/reference/minio-server/settings/core/#envvar.MINIO_SCANNER_SPEED) 环境变量或 [`scanner speed`](/zh/reference/minio-server/settings/core/#mc-conf.scanner.speed) 配置项， 调整 MinIO 在扫描器性能与读写操作之间的平衡方式。
 
@@ -126,7 +126,7 @@ upstream_modified: true
 
 在同步复制模式下，MinIO 会在完成发起的 `PUT` 操作 *之前* 尝试复制对象。 无论复制尝试是否成功，MinIO 都会返回一个成功的 `PUT` 操作结果。 这降低了写入变慢的风险，但代价是远端位置可能出现陈旧或缺失对象。
 
-MinIO 强烈建议使用默认的异步站点复制。 同步站点复制的性能高度依赖站点之间的延迟，较高的延迟可能导致更低的 PUT 性能和复制滞后。 要配置同步站点复制，请使用 [`mc admin replicate update`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update) 并带上 [`--mode`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update.-mode) 选项。
+MinIO 强烈建议使用默认的异步站点复制。 同步站点复制的性能高度依赖站点之间的延迟，较高的延迟可能导致更低的 PUT 性能和复制滞后。 要配置同步站点复制，请使用 [`mcli admin replicate update`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update) 并带上 [`--mode`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update.-mode) 选项。
 
 ### 代理到其他站点 {#proxy-to-other-sites}
 
@@ -213,26 +213,28 @@ MinIO 不建议为对等站点使用单个节点主机名。 这会形成单点�
 
    例如，对于三个 MinIO 站点，可以创建别名 `minio1`、`minio2` 和 `minio3`。
 
-   使用 [`mc alias set`](/zh/reference/minio-mc/mc-alias-set/#command-mc.alias.set) 定义管理该站点连接的负载均衡器主机名或 IP。
+   使用 [`mcli alias set`](/zh/reference/minio-mc/mc-alias-set/#command-mc.alias.set) 定义管理该站点连接的负载均衡器主机名或 IP。
+
+   将示例地址换成各站点的实际 HTTPS 入口。逐条执行命令，按提示输入该站点的访问密钥和秘密密钥。妥善保护保存凭据的客户端配置目录。
 
    ```shell
-   mc alias set minio1 https://minio1.example.com:9000 adminuser adminpassword
-   mc alias set minio2 https://minio2.example.com:9000 adminuser adminpassword
-   mc alias set minio3 https://minio3.example.com:9000 adminuser adminpassword
+   mcli alias set minio1 https://minio1.example.com:9000
    ```
-
-   或定义环境变量
 
    ```shell
-   export MC_HOST_minio1=https://adminuser:adminpassword@minio1.example.com
-   export MC_HOST_minio2=https://adminuser:adminpassword@minio2.example.com
-   export MC_HOST_minio3=https://adminuser:adminpassword@minio3.example.com
+   mcli alias set minio2 https://minio2.example.com:9000
    ```
+
+   ```shell
+   mcli alias set minio3 https://minio3.example.com:9000
+   ```
+
+   也可由受信任的密钥管理工具注入环境变量 `MC_HOST_minio1`、`MC_HOST_minio2`、`MC_HOST_minio3`。对 URL 中的凭据进行百分号编码，不要把凭据写入命令历史或脚本。
 
 3. 添加站点复制配置
 
    ```shell
-   mc admin replicate add minio1 minio2 minio3
+   mcli admin replicate add minio1 minio2 minio3
    ```
 
    如果所有站点均为空，则别名顺序无关紧要。 如果其中一个站点包含任何 [可复制数据](#minio-site-replication-what-replicates)，则必须将其列在第一位。
@@ -241,14 +243,14 @@ MinIO 不建议为对等站点使用单个节点主机名。 这会形成单点�
 4. 查询站点复制配置进行验证
 
    ```shell
-   mc admin replicate info minio1
+   mcli admin replicate info minio1
    ```
 
    可以使用站点复制配置中任意对等站点的别名。
 5. 查询站点复制状态，确认初始数据已复制到所有对等站点。
 
    ```shell
-   mc admin replicate status minio1
+   mcli admin replicate status minio1
    ```
 
    可以使用站点复制配置中任意对等站点的别名。 输出应表明所有 [可复制数据](#minio-site-replication-what-replicates) 均已同步。
@@ -291,54 +293,52 @@ MinIO 不建议为对等站点使用单个节点主机名。 这会形成单点�
 
    MinIO 不建议为对等站点使用单个节点主机名。 这会形成单点故障：如果该节点离线，复制就会失败。
 
-   要检查现有别名，请使用 [`mc alias list`](/zh/reference/minio-mc/mc-alias-list/#command-mc.alias.list)。
+   要检查现有别名，请使用 [`mcli alias list`](/zh/reference/minio-mc/mc-alias-list/#command-mc.alias.list)。
 
-   使用 [`mc alias set`](/zh/reference/minio-mc/mc-alias-set/#command-mc.alias.set) 定义管理新站点连接的负载均衡器主机名或 IP。
+   使用 [`mcli alias set`](/zh/reference/minio-mc/mc-alias-set/#command-mc.alias.set) 定义管理新站点连接的负载均衡器主机名或 IP。
 
-   ```shell
-   mc alias set minio4 https://minio4.example.com:9000 adminuser adminpassword
-   ```
-
-   或定义环境变量
+   将示例地址换成各站点的实际 HTTPS 入口。逐条执行命令，按提示输入该站点的访问密钥和秘密密钥。妥善保护保存凭据的客户端配置目录。
 
    ```shell
-   export MC_HOST_minio4=https://adminuser:adminpassword@minio4.example.com
+   mcli alias set minio4 https://minio4.example.com:9000
    ```
+
+   也可由受信任的密钥管理工具注入环境变量 `MC_HOST_minio4`。对 URL 中的凭据进行百分号编码，不要把凭据写入命令历史或脚本。
 
 3. 添加站点复制配置
 
-   使用 [`mc admin replicate add`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.add) 命令，将新的对等站点加入站点复制配置中。 先指定 *所有* 现有对等站点的别名，再指定要添加的新站点别名。
+   使用 [`mcli admin replicate add`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.add) 命令，将新的对等站点加入站点复制配置中。 先指定 *所有* 现有对等站点的别名，再指定要添加的新站点别名。
 
    例如，以下命令将新的对等站点 `minio4` 添加到现有站点复制配置中，该配置已包含 `minio1`、`minio2` 和 `minio3` 三个站点。
 
    ```shell
-   mc admin replicate add minio1 minio2 minio3 minio4
+   mcli admin replicate add minio1 minio2 minio3 minio4
    ```
 
    > [!NOTE]
    > **说明**
    >
-   > 如果任一站点不可达或已永久丢失，则在使用新站点进行扩展前，必须先使用 [`mc admin replicate rm`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.rm) 移除不可达站点。
+   > 如果任一站点不可达或已永久丢失，则在使用新站点进行扩展前，必须先使用 [`mcli admin replicate rm`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.rm) 移除不可达站点。
 4. 查询站点复制配置进行验证
 
    ```shell
-   mc admin replicate info minio1
+   mcli admin replicate info minio1
    ```
 
 ### 修改站点的端点 {#modify-a-site-s-endpoint}
 
 如果某个对等站点变更了主机名，可以修改复制配置以反映新的主机名。
 
-1. 使用 [`mc admin replicate info`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.info) 获取站点的 Deployment ID
+1. 使用 [`mcli admin replicate info`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.info) 获取站点的 Deployment ID
 
    ```shell
-   mc admin replicate info <ALIAS>
+   mcli admin replicate info <ALIAS>
    ```
 
-2. 使用 [`mc admin replicate update`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update) 更新站点的端点
+2. 使用 [`mcli admin replicate update`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.update) 更新站点的端点
 
    ```shell
-   mc admin replicate update ALIAS --deployment-id [DEPLOYMENT-ID] --endpoint [NEW-ENDPOINT]
+   mcli admin replicate update ALIAS --deployment-id [DEPLOYMENT-ID] --endpoint [NEW-ENDPOINT]
    ```
 
    将 \[DEPLOYMENT-ID\] 替换为要更新站点的 deployment ID。
@@ -353,10 +353,10 @@ MinIO 不建议为对等站点使用单个节点主机名。 这会形成单点�
 
 可以随时将某个站点从复制中移除。 后续也可以重新添加该站点，但必须先彻底清除该站点上的存储桶和对象数据。
 
-使用 [`mc admin replicate rm`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.rm)：
+使用 [`mcli admin replicate rm`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.rm)：
 
 ```shell
-mc admin replicate rm ALIAS PEER_TO_REMOVE --force
+mcli admin replicate rm ALIAS PEER_TO_REMOVE --force
 ```
 
 - 将 `ALIAS` 替换为复制配置中任意对等站点的 [alias](/zh/reference/minio-mc/mc-alias-set/#alias)。
@@ -374,15 +374,15 @@ MinIO 提供跨站点的用户、组、策略或存储桶复制信息。
 
 汇总信息包括各类别中 **Synced** 和 **Failed** 项目的数量。
 
-使用 [`mc admin replicate status`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.status)：
+使用 [`mcli admin replicate status`](/zh/reference/minio-mc-admin/mc-admin-replicate/#mc.admin.replicate.status)：
 
 ```shell
-mc admin replicate status <ALIAS> --<flag> <value>
+mcli admin replicate status <ALIAS> --<flag> <value>
 ```
 
 例如：
 
-- `mc admin replicate status minio3 --bucket images`
+- `mcli admin replicate status minio3 --bucket images`
 
   显示 `minio3` 站点上 `images` 存储桶的复制状态。
 
@@ -400,7 +400,7 @@ mc admin replicate status <ALIAS> --<flag> <value>
   Replication     | ✔               | ✔               | ✔
   ```
 
-- `mc admin replicate status minio3 --all`
+- `mcli admin replicate status minio3 --all`
 
   显示 `minio3` 所属全部复制站点的复制状态摘要。
 
