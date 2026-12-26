@@ -50,12 +50,12 @@ helm show values ./silo-chart-7.3.6/helm/silo > silo-values.yaml
 
 Helm 用于在 Kubernetes 集群上自动部署应用。[Helm chart](https://helm.sh/docs/topics/charts/) 将部署所需的 YAML 模板与默认配置打包在一起。以下步骤使用已归档的 MinIO Operator Tenant Helm Chart（`v7.1.1`）部署由 MinIO Operator 管理的 Tenant。
 
-本步骤要求 Kubernetes 集群中已部署有效的 [Operator](/zh/operations/deployments/kubernetes/#deploy-operator-kubernetes)；不能脱离 Operator 单独使用 MinIO Operator Tenant Chart。若需在不安装 MinIO Operator 的情况下直接部署 Kubernetes 集群，可使用 SILO 维护的独立 [`helm/silo` Chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo)，默认部署 `pgsty/silo:RELEASE.2026-12-26T00-00-00Z` 与 `pgsty/mc:RELEASE.2026-12-26T00-00-00Z`，并提供可选的启动/就绪/存活探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261226 Helm 说明](/zh/release/silo/20261226/#helm)）。
+本步骤要求 Kubernetes 集群中已部署有效的 [Operator](/zh/operations/deployments/kubernetes/#deploy-operator-kubernetes)；不能脱离 Operator 单独使用 MinIO Operator Tenant Chart。若需在不安装 MinIO Operator 的情况下直接部署 Kubernetes 集群，可使用 SILO 维护的独立 [`helm/silo` Chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo)，服务端默认使用 `pgsty/silo:RELEASE.2026-12-26T00-00-00Z`，建桶任务使用 `pgsty/mc:RELEASE.2026-12-16T00-00-00Z`。该 Chart 提供可选的启动/就绪/存活探针、`commonLabels`、`tplRootCredentials` 与 OIDC ConfigMap 支持（[SILO 20261226 Helm 说明](/zh/release/silo/20261226/#helm)）。
 
 > [!WARNING]
 > **重要**
 >
-> MinIO Operator Tenant Chart 与 SILO 独立的 [`helm/silo` Chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo)（继承自服务端仓库原 `helm/minio` Chart）*不同*。对 `helm/silo` 使用 `helm upgrade --reuse-values` 升级时，Helm 会保留此前存储的 `image.tag`，因此必须显式传入 `--set image.tag=RELEASE.2026-12-26T00-00-00Z`。在本指南的 Operator 路线中，上游 Operator 仓库已于 2026 年 3 月 20 日归档，因此本文固定其最终 `v7.1.1` Chart 作为冻结兼容基线，并将 `tenant.image` 覆盖为 `docker.io/pgsty/silo`；Silo 不继承上游厂商的支持承诺。
+> MinIO Operator Tenant Chart 与 SILO 独立的 [`helm/silo` Chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo)（继承自服务端仓库原 `helm/minio` Chart）*不同*。对 `helm/silo` 使用 `helm upgrade --reuse-values` 升级时，为避免沿用已保存的镜像标签，请同时传入 `--set-string image.tag=RELEASE.2026-12-26T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`，再核对渲染结果。在本指南的 Operator 路线中，上游 Operator 仓库已于 2026 年 3 月 20 日归档，因此本文固定其最终 `v7.1.1` Chart 作为冻结兼容基线，并将 `tenant.image` 覆盖为 `docker.io/pgsty/silo`；Silo 不继承上游厂商的支持承诺。
 
 <a id="id3" data-td-print-local></a>
 
