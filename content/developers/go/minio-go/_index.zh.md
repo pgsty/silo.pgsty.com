@@ -8,7 +8,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**20261216 配套 Go SDK。** [SILO Server](/zh/release/silo/20261216/)、[Console 2.8.5](/zh/release/console/2.8.5/)、[mcli](/zh/release/mc/20261216/) 与 [silo-pkg v3.17.5](/zh/release/pkg/3.17.5/) 选用 Go `1.27.5` 和上游 `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`。SDK 与 [20261207](/zh/compatibility/versions/#server-20261207) 所用的提交相同，应用已选用此版本时可以继续沿用。
+**20261226 配套 Go SDK。** [Server](/zh/release/silo/20261226/)、[独立 Console 2.8.8](/zh/release/console/2.8.8/)、[mcli](/zh/release/mc/20261226/) 和 [silo-pkg v3.17.6](/zh/release/pkg/3.17.6/) 使用 Go `1.27.5` 与上游 `github.com/minio/minio-go/v7 v7.4.2-0.20261224194505-a625da073cc5`。SDK 已从 [20261216 所用版本](/zh/compatibility/versions/#server-20261216) 更新。请分别核对各应用实际使用的模块版本。
 
 该 SDK 会核对 `Core` 流式上传整对象和分段时声明的长度。即使调用方读取结果较慢，`ListIncompleteUploads` 也会返回最终错误。并行 GET 与 Compose 仍需显式启用。服务端行为变化见[条件复制与上传重试](/zh/release/silo/20261216/#operations)。
 
@@ -24,7 +24,7 @@ SILO 实现兼容 S3 的服务端契约，因此 Go 应用可以直接使用上�
 在现有 Go 模块中执行：
 
 ```shell
-go get github.com/minio/minio-go/v7@v7.4.2-0.20261201125331-e5ff8843d678
+go get github.com/minio/minio-go/v7@v7.4.2-0.20261224194505-a625da073cc5
 ```
 
 ## 配置连接 {#configure}

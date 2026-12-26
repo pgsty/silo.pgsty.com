@@ -26,17 +26,21 @@ SILO 在保留 S3 API、配置与磁盘存储契约的同时，为现有 MinIO �
 
 {{< tabs group="quickstart" >}}
 {{< tab label="Docker" value="docker" >}}
-以下命令固定使用已公开发布的 [Server 20261226](/zh/release/silo/20261226/#delivery)。示例凭据仅用于本地评估。
+使用 [Server 20261226 标准镜像](/zh/release/silo/20261226/#delivery)。本地试用前，在当前终端设置 `MINIO_ROOT_USER` 和 `MINIO_ROOT_PASSWORD`，使用独立的用户名和随机长密码，并妥善保存在密码管理器中。示例只在本机开放 API 和控制台。
+
+使用 Bash 时，执行 `read -r MINIO_ROOT_USER` 后输入用户名并回车。再执行 `read -rs MINIO_ROOT_PASSWORD`，输入密码并回车，输入时不会回显。在同一终端执行 `export MINIO_ROOT_USER MINIO_ROOT_PASSWORD`。有权查看容器配置的人可以读取其中的环境变量。
 
 {{% steps %}}
 
 ### 启动 SILO {#quickstart-start}
 
 ```shell
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 docker run -d --name silo \
-  -p 9000:9000 -p 9001:9001 \
-  -e MINIO_ROOT_USER=silo-admin \
-  -e MINIO_ROOT_PASSWORD=replace-with-a-strong-secret \
+  -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 \
+  -e MINIO_ROOT_USER \
+  -e MINIO_ROOT_PASSWORD \
   -v silo-data:/data \
   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
   server /data --console-address :9001
@@ -45,14 +49,14 @@ docker run -d --name silo \
 ### 检查就绪状态 {#quickstart-check}
 
 ```shell
-docker exec silo silo healthcheck ready
-docker exec silo mcli alias set local http://127.0.0.1:9000 silo-admin replace-with-a-strong-secret
-docker exec silo mcli mb local/demo
-printf 'silo-ok\n' | docker exec -i silo mcli pipe local/demo/hello.txt
+docker exec silo silo healthcheck ready &&
+printf '%s\n%s\n' "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" | docker exec -i silo mcli alias set local http://127.0.0.1:9000 &&
+docker exec silo mcli mb local/demo &&
+printf 'silo-ok\n' | docker exec -i silo mcli pipe local/demo/hello.txt &&
 docker exec silo mcli cat local/demo/hello.txt
 ```
 
-最后一条命令应输出 `silo-ok`。示例使用新建的演示桶。
+在同一终端执行以上命令。若服务尚在启动，请等就绪检查通过后重试。最后一条命令应输出 `silo-ok`。示例使用新建的演示桶。
 
 SILO 20261226 的 `silo healthcheck ready` 会检查[启动状态与仲裁](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)。继续用 mcli 验证建桶和实际对象读写。
 

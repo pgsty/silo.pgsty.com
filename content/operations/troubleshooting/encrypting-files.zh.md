@@ -33,10 +33,10 @@ mcli support inspect 'mysilo/mybucket/myobject/xl.meta'
 
 <a id="go"></a>
 
-从维护中的 SILO 源码仓库构建 `inspect` 解密工具（需使用该版本要求的 Go 工具链；[SILO 20261216](/zh/release/silo/20261216/) 要求 Go `1.27.5`）：
+从维护中的 SILO 源码仓库构建 `inspect` 解密工具（需使用该版本要求的 Go 工具链；[SILO 20261226](/zh/release/silo/20261226/) 要求 Go `1.27.5`）：
 
 ```shell
-git clone --branch RELEASE.2026-12-16T00-00-00Z --depth 1 https://github.com/pgsty/silo.git
+git clone --branch RELEASE.2026-12-26T00-00-00Z --depth 1 https://github.com/pgsty/silo.git
 cd silo/docs/debugging/inspect
 go build -o inspect .
 ```

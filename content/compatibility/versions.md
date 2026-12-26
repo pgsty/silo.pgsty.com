@@ -56,6 +56,8 @@ All images support Linux amd64 and arm64. The floating tags below were checked a
 
 Pull `oci://ghcr.io/pgsty/charts/silo` with `--version 7.3.6`. The chart pins Server to 20261226 and `mcImage` to 20261216. Use the [coordinated OnDelete procedure](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226) for distributed upgrades and rollback.
 
+The README in the signed `chart-7.3.6` source and OCI package still shows 7.3.5 commands. For 7.3.6 use [the installation guide](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) and the [coordinated upgrade procedure](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226). Verify Server 20261226 and the 20261216 bucket job image in your rendered manifests.
+
 [`chart-7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo) · OCI `sha256:5cac56bbd8d6e518dec21e88d0bee76241147103f381b41d46f48eeda86b33f6`
 
 `silo-7.3.6.tgz` SHA-256 `6a31c051db67bb61f644d7c9c851ac7881dc2fd9ebe5c96aac079a6d98172cb2`

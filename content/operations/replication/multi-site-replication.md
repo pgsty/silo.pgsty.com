@@ -7,6 +7,9 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
+> [!WARNING]
+> [#217](https://github.com/pgsty/silo/issues/217) · If your sites purge delete markers by exact version ID, **defer the upgrade**. A late marker can leave sites serving different current objects. Compare current reads, version histories and replication state at every site. Rolling back the binaries may leave the divergence in place. [Replication limits and recovery checks](/release/silo/20261226/#replication)
+
 **[Server 20261216](/release/silo/20261216/#replication).** Compare built-in policies and local overrides before joining a site. Review the [IAM upgrade steps](/operations/replication/iam-upgrade/). For a bucket deleted and created again under the same name, reconcile creation history and current contents at each site before repeating an administrative action. Native site replication and [mcli live mirrors](/release/mc/20261216/#watch) have separate recovery procedures.
 
 > [!IMPORTANT]

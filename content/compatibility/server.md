@@ -282,7 +282,7 @@ The inherited `helm/minio` chart, `helm-releases`, root chart index, and reindex
 
 Most values deliberately keep their established names, including `minioAPIPort`, `minioConsolePort`, and all `MINIO_*` environment settings. The changes that matter during migration are:
 
-- image repositories become `pgsty/silo`;
+- the server uses `pgsty/silo` and bucket jobs use `pgsty/mc`. For [Chart 7.3.6](/compatibility/versions/#helm-736), pin the two tags separately as shown below.
 - generated resource names and labels follow chart name `silo`;
 - default service account becomes `silo-sa`;
 - certificate/client mount paths move from `/etc/minio/{certs,mc}` to `/etc/silo/{certs,mc}`;
@@ -299,8 +299,10 @@ serviceAccount:
   name: minio-sa
 image:
   repository: pgsty/silo
+  tag: RELEASE.2026-12-26T00-00-00Z
 mcImage:
-  repository: pgsty/silo
+  repository: pgsty/mc
+  tag: RELEASE.2026-12-16T00-00-00Z
 ```
 
 Render both charts and compare Services, selectors, StatefulSets/Deployments, PVC templates, Secrets, service account, storage mounts, environment, and ports before applying. Roll back **chart and image together**.

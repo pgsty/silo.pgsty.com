@@ -34,7 +34,7 @@ In order of operational impact:
 ## What stays {#unchanged}
 
 - **Object layouts, erasure formats, and the `.minio.sys` metadata directory remain unchanged**, allowing data drives from compatible baselines to be reused directly (see [rollback scope](#rollback) for downgrade constraints).
-- **Existing buckets, object versions, users, access keys, IAM policies, lifecycle rules, and encryption configurations remain active.** Specific authorization, replication, and metadata tightening rules are documented in [O02](/compatibility/#o02), [O07](/compatibility/#o07), and the target [release notes](/release/silo/20261216/).
+- **Existing buckets, object versions, users, access keys, IAM policies, lifecycle rules, and encryption configurations remain active.** Specific authorization, replication, and metadata tightening rules are documented in [O02](/compatibility/#o02), [O07](/compatibility/#o07), and the target [release notes](/release/silo/20261226/).
 - **Common S3 APIs, SigV4 signing, SDKs, `mc`/`mcli`, and presigned URLs work as before**; checksum validation, conditional requests, and error-code refinements are listed under [O04](/compatibility/#o04).
 - **Network and mounts**: endpoint hostnames, API port `9000`, Console ports, and volume mount paths remain unchanged.
 - **Runtime configuration**: `MINIO_*` environment variables and existing server CLI flags remain unchanged.
@@ -122,12 +122,13 @@ The snippet below shows the standard image and native health probe. **Do not bli
 ```yaml
 services:
   minio:                              # service name may stay "minio"
-    image: docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z
+    image: docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z
     command: server /data --console-address ":9001"
     environment:                      # retain existing credential sources
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
-    ports: ["9000:9000", "9001:9001"]
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}"
+    # Local example only. Preserve your reviewed network bindings during a migration.
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
     volumes:
       - minio-data:/data              # retain the actual existing volume
     healthcheck:
@@ -182,7 +183,7 @@ The image includes a built-in native `HEALTHCHECK`. Because an existing Compose 
 
 ### Kubernetes {#kubernetes}
 
-Kubernetes kubelet executes `httpGet` probes defined in the Pod spec and ignores the Docker `HEALTHCHECK` instruction, so standard and distroless images behave identically under existing Kubernetes probe configurations. For Helm deployments (`helm/silo` chart `7.3.5` defaults to `RELEASE.2026-12-16T00-00-00Z` and supports opt-in Pod probe templates), preserve the release identity and PVC bindings with `nameOverride` / `fullnameOverride`, explicitly pass `--set-string image.tag=RELEASE.2026-12-16T00-00-00Z` and `--set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z` when running `helm upgrade --reuse-values` (which otherwise retains the saved image tags), and diff `helm template` output before applying ([details](/compatibility/server/#helm)).
+Kubernetes uses the probes in the Pod spec and ignores the Docker `HEALTHCHECK`. For [Chart 7.3.6](/compatibility/server/#helm) preserve the release name and PVC bindings. Review `nameOverride` and `fullnameOverride`. When reusing values, pass `--set-string image.tag=RELEASE.2026-12-26T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`. Compare the `helm template` output before the [coordinated cutover](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226).
 
 ### Rollback {#rollback}
 
@@ -201,7 +202,7 @@ On-disk object layout compatibility does not mean an older binary understands ne
 | Conditional deletion               | Since 20260916, single-object `DeleteObject` enforces nonempty `If-Match` headers and returns `412 PreconditionFailed` on ETag mismatch (batch `DeleteObjects` is unchanged). See [conditional DELETE](/blog/design/conditional-delete/).                                                                                                                                                                                     |
 | Multipart listing                  | 20260916 offered an optional `MINIO_API_MULTIPART_LISTING=strict` disk-scan mode; 20261018 removes it and restores legacy in-memory cache behavior (omitting `max-uploads` defaults to 1,000, though the legacy cache path does not enforce strict pagination). See [20260916 behavior](/release/silo/20260916/#multipart) and [20261018 upgrade requirements](/release/silo/20261018/#upgrade).                              |
 | Reverse-proxy source-address trust | When `MINIO_API_TRUSTED_PROXIES` is unset, the S3 listener preserves historical trust of forwarded client-IP headers. Set `none` for direct client connections, or explicitly list proxy IPs/CIDRs and ensure proxies overwrite client-supplied headers. Console and LDAP STS follow their own trust rules. See [source-address trust](/compatibility/server/#trusted-proxies).                                               |
-| Identity and object state          | If your deployment uses IAM sub-user password policies, service accounts, STS, OIDC, KMS policies, Object Lock, batch jobs, or replication, review the [target release notes](/release/silo/20261216/#upgrade), [password permission migration](/compatibility/password-permissions/), and [IAM recovery](/operations/replication/iam-upgrade/).                                                                              |
+| Identity and object state          | If your deployment uses IAM sub-user password policies, service accounts, STS, OIDC, KMS policies, Object Lock, batch jobs, or replication, review the [target release notes](/release/silo/20261226/#upgrade), [password permission migration](/compatibility/password-permissions/), and [IAM recovery](/operations/replication/iam-upgrade/).                                                                              |
 {.wide .expand}
 
 ## Upgrading from RELEASE.2026-08-06 {#since-20260806}

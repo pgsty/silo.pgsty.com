@@ -11,6 +11,8 @@ upstream_modified: true
 
 ## Embedded and standalone Console {#embedded-compatibility}
 
+[Server 20261226](/release/silo/20261226/#delivery) embeds **Console 2.8.7**. The separate image is `docker.io/pgsty/silo-console:v2.8.8`. Set `CONSOLE_MINIO_SERVER` to the S3 endpoint reachable from the container. A standalone upgrade leaves the embedded UI unchanged. See [timeouts and paging](/release/console/2.8.8/#listing).
+
 [Server 20261216](/release/silo/20261216/#configuration) embeds [Console 2.8.5](/release/console/2.8.5/). The embedded server can associate the browser address with an LDAP login. Standalone deployments keep their own proxy settings and login flow. The [usage worker](/release/console/2.8.5/#usage) can process more of a slow first page within the existing scan timeout. No new environment variable is required.
 
 <span id="published-20261207"></span>

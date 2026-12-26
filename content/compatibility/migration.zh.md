@@ -34,7 +34,7 @@ icon: fa-solid fa-arrow-right-arrow-left
 ## 哪些不变 {#unchanged}
 
 - **对象布局、纠删码格式和 `.minio.sys` 元数据目录完全保留**，可直接挂载兼容基线的数据盘（跨版本降级要求见[回滚边界](#rollback)）。
-- **既有桶、对象版本、用户、Access Key、IAM 策略、生命周期与加密配置继续生效**。授权判定、复制状态和新增元数据的行为收敛见 [O02](/zh/compatibility/#o02)、[O07](/zh/compatibility/#o07) 及目标版本的[发布说明](/zh/release/silo/20261216/)。
+- **既有桶、对象版本、用户、Access Key、IAM 策略、生命周期与加密配置继续生效**。授权判定、复制状态和新增元数据的行为收敛见 [O02](/zh/compatibility/#o02)、[O07](/zh/compatibility/#o07) 及目标版本的[发布说明](/zh/release/silo/20261226/)。
 - **常用 S3 API、SigV4 签名、SDK、`mc`/`mcli` 与预签名 URL 接入方式保持不变**；校验和、条件请求和错误码收敛见 [O04](/zh/compatibility/#o04)。
 - **网络与挂载**：端点主机名、API 端口 `9000`、Console 端口与卷挂载路径不变。
 - **运行参数**：`MINIO_*` 环境变量与既有服务端启动参数不变。
@@ -122,12 +122,13 @@ docker.io/pgsty/silo:<RELEASE-tag>
 ```yaml
 services:
   minio:                              # 服务名可保持为 "minio"
-    image: docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z
+    image: docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z
     command: server /data --console-address ":9001"
     environment:                      # 保留既有凭据来源
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
-    ports: ["9000:9000", "9001:9001"]
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}"
+    # 仅用于本地示例。迁移时保留已核对的网络绑定。
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
     volumes:
       - minio-data:/data              # 保留实际使用的既有数据卷
     healthcheck:
@@ -182,7 +183,7 @@ docker compose exec -T minio silo healthcheck ready
 
 ### Kubernetes {#kubernetes}
 
-Kubernetes kubelet 直接通过 Pod spec 中的 `httpGet` 探针检查容器，忽略 Docker 镜像内置的 `HEALTHCHECK`，因此标准镜像与 distroless 镜像在 Kubernetes 下的探针配置完全一致，既有探针无需修改。使用 Helm 升级（`helm/silo` chart `7.3.5` 默认使用 `RELEASE.2026-12-16T00-00-00Z` 并支持可选 Pod 探针模板）时，通过 `nameOverride` / `fullnameOverride` 保持 release 名称与 PVC 绑定不变；执行 `helm upgrade --reuse-values` 时须显式传入 `--set-string image.tag=RELEASE.2026-12-16T00-00-00Z` 与 `--set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`（否则 `--reuse-values` 会保留上次保存的镜像标签），并在应用前对比 `helm template` 的渲染输出（详见[服务端兼容性 — Helm](/zh/compatibility/server/#helm)）。
+Kubernetes 使用 Pod 规约中的探针，忽略镜像内置的 `HEALTHCHECK`。使用 [Chart 7.3.6](/zh/compatibility/server/#helm) 时，核对 `nameOverride` 和 `fullnameOverride`，保留发布名称及 PVC 绑定。复用参数时显式传入 `--set-string image.tag=RELEASE.2026-12-26T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`，在[整组切换](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226)前对比 `helm template` 的输出。
 
 ### 回滚边界 {#rollback}
 
@@ -201,7 +202,7 @@ Kubernetes kubelet 直接通过 Pod spec 中的 `httpGet` 探针检查容器，�
 | 条件删除             | 自 20260916 起，单对象 `DeleteObject` 严格执行非空 `If-Match`，ETag 不匹配时返回 `412 PreconditionFailed`（批量 `DeleteObjects` 不包含此语义）。见[条件 DELETE](/zh/blog/design/conditional-delete/)。                                                                                                      |
 | 分片上传列举         | 20260916 曾提供可选的 `MINIO_API_MULTIPART_LISTING=strict` 磁盘扫描模式；20261018 已将其撤回并恢复 legacy 内存缓存行为（省略 `max-uploads` 默认 1,000，但默认缓存路径不执行严格分页）。见 [20260916 说明](/zh/release/silo/20260916/#multipart)与 [20261018 升级要求](/zh/release/silo/20261018/#upgrade)。 |
 | 反向代理来源地址信任 | 未设置 `MINIO_API_TRUSTED_PROXIES` 时，S3 监听器保留对转发头的历史信任行为。直连部署建议设为 `none`；经过反向代理时，显式配置代理 IP/CIDR 并确保代理覆盖客户端伪造的转发头。Console 与 LDAP STS 遵循各自的信任规则。见[来源地址信任](/zh/compatibility/server/#trusted-proxies)。                           |
-| 身份与对象状态       | 若部署使用了 IAM 子用户密码策略、服务账号、STS、OIDC、KMS 策略、Object Lock、batch 作业或复制，请按[目标发行版说明](/zh/release/silo/20261216/#upgrade)、[密码权限迁移](/zh/compatibility/password-permissions/)和 [IAM 恢复流程](/zh/operations/replication/iam-upgrade/)逐项核对。                        |
+| 身份与对象状态       | 若部署使用了 IAM 子用户密码策略、服务账号、STS、OIDC、KMS 策略、Object Lock、batch 作业或复制，请按[目标发行版说明](/zh/release/silo/20261226/#upgrade)、[密码权限迁移](/zh/compatibility/password-permissions/)和 [IAM 恢复流程](/zh/operations/replication/iam-upgrade/)逐项核对。                        |
 {.wide .expand}
 
 ## 从 RELEASE.2026-08-06 升级 {#since-20260806}

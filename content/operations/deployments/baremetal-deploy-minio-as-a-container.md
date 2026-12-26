@@ -59,6 +59,12 @@ This procedure provides instructions for Podman and Docker in rootful mode. For 
 
 For all other container runtimes, follow the documentation for that runtime and specify the equivalent options, parameters, or configurations.
 
+For a local test, set `MINIO_ROOT_USER` and `MINIO_ROOT_PASSWORD` in the current shell. Use a unique username and a long random password. Keep both in a password manager. The example publishes the API and Console on this host only.
+
+In Bash, enter the username with `read -r MINIO_ROOT_USER`. Then run `read -rs MINIO_ROOT_PASSWORD` and enter the password at the hidden prompt. Run `export MINIO_ROOT_USER MINIO_ROOT_PASSWORD` in the same shell. Anyone with access to the container configuration can read its environment.
+
+The runtime user must be able to write to each mounted directory. A bind mount replaces the permissions of the image’s `/data` directory. Keep existing storage paths when upgrading.
+
 {{< tabs group="podman-docker" >}}
 {{< tab label="Podman" value="podman" >}}
 The following command creates a local data directory in your home folder and starts the Silo container with Podman:
@@ -66,14 +72,16 @@ The following command creates a local data directory in your home folder and sta
 ```shell
 mkdir -p ~/silo/data
 
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 podman run \
-   -p 9000:9000 \
-   -p 9001:9001 \
+   -p 127.0.0.1:9000:9000 \
+   -p 127.0.0.1:9001:9001 \
    --name silo \
    -v ~/silo/data:/data \
    -e "MINIO_UPDATE=off" \
-   -e "MINIO_ROOT_USER=ROOTNAME" \
-   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
+   -e MINIO_ROOT_USER \
+   -e MINIO_ROOT_PASSWORD \
    docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /data --console-address ":9001"
 ```
 
@@ -86,17 +94,19 @@ For multi-drive deployments, mount each host drive or directory to a sequentiall
 ```shell
 mkdir -p ~/silo/data-{1..4}
 
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 podman run \
-   -p 9000:9000 \
-   -p 9001:9001 \
+   -p 127.0.0.1:9000:9000 \
+   -p 127.0.0.1:9001:9001 \
    --name silo \
    -v ~/silo/data-1:/mnt/drive-1 \
    -v ~/silo/data-2:/mnt/drive-2 \
    -v ~/silo/data-3:/mnt/drive-3 \
    -v ~/silo/data-4:/mnt/drive-4 \
    -e "MINIO_UPDATE=off" \
-   -e "MINIO_ROOT_USER=ROOTNAME" \
-   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
+   -e MINIO_ROOT_USER \
+   -e MINIO_ROOT_PASSWORD \
    docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
 ```
 
@@ -108,14 +118,16 @@ The following command creates a local data directory in your home folder and sta
 ```shell
 mkdir -p ~/silo/data
 
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 docker run \
-   -p 9000:9000 \
-   -p 9001:9001 \
+   -p 127.0.0.1:9000:9000 \
+   -p 127.0.0.1:9001:9001 \
    --name silo \
    -v ~/silo/data:/data \
    -e "MINIO_UPDATE=off" \
-   -e "MINIO_ROOT_USER=ROOTNAME" \
-   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
+   -e MINIO_ROOT_USER \
+   -e MINIO_ROOT_PASSWORD \
    docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /data --console-address ":9001"
 ```
 
@@ -128,17 +140,19 @@ For multi-drive deployments, mount each host drive or directory to a sequentiall
 ```shell
 mkdir -p ~/silo/data-{1..4}
 
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 docker run \
-   -p 9000:9000 \
-   -p 9001:9001 \
+   -p 127.0.0.1:9000:9000 \
+   -p 127.0.0.1:9001:9001 \
    --name silo \
    -v ~/silo/data-1:/mnt/drive-1 \
    -v ~/silo/data-2:/mnt/drive-2 \
    -v ~/silo/data-3:/mnt/drive-3 \
    -v ~/silo/data-4:/mnt/drive-4 \
    -e "MINIO_UPDATE=off" \
-   -e "MINIO_ROOT_USER=ROOTNAME" \
-   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
+   -e MINIO_ROOT_USER \
+   -e MINIO_ROOT_PASSWORD \
    docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
 ```
 
@@ -150,7 +164,7 @@ Replace `~/silo/data-1` through `~/silo/data-4` with dedicated mounted host driv
 
 {{< tabs group="console-cli" >}}
 {{< tab label="Console" value="console" >}}
-Open your browser to [http://localhost:9001](http://localhost:9001) to open the [Silo Console](/administration/minio-console/#minio-console) login page.
+Open your browser to [http://127.0.0.1:9001](http://127.0.0.1:9001) to open the [Silo Console](/administration/minio-console/#minio-console) login page.
 
 Log in with the **MINIO_ROOT_USER** and **MINIO_ROOT_PASSWORD** from the previous step.
 
@@ -164,9 +178,9 @@ Follow the [Silo client installation instructions](/reference/minio-mc/#mc-insta
 Once installed, create an alias for the Silo deployment:
 
 ```shell
-mcli alias set silo http://localhost:9000 USERNAME PASSWORD
+mcli alias set silo http://127.0.0.1:9000
 ```
 
-Change the hostname, username, and password to reflect your deployment.
+Enter the username and password when prompted. Use the address of your own deployment if it differs.
 {{< /tab >}}
 {{< /tabs >}}
