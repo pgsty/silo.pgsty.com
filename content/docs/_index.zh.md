@@ -1,7 +1,7 @@
 ---
 title: "PGSTY SILO 文档"
 linkTitle: "文档"
-description: "SILO 20261216 正式版文档，涵盖安装、升级、运维、S3 API、Console、mcli 与 KES。"
+description: "SILO 20261226 正式版文档，涵盖安装、升级、运维、S3 API、Console、mcli 与 KES。"
 url: "/zh/docs/"
 weight: 1
 type: docs

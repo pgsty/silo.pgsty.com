@@ -19,8 +19,8 @@ aliases:
   - /tags/silo-pkg/
 ---
 
-**The current release is [v3.17.5](https://github.com/pgsty/silo-pkg/releases/tag/v3.17.5).** [v3.17.4](/release/pkg/3.17.4/) updates certificate reloads. [v3.17.5](/release/pkg/3.17.5/) updates `x/crypto` for SFTP builds. Check the [component matrix](/compatibility/versions/#server-20261216) for the selected revisions.
+**[v3.17.6](/release/pkg/3.17.6/)** updates the S3 SDK and identity dependencies while keeping the exported API unchanged.
 
 This section tracks releases of **[`pgsty/silo-pkg`](https://github.com/pgsty/silo-pkg)** (`github.com/pgsty/silo-pkg/v3`), the shared Go foundation library powering IAM and bucket policy validation, S3 condition matching, ARN parsing, KMS/TLS utilities, and administration primitives across `silo`, `mc`, and `silo-console`.
 
-The preceding GitHub release is **[silo-pkg v3.17.3](/release/pkg/3.17.3/)**. See the [Component Matrix](/compatibility/versions/) for the exact `silo-pkg` revision pinned by each coordinated server, client, and Console release.
+The preceding GitHub release is **[silo-pkg v3.17.5](/release/pkg/3.17.5/)**. See the [Component Matrix](/compatibility/versions/) for the exact `silo-pkg` revision pinned by each coordinated server, client, and Console release.

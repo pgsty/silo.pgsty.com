@@ -23,10 +23,16 @@ sidebar_expanded: false
 {{< /card >}}
 {{< /cards >}}
 
-**当前正式版为 [SILO 20261216](/zh/release/silo/20261216/)。** 请先阅读[升级检查清单](/zh/release/silo/20261216/#upgrade)，核对[组件版本](/zh/compatibility/versions/)。跨版本升级时，还要逐一确认所跨版本引入的要求，包括 [20261207](/zh/release/silo/20261207/#upgrade)、[20261112](/zh/release/silo/20261112/#upgrade) 和 [20261109](/zh/release/silo/20261109/#upgrade)。下文按首次交付的版本说明各项变化。
+**当前版本为 [SILO 20261226](/zh/release/silo/20261226/)**。整组切换前请检查[组件版本与镜像摘要](/zh/compatibility/versions/#server-20261226)。
 
 > [!TIP] 从 MinIO 最后正式版或旧版 SILO 升级？
 > [行为对照](/zh/compatibility/behavior-changes/)说明如何接管原数据卷、统一停机切换和评估回退条件。先读 [20261216 的变化](/zh/compatibility/behavior-changes/#release-20261216)，再按起点版本核对截至 20261207 的 12 类行为差异。
+
+## Server 20261226 升级检查 {#maintenance-20261226}
+
+跨站点按版本精确清理删除标记的部署应暂缓升级。迟到的标记可能导致当前读取持续分歧。请逐站核对，[回退不能保证修复](/zh/release/silo/20261226/#replication)。
+
+[启动恢复](/zh/release/silo/20261226/#notifications)会重新加载通知规则。Webhook 仍需持久队列、容量告警、幂等接收与业务对账。切换前请复验[未完成分片列举与 Mint 限制](/zh/release/silo/20261226/#compatibility)、副本保留、历史读取和加密。保存旧程序、备份、配置与 KES 历史密钥，分布式集群整组停机切换。详见[升级清单](/zh/release/silo/20261226/#upgrade)。
 
 ## 20261216 版本变化 {#maintenance-20261216}
 

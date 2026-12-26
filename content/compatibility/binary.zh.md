@@ -8,7 +8,7 @@ type: docs
 icon: fa-solid fa-box
 ---
 
-以下命令采用 [Server 20261216](/zh/release/silo/20261216/) 的正式软件包。安装前请确认[下载版本](/zh/download/)和[升级要求](/zh/release/silo/20261216/#upgrade)。
+以下命令采用 [Server 20261226](/zh/release/silo/20261226/) 的正式软件包。安装前请确认[下载版本](/zh/download/)和[升级要求](/zh/release/silo/20261226/#upgrade)。
 
 Silo 为 `amd64`/`arm64` 发布 RPM、DEB 与 APK 软件包，托管于 [GitHub Releases](https://github.com/pgsty/silo/releases)，附 SHA-256 校验和与构建溯源 attestation。本页记录相对 `minio` 软件包安装的变化：文件布局、服务账号与注意事项。迁移的总体范围见[迁移指南](/zh/compatibility/migration/)。
 
@@ -17,8 +17,8 @@ Silo 为 `amd64`/`arm64` 发布 RPM、DEB 与 APK 软件包，托管于 [GitHub 
 从 release 资产中选取与平台匹配的软件包，安装前先校验：
 
 ```bash
-SILO_TAG=RELEASE.2026-12-16T00-00-00Z
-SILO_RPM=silo-20261216000000.0.0-1PGSTY.x86_64.rpm
+SILO_TAG=RELEASE.2026-12-26T00-00-00Z
+SILO_RPM=silo-20261226000000.0.0-1PGSTY.x86_64.rpm
 SILO_URL="https://github.com/pgsty/silo/releases/download/$SILO_TAG"
 curl -fLO "$SILO_URL/$SILO_RPM"
 curl -fLO "$SILO_URL/$SILO_RPM.sha256sum"

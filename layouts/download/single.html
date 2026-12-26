@@ -151,7 +151,7 @@
           <div>
             <p class="section-eyebrow"><span class="silkscreen">01 / DATA SERVICE</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
             <h2 id="server-title">SILO Server</h2>
-            <p>{{ if $zh }}服务端内嵌 Console {{ $serverEmbeddedConsole }}。已有集群请先阅读<a href="{{ $serverNotes }}#upgrade">升级清单</a>，核对过期规则和镜像任务。{{ else }}The server embeds Console {{ $serverEmbeddedConsole }}. Review expiration rules and mirror jobs in the <a href="{{ $serverNotes }}#upgrade">upgrade checklist</a> before updating an existing cluster.{{ end }}</p>
+            <p>{{ if $zh }}服务端内嵌 Console {{ $serverEmbeddedConsole }}。跨站点按版本清理删除标记的部署请暂缓升级。切换前请核对<a href="{{ $serverNotes }}#upgrade">升级清单</a>，检查 Webhook 队列容量和镜像任务。{{ else }}The server embeds Console {{ $serverEmbeddedConsole }}. Defer upgrades if you purge delete markers by version across sites. Check webhook capacity and mirror jobs in the <a href="{{ $serverNotes }}#upgrade">upgrade checklist</a>.{{ end }}</p>
           </div>
           <a class="version-card" href="{{ $serverReleaseURL }}" target="_blank" rel="noopener">
             <span>{{ if $serverPublished }}{{ if $zh }}当前版本{{ else }}CURRENT VERSION{{ end }}{{ else }}{{ if $zh }}目标版本 · 待发布{{ else }}TARGET VERSION · PENDING{{ end }}{{ end }}</span>
@@ -180,7 +180,7 @@
               </div>
               <div class="method-grid method-grid--single">
                 <div class="method-main">
-                  <p>{{ if $zh }}适合本地评估、开发环境和已经以容器为交付边界的部署。标准镜像内嵌 Console <code>{{ $serverEmbeddedConsole }}</code>，并附带 <code>mcli</code>、<code>curl</code> 与 shell。{{ else }}Use containers for local evaluation, development, or container-managed deployments. The standard image embeds Console <code>{{ $serverEmbeddedConsole }}</code> and bundles <code>mcli</code>, <code>curl</code>, and a shell.{{ end }}</p>
+                  <p>{{ if $zh }}适合本地评估、开发环境和已经以容器为交付边界的部署。标准镜像内嵌 Console <code>{{ $serverEmbeddedConsole }}</code>，并附带 <code>mcli {{ replace (substr $serverClientTag 8 10) "-" "" }}</code>、<code>curl</code> 与 shell。{{ else }}Use containers for local evaluation, development, or container-managed deployments. The standard image embeds Console <code>{{ $serverEmbeddedConsole }}</code> and bundles <code>mcli {{ replace (substr $serverClientTag 8 10) "-" "" }}</code>, <code>curl</code>, and a shell.{{ end }}</p>
                   <p>{{ if $zh }}Distroless 变体仅含 <code>silo</code> 二进制，与标准镜像共享相同的 UBI CA 根证书束，内置 <code>silo healthcheck</code> 探针并支持任意 <code>--user</code> 运行。{{ else }}The distroless variant ships the <code>silo</code> binary with the same UBI CA trust bundle as the standard image, built-in <code>silo healthcheck</code> probes, and support for any <code>--user</code>.{{ end }}</p>
                   <div class="download-subtabs" data-download-tabs>
                     <div class="download-tablist download-tablist--sub" role="tablist" aria-label="{{ if $zh }}镜像变体{{ else }}Image variant{{ end }}">

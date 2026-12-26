@@ -18,7 +18,7 @@ aliases:
   - /tags/console/
 ---
 
-**[Console 2.8.5](/release/console/2.8.5/) is available** as a standalone service and embedded in [SILO Server 20261216](/release/silo/20261216/). Check [usage scans](/release/console/2.8.5/#usage) and [embedded LDAP login](/release/console/2.8.5/#ldap) after upgrading.
+**[Standalone Console 2.8.8](/release/console/2.8.8/)** uses the client source from mcli 20261226. [Server 20261226](/release/silo/20261226/) embeds Console 2.8.7. Both allow up to two minutes for a page of objects.
 
 This section tracks releases of **SILO Console** ([`pgsty/silo-console`](https://github.com/pgsty/silo-console)), the full web administration UI restored for SILO — shipped both embedded inside SILO Server and standalone as `silo-console` binaries, RPM/DEB/APK packages, and `docker.io/pgsty/silo-console`.
 

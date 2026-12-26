@@ -1,7 +1,7 @@
 ---
 title: "PGSTY SILO Documentation"
 linkTitle: "Docs"
-description: "SILO 20261216 documentation, downloads, upgrades, operations, S3 APIs, Console, mcli and KES."
+description: "SILO 20261226 documentation, downloads, upgrades, operations, S3 APIs, Console, mcli and KES."
 url: "/docs/"
 weight: 1
 type: docs

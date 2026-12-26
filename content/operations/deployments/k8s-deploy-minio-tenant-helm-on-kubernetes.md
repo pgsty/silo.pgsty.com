@@ -6,26 +6,26 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and example output use [SILO Server 20261216](/release/silo/20261216/) (`RELEASE.2026-12-16T00-00-00Z`). See [downloads](/download/), the [20261216 upgrade requirements](/release/silo/20261216/#upgrade), and `helm/silo` `7.3.5` notes in [SILO 20261216](/release/silo/20261216/#helm).
+**Version scope:** commands and example output use [SILO Server 20261226](/release/silo/20261226/) (`RELEASE.2026-12-26T00-00-00Z`). See [downloads](/download/), the [20261226 upgrade requirements](/release/silo/20261226/#upgrade), and `helm/silo` `7.3.6` notes in [SILO 20261226](/release/silo/20261226/#helm).
 
 <a id="deploy-a-minio-tenant-with-helm-charts"></a>
 <a id="deploy-tenant-helm"></a>
 
 ## Install SILO without the Operator {#silo-chart}
 
-Use [SILO chart 7.3.5](https://github.com/pgsty/silo/tree/chart-7.3.5/helm/silo) for a standalone or distributed deployment. It runs without the MinIO Operator or Tenant CRDs. With Helm 3.8 or later, fetch the public OCI package in an empty directory. Compare the digest printed by Helm with the [published manifest digest](/compatibility/versions/#helm-735).
+Use [SILO chart 7.3.6](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo) for a standalone or distributed deployment. It runs without the MinIO Operator or Tenant CRDs. With Helm 3.8 or later, fetch the public OCI package in an empty directory. Compare the digest printed by Helm with the [published manifest digest](/compatibility/versions/#helm-735).
 
 ```shell
-helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5
-helm show values ./silo-7.3.5.tgz > silo-values.yaml
+helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.6
+helm show values ./silo-7.3.6.tgz > silo-values.yaml
 ```
 
-Check `helm show chart ./silo-7.3.5.tgz`. The chart version is `7.3.5`. The application, server image and initialization jobs use `RELEASE.2026-12-16T00-00-00Z`.
+Verify `helm show chart ./silo-7.3.6.tgz` and the [OCI digest and package SHA-256](/compatibility/versions/#helm-736). The chart version is `7.3.6`. Both `appVersion` and `image.tag` are `RELEASE.2026-12-26T00-00-00Z`. The bucket job uses `pgsty/mc:RELEASE.2026-12-16T00-00-00Z`. Check both tags in your rendered manifests.
 
 **Review `silo-values.yaml` before installing.** The default is a distributed cluster of 16 replicas with one drive each. Choose `mode`, `replicas`, `drivesPerNode`, `resources` and `persistence` for your cluster. To use an existing Secret, set `existingSecret` to its name. Create it in the release namespace with the keys `rootUser` and `rootPassword`.
 
 ```shell
-helm install silo ./silo-7.3.5.tgz \
+helm install silo ./silo-7.3.6.tgz \
   --namespace silo --create-namespace --values silo-values.yaml
 kubectl -n silo get pods,pvc
 ```
@@ -33,13 +33,13 @@ kubectl -n silo get pods,pvc
 **GitHub archive.** If your network cannot reach GHCR, extract the chart from the same Git tag instead.
 
 ```shell
-curl -fL https://codeload.github.com/pgsty/silo/tar.gz/refs/tags/chart-7.3.5 \
-  -o silo-chart-7.3.5.tar.gz
-tar -xzf silo-chart-7.3.5.tar.gz silo-chart-7.3.5/helm/silo
-helm show values ./silo-chart-7.3.5/helm/silo > silo-values.yaml
+curl -fL https://codeload.github.com/pgsty/silo/tar.gz/refs/tags/chart-7.3.6 \
+  -o silo-chart-7.3.6.tar.gz
+tar -xzf silo-chart-7.3.6.tar.gz silo-chart-7.3.6/helm/silo
+helm show values ./silo-chart-7.3.6/helm/silo > silo-values.yaml
 ```
 
-With this download, substitute `./silo-chart-7.3.5/helm/silo` for `./silo-7.3.5.tgz` in the install and upgrade commands.
+With this download, substitute `./silo-chart-7.3.6/helm/silo` for `./silo-7.3.6.tgz` in the install and upgrade commands.
 
 For an existing cluster, use the [standalone chart upgrade steps](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#standalone-chart). The rest of this page covers the separate Operator Tenant chart.
 
@@ -47,12 +47,12 @@ For an existing cluster, use the [standalone chart upgrade steps](/operations/de
 
 Helm automates application deployment on Kubernetes clusters. A [Helm chart](https://helm.sh/docs/topics/charts/) packages YAML templates and default values for a deployment. The following procedure uses the archived MinIO Operator Tenant Helm chart (`v7.1.1`) to deploy a Tenant managed by the MinIO Operator.
 
-This procedure requires an existing [Operator](/operations/deployments/kubernetes/#deploy-operator-kubernetes) deployment in the Kubernetes cluster. You cannot use the MinIO Operator Tenant chart to deploy a Tenant without the Operator. For standalone Kubernetes deployments without the MinIO Operator, SILO ships the maintained [`helm/silo` chart `7.3.5`](https://github.com/pgsty/silo/tree/chart-7.3.5/helm/silo), which deploys `pgsty/silo:RELEASE.2026-12-16T00-00-00Z` and `pgsty/mc:RELEASE.2026-12-16T00-00-00Z` by default and includes optional startup/readiness/liveness probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20261216 Helm notes](/release/silo/20261216/#helm)).
+This procedure requires an existing [Operator](/operations/deployments/kubernetes/#deploy-operator-kubernetes) deployment in the Kubernetes cluster. You cannot use the MinIO Operator Tenant chart to deploy a Tenant without the Operator. For standalone Kubernetes deployments without the MinIO Operator, SILO ships the maintained [`helm/silo` chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo), which deploys `pgsty/silo:RELEASE.2026-12-26T00-00-00Z` and `pgsty/mc:RELEASE.2026-12-26T00-00-00Z` by default and includes optional startup/readiness/liveness probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20261226 Helm notes](/release/silo/20261226/#helm)).
 
 > [!WARNING]
 > **Important**
 >
-> The MinIO Operator Tenant Chart is distinct from SILO's standalone [`helm/silo` chart `7.3.5`](https://github.com/pgsty/silo/tree/chart-7.3.5/helm/silo) (inherited from the server repository's `helm/minio` chart). When upgrading `helm/silo` releases with `helm upgrade --reuse-values`, Helm keeps the previously stored `image.tag`, so pass `--set image.tag=RELEASE.2026-12-16T00-00-00Z` explicitly. In this Operator guide, the upstream Operator repository was archived on March 20, 2026, so this procedure pins its final `v7.1.1` chart as a frozen compatibility baseline and overrides `tenant.image` to `docker.io/pgsty/silo`. Silo does not inherit upstream vendor support commitments.
+> The MinIO Operator Tenant Chart is distinct from SILO's standalone [`helm/silo` chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo) (inherited from the server repository's `helm/minio` chart). When upgrading `helm/silo` releases with `helm upgrade --reuse-values`, Helm keeps the previously stored `image.tag`, so pass `--set image.tag=RELEASE.2026-12-26T00-00-00Z` explicitly. In this Operator guide, the upstream Operator repository was archived on March 20, 2026, so this procedure pins its final `v7.1.1` chart as a frozen compatibility baseline and overrides `tenant.image` to `docker.io/pgsty/silo`. Silo does not inherit upstream vendor support commitments.
 
 ## Prerequisites {#prerequisites}
 
@@ -124,7 +124,7 @@ This procedure is not exhaustive of all possible configuration options available
    tenant:
      image:
        repository: docker.io/pgsty/silo
-       tag: RELEASE.2026-12-16T00-00-00Z
+       tag: RELEASE.2026-12-26T00-00-00Z
        pullPolicy: IfNotPresent
      env:
        - name: MINIO_UPDATE

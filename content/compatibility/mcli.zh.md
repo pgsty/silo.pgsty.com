@@ -10,14 +10,18 @@ icon: fa-solid fa-terminal
 
 `mcli` 是 Silo 构建的 MinIO 客户端（`mc`）。本页记录二者在哪些地方可以互换使用，在哪些地方存在差异。
 
-[`pgsty/mc`](https://github.com/pgsty/mc) 从上游项目 [`minio/mc`](https://github.com/minio/mc) 的最终提交 [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88)（2025-11-06）分叉而来。上游仓库已于 2026 年 7 月归档，且从未发布过包含该提交的版本 —— 因此每一个 `mcli` 版本都比历史上任何官方 `mc` 二进制更新。本站记录的分支版本包括：[20260313]、[20260321]、[20260417]、[20260804](/zh/release/mc/20260804/)、[20260806](/zh/release/mc/20260806/)、[20260903](/zh/release/mc/20260903/)、[20260913](/zh/release/mc/20260913/)、[20260916](/zh/release/mc/20260916/)、[20261018](/zh/release/mc/20261018/)、[20261026](/zh/release/silo/20261026/#mcli)、[20261109](/zh/release/mc/20261109/)、[20261112](/zh/release/mc/20261112/)、[20261207](/zh/release/mc/20261207/) 与 [20261216](/zh/release/mc/20261216/)；历史说明保留各自比较基线。
+[`pgsty/mc`](https://github.com/pgsty/mc) 从上游项目 [`minio/mc`](https://github.com/minio/mc) 的最终提交 [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88)（2025-11-06）分叉而来。上游仓库已于 2026 年 7 月归档，且从未发布过包含该提交的版本 —— 因此每一个 `mcli` 版本都比历史上任何官方 `mc` 二进制更新。本站记录的分支版本包括：[20260313]、[20260321]、[20260417]、[20260804](/zh/release/mc/20260804/)、[20260806](/zh/release/mc/20260806/)、[20260903](/zh/release/mc/20260903/)、[20260913](/zh/release/mc/20260913/)、[20260916](/zh/release/mc/20260916/)、[20261018](/zh/release/mc/20261018/)、[20261026](/zh/release/silo/20261026/#mcli)、[20261109](/zh/release/mc/20261109/)、[20261112](/zh/release/mc/20261112/)、[20261207](/zh/release/mc/20261207/) 与 [20261216](/zh/release/mc/20261216/), [20261226](/zh/release/mc/20261226/)；历史说明保留各自比较基线。
 
 > [!TIP]
-> 当前[可下载的制品](/zh/download/#client)与固定标签的 Docker 镜像对应 [mcli 20261216](/zh/release/mc/20261216/)（`RELEASE.2026-12-16T00-00-00Z`，软件包版本 `20261216000000.0.0`）。
+> 当前[可下载的制品](/zh/download/#client)与固定标签的 Docker 镜像对应 [mcli 20261226](/zh/release/mc/20261226/)（`RELEASE.2026-12-26T00-00-00Z`，软件包版本 `20261226000000.0.0`）。
 
 <span id="next-release"></span>
 
 <span id="current-release"></span>
+
+## mcli 20261226 {#release-20261226}
+
+复制会同时保留同名的 HTTP 头与用户元数据。跨别名操作请使用 `cp -a`，在删除源对象前核对标签。普通复制和移动可能不保留标签。详见[复制与镜像检查](/zh/release/mc/20261226/#metadata)。标准 Server 镜像和 Helm 7.3.6 的建桶任务仍使用 mcli 20261216。
 
 ## mcli 20261216 变更 {#release-20261216}
 

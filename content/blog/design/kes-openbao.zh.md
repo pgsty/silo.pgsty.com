@@ -12,7 +12,7 @@ draft: false
 url: "/zh/blog/design/kes-openbao/"
 ---
 
-SILO 通过 `MINIO_KMS_KES_ENDPOINT` 连接 [PGSTY KES](https://github.com/pgsty/kes)。当前正式版为 [KES 20261216](/zh/release/kes/20261216/)。从 [20261207](/zh/release/kes/20261207/) 升级时，请核对缓存时限、迁移目标的读取权限以及 [Transit 密钥轮换对回退的限制](/zh/release/kes/20261216/#transit)。下文保留了早期的 [SDK 迁移说明](#sdk)。
+SILO 通过 `MINIO_KMS_KES_ENDPOINT` 连接 [PGSTY KES](https://github.com/pgsty/kes)。当前正式版为 [KES 20261226](/zh/release/kes/20261226/)。从 [20261207](/zh/release/kes/20261207/) 升级时，请核对缓存时限、迁移目标的读取权限以及 [Transit 密钥轮换对回退的限制](/zh/release/kes/20261216/#transit)。下文保留了早期的 [SDK 迁移说明](#sdk)。
 
 ## 三个服务的职责边界 {#architecture}
 

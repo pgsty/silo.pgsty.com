@@ -13,8 +13,8 @@ This page documents deploying Silo as a container on an operating system that su
 
 This documentation assumes installation of Docker, Podman, or a similar runtime that supports the OCI container image format. Published `docker.io/pgsty/silo` releases provide two multi-architecture (`linux/amd64`, `linux/arm64`) image variants:
 
-- **Standard image (`docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z`):** Built on [Red Hat Universal Base Image 9 Micro](https://catalog.redhat.com/software/container-stacks/detail/609560d9e2b160d361d24f98). Bundles `silo`, `mcli` (with an `mc` symlink), static `curl`, the POSIX entrypoint script, SILO legal files under `/licenses/`, and `mcli` legal files under `/licenses/mcli` ([#295](https://github.com/pgsty/silo/pull/295)).
-- **Distroless image (`docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z-distroless`):** Built on `gcr.io/distroless/static-debian12` with only the `silo` binary and `/licenses/` (no shell, `mcli`, `curl`, or entrypoint script). It ships the same UBI-derived CA root bundle (`/etc/ssl/certs/ca-certificates.crt`) as the standard UBI image ([#295](https://github.com/pgsty/silo/pull/295)) and configures a built-in `HEALTHCHECK` that runs `/usr/bin/silo healthcheck ready` (see [Healthcheck API](/operations/monitoring/healthcheck-probe/#native-probe)). Standard image deployments can also invoke `silo healthcheck` directly as a container probe.
+- **Standard image (`docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z`):** Built on [Red Hat Universal Base Image 9 Micro](https://catalog.redhat.com/software/container-stacks/detail/609560d9e2b160d361d24f98). Bundles `silo`, `mcli` (with an `mc` symlink), static `curl`, the POSIX entrypoint script, SILO legal files under `/licenses/`, and `mcli` legal files under `/licenses/mcli` ([#295](https://github.com/pgsty/silo/pull/295)). The bundled `mcli` stays at 20261216. The [standalone client](/release/mc/20261226/) is upgraded separately.
+- **Distroless image (`docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z-distroless`):** Built on `gcr.io/distroless/static-debian12` with only the `silo` binary and `/licenses/` (no shell, `mcli`, `curl`, or entrypoint script). It ships the same UBI-derived CA root bundle (`/etc/ssl/certs/ca-certificates.crt`) as the standard UBI image ([#295](https://github.com/pgsty/silo/pull/295)) and configures a built-in `HEALTHCHECK` that runs `/usr/bin/silo healthcheck ready` (see [Healthcheck API](/operations/monitoring/healthcheck-probe/#native-probe)). Standard image deployments can also invoke `silo healthcheck` directly as a container probe.
 
 Functionality and performance of the Silo container may be constrained by the base OS.
 
@@ -25,13 +25,13 @@ The procedure includes guidance for deploying Single-Node Multi-Drive (SNMD) and
 >
 > These examples cover Single-Node Single-Drive and Single-Node Multi-Drive development or evaluation deployments. They do not define a production Multi-Node Multi-Drive topology or an upgrade contract for Docker Compose, Docker Swarm, or another container orchestrator. For a production distributed deployment, use a tested [Kubernetes tenant workflow](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/) and validate persistence, networking, failure domains, and upgrades for your environment.
 >
-> The examples target [Server 20261216](/release/silo/20261216/) (`RELEASE.2026-12-16T00-00-00Z`). Validate the version with your workload and record the image digest for rollback.
+> The examples target [Server 20261226](/release/silo/20261226/) (`RELEASE.2026-12-26T00-00-00Z`). Validate the version with your workload and record the image digest for rollback.
 >
 > SILO disables in-place self-update; `MINIO_UPDATE=off` does not re-enable it. Upgrade containers by replacing the image with a verified SILO tag or digest, not with `mc admin update`.
 
 ## Considerations {#considerations}
 
-**Before changing an existing deployment to [20261216](/release/silo/20261216/#upgrade),** review expiration and quota, pause scheduled mirrors and save a recoverable volume backup. Stage the same published image digest on every server of a given architecture. Stop all old containers before starting the new build with the existing volumes. Keep the separately deployed client and Console versions in your [component inventory](/compatibility/versions/#server-20261216).
+**Before changing an existing deployment to [20261226](/release/silo/20261226/#upgrade),** review expiration and quota, pause scheduled mirrors and save a recoverable volume backup. Stage the same published image digest on every server of a given architecture. Stop all old containers before starting the new build with the existing volumes. Keep the separately deployed client and Console versions in your [component inventory](/compatibility/versions/#server-20261226).
 
 ### Review Checklists {#review-checklists}
 
@@ -74,10 +74,10 @@ podman run \
    -e "MINIO_UPDATE=off" \
    -e "MINIO_ROOT_USER=ROOTNAME" \
    -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-   docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z server /data --console-address ":9001"
+   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /data --console-address ":9001"
 ```
 
-The command binds port `9000` for the S3 API and port `9001` for the Web Console. To run the distroless image instead, replace the image reference with `docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z-distroless`.
+The command binds port `9000` for the S3 API and port `9001` for the Web Console. To run the distroless image instead, replace the image reference with `docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z-distroless`.
 
 The host directory `~/silo/data` mounts to `/data` inside the container. Change [`MINIO_ROOT_USER`](/reference/minio-server/settings/root-credentials/#envvar.MINIO_ROOT_USER) and [`MINIO_ROOT_PASSWORD`](/reference/minio-server/settings/root-credentials/#envvar.MINIO_ROOT_PASSWORD) to set your root credentials.
 
@@ -97,7 +97,7 @@ podman run \
    -e "MINIO_UPDATE=off" \
    -e "MINIO_ROOT_USER=ROOTNAME" \
    -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-   docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
+   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
 ```
 
 Replace `~/silo/data-1` through `~/silo/data-4` with dedicated mounted host drives (such as `/mnt/drive-1:/mnt/drive-1`) when testing drive-level isolation. For Windows hosts, use Windows path syntax for the host directory, such as `C:\silo\data:/data`.
@@ -116,10 +116,10 @@ docker run \
    -e "MINIO_UPDATE=off" \
    -e "MINIO_ROOT_USER=ROOTNAME" \
    -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-   docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z server /data --console-address ":9001"
+   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /data --console-address ":9001"
 ```
 
-The command binds port `9000` for the S3 API and port `9001` for the Web Console. To run the distroless image instead, replace the image reference with `docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z-distroless`.
+The command binds port `9000` for the S3 API and port `9001` for the Web Console. To run the distroless image instead, replace the image reference with `docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z-distroless`.
 
 The host directory `~/silo/data` mounts to `/data` inside the container. Change [`MINIO_ROOT_USER`](/reference/minio-server/settings/root-credentials/#envvar.MINIO_ROOT_USER) and [`MINIO_ROOT_PASSWORD`](/reference/minio-server/settings/root-credentials/#envvar.MINIO_ROOT_PASSWORD) to set your root credentials.
 
@@ -139,7 +139,7 @@ docker run \
    -e "MINIO_UPDATE=off" \
    -e "MINIO_ROOT_USER=ROOTNAME" \
    -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
-   docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
+   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
 ```
 
 Replace `~/silo/data-1` through `~/silo/data-4` with dedicated mounted host drives (such as `/mnt/drive-1:/mnt/drive-1`) when testing drive-level isolation. For Windows hosts, use Windows path syntax for the host directory, such as `C:\silo\data:/data`.

@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [Server 20261216](/zh/release/silo/20261216/)（`RELEASE.2026-12-16T00-00-00Z`，软件包版本 `20261216000000.0.0`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo/20261216/#upgrade)。
+**版本说明：** 本页命令与输出示例以 [Server 20261226](/zh/release/silo/20261226/)（`RELEASE.2026-12-26T00-00-00Z`，软件包版本 `20261226000000.0.0`）为基准；下载与升级要求见[下载页](/zh/download/)和[发布说明](/zh/release/silo/20261226/#upgrade)。
 
 <a id="ubuntu-linux-minio"></a>
 <a id="deploy-minio-on-ubuntu-linux"></a>
@@ -61,10 +61,10 @@ MinIO 建议在存储使用率达到 70% 之前，预先规划足以存放 **至
 
 ### 1. 下载 Silo DEB 包 {#download-the-minio-rpm}
 
-从[下载与安装](/zh/download/#server)获取版本 `20261216000000.0.0` 对应架构的 DEB，校验发布 SHA-256 摘要后安装。ARM64 主机请使用名称中带 `arm64` 的文件。
+从[下载与安装](/zh/download/#server)获取版本 `20261226000000.0.0` 对应架构的 DEB，校验发布 SHA-256 摘要后安装。ARM64 主机请使用名称中带 `arm64` 的文件。
 
 ```shell
-sudo dpkg -i ./silo_20261216000000.0.0-1PGSTY_amd64.deb
+sudo dpkg -i ./silo_20261226000000.0.0-1PGSTY_amd64.deb
 ```
 
 <a id="systemd" data-td-print-local></a>
@@ -302,7 +302,7 @@ Silo 对象存储服务端
 Copyright: 2015-2025 MinIO, Inc.
 Modifications: Copyright 2025-2026 PGSTY
 License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
-Version: RELEASE.2026-12-16T00-00-00Z (go1.27.5 linux/amd64)
+Version: RELEASE.2026-12-26T00-00-00Z (go1.27.5 linux/amd64)
 
 API: https://minio-1.example.net:9000 https://203.0.113.10:9000 https://127.0.0.1:9000
    RootUser: minioadmin

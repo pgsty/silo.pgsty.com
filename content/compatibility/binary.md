@@ -8,7 +8,7 @@ type: docs
 icon: fa-solid fa-box
 ---
 
-These commands use the [Server 20261216](/release/silo/20261216/) packages. Check the [download page](/download/) and the [upgrade requirements](/release/silo/20261216/#upgrade) before installing.
+These commands use the [Server 20261226](/release/silo/20261226/) packages. Check the [download page](/download/) and the [upgrade requirements](/release/silo/20261226/#upgrade) before installing.
 
 Silo publishes `silo` packages for RPM, DEB, and APK on `amd64`/`arm64` via [GitHub Releases](https://github.com/pgsty/silo/releases), with SHA-256 sums and build-provenance attestations. This page records what changes relative to a `minio` package installation: the file layout, the service account, and the caveats. General migration scope is in the [migration guide](/compatibility/migration/).
 
@@ -17,8 +17,8 @@ Silo publishes `silo` packages for RPM, DEB, and APK on `amd64`/`arm64` via [Git
 Download the package that matches your platform from the release assets, then verify its checksum before installing:
 
 ```bash
-SILO_TAG=RELEASE.2026-12-16T00-00-00Z
-SILO_RPM=silo-20261216000000.0.0-1PGSTY.x86_64.rpm
+SILO_TAG=RELEASE.2026-12-26T00-00-00Z
+SILO_RPM=silo-20261226000000.0.0-1PGSTY.x86_64.rpm
 SILO_URL="https://github.com/pgsty/silo/releases/download/$SILO_TAG"
 curl -fLO "$SILO_URL/$SILO_RPM"
 curl -fLO "$SILO_URL/$SILO_RPM.sha256sum"

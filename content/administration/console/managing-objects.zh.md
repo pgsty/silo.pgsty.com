@@ -6,6 +6,8 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
+对象浏览器单页最多等待 120 秒，包含查询桶区域的时间。回溯单独限时 60 秒，截断后的结果不完整。超时时收窄前缀后重试，并检查反向代理。参见 [NFS 测试与限制](/zh/release/console/2.8.8/#listing)。
+
 > [!NOTE]
 > **[Console 2.8.5](/zh/release/console/2.8.5/)。** 升级后若文件夹用量迟迟不变，请查看[最近一次用量扫描的完成时间](#usage-scans)。实时对象列表和已保存的用量统计可能来自不同时间。
 >
@@ -225,7 +227,7 @@ API 始终使用当前会话的 S3 凭据，包括 STS 会话令牌，不借用�
 
 ```shell
 silo-console usage-worker --help
-docker run --rm pgsty/silo-console:v2.8.5 usage-worker --help
+docker run --rm pgsty/silo-console:v2.8.8 usage-worker --help
 ```
 
 如需持久化刷新任务和自动更新，为 Console 配置 `CONSOLE_USAGE_DATABASE_URL`，

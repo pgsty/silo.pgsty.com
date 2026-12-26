@@ -12,7 +12,7 @@ draft: false
 url: "/blog/design/kes-openbao/"
 ---
 
-SILO connects to [PGSTY KES](https://github.com/pgsty/kes) through `MINIO_KMS_KES_ENDPOINT`. The current release is [KES 20261216](/release/kes/20261216/). When upgrading from [20261207](/release/kes/20261207/), review cache lifetimes, read access to the migration destination and the [rollback limit for Transit key rotation](/release/kes/20261216/#transit). The earlier [SDK migration](#sdk) is documented below.
+SILO connects to [PGSTY KES](https://github.com/pgsty/kes) through `MINIO_KMS_KES_ENDPOINT`. The current release is [KES 20261226](/release/kes/20261226/). When upgrading from [20261207](/release/kes/20261207/), review cache lifetimes, read access to the migration destination and the [rollback limit for Transit key rotation](/release/kes/20261216/#transit). The earlier [SDK migration](#sdk) is documented below.
 
 ## Three services, three responsibilities {#architecture}
 

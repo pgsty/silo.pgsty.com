@@ -6,6 +6,8 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
+连接 SILO 20261226 时，未来的密钥有效期超出 15 分钟至 365 天范围会返回 400。已过期或格式错误的时间仍可能返回 500。请求被拒后请核对保存状态。详见[访问密钥与分享](/zh/release/console/2.8.8/#access)。
+
 > [!NOTE]
 > **[Console 2.8.5](/zh/release/console/2.8.5/)。** 请通过实际代理核对 [LDAP 登录](#ldap)。内嵌和独立控制台的登录流程有所区别。
 >

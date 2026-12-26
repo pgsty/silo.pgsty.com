@@ -1,12 +1,14 @@
 ---
 title: "SILO vs. MinIO Behavior Changes"
 linkTitle: "Behavior Changes"
-description: "User-visible behavior from the final upstream MinIO release to SILO. Includes 20261216 changes, the 20261207 baseline and handoff checks."
+description: "Check SILO 20261226 upgrade risks, earlier changes to inventory and expiration, and compatibility with the last upstream MinIO release."
 url: "/compatibility/behavior-changes/"
 weight: 4
 type: docs
 icon: fa-solid fa-scale-balanced
 ---
+
+For 20261226, check the [Server changes](/compatibility/server/#maintenance-20261226), [mcli copy behavior](/compatibility/mcli/#release-20261226) and [Console timeouts](/compatibility/console/#release-288). The comparisons below keep their original test versions.
 
 **Most standard S3 clients can keep their existing code.** SILO can open supported `xl` and `xl-single` volumes in place. For a distributed deployment, prepare the same build on every node and stop the entire old cluster before starting the new one. Cross-version rolling upgrades are unsupported.
 
@@ -67,7 +69,7 @@ When evaluating an in-place takeover, separate three distinct questions: **wheth
 
 ## Quick Check by Starting Version {#by-version}
 
-Choose the version you run today. Every path targets [SILO 20261216](/release/silo/20261216/#upgrade) and requires a full stop before starting the new server. When crossing a release, include its upgrade checks. The tables below record when each behavior changed.
+For [SILO 20261226](/release/silo/20261226/#upgrade), keep the full cluster on one version and plan a coordinated outage. If you are upgrading from a release earlier than [20261216](/release/silo/20261216/#upgrade), also complete the checks below for your starting version.
 
 {{< tabs group="upgrade-origin" default="silo-20261207" label="Select your current version" >}}
 {{< tab label="SILO 20261207" value="silo-20261207" >}}
@@ -321,6 +323,6 @@ Use this sequence for a full-stop migration to **SILO 20261216**.
 ## 15. Audit Scope & References {#references}
 
 - **Fork comparison baselines**: Server [`minio/minio@27742d469462`](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2) (`2025-12-03`), client [`minio/mc@77f82e18b540`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88), Console [`silo-console@feff71e48e39`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563).
-- **Current release** · [SILO Server 20261216](/release/silo/20261216/) · [Console v2.8.5](/release/console/2.8.5/) · [mcli 20261216](/release/mc/20261216/) · [silo-pkg v3.17.5](/release/pkg/3.17.5/) · [KES 20261216](/release/kes/20261216/)
+- **Current release** · [SILO Server 20261226](/release/silo/20261226/) · [Standalone Console v2.8.8](/release/console/2.8.8/) · [mcli 20261226](/release/mc/20261226/) · [silo-pkg v3.17.6](/release/pkg/3.17.6/) · [KES 20261226](/release/kes/20261226/)
 - **Previous releases** · [20261207](/release/silo/20261207/) · [20261112](/release/silo/20261112/) ([`44e848fedf8c`](https://github.com/pgsty/silo/commit/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b))
 - **Companion references**: [Compatibility Overview](/compatibility/) · [Component Version Matrix](/compatibility/versions/) · [Migration Guide](/compatibility/migration/) · [Native Package Migration](/compatibility/binary/) · [Server Audit Ledger](/compatibility/server/) · [MCLI Compatibility](/compatibility/mcli/) · [Console Compatibility](/compatibility/console/) · [Security Advisories](/about/security-advisories/).

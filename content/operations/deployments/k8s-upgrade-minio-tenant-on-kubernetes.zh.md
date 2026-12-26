@@ -6,13 +6,13 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**版本说明：** 本页命令与输出示例以 [SILO Server 20261216](/zh/release/silo/20261216/)（`RELEASE.2026-12-16T00-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261216 发布说明](/zh/release/silo/20261216/#upgrade)，`helm/silo` `7.3.5` 配置说明见 [SILO 20261216 Helm 说明](/zh/release/silo/20261216/#helm)。
+**版本说明：** 本页命令与输出示例以 [SILO Server 20261226](/zh/release/silo/20261226/)（`RELEASE.2026-12-26T00-00-00Z`）为基准；下载与升级要求见[下载页](/zh/download/)和 [20261226 发布说明](/zh/release/silo/20261226/#upgrade)，`helm/silo` `7.3.6` 配置说明见 [SILO 20261226 Helm 说明](/zh/release/silo/20261226/#helm)。
 
 <a id="minio-tenant" data-td-print-local></a>
 <a id="upgrade-a-minio-tenant"></a>
 <a id="minio-k8s-upgrade-minio-tenant"></a>
 
-以下步骤说明如何使用 Kustomize 或 Helm 升级单个 Silo Tenant，并涵盖独立 [`helm/silo` Chart `7.3.5`](https://github.com/pgsty/silo/tree/chart-7.3.5/helm/silo) 的升级要点（[SILO 20261216 Helm 说明](/zh/release/silo/20261216/#helm)）。请先在非生产集群中测试确切的服务端镜像、Operator/Chart 版本与回滚流程。
+以下步骤说明如何使用 Kustomize 或 Helm 升级单个 Silo Tenant，并涵盖独立 [`helm/silo` Chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo) 的升级要点（[SILO 20261226 Helm 说明](/zh/release/silo/20261226/#helm)）。请先在非生产集群中测试确切的服务端镜像、Operator/Chart 版本与回滚流程。
 
 > [!CAUTION]
 > 服务端镜像必须保持为 `pgsty/silo`，并仅使用 [Silo 下载页](/zh/download/#server) 已发布的标签或摘要。上游 Tenant 默认值使用 MinIO 镜像。SILO 已禁用原地自更新；`MINIO_UPDATE=off` 不会重新启用它。请通过更新 Tenant 或 StatefulSet 的镜像版本执行升级。
@@ -25,6 +25,12 @@ upstream_modified: true
 > 对于运行早于 [RELEASE.2024-03-30T09-41-56Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-03-30T09-41-56Z) 的上游 MinIO 镜像且启用了 [AD/LDAP](/zh/reference/minio-server/settings/iam/ldap/#minio-ldap-config-settings) 的 Tenant，升级到 SILO 前 **必须** 阅读 [RELEASE.2024-04-18T19-09-19Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-04-18T19-09-19Z) 发布说明并完成其中的迁移步骤。
 
 ## 升级前准备 {#prerequisites}
+
+### 整组切换至 20261226 {#cutover-20261226}
+
+先阅读[服务端升级清单](/zh/release/silo/20261226/#upgrade)。跨站点按版本精确清理删除标记的部署请暂缓。保留可恢复的备份、KES 后端、IAM 与桶配置、队列、Chart 参数、发布历史和旧镜像摘要。记录所有 Pod、PVC UID、绑定卷和挂载顺序。选取代表性对象，记录版本 ID 与内容摘要。
+
+[Chart 7.3.6](#standalone-chart) 将 Server 升至 20261226，建桶任务仍使用 mcli 20261216。复用原有参数时尤其要在渲染后核对两处镜像。旧版部署还需执行下面的 20261216 检查。
 
 ### 20261216 整组切换 {#cutover-20261216}
 
@@ -52,21 +58,31 @@ upstream_modified: true
 
 ## 升级独立部署的 SILO Chart {#standalone-chart}
 
-在运行 Helm 的机器上[下载 Chart 7.3.5](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart)。沿用现有的发行名称、命名空间、资源名称、挂载路径和 PVC。先复核已保存的 `image.repository` 和 `mcImage.repository`，公开镜像分别为 `pgsty/silo` 与 `pgsty/mc`。
+[下载 Chart 7.3.6](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart)，核对[发布摘要](/zh/compatibility/versions/#helm-736)。保留发布名、命名空间、凭据、资源名、存储拓扑和 PVC。沿用本部署的参数和原有 Secret 引用。
 
 > [!WARNING]
-> 分布式 Chart 的 `statefulSetUpdate.updateStrategy` 默认为 `RollingUpdate`。直接升级可能逐个替换 Pod。跨版本切换需要[整组停机](#cutover-20261216)，并确保控制器不会在切换中途重新拉起旧版 Pod。确认全部旧 Pod 停止后，再应用新版本。
+> 分布式 Chart 默认使用 `RollingUpdate`。更换版本要安排停机窗口，整组替换。使用 `OnDelete` 更新 Pod 模板后，旧 Pod 仍会运行，直到被删除。切换期间暂停业务流量，避免控制器触发滚动更新。
 
-以下示例假定 Helm 发行名称与命名空间都是 `silo`，同时固定服务端与初始化任务的镜像标签。请按实际部署替换名称，先检查渲染结果，再在维护窗口内执行。
+以下示例假设已有分布式发布名为 `silo`，命名空间为 `silo`。记下最后一次已验证的修订号。检查渲染的工作负载和建桶任务。先排空流量、暂停镜像同步，停止提交新的批处理任务，等待在途任务完成。
 
-```shell
-helm upgrade silo ./silo-7.3.5.tgz \
-  --namespace silo --reuse-values \
-  --set-string image.tag=RELEASE.2026-12-16T00-00-00Z \
+```sh
+helm history silo -n silo
+kubectl get sts,pods,pvc -n silo -o wide
+kubectl get pvc -n silo -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,PV:.spec.volumeName
+helm template silo ./silo-7.3.6.tgz -n silo -f reviewed-values.yaml \
+  --set-string statefulSetUpdate.updateStrategy=OnDelete \
+  --set-string image.tag=RELEASE.2026-12-26T00-00-00Z \
   --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z
 ```
 
-检查每个 Pod 实际运行的镜像和初始化任务的结果。逐个 Pod 和通过 Service 验证签名读写，确认后再恢复流量。下方章节适用于 Operator 管理的 Tenant。
+渲染清单可能含敏感信息，请妥善保护。隔离演练从已使用 `OnDelete` 的 7.3.5 StatefulSet 开始。若当前使用 `RollingUpdate`，先在原版本单独切换并核对更新策略。直接回退到使用 `RollingUpdate` 的修订可能触发逐个替换 Pod。
+
+1. 用 `helm upgrade` 应用已审核的参数及上述三个覆盖项。测试集群已经初始化，用户、桶和策略均不变，因此这一步使用了 `--no-hooks`。实际环境需先核实初始化要求。新装时需要运行建桶任务。
+2. 确认 StatefulSet 的更新策略为 `OnDelete`，新模板引用目标 Server 镜像。核对**全部**旧 Pod 身份后，一次性请求整组删除 Pod。保留 StatefulSet 和 PVC，更换版本时不要逐个替换。
+3. 等整组就绪，逐一检查新 Pod UID、控制器修订、镜像摘要及程序版本。与保存的清单比对 PVC UID 和绑定卷。通过服务和各端点回读对象，包括按版本 ID 读取。写入第二代测试数据并回读。
+4. 验收失败时继续停止业务流量。恢复原先已验证、使用 `OnDelete` 的 Helm 修订。已初始化的测试部署用 `helm rollback silo <revision> -n silo --no-hooks` 回退。再次整组替换，核对 PVC 与两代对象后再恢复流量。
+
+隔离的四 Pod 集群完成了 7.3.5 → 7.3.6 → 7.3.5，四个 PVC 的身份均未改变。这一过程需要停机。下文的 Operator Tenant 使用不同资源和参数。
 
 ## 使用 Kustomize 升级 Tenant {#upgrade-a-tenant-using-kustomize}
 
@@ -138,7 +154,7 @@ metadata:
   namespace: my-tenant-ns
 
 spec:
-  image: docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z
+  image: docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z
   env:
     - name: MINIO_UPDATE
       value: "off"
@@ -216,7 +232,7 @@ tenant.minio.min.io/my-tenant configured
    helm get values CHART_NAME -n TENANT_NAMESPACE -o yaml > values.yaml
    ```
 
-   将 `tenant.image.repository` 设为 `docker.io/pgsty/silo`，将 `tenant.image.tag` 固定为 `RELEASE.2026-12-16T00-00-00Z`（或其他经测试的已发布 Silo 版本），并确保 `tenant.env` 包含 `MINIO_UPDATE=off`。不得让 Chart 升级恢复上游镜像默认值。
+   将 `tenant.image.repository` 设为 `docker.io/pgsty/silo`，将 `tenant.image.tag` 固定为 `RELEASE.2026-12-26T00-00-00Z`（或其他经测试的已发布 Silo 版本），并确保 `tenant.env` 包含 `MINIO_UPDATE=off`。不得让 Chart 升级恢复上游镜像默认值。
 
 4. 运行已固定的 `helm upgrade`
 
