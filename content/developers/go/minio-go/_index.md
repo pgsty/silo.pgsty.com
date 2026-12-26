@@ -24,7 +24,8 @@ SILO implements the S3-compatible server contract, so Go applications can use th
 From an existing Go module:
 
 ```shell
-go get github.com/minio/minio-go/v7@v7.4.2-0.20261224194505-a625da073cc5
+MINIO_GO_VERSION=v7.4.2-0.20261224194505-a625da073cc5
+go get "github.com/minio/minio-go/v7@${MINIO_GO_VERSION}"
 ```
 
 ## Configure the connection {#configure}

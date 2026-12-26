@@ -24,7 +24,8 @@ SILO 实现兼容 S3 的服务端契约，因此 Go 应用可以直接使用上�
 在现有 Go 模块中执行：
 
 ```shell
-go get github.com/minio/minio-go/v7@v7.4.2-0.20261224194505-a625da073cc5
+MINIO_GO_VERSION=v7.4.2-0.20261224194505-a625da073cc5
+go get "github.com/minio/minio-go/v7@${MINIO_GO_VERSION}"
 ```
 
 ## 配置连接 {#configure}
