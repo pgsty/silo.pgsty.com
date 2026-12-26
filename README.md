@@ -6,17 +6,17 @@ This repository contains the bilingual documentation for **Silo**, a community f
 
 ## Release state and publication
 
-**SILO 20261216 is available.** The [component matrix](content/compatibility/versions.md) lists source commits, Helm defaults and public image digests. Review expiration rules and quotas and pause mirrors at both ends before the coordinated restart.
+**[SILO 20261226](https://silo.pgsty.com/release/silo/20261226/)** restores notification rules after startup failures and improves large-bucket listings. [Download](https://silo.pgsty.com/download/) or read the [upgrade checklist](https://silo.pgsty.com/release/silo/20261226/#upgrade). Defer upgrades for sites that purge delete markers by version across replicas.
 
-The latest public release stack is **[SILO Server 20261216](https://silo.pgsty.com/release/silo/20261216/)** (`RELEASE.2026-12-16T00-00-00Z`, package `20261216000000.0.0`), paired with **[Console 2.8.5](https://silo.pgsty.com/release/console/2.8.5/)**, **[mcli 20261216](https://silo.pgsty.com/release/mc/20261216/)** (`20261216000000.0.0`), **[silo-pkg 3.17.5](https://silo.pgsty.com/release/pkg/3.17.5/)**, Helm chart **`7.3.5`**, and optional **[KES 20261216](https://silo.pgsty.com/release/kes/20261216/)** (`20261216000000.0.0`).
+[Server 20261226](https://silo.pgsty.com/release/silo/20261226/) embeds Console **2.8.7**, mc **20261216** and [silo-pkg 3.17.6](https://silo.pgsty.com/release/pkg/3.17.6/). The standard image and Helm 7.3.6 bucket jobs keep mcli 20261216. Install [Console 2.8.8](https://silo.pgsty.com/release/console/2.8.8/), [mcli 20261226](https://silo.pgsty.com/release/mc/20261226/) and optional [KES 20261226](https://silo.pgsty.com/release/kes/20261226/) separately. [Component versions and digests](https://silo.pgsty.com/compatibility/versions/#server-20261226).
 
 | Release notes                        | English                                           | 简体中文                                        |
 | ------------------------------------ | ------------------------------------------------- | ----------------------------------------------- |
-| Server 20261216                      | [Release notes](content/release/silo/20261216.md) | [发布说明](content/release/silo/20261216.zh.md) |
-| Console 2.8.5                        | [Release notes](content/release/console/2.8.5.md) | [发布说明](content/release/console/2.8.5.zh.md) |
-| mcli 20261216                        | [Release notes](content/release/mc/20261216.md)   | [发布说明](content/release/mc/20261216.zh.md)   |
-| KES 20261216                         | [Release notes](content/release/kes/20261216.md)  | [发布说明](content/release/kes/20261216.zh.md)  |
-| silo-pkg 3.17.5                      | [Release notes](content/release/pkg/3.17.5.md)    | [发布说明](content/release/pkg/3.17.5.zh.md)    |
+| Server 20261226                      | [Release notes](content/release/silo/20261226.md) | [发布说明](content/release/silo/20261226.zh.md) |
+| Console 2.8.8                        | [Release notes](content/release/console/2.8.8.md) | [发布说明](content/release/console/2.8.8.zh.md) |
+| mcli 20261226                        | [Release notes](content/release/mc/20261226.md)   | [发布说明](content/release/mc/20261226.zh.md)   |
+| KES 20261226                         | [Release notes](content/release/kes/20261226.md)  | [发布说明](content/release/kes/20261226.zh.md)  |
+| silo-pkg 3.17.6                      | [Release notes](content/release/pkg/3.17.6.md)    | [发布说明](content/release/pkg/3.17.6.zh.md)    |
 | silo-pkg 3.17.4                      | [Release notes](content/release/pkg/3.17.4.md)    | [发布说明](content/release/pkg/3.17.4.zh.md)    |
 | Server 20261207                      | [Release notes](content/release/silo/20261207.md) | [发布说明](content/release/silo/20261207.zh.md) |
 | Console 2.8.2                        | [Release notes](content/release/console/2.8.2.md) | [发布说明](content/release/console/2.8.2.zh.md) |
@@ -40,7 +40,7 @@ The latest public release stack is **[SILO Server 20261216](https://silo.pgsty.c
 See the [component matrix](content/compatibility/versions.md) for exact sources,
 upgrade order and compatibility boundaries.
 
-Server 20261216 fixes missing listings under keys that also serve as prefixes, changes readiness checks and clarifies multipart retries. Upgrade standalone Console and KES processes separately. Use `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5` for Kubernetes. The [installation guide](content/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes.md#silo-chart) also covers the GitHub archive.
+Download Helm 7.3.6 with `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.6`. For distributed clusters, follow the [coordinated upgrade and rollback guide](https://silo.pgsty.com/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226).
 
 `data/releases.yaml` drives the homepage and downloads. Set `published`
 separately for `server`, `client`, `console` and `kes`. Each component uses its

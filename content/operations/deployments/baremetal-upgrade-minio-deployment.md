@@ -20,6 +20,14 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 
 ## Before You Upgrade {#prerequisites}
 
+### Switching to 20261226 {#cutover-20261226}
+
+Read the [Server upgrade checklist](/release/silo/20261226/#upgrade). Keep the previous packages and configuration, a recoverable backup, the KES key store and notification queues. Defer the upgrade if you purge delete markers by version across sites. Before stopping, pause mirror jobs and drain traffic. Prepare one verified Server build on all nodes.
+
+Stop the entire distributed cluster, switch every node to that build and start the group together. Do not mix versions. Check readiness, quorum, identity policies, historical and encrypted reads, an encrypted write and the first matching event after restart. Check each site before resuming mirrors. If a check fails, retain the same volumes and complete key history, restore 20261216 across the cluster and recheck the data. A rollback cannot guarantee recovery of [divergent markers](/release/silo/20261226/#replication) or missing events.
+
+For installations older than 20261216, also apply the following checks.
+
 ### Switching to 20261216 {#cutover-20261216}
 
 1. **Before stopping.** Follow the [pre-upgrade checklist](/release/silo/20261216/#before-upgrade). Pause both one-way and reciprocal mirror jobs. Review expiration rules, incomplete-upload deadlines and quota headroom for keys older listings may have missed. Keep a recoverable backup and record the current binaries and volume assignments.
@@ -41,7 +49,7 @@ This page covers `systemctl`-managed and manually managed bare-metal deployments
 - A single pool whose erasure sets do not all share the same hosts (typically 18 or more hosts with automatic layout) requires draining traffic and confirming every old process has stopped before starting any new process. Old and new nodes use different lock domains for deletes and copies, so overlapping restarts are unsafe.
 - Pause new `POST ?restore` requests until every node is upgraded and reachable; upgraded nodes return `503` while any peer is unreachable or still running an older build. Full multi-pool lifecycle and S3 bulk-delete protection also require all serving nodes to run the fixed version.
 - Preserve peer discovery during bootstrap; Kubernetes headless services must retain `publishNotReadyAddresses: true`. `ready` does not wait for storage and IAM, and `cluster` can succeed before a restarted node mounts its remote drives. Before resuming applications, write a small object through each node, then read every acknowledged object through every node and verify bytes and versions, using an overall deadline and per-request timeouts. See the [startup window and data-path checks](/operations/monitoring/healthcheck-probe/#startup-readiness-window).
-- When using `helm upgrade --reuse-values`, explicitly set both `image.tag=RELEASE.2026-12-16T00-00-00Z` and `mcImage.tag=RELEASE.2026-12-16T00-00-00Z` and check the rendered manifests.
+- When using `helm upgrade --reuse-values`, explicitly set both `image.tag=RELEASE.2026-12-26T00-00-00Z` and `mcImage.tag=RELEASE.2026-12-16T00-00-00Z` and check the rendered manifests.
 
 **Upgrading to 20261026:** Upgrade all writer nodes and verify built-in policy Reset, LDAP long-DN login, remote-tier historical reads and multipart replication. Storage timeout and cancellation behavior is retained; a timeout does not prove that underlying I/O stopped or that the write did not commit. Read-quorum and healing rules are unchanged; this release does not add distributed fencing or repair pre-existing inconsistent objects. See the [20261026 upgrade checks](/compatibility/server/#maintenance-20261026).
 

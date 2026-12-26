@@ -1,7 +1,7 @@
 ---
 title: Release Notes
 linkTitle: Release
-description: "SILO 20261216 release notes and published Server, mcli, Console, KES and silo-pkg versions."
+description: "SILO 20261226 release notes and published Server, mcli, Console, KES and silo-pkg versions."
 weight: 35
 type: blog
 icon: fa-solid fa-tags
@@ -32,15 +32,17 @@ aliases:
   - /tags/release/
 ---
 
-**[SILO 20261216](/release/silo/20261216/) was released on December 16, 2026.** This version fixes omissions when an object name is also a prefix. Before upgrading, check which objects may become eligible for expiration. Pause mirrors and review both inventories before resuming them.
+**[SILO 20261226](/release/silo/20261226/)** restores bucket notifications after temporary startup failures and reduces listing work on large versioned buckets. Defer upgrades for deployments that purge delete markers by version across sites. [Check every replica](/release/silo/20261226/#replication).
 
-[Download and install](/download/) · [Upgrade checklist](/release/silo/20261216/#upgrade) · [Versions and image digests](/compatibility/versions/#server-20261216)
+[Download and install](/download/) · [Upgrade checklist](/release/silo/20261226/#upgrade) · [Versions and image digests](/compatibility/versions/#server-20261226)
 
-| Component                     | Current release                     | Previous release                    | What to review                                   |
-| ----------------------------- | ----------------------------------- | ----------------------------------- | ------------------------------------------------ |
-| [SILO Server](/release/silo/) | [20261216](/release/silo/20261216/) | [20261207](/release/silo/20261207/) | Inventories, expiration, quorum and uploads      |
-| [mcli](/release/mc/)          | [20261216](/release/mc/20261216/)   | [20261207](/release/mc/20261207/)   | Mirrors, historical versions and scripts         |
-| [Console](/release/console/)  | [2.8.5](/release/console/2.8.5/)    | [2.8.2](/release/console/2.8.2/)    | Usage scans and embedded LDAP login              |
-| [KES](/release/kes/)          | [20261216](/release/kes/20261216/)  | [20261207](/release/kes/20261207/)  | Key listings, migration and backend availability |
-| [silo-pkg](/release/pkg/)     | [3.17.5](/release/pkg/3.17.5/)      | [3.17.3](/release/pkg/3.17.3/)      | TLS certificate rotation and SFTP builds         |
+| Component                     | Current                             | Previous                                                           | Check before upgrading                                 |
+| ----------------------------- | ----------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------ |
+| [SILO Server](/release/silo/) | [20261226](/release/silo/20261226/) | [20261216](/release/silo/20261216/)                                | Webhook capacity, replica visibility, OnDelete cutover |
+| [mcli](/release/mc/)          | [20261226](/release/mc/20261226/)   | [20261216](/release/mc/20261216/)                                  | Same-name headers, metadata and tags                   |
+| [Console](/release/console/)  | [2.8.8](/release/console/2.8.8/)    | [2.8.6](https://github.com/pgsty/silo-console/releases/tag/v2.8.6) | Two-minute pages, one-minute rewind                    |
+| [KES](/release/kes/)          | [20261226](/release/kes/20261226/)  | [20261216](/release/kes/20261216/)                                 | New encrypted writes and key history                   |
+| [silo-pkg](/release/pkg/)     | [3.17.6](/release/pkg/3.17.6/)      | [3.17.5](/release/pkg/3.17.5/)                                     | S3 SDK and identity dependencies                       |
 {.wide .expand}
+
+Server embeds Console 2.8.7. The previous standalone Console image was [2.8.5](/release/console/2.8.5/). The standard Server image and the Helm 7.3.6 bucket jobs retain mcli 20261216.

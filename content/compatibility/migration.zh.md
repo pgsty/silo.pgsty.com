@@ -8,11 +8,15 @@ type: docs
 icon: fa-solid fa-arrow-right-arrow-left
 ---
 
-**准备升级到 [20261216](/zh/release/silo/20261216/)。** 启动新服务端前，请先核对[对象与同名目录前缀](#stored-parents)和[切换检查](#cutover-20261216)。下方安装示例使用已发布的制品。
+**当前版本为 [SILO 20261226](/zh/release/silo/20261226/)**。整组切换前请检查[组件版本与镜像摘要](/zh/compatibility/versions/#server-20261226)。
+
+跨站点按版本精确清理删除标记的部署应暂缓升级。迟到的标记可能导致当前读取持续分歧。请逐站核对，[回退不能保证修复](/zh/release/silo/20261226/#replication)。
+
+[启动恢复](/zh/release/silo/20261226/#notifications)会重新加载通知规则。Webhook 仍需持久队列、容量告警、幂等接收与业务对账。切换前请复验[未完成分片列举与 Mint 限制](/zh/release/silo/20261226/#compatibility)、副本保留、历史读取和加密。保存旧程序、备份、配置与 KES 历史密钥，分布式集群整组停机切换。详见[升级清单](/zh/release/silo/20261226/#upgrade)。
 
 从 MinIO 迁移到 Silo 可直接复用现有对象数据卷，无需逐对象导出与重新导入。**普通 S3 应用无需修改代码，管理员只需核对部署配置、权限规则与状态兼容性。**
 
-[Server 20261216](/zh/release/silo/20261216/#upgrade) 内嵌 Console v2.8.5，配套 mcli 20261216 与 Helm Chart 7.3.5。先核对[组件版本](/zh/compatibility/versions/)和[适用条件 O01–O08](/zh/compatibility/#conditional)。使用 RPM 或 DEB 的部署请参阅[原生软件包迁移](/zh/compatibility/binary/)。
+[Server 20261226](/zh/release/silo/20261226/) 内嵌 Console **2.8.7** 与 mc 20261216。[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 mcli 20261226 源码。两者均采用 silo-pkg v3.17.6。 请核对[迁移条件](/zh/compatibility/#conditional)及[原生软件包迁移](/zh/compatibility/binary/)。
 
 跨版本升级时，请按起点版本一并执行 [20261207](/zh/release/silo/20261207/#upgrade)、[20261112](/zh/release/silo/20261112/#upgrade) 和 [20261109](/zh/release/silo/20261109/#upgrade) 引入的检查，涉及 KMS 与 IAM 策略范围、多池一致性、批处理、锁域、归档恢复与签名读写。曾启用 `strict` 分片列举的部署还要核对[十月的变化](/zh/compatibility/server/#october-2026)。
 

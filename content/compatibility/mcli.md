@@ -10,14 +10,18 @@ icon: fa-solid fa-terminal
 
 `mcli` is Silo's build of the MinIO Client (`mc`). This page records where the two are interchangeable and where they differ.
 
-[`pgsty/mc`](https://github.com/pgsty/mc) forked from the upstream [`minio/mc`](https://github.com/minio/mc) at its final commit, [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88) (2025-11-06). The upstream repository was archived in July 2026 without ever cutting a release that contains that commit — so every `mcli` release is strictly newer than any official `mc` binary ever published. Documented fork releases: [20260313], [20260321], [20260417], [20260804](/release/mc/20260804/), [20260806](/release/mc/20260806/), [20260903](/release/mc/20260903/), [20260913](/release/mc/20260913/), [20260916](/release/mc/20260916/), [20261018](/release/mc/20261018/), [20261026](/release/silo/20261026/#mcli), [20261109](/release/mc/20261109/), [20261112](/release/mc/20261112/), [20261207](/release/mc/20261207/), and [20261216](/release/mc/20261216/). Historical notes retain their own comparison baselines.
+[`pgsty/mc`](https://github.com/pgsty/mc) forked from the upstream [`minio/mc`](https://github.com/minio/mc) at its final commit, [`77f82e18`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88) (2025-11-06). The upstream repository was archived in July 2026 without ever cutting a release that contains that commit — so every `mcli` release is strictly newer than any official `mc` binary ever published. Documented fork releases: [20260313], [20260321], [20260417], [20260804](/release/mc/20260804/), [20260806](/release/mc/20260806/), [20260903](/release/mc/20260903/), [20260913](/release/mc/20260913/), [20260916](/release/mc/20260916/), [20261018](/release/mc/20261018/), [20261026](/release/silo/20261026/#mcli), [20261109](/release/mc/20261109/), [20261112](/release/mc/20261112/), [20261207](/release/mc/20261207/), and [20261216](/release/mc/20261216/), [20261226](/release/mc/20261226/). Historical notes retain their own comparison baselines.
 
 > [!TIP]
-> The published [downloads](/download/#client) and the versioned Docker image correspond to [mcli 20261216](/release/mc/20261216/) (`RELEASE.2026-12-16T00-00-00Z`, package `20261216000000.0.0`).
+> The published [downloads](/download/#client) and the versioned Docker image correspond to [mcli 20261226](/release/mc/20261226/) (`RELEASE.2026-12-26T00-00-00Z`, package `20261226000000.0.0`).
 
 <span id="next-release"></span>
 
 <span id="current-release"></span>
+
+## mcli 20261226 {#release-20261226}
+
+Copies retain standard headers and identically named user fields. Across aliases use `cp -a` and check tags before removing the original. Ordinary copies or moves can omit tags. Review [copy and mirror checks](/release/mc/20261226/#metadata). The standard Server image and Helm 7.3.6 bucket jobs keep mcli 20261216.
 
 ## Changes in mcli 20261216 {#release-20261216}
 

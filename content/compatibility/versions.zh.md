@@ -1,7 +1,7 @@
 ---
 title: "组件版本"
 linkTitle: "组件版本"
-description: "SILO 20261216 的正式下载、源码提交、镜像摘要、Helm Chart 7.3.5、Go 模块与升级顺序。"
+description: "SILO 20261226 组件版本、内嵌与独立程序的差异、镜像摘要、Helm 7.3.6 和升级指引。"
 url: "/zh/compatibility/versions/"
 weight: 5
 type: docs
@@ -9,11 +9,58 @@ page_width: wide
 icon: fa-solid fa-code-branch
 ---
 
-**[SILO Server 20261216](/zh/release/silo/20261216/) 已于 2026 年 12 月 16 日发布。** 从[下载页](/zh/download/)获取安装包和校验文件。正式支持的组合包括 SILO Server、Console、mcli 与 silo-pkg。KES 按需独立部署。对上游 MinIO 和 MC 提供尽力而为的兼容支持。
+当前版本为 **[SILO 20261226](/zh/release/silo/20261226/)**。[下载页](/zh/download/)提供 Linux 软件包和 Linux、macOS、Windows 归档。正式支持的组合为 SILO Server、Console、mcli 和 silo-pkg。KES 独立部署。上游 MinIO 和 MC 的兼容性按尽力而为原则维护。
 
-## Server 20261216 {#server-20261216}
+## Server 20261226 {#server-20261226}
 
 <span id="published"></span>
+
+Server、mcli 与 KES 的软件包版本为 `20261226000000.0.0`。五个组件均使用 Go 1.27.5。
+
+| 组件                                       | GitHub Release                                                                                            | 签名标签指向的提交                                                                                                                  |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [SILO Server](/zh/release/silo/20261226/)  | [`RELEASE.2026-12-26T00-00-00Z`](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-12-26T00-00-00Z) | [`a5b4d63c3efe730caec33d0293b0bcc2d9197385`](https://github.com/pgsty/silo/commit/a5b4d63c3efe730caec33d0293b0bcc2d9197385)         |
+| [mcli](/zh/release/mc/20261226/)           | [`RELEASE.2026-12-26T00-00-00Z`](https://github.com/pgsty/mc/releases/tag/RELEASE.2026-12-26T00-00-00Z)   | [`d0f8ffa4ded599b5fd24fd71214b788909e64df6`](https://github.com/pgsty/mc/commit/d0f8ffa4ded599b5fd24fd71214b788909e64df6)           |
+| [独立 Console](/zh/release/console/2.8.8/) | [`v2.8.8`](https://github.com/pgsty/silo-console/releases/tag/v2.8.8)                                     | [`f8b2b297e2cb193062a037c371ff9f21d9d602a8`](https://github.com/pgsty/silo-console/commit/f8b2b297e2cb193062a037c371ff9f21d9d602a8) |
+| [KES](/zh/release/kes/20261226/)           | [`RELEASE.2026-12-26T00-00-00Z`](https://github.com/pgsty/kes/releases/tag/RELEASE.2026-12-26T00-00-00Z)  | [`cd8a37a3d54bfb0033c76a1cf7c7af7789ff2d3d`](https://github.com/pgsty/kes/commit/cd8a37a3d54bfb0033c76a1cf7c7af7789ff2d3d)          |
+| [silo-pkg](/zh/release/pkg/3.17.6/)        | [`v3.17.6`](https://github.com/pgsty/silo-pkg/releases/tag/v3.17.6)                                       | [`ee7ff87f1f34d4d9d07b2735caf4907c19711900`](https://github.com/pgsty/silo-pkg/commit/ee7ff87f1f34d4d9d07b2735caf4907c19711900)     |
+{.wide .expand}
+
+**内嵌与独立版本有差异。** Server 内嵌 [Console 2.8.7](https://github.com/pgsty/silo-console/tree/v2.8.7)、mc 20261216 和 silo-pkg v3.17.6。标准镜像随附 mcli 20261216，distroless 镜像直接运行 Server。独立 Console 2.8.8 使用的 mc `d0f8ffa4ded5` 与 mcli 20261226 源码一致。
+
+用 `go version -m` 核对 Server 中的模块版本。
+
+```text
+github.com/pgsty/silo-console v0.0.0-20261225165934-2ed884b48846
+github.com/pgsty/mc v0.0.0-20261215195441-7b509c194670
+github.com/pgsty/silo-pkg/v3 v3.17.6
+github.com/minio/minio-go/v7 v7.4.2-0.20261224194505-a625da073cc5
+```
+
+**升级前**先读[服务端清单](/zh/release/silo/20261226/#upgrade)。跨站点按版本精确清理删除标记的部署请暂缓，[逐站核对](/zh/release/silo/20261226/#replication)，为 Webhook 持久队列预留容量，并保留 KES 后端和旧安装包。
+
+### 容器镜像 {#images-20261226}
+
+所有镜像均支持 Linux amd64 和 arm64。表中浮动标签在发布时已核对。固定部署时请使用索引摘要。
+
+| Docker Hub                                                               | 版本标签                                  | 浮动标签     | 索引摘要                                                                  |
+| ------------------------------------------------------------------------ | ----------------------------------------- | ------------ | ------------------------------------------------------------------------- |
+| [`pgsty/kes`](https://hub.docker.com/r/pgsty/kes/tags)                   | `RELEASE.2026-12-26T00-00-00Z`            | `latest`     | `sha256:070324a15e00b454061f9e3c845614ba88e94d8e1e6a9b267f9bf57a01608797` |
+| [`pgsty/mc`](https://hub.docker.com/r/pgsty/mc/tags)                     | `RELEASE.2026-12-26T00-00-00Z`            | `latest`     | `sha256:20164e69395ae07edfb81e9a5160cda33e36e86cdfabba6f11b7c3b8e5b5c8af` |
+| [`pgsty/silo-console`](https://hub.docker.com/r/pgsty/silo-console/tags) | `v2.8.8`                                  | `latest`     | `sha256:5c54b5074489138d01d9d28e425caf0f7253ea04dfecaf9dce1fff4a9fb9a128` |
+| [`pgsty/silo`](https://hub.docker.com/r/pgsty/silo/tags)                 | `RELEASE.2026-12-26T00-00-00Z`            | `latest`     | `sha256:4689ceceda2aa0fd266c3c25036442a5c3af47abff78598a29c6df567c0942b8` |
+| [`pgsty/silo`](https://hub.docker.com/r/pgsty/silo/tags)                 | `RELEASE.2026-12-26T00-00-00Z-distroless` | `distroless` | `sha256:f776d5f69aa1aac18668845bbf4c507f4b421c0cfcd9ccbe614d182a5e33ac4a` |
+{.wide .expand}
+
+### Helm Chart 7.3.6 {#helm-736}
+
+从 `oci://ghcr.io/pgsty/charts/silo` 使用 `--version 7.3.6` 拉取。Server 固定为 20261226，`mcImage` 保留 20261216。分布式集群按 [OnDelete 整组切换步骤](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226)升级与回退。
+
+[`chart-7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo) · OCI `sha256:5cac56bbd8d6e518dec21e88d0bee76241147103f381b41d46f48eeda86b33f6`
+
+`silo-7.3.6.tgz` SHA-256 `6a31c051db67bb61f644d7c9c851ac7881dc2fd9ebe5c96aac079a6d98172cb2`
+
+## Server 20261216 {#server-20261216}
 
 Server、mcli 和 KES 的软件包版本均为 `20261216000000.0.0`。表中组件名称指向各自的升级说明，版本号指向对应的 GitHub Release。
 

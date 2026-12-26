@@ -23,10 +23,16 @@ When a condition applies, verify or adjust deployment, policies, tools or upgrad
 {{< /card >}}
 {{< /cards >}}
 
-**[SILO 20261216](/release/silo/20261216/) is the current release.** Start with the [upgrade checklist](/release/silo/20261216/#upgrade) and [component matrix](/compatibility/versions/). If you are skipping releases, also check the requirements introduced in [20261207](/release/silo/20261207/#upgrade), [20261112](/release/silo/20261112/#upgrade) and [20261109](/release/silo/20261109/#upgrade). The sections below identify when each change first shipped.
+**[SILO 20261226](/release/silo/20261226/)** is the current release. Check the [versions and image digests](/compatibility/versions/#server-20261226) before a coordinated cutover.
 
 > [!TIP] Upgrading from the last MinIO release or an earlier SILO?
 > The [behavior comparison](/compatibility/behavior-changes/) covers data volume handoff, full-cluster restart and rollback. Read [what changes in 20261216](/compatibility/behavior-changes/#release-20261216) alongside the 12 topic tables through 20261207.
+
+## Server 20261226 upgrade checks {#maintenance-20261226}
+
+Defer the upgrade if you purge delete markers by exact version across sites. A late marker can cause persistent disagreement on current reads. Check each site separately. [Rollback is not a repair for this problem](/release/silo/20261226/#replication).
+
+[Startup recovery](/release/silo/20261226/#notifications) restores notification rules. Webhook receivers still need persistent queues, capacity alerts, idempotency and reconciliation. Check [multipart listing and Mint limitations](/release/silo/20261226/#compatibility), replica retention, historical reads and encryption before switching. Keep the previous packages, backups, configuration and KES key history. Stop the entire distributed cluster before changing Server versions. See the [upgrade checklist](/release/silo/20261226/#upgrade).
 
 ## 20261216 release changes {#maintenance-20261216}
 

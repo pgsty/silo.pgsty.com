@@ -8,11 +8,15 @@ type: docs
 icon: fa-solid fa-arrow-right-arrow-left
 ---
 
-**Upgrading to [20261216](/release/silo/20261216/).** [Review stored parents](#stored-parents) and the [cutover checks](#cutover-20261216) before starting the new server. The installation examples below use published artifacts.
+**[SILO 20261226](/release/silo/20261226/)** is the current release. Check the [versions and image digests](/compatibility/versions/#server-20261226) before a coordinated cutover.
+
+Defer the upgrade if you purge delete markers by exact version across sites. A late marker can cause persistent disagreement on current reads. Check each site separately. [Rollback is not a repair for this problem](/release/silo/20261226/#replication).
+
+[Startup recovery](/release/silo/20261226/#notifications) restores notification rules. Webhook receivers still need persistent queues, capacity alerts, idempotency and reconciliation. Check [multipart listing and Mint limitations](/release/silo/20261226/#compatibility), replica retention, historical reads and encryption before switching. Keep the previous packages, backups, configuration and KES key history. Stop the entire distributed cluster before changing Server versions. See the [upgrade checklist](/release/silo/20261226/#upgrade).
 
 Migrating from MinIO to Silo reuses existing object data volumes in place without an object-by-object export and import. **Ordinary S3 applications require no code changes; administrators only need to verify deployment settings, authorization rules, and state compatibility.**
 
-[Server 20261216](/release/silo/20261216/#upgrade) embeds Console v2.8.5. It ships alongside mcli 20261216 and Helm Chart 7.3.5. Confirm the [version matrix](/compatibility/versions/) and [conditions O01–O08](/compatibility/#conditional). For RPM and DEB installations, follow [native package migration](/compatibility/binary/).
+[Server 20261226](/release/silo/20261226/) embeds Console **2.8.7** with mc 20261216. [Standalone Console 2.8.8](/release/console/2.8.8/) uses the mcli 20261226 source. Both select silo-pkg v3.17.6. Check the [migration conditions](/compatibility/#conditional) and [native package migration](/compatibility/binary/).
 
 If you skip releases, also apply the checklists for [20261207](/release/silo/20261207/#upgrade), [20261112](/release/silo/20261112/#upgrade) and [20261109](/release/silo/20261109/#upgrade) as applicable. They cover KMS and IAM policy scope, multi-pool consistency, Batch jobs, lock domains, archive restores and signed S3 checks. Review the [October changes](/compatibility/server/#october-2026) if you enabled `strict` multipart listings.
 

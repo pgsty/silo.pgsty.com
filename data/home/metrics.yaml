@@ -1,7 +1,7 @@
 # Remote counters; refresh with: bin/metrics.py
 # docker_pulls sums pgsty/minio (archived, pre-rename) and pgsty/silo.
-github_stars: 5123
-docker_pulls: 19163203
+github_stars: 5130
+docker_pulls: 19291457
 
 # Security inventory verified on 2026-12-07; release count is fetched by bin/metrics.py.
 # security_fixes: unique CVE/SN entries in /about/security-advisories/#advisories;
@@ -9,4 +9,4 @@ docker_pulls: 19163203
 # releases: published pgsty/silo Server releases; excludes drafts and prereleases.
 # Homepage Security Notes / Release Notes cards count their section pages instead.
 security_fixes: 31
-releases: 17
+releases: 18

@@ -1,12 +1,14 @@
 ---
 title: "SILO 与 MinIO 用户可感知行为变化"
 linkTitle: "行为变化清单"
-description: "对照上游 MinIO 最后正式版，说明 SILO 的用户可见行为、20261216 变更、20261207 基线与接管检查。"
+description: "核对 SILO 20261226 升级风险、早期版本的清单与过期行为变化，以及与上游 MinIO 最后正式版的兼容性。"
 url: "/zh/compatibility/behavior-changes/"
 weight: 4
 type: docs
 icon: fa-solid fa-scale-balanced
 ---
+
+20261226 请先核对[服务端变更](/zh/compatibility/server/#maintenance-20261226)、[客户端复制行为](/zh/compatibility/mcli/#release-20261226)和[控制台超时](/zh/compatibility/console/#release-288)。下列对照保留原测试版本。
 
 **大多数标准 S3 客户端可以沿用原有代码。** SILO 能直接接管符合条件的 `xl` 和 `xl-single` 数据卷。分布式部署要在所有节点准备同一版本，先停完旧进程，再统一启动新版本。不支持跨版本逐节点滚动升级。
 
@@ -67,7 +69,7 @@ icon: fa-solid fa-scale-balanced
 
 ## 按起点版本速查升级重点 {#by-version}
 
-按当前运行的版本选择升级路径。目标版本均为 [SILO 20261216](/zh/release/silo/20261216/#upgrade)。先停齐所有旧进程，再启动新版。跨版本升级时要一并执行中间各版的检查，具体行为从何时改变可查下方对照表。
+升级到 [SILO 20261226](/zh/release/silo/20261226/#upgrade) 时，请安排整组停机并确保所有节点版本一致。若从早于 [20261216](/zh/release/silo/20261216/#upgrade) 的版本升级，还需按当前运行版本完成下列检查。
 
 {{< tabs group="upgrade-origin" default="silo-20261207" label="选择当前运行版本" >}}
 {{< tab label="SILO 20261207" value="silo-20261207" >}}
@@ -321,6 +323,6 @@ icon: fa-solid fa-scale-balanced
 ## 15. 核查范围与延伸参考 {#references}
 
 - **分叉对照起点**：服务端 [`minio/minio@27742d469462`](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2)（`2025-12-03`），客户端 [`minio/mc@77f82e18b540`](https://github.com/minio/mc/commit/77f82e18b5401a65958f1619df6ebb994634bd88)，控制台 [`silo-console@feff71e48e39`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563)。
-- **当前正式版** · [SILO Server 20261216](/zh/release/silo/20261216/) · [Console v2.8.5](/zh/release/console/2.8.5/) · [mcli 20261216](/zh/release/mc/20261216/) · [silo-pkg v3.17.5](/zh/release/pkg/3.17.5/) · [KES 20261216](/zh/release/kes/20261216/)
+- **当前正式版** · [SILO Server 20261226](/zh/release/silo/20261226/) · [独立 Console v2.8.8](/zh/release/console/2.8.8/) · [mcli 20261226](/zh/release/mc/20261226/) · [silo-pkg v3.17.6](/zh/release/pkg/3.17.6/) · [KES 20261226](/zh/release/kes/20261226/)
 - **此前版本** · [20261207](/zh/release/silo/20261207/) · [20261112](/zh/release/silo/20261112/)（[`44e848fedf8c`](https://github.com/pgsty/silo/commit/44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b)）
 - **配套深入文档**：[三层兼容性总览](/zh/compatibility/) · [组件版本矩阵](/zh/compatibility/versions/) · [迁移操作指南](/zh/compatibility/migration/) · [原生软件包迁移](/zh/compatibility/binary/) · [服务端源码审计台账](/zh/compatibility/server/) · [mcli 兼容性](/zh/compatibility/mcli/) · [Console 兼容性](/zh/compatibility/console/) · [安全公告汇总](/zh/about/security-advisories/)。

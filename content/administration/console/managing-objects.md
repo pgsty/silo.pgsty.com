@@ -6,6 +6,8 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
+Object Browser allows 120 seconds per page, including region lookup, and 60 seconds for rewind. A truncated rewind is incomplete. Retry with a narrower prefix and check the reverse proxy. [NFS tests and limits](/release/console/2.8.8/#listing).
+
 > [!NOTE]
 > **[Console 2.8.5](/release/console/2.8.5/).** If folder totals look stale after the upgrade, check the [last completed usage scan](#usage-scans). A live object listing and a stored scan total can have different timestamps.
 >
@@ -234,7 +236,7 @@ The [standalone package](/download/#console) installs `silo-console`. The contai
 
 ```shell
 silo-console usage-worker --help
-docker run --rm pgsty/silo-console:v2.8.5 usage-worker --help
+docker run --rm pgsty/silo-console:v2.8.8 usage-worker --help
 ```
 
 For durable bucket refresh and automatic updates, provide

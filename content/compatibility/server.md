@@ -14,6 +14,12 @@ icon: fa-solid fa-server
 > [!WARNING]
 > **Read this before replacing a MinIO deployment.** The binary, package, service account, systemd unit, default local configuration directory, container path, Helm resource names, embedded Console, update behavior, several authorization decisions, and some error responses changed. Data disks and the `MINIO_*` configuration namespace did not receive a matching rename.
 
+## Server 20261226 upgrade checks {#maintenance-20261226}
+
+Defer the upgrade if you purge delete markers by exact version across sites. A late marker can cause persistent disagreement on current reads. Check each site separately. [Rollback is not a repair for this problem](/release/silo/20261226/#replication).
+
+[Startup recovery](/release/silo/20261226/#notifications) restores notification rules. Webhook receivers still need persistent queues, capacity alerts, idempotency and reconciliation. Check [multipart listing and Mint limitations](/release/silo/20261226/#compatibility), replica retention, historical reads and encryption before switching. Keep the previous packages, backups, configuration and KES key history. Stop the entire distributed cluster before changing Server versions. See the [upgrade checklist](/release/silo/20261226/#upgrade).
+
 ## Server 20261216 upgrade checks {#maintenance-20261216}
 
 Follow the [server upgrade checklist](/release/silo/20261216/#upgrade) before switching either end of a mirror. The supported procedure is a coordinated stop and restart with the same build on every node.

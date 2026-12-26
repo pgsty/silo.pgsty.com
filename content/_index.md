@@ -11,9 +11,9 @@ upstream_modified: true
 body_class: landing-page
 ---
 
-**[SILO 20261216 is available](/release/silo/20261216/).** Download the [current builds](/download/) or read the [upgrade checklist](/release/silo/20261216/#upgrade). Previously hidden objects may now appear in listings and lifecycle scans. Check expiration rules and quotas, pause mirrors and take a recoverable backup before the first restart.
+**[SILO 20261226](/release/silo/20261226/)** restores notification rules after startup failures and improves large-bucket listings. [Download](/download/) or read the [upgrade checklist](/release/silo/20261226/#upgrade). Defer upgrades for sites that purge delete markers by version across replicas.
 
-The examples below use the published [Server 20261216](/release/silo/20261216/) with [Console 2.8.5](/release/console/2.8.5/), [mcli 20261216](/release/mc/20261216/) and [silo-pkg 3.17.5](/release/pkg/3.17.5/). [KES 20261216](/release/kes/20261216/) runs separately. See the [component matrix](/compatibility/versions/#server-20261216) for exact versions.
+[Server 20261226](/release/silo/20261226/) embeds Console **2.8.7**, mc **20261216** and [silo-pkg 3.17.6](/release/pkg/3.17.6/). The standard image and Helm 7.3.6 bucket jobs keep mcli 20261216. Install [Console 2.8.8](/release/console/2.8.8/), [mcli 20261226](/release/mc/20261226/) and optional [KES 20261226](/release/kes/20261226/) separately. [Component versions and digests](/compatibility/versions/#server-20261226).
 
 > [!WARNING]
 > **SILO is a MinIO fork maintained by the Pigsty community.** It is not affiliated with, endorsed by, or sponsored by MinIO, Inc. “MinIO” is a trademark of MinIO, Inc., used here only to identify the upstream project. See [Attribution](/about/attribution/) for source and licensing details.
@@ -26,7 +26,7 @@ The case index lists [{{< adoption-count "projects" >}} projects that publicly u
 
 {{< tabs group="quickstart" >}}
 {{< tab label="Docker" value="docker" >}}
-The commands below pin [Server 20261216](/release/silo/20261216/#delivery). Example credentials are for local evaluation only.
+The commands below pin [Server 20261226](/release/silo/20261226/#delivery). Example credentials are for local evaluation only.
 
 {{% steps %}}
 
@@ -38,7 +38,7 @@ docker run -d --name silo \
   -e MINIO_ROOT_USER=silo-admin \
   -e MINIO_ROOT_PASSWORD=replace-with-a-strong-secret \
   -v silo-data:/data \
-  docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z \
+  docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
   server /data --console-address :9001
 ```
 
@@ -54,7 +54,7 @@ docker exec silo mcli cat local/demo/hello.txt
 
 The last command should print `silo-ok`. These commands assume a new demo bucket.
 
-In SILO 20261216, `silo healthcheck ready` checks [startup state and quorum](/operations/monitoring/healthcheck-probe/#startup-readiness-window). Use mcli to confirm bucket access and object writes and reads.
+In SILO 20261226, `silo healthcheck ready` checks [startup state and quorum](/operations/monitoring/healthcheck-probe/#startup-readiness-window). Use mcli to confirm bucket access and object writes and reads.
 
 ### Open the Console {#quickstart-console}
 
@@ -70,20 +70,20 @@ Use [Download & Install](/download/#server) to select the RPM, DEB, APK, or stan
 Native packages install the server as `/usr/bin/silo`; the service retains the `MINIO_*` environment-variable contract. Review the [binary and package compatibility notes](/compatibility/binary/) before replacing an existing `minio` package.
 {{< /tab >}}
 {{< tab label="Existing MinIO" value="minio" >}}
-Read the [migration guide](/compatibility/migration/) and [20261216 upgrade checks](/compatibility/server/#maintenance-20261216) before changing images or binaries. Preserve data volumes and configuration, drain active batch jobs, stop every node running the old binary, and start every node on the same pinned SILO release. Never run `docker compose down -v` on volumes you intend to keep.
+Read the [migration guide](/compatibility/migration/) and [20261226 upgrade checks](/compatibility/server/#maintenance-20261226) before changing images or binaries. Preserve data volumes and configuration, drain active batch jobs, stop every node running the old binary, and start every node on the same pinned SILO release. Never run `docker compose down -v` on volumes you intend to keep.
 {{< /tab >}}
 {{< tab label="Kubernetes" value="kubernetes" >}}
-Download [SILO chart 7.3.5](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) in an empty directory with Helm 3.8 or later.
+Download [SILO chart 7.3.6](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) in an empty directory with Helm 3.8 or later.
 
 ```shell
-helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5
-helm show values ./silo-7.3.5.tgz > silo-values.yaml
+helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.6
+helm show values ./silo-7.3.6.tgz > silo-values.yaml
 ```
 
 Review the replica count (16 by default), storage, resources and credentials in `silo-values.yaml`. For a new cluster, run the following commands after adjusting these settings.
 
 ```shell
-helm install silo ./silo-7.3.5.tgz \
+helm install silo ./silo-7.3.6.tgz \
   --namespace silo --create-namespace --values silo-values.yaml
 kubectl -n silo get pods,pvc
 ```

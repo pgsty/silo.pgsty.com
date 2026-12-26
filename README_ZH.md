@@ -6,17 +6,17 @@
 
 ## 当前版本
 
-**SILO 20261216 已发布。** [组件矩阵](content/compatibility/versions.zh.md)列出了源码提交、Helm 默认值和公开镜像摘要。整组切换前，先复核过期规则和配额，暂停两端的镜像任务。
+**[SILO 20261226](https://silo.pgsty.com/zh/release/silo/20261226/)** 修复启动时通知规则恢复，优化大桶列举。[下载与安装](https://silo.pgsty.com/zh/download/)前请阅读[升级清单](https://silo.pgsty.com/zh/release/silo/20261226/#upgrade)。跨站点按版本精确清理删除标记的场景请暂缓升级。
 
-当前公开版本为 **[SILO Server 20261216](https://silo.pgsty.com/zh/release/silo/20261216/)**（`RELEASE.2026-12-16T00-00-00Z`，软件包版本 `20261216000000.0.0`），配套 **[Console 2.8.5](https://silo.pgsty.com/zh/release/console/2.8.5/)**、**[mcli 20261216](https://silo.pgsty.com/zh/release/mc/20261216/)**（`20261216000000.0.0`）、**[silo-pkg 3.17.5](https://silo.pgsty.com/zh/release/pkg/3.17.5/)**、Helm Chart **`7.3.5`** 与可选 **[KES 20261216](https://silo.pgsty.com/zh/release/kes/20261216/)**（`20261216000000.0.0`）。
+[Server 20261226](https://silo.pgsty.com/zh/release/silo/20261226/) 内嵌 Console **2.8.7**、mc **20261216** 和 [silo-pkg 3.17.6](https://silo.pgsty.com/zh/release/pkg/3.17.6/)。标准镜像与 Helm 7.3.6 建桶任务保留 mcli 20261216。独立 [Console 2.8.8](https://silo.pgsty.com/zh/release/console/2.8.8/)、[mcli 20261226](https://silo.pgsty.com/zh/release/mc/20261226/) 和可选 [KES 20261226](https://silo.pgsty.com/zh/release/kes/20261226/) 单独安装。详见[组件版本与摘要](https://silo.pgsty.com/zh/compatibility/versions/#server-20261226)。
 
 | 发布说明                      | English                                           | 简体中文                                        |
 | ----------------------------- | ------------------------------------------------- | ----------------------------------------------- |
-| Server 20261216               | [Release notes](content/release/silo/20261216.md) | [发布说明](content/release/silo/20261216.zh.md) |
-| Console 2.8.5                 | [Release notes](content/release/console/2.8.5.md) | [发布说明](content/release/console/2.8.5.zh.md) |
-| mcli 20261216                 | [Release notes](content/release/mc/20261216.md)   | [发布说明](content/release/mc/20261216.zh.md)   |
-| KES 20261216                  | [Release notes](content/release/kes/20261216.md)  | [发布说明](content/release/kes/20261216.zh.md)  |
-| silo-pkg 3.17.5               | [Release notes](content/release/pkg/3.17.5.md)    | [发布说明](content/release/pkg/3.17.5.zh.md)    |
+| Server 20261226               | [Release notes](content/release/silo/20261226.md) | [发布说明](content/release/silo/20261226.zh.md) |
+| Console 2.8.8                 | [Release notes](content/release/console/2.8.8.md) | [发布说明](content/release/console/2.8.8.zh.md) |
+| mcli 20261226                 | [Release notes](content/release/mc/20261226.md)   | [发布说明](content/release/mc/20261226.zh.md)   |
+| KES 20261226                  | [Release notes](content/release/kes/20261226.md)  | [发布说明](content/release/kes/20261226.zh.md)  |
+| silo-pkg 3.17.6               | [Release notes](content/release/pkg/3.17.6.md)    | [发布说明](content/release/pkg/3.17.6.zh.md)    |
 | silo-pkg 3.17.4               | [Release notes](content/release/pkg/3.17.4.md)    | [发布说明](content/release/pkg/3.17.4.zh.md)    |
 | Server 20261207               | [Release notes](content/release/silo/20261207.md) | [发布说明](content/release/silo/20261207.zh.md) |
 | Console 2.8.2                 | [Release notes](content/release/console/2.8.2.md) | [发布说明](content/release/console/2.8.2.zh.md) |
@@ -39,7 +39,7 @@
 
 精确源码版本、升级顺序与兼容性边界见[组件矩阵](content/compatibility/versions.zh.md)。
 
-Server 20261216 修正了同名前缀下的对象漏列，调整了就绪检查和分段重试行为。独立 Console 与 KES 需要单独升级。Kubernetes 用户可运行 `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.5` 获取 Chart，也可按[安装指南](content/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes.zh.md#silo-chart)使用 GitHub 归档。
+用 `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.6` 获取 Helm 7.3.6。分布式集群请按[升级与回退指南](https://silo.pgsty.com/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226)整组切换。
 
 `data/releases.yaml` 驱动首页与下载页。`server`、`client`、`console`、`kes` 分别设置 `published`。每个组件在公开归档、校验文件及相应镜像标签核实完毕后再将此项设为 `true`。此前继续使用对应的 `published_*` 记录。准备下一版前先更新这些记录。`windows_archive_format` 跟随实际制品。当前 Windows 归档为 ZIP，Linux 与 macOS 为 tar.gz。历史下载链接保留原格式，生产部署另行验收。
 

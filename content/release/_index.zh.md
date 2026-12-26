@@ -1,7 +1,7 @@
 ---
 title: 发布注记
 linkTitle: 发布
-description: "SILO 20261216 正式版及 Server、mcli、Console、KES 和 silo-pkg 的正式发布记录。"
+description: "SILO 20261226 正式版及 Server、mcli、Console、KES 和 silo-pkg 的正式发布记录。"
 weight: 35
 type: blog
 icon: fa-solid fa-tags
@@ -32,15 +32,17 @@ aliases:
   - /tags/release/
 ---
 
-**[SILO 20261216](/zh/release/silo/20261216/) 于 2026 年 12 月 16 日正式发布。** 本版修正了对象名与目录前缀重合时的漏列。升级前请核对哪些存量对象可能触发过期规则，并暂停镜像任务。切换后重新核对两端清单，再恢复任务。
+**[SILO 20261226](/zh/release/silo/20261226/)** 修复启动时的桶通知恢复，优化大型版本化桶列举。跨站点按版本精确清理删除标记的部署请暂缓升级，[逐站核对](/zh/release/silo/20261226/#replication)。
 
-[下载与安装](/zh/download/) · [升级检查清单](/zh/release/silo/20261216/#upgrade) · [组件版本与镜像摘要](/zh/compatibility/versions/#server-20261216)
+[下载与安装](/zh/download/) · [升级清单](/zh/release/silo/20261226/#upgrade) · [组件版本与镜像摘要](/zh/compatibility/versions/#server-20261226)
 
-| 组件                             | 当前正式版                             | 上个正式版                             | 重点核对                       |
-| -------------------------------- | -------------------------------------- | -------------------------------------- | ------------------------------ |
-| [SILO Server](/zh/release/silo/) | [20261216](/zh/release/silo/20261216/) | [20261207](/zh/release/silo/20261207/) | 对象清单、过期规则、仲裁与上传 |
-| [mcli](/zh/release/mc/)          | [20261216](/zh/release/mc/20261216/)   | [20261207](/zh/release/mc/20261207/)   | 镜像、历史版本与脚本           |
-| [Console](/zh/release/console/)  | [2.8.5](/zh/release/console/2.8.5/)    | [2.8.2](/zh/release/console/2.8.2/)    | 用量扫描与内嵌 LDAP 登录       |
-| [KES](/zh/release/kes/)          | [20261216](/zh/release/kes/20261216/)  | [20261207](/zh/release/kes/20261207/)  | 密钥列举、迁移与后端可用性     |
-| [silo-pkg](/zh/release/pkg/)     | [3.17.5](/zh/release/pkg/3.17.5/)      | [3.17.3](/zh/release/pkg/3.17.3/)      | TLS 证书轮换与 SFTP 构建       |
+| 组件                             | 当前版本                               | 上一版                                                             | 升级前检查                                   |
+| -------------------------------- | -------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------- |
+| [SILO Server](/zh/release/silo/) | [20261226](/zh/release/silo/20261226/) | [20261216](/zh/release/silo/20261216/)                             | Webhook 容量、副本可见性与 OnDelete 整组切换 |
+| [mcli](/zh/release/mc/)          | [20261226](/zh/release/mc/20261226/)   | [20261216](/zh/release/mc/20261216/)                               | 同名 HTTP 头、元数据与对象标签               |
+| [Console](/zh/release/console/)  | [2.8.8](/zh/release/console/2.8.8/)    | [2.8.6](https://github.com/pgsty/silo-console/releases/tag/v2.8.6) | 单页两分钟，历史回溯一分钟                   |
+| [KES](/zh/release/kes/)          | [20261226](/zh/release/kes/20261226/)  | [20261216](/zh/release/kes/20261216/)                              | 新加密写入与历史密钥                         |
+| [silo-pkg](/zh/release/pkg/)     | [3.17.6](/zh/release/pkg/3.17.6/)      | [3.17.5](/zh/release/pkg/3.17.5/)                                  | S3 SDK 与认证依赖                            |
 {.wide .expand}
+
+Server 内嵌 Console 2.8.7。独立 Console 镜像的上一版为 [2.8.5](/zh/release/console/2.8.5/)。标准 Server 镜像和 Helm 7.3.6 建桶任务仍使用 mcli 20261216。

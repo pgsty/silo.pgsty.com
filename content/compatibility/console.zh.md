@@ -9,11 +9,15 @@ icon: fa-solid fa-window-maximize
 ---
 
 > [!NOTE]
-> [SILO Server 20261216](/zh/release/silo/20261216/) 内嵌 [Console 2.8.5](/zh/release/console/2.8.5/)。升级前请核对[组件矩阵](/zh/compatibility/versions/)。独立控制台和内嵌界面需要分别升级。
+> [Server 20261226](/zh/release/silo/20261226/) 内嵌 Console **2.8.7** 与 mc 20261216。[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 mcli 20261226 源码。两者均采用 silo-pkg v3.17.6。
 
 SILO Console 是 PGSTY 维护的 MinIO Console 分支。本页对照界面和自动化调用的行为。建议先读[兼容性概览](/zh/compatibility/)，再按已安装的版本核对后续变化。
 
-[`pgsty/silo-console`](https://github.com/pgsty/silo-console) 延续上游 `minio/console` 的历史，起点是其最终提交 [`feff71e4`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563)（2026-04-16），品牌重塑自 `50797deb`（2026-08-04）开始。上游仓库已不再公开 —— `github.com/minio/console` 现在返回 404，而 `minio/mc` 只是归档 —— 因此源码谱系只在这个分支中留存。Go 模块路径仍可解析，因为模块代理继续提供它此前缓存的版本。历次版本记录：[v2.0.0](/zh/release/console/2.0.0/)、[v2.1.0](/zh/release/console/2.1.0/)、[v2.1.1]、[v2.2.0](/zh/release/console/2.2.0/)、[v2.2.1]、[v2.3.0](https://github.com/pgsty/silo-console/releases/tag/v2.3.0)、[v2.4.0](/zh/release/console/2.4.0/)、[v2.4.1](/zh/release/console/2.4.1/)、[v2.4.2](/zh/release/console/2.4.2/)、[v2.5.1](/zh/release/console/2.5.1/)、[v2.6.0](/zh/release/console/2.6.0/)、[v2.7.0](/zh/release/console/2.7.0/)、[v2.7.1](/zh/release/console/2.7.1/)、[v2.7.2](/zh/release/console/2.7.2/)、[v2.8.2](/zh/release/console/2.8.2/) 与 [v2.8.5](/zh/release/console/2.8.5/)。
+[`pgsty/silo-console`](https://github.com/pgsty/silo-console) 延续上游 `minio/console` 的历史，起点是其最终提交 [`feff71e4`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563)（2026-04-16），品牌重塑自 `50797deb`（2026-08-04）开始。上游仓库已不再公开 —— `github.com/minio/console` 现在返回 404，而 `minio/mc` 只是归档 —— 因此源码谱系只在这个分支中留存。Go 模块路径仍可解析，因为模块代理继续提供它此前缓存的版本。历次版本记录：[v2.0.0](/zh/release/console/2.0.0/)、[v2.1.0](/zh/release/console/2.1.0/)、[v2.1.1]、[v2.2.0](/zh/release/console/2.2.0/)、[v2.2.1]、[v2.3.0](https://github.com/pgsty/silo-console/releases/tag/v2.3.0)、[v2.4.0](/zh/release/console/2.4.0/)、[v2.4.1](/zh/release/console/2.4.1/)、[v2.4.2](/zh/release/console/2.4.2/)、[v2.5.1](/zh/release/console/2.5.1/)、[v2.6.0](/zh/release/console/2.6.0/)、[v2.7.0](/zh/release/console/2.7.0/)、[v2.7.1](/zh/release/console/2.7.1/)、[v2.7.2](/zh/release/console/2.7.2/)、[v2.8.2](/zh/release/console/2.8.2/) 与 [v2.8.5](/zh/release/console/2.8.5/) · [v2.8.8](/zh/release/console/2.8.8/)。
+
+## Console 2.8.8 {#release-288}
+
+对象浏览器单页最多等待 120 秒，包含查询桶区域的时间。回溯单独限时 60 秒，截断后的结果不完整。超时时收窄前缀后重试，并检查反向代理。参见 [NFS 测试与限制](/zh/release/console/2.8.8/#listing)。
 
 ## 20261216 配套的 Console 2.8.5 {#release-285}
 
@@ -109,10 +113,10 @@ Console v2.4.2 保留桶版本控制操作中被包装的 S3 错误；当 Object
 
 ### 7. 面向开发者：模块图 {#source}
 
-[Console 2.8.5](/zh/release/console/2.8.5/) 使用 Go 1.27.5、`github.com/pgsty/silo-pkg/v3` v3.17.5 和上游 SDK `v7.4.2-0.20261201125331-e5ff8843d678`。模块路径仍是 `github.com/minio/console`。Server 20261216 在自己的 `go.mod` 中选用以下两项替换。
+[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 Go 1.27.5、`github.com/pgsty/silo-pkg/v3` v3.17.6 和上游 SDK `v7.4.2-0.20261224194505-a625da073cc5`。模块路径仍为 `github.com/minio/console`。独立版选用 mc `d0f8ffa4ded5`。Server 20261226 内嵌 Console 2.8.7 和 mc 20261216，在自己的 `go.mod` 中指定以下替换。
 
 ```go
-replace github.com/minio/console => github.com/pgsty/silo-console v0.0.0-20261215200819-3d4dd70b50a6
+replace github.com/minio/console => github.com/pgsty/silo-console v0.0.0-20261225165934-2ed884b48846
 replace github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261215195441-7b509c194670
 ```
 
@@ -120,13 +124,13 @@ Go 不继承依赖模块的 replacement，Server 必须同时选择 PGSTY Consol
 go-systemd v22.7.0 保留 NetBSD 兼容，tablewriter v0.0.5 保留 MC API 兼容。
 colorjson 带入的历史 minio/pkg 传递依赖与维护中的 silo-pkg 策略实现分开；不使用旧的
 `minio/pkg => silo-pkg` 或 `minio-go => silo-go` replacement。
-详见[组件矩阵](/zh/compatibility/versions/)和[嵌入指南](https://github.com/pgsty/silo-console/blob/v2.8.5/docs/Embedding.md)。
+详见[组件矩阵](/zh/compatibility/versions/)和[嵌入指南](https://github.com/pgsty/silo-console/blob/v2.8.8/docs/Embedding.md)。
 
 发布门禁验证配套 SILO、Console、mcli 与 pkg；上游 MinIO/MC 探针属于非阻塞兼容信号，不要求降低 pkg 版本或复制 API。
 
 ## 迁移 {#migration}
 
-独立版 [Console v2.8.5](/zh/release/console/2.8.5/) 镜像 `docker.io/pgsty/silo-console:v2.8.5` 支持 Linux amd64 和 arm64，多架构摘要是 `sha256:577dbd70ea0c42a52870e0f7477a9dedd14d626b5e38e6b4f03047e3e97bd9ca`。生产部署请固定该标签或摘要。`latest` 会随发布移动。旧版镜像见 [v2.8.2 校验记录](/zh/release/console/2.8.2/#verification)。
+在 Linux amd64 和 arm64 上使用 `docker.io/pgsty/silo-console:v2.8.8`。部署时请固定[多架构摘要](/zh/compatibility/versions/#images-20261226)，切换前阅读[升级与回退](/zh/release/console/2.8.8/#upgrade)。旧版镜像见 [2.8.5](/zh/compatibility/versions/#images-20261216) 和 [2.8.2](/zh/release/console/2.8.2/#verification)。
 
 镜像以 UID 1000 运行且没有主目录，默认证书目录因此是 `/.console/certs`：私有 CA 证书挂载到 `/.console/certs/CAs/`，或用 `--certs-dir` 指定其他路径。自 `v2.7.0` 起，scratch 容器镜像已内置系统 CA 证书库 `/etc/ssl/certs/ca-certificates.crt` 与权限为 `1777` 的 `/tmp` 目录，可直接访问公共 HTTPS 端点（`v2.6.0` 及更早镜像缺少上述两项，访问公共证书 HTTPS 端点时需将宿主机证书包只读挂载到 `/etc/ssl/certs/ca-certificates.crt`）。
 

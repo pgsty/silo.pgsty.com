@@ -6,6 +6,8 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
+With SILO 20261226, a future access-key expiration outside 15 minutes to 365 days returns 400. Past or malformed timestamps can still yield 500. Check the saved state after a rejected edit. [Access keys and sharing](/release/console/2.8.8/#access).
+
 > [!NOTE]
 > **[Console 2.8.5](/release/console/2.8.5/).** Review [LDAP sign-in](#ldap) through your actual proxy. The embedded and standalone login flows differ.
 >

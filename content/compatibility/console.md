@@ -9,11 +9,15 @@ icon: fa-solid fa-window-maximize
 ---
 
 > [!NOTE]
-> [SILO Server 20261216](/release/silo/20261216/) embeds [Console 2.8.5](/release/console/2.8.5/). Check the [component matrix](/compatibility/versions/) before switching. Upgrade standalone Console services and the embedded UI separately.
+> [Server 20261226](/release/silo/20261226/) embeds Console **2.8.7** with mc 20261216. [Standalone Console 2.8.8](/release/console/2.8.8/) uses the mcli 20261226 source. Both select silo-pkg v3.17.6.
 
 SILO Console is PGSTY’s build of the MinIO Console. This page compares UI and automation behavior. Start with the [compatibility overview](/compatibility/) and review the changes since your installed version.
 
-[`pgsty/silo-console`](https://github.com/pgsty/silo-console) continues the upstream `minio/console` history from its final commit, [`feff71e4`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563) (2026-04-16); the rebrand begins at `50797deb` (2026-08-04). The upstream repository is no longer published — `github.com/minio/console` now returns 404, where `minio/mc` was merely archived — so the source lineage survives only in this fork. The Go module path still resolves, because the module proxy continues to serve the versions it already cached. Release records: [v2.0.0](/release/console/2.0.0/), [v2.1.0](/release/console/2.1.0/), [v2.1.1], [v2.2.0](/release/console/2.2.0/), [v2.2.1], [v2.3.0](https://github.com/pgsty/silo-console/releases/tag/v2.3.0), [v2.4.0](/release/console/2.4.0/), [v2.4.1](/release/console/2.4.1/), [v2.4.2](/release/console/2.4.2/), [v2.5.1](/release/console/2.5.1/), [v2.6.0](/release/console/2.6.0/), [v2.7.0](/release/console/2.7.0/), [v2.7.1](/release/console/2.7.1/), [v2.7.2](/release/console/2.7.2/), [v2.8.2](/release/console/2.8.2/), and [v2.8.5](/release/console/2.8.5/).
+[`pgsty/silo-console`](https://github.com/pgsty/silo-console) continues the upstream `minio/console` history from its final commit, [`feff71e4`](https://github.com/pgsty/silo-console/commit/feff71e48e39547834399a84a9460edb4fb50563) (2026-04-16); the rebrand begins at `50797deb` (2026-08-04). The upstream repository is no longer published — `github.com/minio/console` now returns 404, where `minio/mc` was merely archived — so the source lineage survives only in this fork. The Go module path still resolves, because the module proxy continues to serve the versions it already cached. Release records: [v2.0.0](/release/console/2.0.0/), [v2.1.0](/release/console/2.1.0/), [v2.1.1], [v2.2.0](/release/console/2.2.0/), [v2.2.1], [v2.3.0](https://github.com/pgsty/silo-console/releases/tag/v2.3.0), [v2.4.0](/release/console/2.4.0/), [v2.4.1](/release/console/2.4.1/), [v2.4.2](/release/console/2.4.2/), [v2.5.1](/release/console/2.5.1/), [v2.6.0](/release/console/2.6.0/), [v2.7.0](/release/console/2.7.0/), [v2.7.1](/release/console/2.7.1/), [v2.7.2](/release/console/2.7.2/), [v2.8.2](/release/console/2.8.2/), and [v2.8.5](/release/console/2.8.5/) · [v2.8.8](/release/console/2.8.8/).
+
+## Console 2.8.8 {#release-288}
+
+Object Browser allows 120 seconds per page, including region lookup, and 60 seconds for rewind. A truncated rewind is incomplete. Retry with a narrower prefix and check the reverse proxy. [NFS tests and limits](/release/console/2.8.8/#listing).
 
 ## Console 2.8.5 for the 20261216 cutover {#release-285}
 
@@ -112,10 +116,10 @@ Console v2.4.2 preserves wrapped S3 errors from bucket-versioning operations and
 
 ### 7. For developers: the module graph {#source}
 
-[Console 2.8.5](/release/console/2.8.5/) uses Go 1.27.5, `github.com/pgsty/silo-pkg/v3` v3.17.5 and the upstream SDK `v7.4.2-0.20261201125331-e5ff8843d678`. Its module path remains `github.com/minio/console`. Server 20261216 selects these two replacements in its own `go.mod`.
+[Standalone Console 2.8.8](/release/console/2.8.8/) uses Go 1.27.5, `github.com/pgsty/silo-pkg/v3` v3.17.6 and the upstream SDK `v7.4.2-0.20261224194505-a625da073cc5`. The module path remains `github.com/minio/console`. It selects mc `d0f8ffa4ded5`. Server 20261226 embeds Console 2.8.7 and mc 20261216 with the following replacements in its own `go.mod`.
 
 ```go
-replace github.com/minio/console => github.com/pgsty/silo-console v0.0.0-20261215200819-3d4dd70b50a6
+replace github.com/minio/console => github.com/pgsty/silo-console v0.0.0-20261225165934-2ed884b48846
 replace github.com/minio/mc => github.com/pgsty/mc v0.0.0-20261215195441-7b509c194670
 ```
 
@@ -125,7 +129,7 @@ v0.0.5 preserves the MC API. Legacy transitive minio/pkg from colorjson remains
 separate from the maintained silo-pkg policy implementation. The old
 `minio/pkg => silo-pkg` and `minio-go => silo-go` replacements are unsupported.
 See the [component matrix](/compatibility/versions/) and
-[embedding guide](https://github.com/pgsty/silo-console/blob/v2.8.5/docs/Embedding.md).
+[embedding guide](https://github.com/pgsty/silo-console/blob/v2.8.8/docs/Embedding.md).
 
 The release-gating target is the coordinated SILO, Console, mcli and pkg stack.
 Upstream MinIO/MC probes remain non-blocking compatibility signals and do not
@@ -133,7 +137,7 @@ require pkg downgrades or duplicate APIs.
 
 ## Migration {#migration}
 
-The standalone [Console v2.8.5](/release/console/2.8.5/) image `docker.io/pgsty/silo-console:v2.8.5` supports Linux amd64 and arm64. Its multi-platform digest is `sha256:577dbd70ea0c42a52870e0f7477a9dedd14d626b5e38e6b4f03047e3e97bd9ca`. Pin that tag or digest in production. The `latest` tag moves with each release. For the older image, see the [v2.8.2 verification record](/release/console/2.8.2/#verification).
+Use `docker.io/pgsty/silo-console:v2.8.8` on Linux amd64 and arm64. Pin the [verified multi-platform digest](/compatibility/versions/#images-20261226) for a reproducible deployment. Check [upgrade and rollback](/release/console/2.8.8/#upgrade) before switching. For earlier images, see [2.8.5](/compatibility/versions/#images-20261216) and [2.8.2](/release/console/2.8.2/#verification).
 
 The image runs as UID 1000 with no home directory, so its default certificate directory is `/.console/certs`: mount private CA certificates into `/.console/certs/CAs/`, or choose another path with `--certs-dir`. Starting in `v2.7.0`, the scratch container image includes the system CA bundle at `/etc/ssl/certs/ca-certificates.crt` and a writable `/tmp` (`1777`) out of the box (images on `v2.6.0` and earlier omitted both, requiring a read-only host CA mount at `/etc/ssl/certs/ca-certificates.crt` to reach public HTTPS endpoints).
 
