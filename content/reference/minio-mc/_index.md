@@ -18,9 +18,11 @@ The **`mc`** command-line tool is built for compatibility with the AWS S3 API. I
 
 The Silo project cannot guarantee behavior against every other S3-compatible service because implementations differ. Test the operations your workload relies on before treating another service as compatible.
 
-**[mcli 20261216](/release/mc/20261216/).** Check the executable in scheduled jobs as well as your shell. Review [mirror inventories](/reference/minio-mc/mc-mirror/#inventory-checks), [historical versions](/release/mc/20261216/#versions), [script exit codes](/release/mc/20261216/#scripting) and [notification removal](/reference/minio-mc/mc-event-remove/). Use `mcli` for standalone packages and `mc` in the client image. Both spellings appear in the command reference.
+**[mcli 20261226](/release/mc/20261226/).** Check the executable in scheduled jobs as well as your shell. Review [mirror inventories](/reference/minio-mc/mc-mirror/#inventory-checks), [historical versions](/release/mc/20261216/#versions), [script exit codes](/release/mc/20261216/#scripting) and [notification removal](/reference/minio-mc/mc-event-remove/). Use `mcli` for standalone packages and `mc` in the client image. Both spellings appear in the command reference.
 
-Current packages and images are published for [mcli 20261216](/release/mc/20261216/) (`RELEASE.2026-12-16T00-00-00Z`, package `20261216000000.0.0`), built with Go 1.27.5, `silo-pkg` [v3.17.5](/release/pkg/3.17.5/), and upstream SDK `v7.4.2-0.20261201125331-e5ff8843d678`. See the [compatibility notes](/compatibility/mcli/#current-release) for behavior changes and the [component matrix](/compatibility/versions/) for Server/Console release boundaries.
+Current packages and images are published for [mcli 20261226](/release/mc/20261226/) (`RELEASE.2026-12-26T00-00-00Z`, package `20261226000000.0.0`), built with Go 1.27.5, `silo-pkg` [v3.17.6](/release/pkg/3.17.6/), and upstream SDK `v7.4.2-0.20261224194505-a625da073cc5`. See the [compatibility notes](/compatibility/mcli/#current-release) for behavior changes and the [component matrix](/compatibility/versions/) for Server/Console release boundaries.
+
+This is the standalone client. Server 20261226 still embeds mc 20261216. Its standard image and Helm 7.3.6 bucket jobs also use 20261216. Review [copy metadata and tags](/release/mc/20261226/#metadata) before moving objects.
 
 [`mc`](#command-mc) has the following syntax:
 
@@ -50,17 +52,18 @@ Use [Download & Install](/download/#client) to select a Linux package, an archiv
 
 Standalone archives and Linux packages install the command as **`mcli`**. The container and source build retain **`mc`**. The commands are aliases of the same client; when this reference shows `mc`, substitute `mcli` if that is the name installed on your host.
 
-To run the published multi-architecture container image ([mcli 20261216](/release/mc/20261216/), which retains the pre-created sticky-writable `/.mc` directory introduced in `20261109` for non-root UIDs):
+To run the published multi-architecture container image ([mcli 20261226](/release/mc/20261226/), which retains the pre-created sticky-writable `/.mc` directory introduced in `20261109` for non-root UIDs):
 
 ```shell
-docker pull pgsty/mc:RELEASE.2026-12-16T00-00-00Z
-docker run --rm pgsty/mc:RELEASE.2026-12-16T00-00-00Z --version
+docker pull pgsty/mc:RELEASE.2026-12-26T00-00-00Z
+docker run --rm pgsty/mc:RELEASE.2026-12-26T00-00-00Z --version
+docker run --rm pgsty/mc:RELEASE.2026-12-26T00-00-00Z checksum verify --help
 ```
 
 To build the maintained fork from source:
 
 ```shell
-git clone --branch RELEASE.2026-12-16T00-00-00Z --depth 1 https://github.com/pgsty/mc.git
+git clone --branch RELEASE.2026-12-26T00-00-00Z --depth 1 https://github.com/pgsty/mc.git
 cd mc
 make build
 ./mc --version

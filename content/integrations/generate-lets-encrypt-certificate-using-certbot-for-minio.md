@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-This guide configures HTTPS for [SILO Server 20261216](/release/silo/20261216/) with a certificate obtained through Certbot. It uses a single server and a dedicated data directory. For existing deployments, review the [upgrade checklist](/release/silo/20261216/#upgrade) and preserve your service account, mounts and configuration.
+This guide configures HTTPS for [SILO Server 20261226](/release/silo/20261226/) with a certificate obtained through Certbot. It uses a single server and a dedicated data directory. For existing deployments, review the [upgrade checklist](/release/silo/20261226/#upgrade) and preserve your service account, mounts and configuration.
 
 <a id="generate-let-s-encrypt-certificate-using-certbot-for-minio"></a>
 
@@ -72,11 +72,13 @@ For Docker, mount certificates read-only, run as the service account and map hos
 
 ```shell
 mkdir -p "$HOME/data"
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 docker run -d --name silo -p 443:9000 \
   --user "$(id -u):$(id -g)" \
   -e MINIO_ROOT_USER -e MINIO_ROOT_PASSWORD \
   -v "$certs:/certs:ro" -v "$HOME/data:/data" \
-  docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z \
+  docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
   server --certs-dir /certs --address ":9000" /data
 ```
 

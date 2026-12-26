@@ -281,7 +281,7 @@ Linux amd64/arm64 软件包名为 `silo`，关键载荷如下：
 
 大多数 values 刻意保留原名，包括 `minioAPIPort`、`minioConsolePort` 及所有 `MINIO_*` 环境设置。迁移时需要关注：
 
-- 镜像仓库改为 `pgsty/silo`；
+- 服务端使用 `pgsty/silo`，建桶任务使用 `pgsty/mc`。使用 [Chart 7.3.6](/zh/compatibility/versions/#helm-736) 时，请按下方示例分别设置两个标签。
 - 生成的资源名和 label 跟随 Chart 名 `silo`；
 - 默认服务账号改为 `silo-sa`；
 - 证书/客户端挂载路径从 `/etc/minio/{certs,mc}` 改为 `/etc/silo/{certs,mc}`；
@@ -298,8 +298,10 @@ serviceAccount:
   name: minio-sa
 image:
   repository: pgsty/silo
+  tag: RELEASE.2026-12-26T00-00-00Z
 mcImage:
-  repository: pgsty/silo
+  repository: pgsty/mc
+  tag: RELEASE.2026-12-16T00-00-00Z
 ```
 
 应用前分别渲染新旧 Chart，比较 Service、selector、StatefulSet/Deployment、PVC 模板、Secret、服务账号、存储挂载、环境变量和端口。回滚时必须把 **Chart 与镜像一起回滚**。

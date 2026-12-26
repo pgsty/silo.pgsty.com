@@ -123,10 +123,14 @@ MinIO Console 会向未认证用户显示登录页面。 默认情况下，Conso
 >
 > 运行一次性本地容器即可体验内嵌 Console：
 >
+> 本地试用前，在当前终端设置 `MINIO_ROOT_USER` 和 `MINIO_ROOT_PASSWORD`，使用独立的用户名和随机长密码，并妥善保存在密码管理器中。示例只在本机开放 API 和控制台。
+>
 > ```shell
-> docker run --rm -p 9000:9000 -p 9001:9001 \
->   -e MINIO_ROOT_USER=silo-admin \
->   -e MINIO_ROOT_PASSWORD=change-me-strong-secret \
+> export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+> : "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
+> docker run --rm -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 \
+>   -e MINIO_ROOT_USER \
+>   -e MINIO_ROOT_PASSWORD \
 >   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
 >   server /data --console-address ":9001"
 > ```

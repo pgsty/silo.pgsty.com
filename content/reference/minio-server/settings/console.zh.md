@@ -11,6 +11,8 @@ upstream_modified: true
 
 ## 内嵌与独立 Console {#embedded-compatibility}
 
+[Server 20261226](/zh/release/silo/20261226/#delivery) 内嵌 **Console 2.8.7**。独立镜像为 `docker.io/pgsty/silo-console:v2.8.8`。请将 `CONSOLE_MINIO_SERVER` 指向容器可以访问的 S3 地址。升级独立镜像不会替换内嵌界面。参见[超时与分页](/zh/release/console/2.8.8/#listing)。
+
 [Server 20261216](/zh/release/silo/20261216/#configuration) 内嵌 [Console 2.8.5](/zh/release/console/2.8.5/)。内嵌控制台可将浏览器地址与 LDAP 登录关联。独立部署沿用各自的代理配置和登录流程。[用量统计进程](/zh/release/console/2.8.5/#usage)可以在原有扫描超时内继续处理返回较慢的首批数据。无需添加环境变量。
 
 <span id="published-20261207"></span>

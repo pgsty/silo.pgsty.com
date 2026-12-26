@@ -25,6 +25,8 @@ helm show values ./silo-7.3.6.tgz > silo-values.yaml
 
 用 `helm show chart ./silo-7.3.6.tgz` 检查 Chart 版本，并核对 [OCI 摘要和包 SHA-256](/zh/compatibility/versions/#helm-736)。Chart 为 `7.3.6`，`appVersion` 和 `image.tag` 均为 `RELEASE.2026-12-26T00-00-00Z`，建桶任务使用 `pgsty/mc:RELEASE.2026-12-16T00-00-00Z`。渲染清单后请分别核对两处镜像。
 
+签名标签 `chart-7.3.6` 的源码和 OCI 包里，README 仍列出 7.3.5 的命令。使用 7.3.6 时，请按[安装指南](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart)和[整组升级步骤](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226)操作，核对渲染结果中的 Server 20261226 与建桶镜像 20261216。
+
 **安装前先检查 `silo-values.yaml`。** 默认采用分布式模式，16 个副本，每个副本 1 块盘。请按实际环境设置 `mode`、`replicas`、`drivesPerNode`、`resources` 和 `persistence`。使用已有 Secret 时，将 `existingSecret` 设为其名称。请在部署所在的命名空间中创建该 Secret，包含 `rootUser` 和 `rootPassword` 两个键。
 
 ```shell

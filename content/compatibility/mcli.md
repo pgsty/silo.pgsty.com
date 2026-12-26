@@ -148,7 +148,7 @@ Get it from [GitHub Releases](https://github.com/pgsty/mc/releases) (SHA-256 `mc
 The container image keeps aliases in `/root/.mc` when it runs as root. Starting in `20261109`, `pgsty/mc` pre-creates `/.mc` with mode `1777` ([#77](https://github.com/pgsty/mc/pull/77)), so arbitrary non-root UIDs (`--user`, Kubernetes `runAsNonRoot`) work out of the box on writable container filesystems. For a `--read-only` root filesystem (`-e MC_CONFIG_DIR=/tmp/.mc` with a writable `/tmp`) or aliases that must persist beyond the container, point `MC_CONFIG_DIR` at an `emptyDir` or mounted volume:
 
 ```bash
-docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.mcli:/config" pgsty/mc alias list
+docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.mcli:/config" pgsty/mc:RELEASE.2026-12-26T00-00-00Z alias list
 ```
 
 ### 2. `mcli update` always fails — on purpose {#self-update}

@@ -22,6 +22,8 @@ helm show values ./silo-7.3.6.tgz > silo-values.yaml
 
 Verify `helm show chart ./silo-7.3.6.tgz` and the [OCI digest and package SHA-256](/compatibility/versions/#helm-736). The chart version is `7.3.6`. Both `appVersion` and `image.tag` are `RELEASE.2026-12-26T00-00-00Z`. The bucket job uses `pgsty/mc:RELEASE.2026-12-16T00-00-00Z`. Check both tags in your rendered manifests.
 
+The README in the signed `chart-7.3.6` source and OCI package still shows 7.3.5 commands. For 7.3.6 use [the installation guide](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) and the [coordinated upgrade procedure](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226). Verify Server 20261226 and the 20261216 bucket job image in your rendered manifests.
+
 **Review `silo-values.yaml` before installing.** The default is a distributed cluster of 16 replicas with one drive each. Choose `mode`, `replicas`, `drivesPerNode`, `resources` and `persistence` for your cluster. To use an existing Secret, set `existingSecret` to its name. Create it in the release namespace with the keys `rootUser` and `rootPassword`.
 
 ```shell

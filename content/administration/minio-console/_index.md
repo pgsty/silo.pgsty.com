@@ -115,10 +115,14 @@ For deployments configured with multiple [identity managers](/administration/ide
 >
 > Run a disposable local container to test the embedded Console:
 >
+> For a local test, set `MINIO_ROOT_USER` and `MINIO_ROOT_PASSWORD` in the current shell. Use a unique username and a long random password. Keep both in a password manager. The example publishes the API and Console on this host only.
+>
 > ```shell
-> docker run --rm -p 9000:9000 -p 9001:9001 \
->   -e MINIO_ROOT_USER=silo-admin \
->   -e MINIO_ROOT_PASSWORD=change-me-strong-secret \
+> export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+> : "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
+> docker run --rm -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 \
+>   -e MINIO_ROOT_USER \
+>   -e MINIO_ROOT_PASSWORD \
 >   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
 >   server /data --console-address ":9001"
 > ```

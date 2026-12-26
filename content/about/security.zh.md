@@ -8,7 +8,9 @@ type: docs
 icon: fa-solid fa-shield-halved
 ---
 
-上游 `minio/minio` 归档后，PGSTY SILO 持续跟踪并修复所维护组件中的安全问题。当前正式版为 [SILO Server 20261216](/zh/release/silo/20261216/)，配套 [Console 2.8.5](/zh/release/console/2.8.5/)、[mcli 20261216](/zh/release/mc/20261216/) 与 [silo-pkg v3.17.5](/zh/release/pkg/3.17.5/)。[KES 20261216](/zh/release/kes/20261216/) 按需独立部署。请核对[正式版本和镜像摘要](/zh/compatibility/versions/#server-20261216)，按[升级清单](/zh/release/silo/20261216/#upgrade)切换。
+上游 `minio/minio` 归档后，PGSTY 持续维护 SILO。[SILO Server 20261226](/zh/release/silo/20261226/) 内嵌 Console **2.8.7** 和 mc **20261216**，使用 [silo-pkg v3.17.6](/zh/release/pkg/3.17.6/)。标准 Server 镜像随附的 mcli 和 Helm 7.3.6 建桶任务均使用 **20261216**。独立发布的组件包括 [Console 2.8.8](/zh/release/console/2.8.8/)、[mcli 20261226](/zh/release/mc/20261226/) 和可选的 [KES 20261226](/zh/release/kes/20261226/)。请核对[组件版本与镜像摘要](/zh/compatibility/versions/#server-20261226)，按[升级清单](/zh/release/silo/20261226/#upgrade)操作。
+
+跨站点按版本 ID 精确清理删除标记的部署请**暂缓升级**。迟到的删除标记可能使各站点持续读到不同结果。请逐站核对当前读取、历史版本和复制状态。回退程序不保证消除分歧。参见[复制限制和核对步骤](/zh/release/silo/20261226/#replication)。
 
 此前，Server 20261112 内嵌 Console v2.7.2，交付 `SN-2026-020` 至 `SN-2026-025` 安全修复：单池 `DeleteObjects` 路径隔离、服务账号三态内联策略保护、双活复制标签与读取代理鉴权及响应头裁剪、`STREAMING-UNSIGNED-PAYLOAD-TRAILER` 签名时间窗与请求头覆盖校验、对象属性／复制／Select／ZIP 归档读取上的 `s3:ExistingObjectTag/<key>` 与版本动作拒绝执行、严格 IAM 与桶策略 JSON 解码，以及 `null` 版本和副本 Object Lock 加固。该版本同时保留此前全部安全修复，包括 Server 20261109 的 `SN-2026-018` 至 `SN-2026-019`、Server 20261018 的 `SN-2026-015` 至 `SN-2026-017` 与 Server 20260916 的 `SN-2026-011` 至 `SN-2026-014`。升级前请查阅 [20261112 升级要求](/zh/release/silo/20261112/#upgrade)、[安全公告台账](/zh/about/security-advisories/)与[组件版本矩阵](/zh/compatibility/versions/)。
 

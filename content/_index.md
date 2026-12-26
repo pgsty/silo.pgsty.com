@@ -26,17 +26,21 @@ The case index lists [{{< adoption-count "projects" >}} projects that publicly u
 
 {{< tabs group="quickstart" >}}
 {{< tab label="Docker" value="docker" >}}
-The commands below pin [Server 20261226](/release/silo/20261226/#delivery). Example credentials are for local evaluation only.
+Use the standard [Server 20261226 image](/release/silo/20261226/#delivery). For a local test, set `MINIO_ROOT_USER` and `MINIO_ROOT_PASSWORD` in the current shell. Use a unique username and a long random password. Keep both in a password manager. The example publishes the API and Console on this host only.
+
+In Bash, enter the username with `read -r MINIO_ROOT_USER`. Then run `read -rs MINIO_ROOT_PASSWORD` and enter the password at the hidden prompt. Run `export MINIO_ROOT_USER MINIO_ROOT_PASSWORD` in the same shell. Anyone with access to the container configuration can read its environment.
 
 {{% steps %}}
 
 ### Start SILO {#quickstart-start}
 
 ```shell
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 docker run -d --name silo \
-  -p 9000:9000 -p 9001:9001 \
-  -e MINIO_ROOT_USER=silo-admin \
-  -e MINIO_ROOT_PASSWORD=replace-with-a-strong-secret \
+  -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 \
+  -e MINIO_ROOT_USER \
+  -e MINIO_ROOT_PASSWORD \
   -v silo-data:/data \
   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
   server /data --console-address :9001
@@ -45,14 +49,14 @@ docker run -d --name silo \
 ### Check readiness {#quickstart-check}
 
 ```shell
-docker exec silo silo healthcheck ready
-docker exec silo mcli alias set local http://127.0.0.1:9000 silo-admin replace-with-a-strong-secret
-docker exec silo mcli mb local/demo
-printf 'silo-ok\n' | docker exec -i silo mcli pipe local/demo/hello.txt
+docker exec silo silo healthcheck ready &&
+printf '%s\n%s\n' "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" | docker exec -i silo mcli alias set local http://127.0.0.1:9000 &&
+docker exec silo mcli mb local/demo &&
+printf 'silo-ok\n' | docker exec -i silo mcli pipe local/demo/hello.txt &&
 docker exec silo mcli cat local/demo/hello.txt
 ```
 
-The last command should print `silo-ok`. These commands assume a new demo bucket.
+Run these commands in the same shell. If the server is starting, wait for readiness before retrying. The last command should print `silo-ok`. These commands assume a new demo bucket.
 
 In SILO 20261226, `silo healthcheck ready` checks [startup state and quorum](/operations/monitoring/healthcheck-probe/#startup-readiness-window). Use mcli to confirm bucket access and object writes and reads.
 

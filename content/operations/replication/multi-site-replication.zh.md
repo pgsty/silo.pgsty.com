@@ -7,6 +7,9 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
+> [!WARNING]
+> [#217](https://github.com/pgsty/silo/issues/217) · 跨站点按版本 ID 精确清理删除标记的部署请**暂缓升级**。迟到的删除标记可能使各站点持续读到不同结果。请逐站核对当前读取、历史版本和复制状态。回退程序不保证消除分歧。参见[复制限制和核对步骤](/zh/release/silo/20261226/#replication)。
+
 **[Server 20261216](/zh/release/silo/20261216/#replication)。** 加入站点前比较内置策略与本地覆盖，并核对 [IAM 升级步骤](/zh/operations/replication/iam-upgrade/)。若桶删除后同名重建，再次执行管理操作前先对照各站点的创建历史和当前内容。原生站点复制与 [mcli 实时镜像](/zh/release/mc/20261216/#watch)各有恢复流程。
 
 > [!IMPORTANT]

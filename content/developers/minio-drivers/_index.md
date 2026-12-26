@@ -36,7 +36,7 @@ Reference: [MinIO Go SDK API](https://pkg.go.dev/github.com/minio/minio-go/v7)
 Download from GitHub
 
 > ```shell
-> go get github.com/minio/minio-go/v7@v7.4.1
+> go get github.com/minio/minio-go/v7@v7.4.2-0.20261224194505-a625da073cc5
 > ```
 
 <a id="python-sdk"></a>

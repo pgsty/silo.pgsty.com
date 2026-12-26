@@ -89,7 +89,7 @@ icon: fa-solid fa-scale-balanced
 从 `RELEASE.2025-10-15T17-29-55Z` 直接迁移会跨过分叉以来的全部变化。先完成 [20261216 的清单与过期规则检查](#release-20261216)，再逐项核对以下内容。
 
 - **切换方式与磁盘确认**：确认 `.minio.sys/format.json` 为 `xl` 或 `xl-single`，保留完整离线备份，并采用**全集群停机切换**（切勿 MinIO 与 SILO 混跑）。已有单节点原地迁移实录见[迁移案例](/zh/compatibility/migration/#single-node-case)。
-- **部署与交付物身份（[第 1 节](#deployment)）**：镜像改为 `docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z`，二进制与 systemd 服务改为 `silo`，客户端包改为 `mcli`；容器内硬编码 `/usr/bin/minio` 需改为 `silo`；Helm 升级必须保留原有资源名称并显式固定 `image.tag` 与 `mcImage.tag`；自更新（`admin update` / `mcli update`）与 SUBNET 在线服务已停用。
+- **部署与交付物身份（[第 1 节](#deployment)）**：镜像改为 `docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z`，二进制与 systemd 服务改为 `silo`，客户端包改为 `mcli`；容器内硬编码 `/usr/bin/minio` 需改为 `silo`；Helm 升级必须保留原有资源名称并显式固定 `image.tag` 与 `mcImage.tag`；自更新（`admin update` / `mcli update`）与 SUBNET 在线服务已停用。
 - **IAM 策略与外部认证（[第 2 节](#iam)、[第 3 节](#object-authorization)）**：
   - 仅写 `arn:aws:s3:::bucket/*` 的策略不再自动获得 `PutBucketPolicy`、`PutBucketLifecycle`、`DeleteBucket` 等 12 个桶级写动作，需补齐裸桶 ARN `arn:aws:s3:::bucket`；
   - 带 `versionId` 的永久删除需要 `s3:DeleteObjectVersion`；仅写 `Deny s3:DeleteObject` 的防删策略需同步加上 `Deny s3:DeleteObjectVersion`；
@@ -110,11 +110,11 @@ icon: fa-solid fa-scale-balanced
 {{< /tab >}}
 {{< tab label="从 SILO 20260916–20261026 升级" value="silo-20260916-1026" >}}
 
-切换到 [20261216](#upgrade) 前，还要核对九月和十月版本之后引入的以下变化。
+切换到 [20261226](#upgrade) 前，还要核对九月和十月版本之后引入的以下变化。
 
 - **曾启用 `20260916` 可选 `strict` 分片列表模式的集群（[第 5 节](#multipart)）**：`20261018+` 已退役该实验开关（启动时忽略并打印告警），恢复缓存／精确键行为，不再提供持久分片枚举与严格取消。
 - **单池锁域、Batch v2 与归档恢复门禁（`20261109` 引入）**：
-  - 启动 `20261216` 前必须停齐旧集群的所有进程。同一池内各纠删集涉及不同主机集合时，尤其要核对停机范围。
+  - 启动 `20261226` 前必须停齐旧集群的所有进程。同一池内各纠删集涉及不同主机集合时，尤其要核对停机范围。
   - 升级前排空或取消全部未完成 Batch 作业，升级后重新提交（`20261026` 拒绝读取 v2 清单）；
   - 全部节点升齐前，原生 `POST ?restore` 返回 `503`。
 - **`20261112` 新增授权、锁与多池修复**：
@@ -132,7 +132,7 @@ icon: fa-solid fa-scale-balanced
 - **严格策略 JSON 与 SSE-KMS 上下文校验**：Server、Console `v2.7.2` 与 `mcli 20261112` 拒绝含未知字段、尾部垃圾内容或空 `Principal: {}` 的策略 JSON；`X-Amz-Server-Side-Encryption-Context` 非法输入统一返回 `400 InvalidArgument`（不再返回 `500`），且 `keyrotate` 持久保留 KMS 上下文并将旧 `XLV1` 流式重写为 `XLV2`。
 - **S3 标签、ZIP 视图与签名边界（SN-2026-022 / -023 / -024）**：本地与双活代理 `GET`/`HEAD` 按权限过滤 `x-amz-tagging-count`、`X-Amz-Tagging` 与 `X-Amz-Object-Lock-*`；标签鉴权遇到读仲裁不足时保留 `5xx` 而非误判 `403`（`#294`）；ZIP 成员读取校验真实标签且不再隐式写回索引；认证的 `STREAMING-UNSIGNED-PAYLOAD-TRAILER` 强制 15 分钟时间窗，SigV4 拒绝范围日期不匹配与超 64 KiB 尾部头。
 - **Object Lock、批量删版本与存储池**：暂停版本控制桶中已锁定的 `null` 版本拒绝普通覆盖与删除标记；`DeleteObjects` 中所有带显式 `VersionId` 的条目在全部桶中均按单对象顺序执行；多池切换窗口期间建议排空并发 S3 写入；修复压缩加密 `Range` 读取（`decryptSkip > 0`）、跨池历史版本自复制（`#343`）、`2024-04-28` 前旧 `xl.meta` 与 `UsesDataDir` 修订号分裂（`#332`、`#344`）以及池退役嵌套子键重扫与仲裁内离线盘判空（`#334`）。
-- 通过 [Helm Chart 7.3.5](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#standalone-chart) 升级并复用配置时，将 `image.tag` 与 `mcImage.tag` 均固定为 `RELEASE.2026-12-16T00-00-00Z`。
+- [Helm 7.3.6](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226) 复用配置时请核对两处镜像。显式传入 `--set-string image.tag=RELEASE.2026-12-26T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`。
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -145,7 +145,7 @@ icon: fa-solid fa-scale-balanced
 | 系统运行账号与环境文件优先级            | `20260806+`               | 默认系统账号 `minio-user` → 全新安装默认使用 `silo:silo`；环境文件优先读取 `/etc/default/silo`，不存在时回退读取 `/etc/default/minio`                                           | 原地接管旧数据盘时，保持原运行 UID/GID 或将卷与证书目录授权给 `silo:silo`；勿同时留下冲突的两份环境文件                                                                                                                                |
 | 本地配置与 TLS 证书目录回退             | `20260806+`               | 固定 `~/.minio` → 全新环境默认 `~/.silo`；仅存在 `~/.minio` 时自动回退复用，且当 `~/.silo/certs` 缺少证书时仍会回退读取 `~/.minio/certs`                                        | 建议在启动参数中显式指定 `--config-dir` 或 `--certs-dir`，避免误建空 `~/.silo` 后遮蔽旧配置                                                                                                                                            |
 | 容器镜像、入口与 `-distroless` 变体     | `20260806+` / `20261109+` | `minio/minio`（含 `/usr/bin/minio`） → `docker.io/pgsty/silo`（提供经典 UBI 与 `-distroless` 镜像）；entrypoint 兼容参数形式的 `minio server ...`，但镜像内只有 `/usr/bin/silo` | 将写死 `/usr/bin/minio` 的 `command` 或健康检查改为 `silo`；`-distroless` 不含 shell 与 `mcli`，探针请用 `["CMD", "silo", "healthcheck", "ready"]`                                                                                     |
-| Helm chart 升级与资源命名（`7.3.5`）    | `20260806+` / `20261207`  | 旧版 `minio` chart 资源名与默认运行身份 → SILO chart 默认使用 `silo` 命名、非 root 安全上下文与可选 Pod 探针（`7.3.5`），且 `--reuse-values` 会保留已保存的镜像标签             | 接管存量 PVC/Service 时固定 `nameOverride`、`fullnameOverride`、`serviceAccount.name` 与 `securityContext`，升级时显式传入 `--set-string image.tag=RELEASE.2026-12-16T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z` |
+| Helm chart 升级与资源命名（`7.3.6`）    | `20260806+` / `20261207`  | 旧版 `minio` chart 资源名与默认运行身份 → SILO chart 默认使用 `silo` 命名、非 root 安全上下文与可选 Pod 探针（`7.3.6`），且 `--reuse-values` 会保留已保存的镜像标签             | 接管存量 PVC/Service 时固定 `nameOverride`、`fullnameOverride`、`serviceAccount.name` 与 `securityContext`，升级时显式传入 `--set-string image.tag=RELEASE.2026-12-26T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z` |
 | 在线自更新、SUBNET、遥测与 Windows 归档 | `20260804+` / `20261026+` | 支持 `mc admin update`、`mc update`、SUBNET 注册上传与默认 `play` 别名 → 在线自更新、遥测与 SUBNET 全面停用并显式返回错误；Windows 产物改为 `.zip`                              | 清理定时 `update` 脚本与 SUBNET 自动化，改用软件包、容器镜像或编排器发布                                                                                                                                                               |
 | TLS 密码套件与系统 CA 信任根            | `20260903+` / `20261109+` | 旧版 Go TLS 默认项与较宽根证书集 → 采用 Go `1.27.4` TLS 实现，且 `-distroless` 对齐 UBI `ca-certificates`（移除已停用的旧 GlobalSign R2 与部分泛域名受信根）                    | 若 KMS、OIDC、LDAP、etcd、Webhook 或复制对端使用老旧 TLS 实现或旧私有 CA，需提前在 `certs/CAs/` 补齐根证书并实测握手                                                                                                                   |
 | Go 模块嵌入与共享库路径                 | `20260903+` / `20261207`  | 通过 `github.com/minio/pkg/v3` 间接引用 → 服务端保留 `github.com/minio/minio` 模块名，但维护代码直接依赖 `github.com/pgsty/silo-pkg/v3`（当前 `v3.17.5`）                       | 仅影响在 Go 代码中直接 import 内部包的二次开发者；标准 S3 SDK 用户完全无感                                                                                                                                                             |
@@ -308,11 +308,13 @@ icon: fa-solid fa-scale-balanced
 
 ## 14. 切换前核查与回滚准备清单 {#upgrade}
 
-按以下顺序停机切换到 **SILO 20261216**。
+按以下顺序停机切换到 **SILO 20261226**。
+
+跨站点按版本 ID 精确清理删除标记的部署请**暂缓升级**。迟到的删除标记可能使各站点持续读到不同结果。请逐站核对当前读取、历史版本和复制状态。回退程序不保证消除分歧。参见[复制限制和核对步骤](/zh/release/silo/20261226/#replication)。
 
 1. **检查存储并暂停任务**。只读检查 `.minio.sys/format.json` 中的 `xl` 或 `xl-single`，用 `mcli admin info` 确认所有池和纠删集的健康状态。暂停双向镜像，排空或取消未完成的 Batch 作业。启动前用独立清单核对[对象、版本、过期规则与配额](/zh/release/silo/20261216/#before-upgrade)。
 2. **保留离线恢复点**。排空流量并停止写入。记录镜像摘要或程序版本，保存部署清单与加密配置，用 `mcli admin cluster iam export` 和 `mcli admin cluster bucket export` 导出 IAM 及桶元数据。停齐旧进程，对全部卷的数据、`.minio.sys` 与配置做一致性备份。仅靠 IAM 导出无法完整恢复撤销历史。
-3. **完成配置与策略预审**：将硬编码 `/usr/bin/minio` 改为 `silo`，Helm `--reuse-values` 显式附带 `--set-string image.tag=RELEASE.2026-12-16T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`；核查自定义策略中的 `arn:minio:kms:::<key>` KMS 密钥资源、12 个桶级写动作（裸桶 ARN）、`s3:DeleteObjectVersion`、`admin:ChangeMyPassword`、严格 JSON 语法与服务账号内联策略；确认 OIDC 使用非对称 JWKS（RSA ≤ 4096 位）、PostgreSQL/MySQL 通知已改用连接串、`MINIO_API_TRUSTED_PROXIES` 与外部 TLS 根证书配置无误。
+3. **完成配置与策略预审**：将硬编码 `/usr/bin/minio` 改为 `silo`，Helm `--reuse-values` 显式附带 `--set-string image.tag=RELEASE.2026-12-26T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`；核查自定义策略中的 `arn:minio:kms:::<key>` KMS 密钥资源、12 个桶级写动作（裸桶 ARN）、`s3:DeleteObjectVersion`、`admin:ChangeMyPassword`、严格 JSON 语法与服务账号内联策略；确认 OIDC 使用非对称 JWKS（RSA ≤ 4096 位）、PostgreSQL/MySQL 通知已改用连接串、`MINIO_API_TRUSTED_PROXIES` 与外部 TLS 根证书配置无误。
 4. **启动新版并逐节点验证**。待 `silo healthcheck ready` 通过，直连每个端点验证签名写入、读取和条件请求。抽查历史版本，以及分片、加密、压缩对象的 `Range` 读取。再检查 Console 登录、子账号操作、通知与复制队列。
 5. **分别恢复流量与任务**。所有节点通过检查后恢复业务流量。核对各站点版本和策略、源端与目标端的清单，以及每个任务实际使用的 mcli 版本。确认预期变化后再恢复镜像。重新提交 Batch 作业并验证全站 `POST ?restore`。
 {.steps}

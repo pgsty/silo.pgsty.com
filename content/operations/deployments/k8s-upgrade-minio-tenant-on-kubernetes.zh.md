@@ -32,6 +32,8 @@ upstream_modified: true
 
 [Chart 7.3.6](#standalone-chart) 将 Server 升至 20261226，建桶任务仍使用 mcli 20261216。复用原有参数时尤其要在渲染后核对两处镜像。旧版部署还需执行下面的 20261216 检查。
 
+签名标签 `chart-7.3.6` 的源码和 OCI 包里，README 仍列出 7.3.5 的命令。使用 7.3.6 时，请按[安装指南](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart)和[整组升级步骤](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226)操作，核对渲染结果中的 Server 20261226 与建桶镜像 20261216。
+
 ### 20261216 整组切换 {#cutover-20261216}
 
 - 启动新 Pod 前完成[生命周期、配额与镜像检查](/zh/release/silo/20261216/#before-upgrade)。保留 PVC、卷顺序和资源名称。

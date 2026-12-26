@@ -70,6 +70,12 @@ SILO 根据**每个纠删集合的盘数**选择默认校验块数量，而非�
 
 对于其他容器 runtime，请参阅对应文档，并使用等效的选项、参数或配置。
 
+本地试用前，在当前终端设置 `MINIO_ROOT_USER` 和 `MINIO_ROOT_PASSWORD`，使用独立的用户名和随机长密码，并妥善保存在密码管理器中。示例只在本机开放 API 和控制台。
+
+使用 Bash 时，执行 `read -r MINIO_ROOT_USER` 后输入用户名并回车。再执行 `read -rs MINIO_ROOT_PASSWORD`，输入密码并回车，输入时不会回显。在同一终端执行 `export MINIO_ROOT_USER MINIO_ROOT_PASSWORD`。有权查看容器配置的人可以读取其中的环境变量。
+
+运行容器的用户需要对每个挂载目录有写权限。绑定挂载后以宿主机目录的权限为准。升级时请保留原有的存储路径。
+
 {{< tabs group="podman-docker" >}}
 {{< tab label="Podman" value="podman" >}}
 以下命令先在主目录中创建本地数据目录，再使用 Podman 启动 Silo 容器：
@@ -77,14 +83,16 @@ SILO 根据**每个纠删集合的盘数**选择默认校验块数量，而非�
 ```shell
 mkdir -p ~/silo/data
 
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 podman run \
-   -p 9000:9000 \
-   -p 9001:9001 \
+   -p 127.0.0.1:9000:9000 \
+   -p 127.0.0.1:9001:9001 \
    --name silo \
    -v ~/silo/data:/data \
    -e "MINIO_UPDATE=off" \
-   -e "MINIO_ROOT_USER=ROOTNAME" \
-   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
+   -e MINIO_ROOT_USER \
+   -e MINIO_ROOT_PASSWORD \
    docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /data --console-address ":9001"
 ```
 
@@ -97,17 +105,19 @@ podman run \
 ```shell
 mkdir -p ~/silo/data-{1..4}
 
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 podman run \
-   -p 9000:9000 \
-   -p 9001:9001 \
+   -p 127.0.0.1:9000:9000 \
+   -p 127.0.0.1:9001:9001 \
    --name silo \
    -v ~/silo/data-1:/mnt/drive-1 \
    -v ~/silo/data-2:/mnt/drive-2 \
    -v ~/silo/data-3:/mnt/drive-3 \
    -v ~/silo/data-4:/mnt/drive-4 \
    -e "MINIO_UPDATE=off" \
-   -e "MINIO_ROOT_USER=ROOTNAME" \
-   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
+   -e MINIO_ROOT_USER \
+   -e MINIO_ROOT_PASSWORD \
    docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
 ```
 
@@ -119,14 +129,16 @@ podman run \
 ```shell
 mkdir -p ~/silo/data
 
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 docker run \
-   -p 9000:9000 \
-   -p 9001:9001 \
+   -p 127.0.0.1:9000:9000 \
+   -p 127.0.0.1:9001:9001 \
    --name silo \
    -v ~/silo/data:/data \
    -e "MINIO_UPDATE=off" \
-   -e "MINIO_ROOT_USER=ROOTNAME" \
-   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
+   -e MINIO_ROOT_USER \
+   -e MINIO_ROOT_PASSWORD \
    docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /data --console-address ":9001"
 ```
 
@@ -139,17 +151,19 @@ docker run \
 ```shell
 mkdir -p ~/silo/data-{1..4}
 
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &&
 docker run \
-   -p 9000:9000 \
-   -p 9001:9001 \
+   -p 127.0.0.1:9000:9000 \
+   -p 127.0.0.1:9001:9001 \
    --name silo \
    -v ~/silo/data-1:/mnt/drive-1 \
    -v ~/silo/data-2:/mnt/drive-2 \
    -v ~/silo/data-3:/mnt/drive-3 \
    -v ~/silo/data-4:/mnt/drive-4 \
    -e "MINIO_UPDATE=off" \
-   -e "MINIO_ROOT_USER=ROOTNAME" \
-   -e "MINIO_ROOT_PASSWORD=CHANGEME123" \
+   -e MINIO_ROOT_USER \
+   -e MINIO_ROOT_PASSWORD \
    docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z server /mnt/drive-{1...4} --console-address ":9001"
 ```
 
@@ -163,7 +177,7 @@ docker run \
 
 {{< tabs group="tab1-cli" >}}
 {{< tab label="控制台" value="tab1" >}}
-在浏览器中打开 [http://localhost:9001](http://localhost:9001) 以访问 [Silo Console](/zh/administration/minio-console/#minio-console) 登录页。
+在浏览器中打开 [http://127.0.0.1:9001](http://127.0.0.1:9001) 以访问 [Silo Console](/zh/administration/minio-console/#minio-console) 登录页。
 
 使用上一步中的 **MINIO_ROOT_USER** 和 **MINIO_ROOT_PASSWORD** 进行登录。
 
@@ -177,9 +191,9 @@ docker run \
 安装完成后，为该 Silo 部署创建一个别名：
 
 ```shell
-mcli alias set silo http://localhost:9000 USERNAME PASSWORD
+mcli alias set silo http://127.0.0.1:9000
 ```
 
-请根据你的部署修改主机名、用户名和密码。
+按提示输入用户名和密码。连接其他部署时，请换成实际服务地址。
 {{< /tab >}}
 {{< /tabs >}}

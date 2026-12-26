@@ -31,6 +31,8 @@ Read the [Server checklist](/release/silo/20261226/#upgrade). Defer deployments 
 
 With [chart 7.3.6](#standalone-chart), the Server moves to 20261226 and bucket jobs retain mcli 20261216. Check both image references after rendering, especially when reusing values. The following 20261216 checks still apply to older installations.
 
+The README in the signed `chart-7.3.6` source and OCI package still shows 7.3.5 commands. For 7.3.6 use [the installation guide](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) and the [coordinated upgrade procedure](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226). Verify Server 20261226 and the 20261216 bucket job image in your rendered manifests.
+
 ### 20261216 cutover {#cutover-20261216}
 
 - Review [lifecycle, quota and mirror checks](/release/silo/20261216/#before-upgrade) before any new pod starts. Keep existing PVCs, volume order and resource names.

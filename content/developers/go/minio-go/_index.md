@@ -8,7 +8,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Go SDK for 20261216.** [SILO Server](/release/silo/20261216/), [Console 2.8.5](/release/console/2.8.5/), [mcli](/release/mc/20261216/) and [silo-pkg v3.17.5](/release/pkg/3.17.5/) select Go `1.27.5` and upstream `github.com/minio/minio-go/v7 v7.4.2-0.20261201125331-e5ff8843d678`. The SDK revision is unchanged from [20261207](/compatibility/versions/#server-20261207). Applications already using this revision can keep their dependency.
+**Go SDK for 20261226.** [Server](/release/silo/20261226/), [standalone Console 2.8.8](/release/console/2.8.8/), [mcli](/release/mc/20261226/) and [silo-pkg v3.17.6](/release/pkg/3.17.6/) select Go `1.27.5` and upstream `github.com/minio/minio-go/v7 v7.4.2-0.20261224194505-a625da073cc5`. This revision differs from the [20261216 stack](/compatibility/versions/#server-20261216). Check the module version in each application separately.
 
 The SDK checks declared lengths for streaming `Core` uploads and multipart parts. It returns terminal `ListIncompleteUploads` errors even when the consumer is slow. Parallel GET and Compose remain opt-in. For server-side changes, review [conditional copies and upload retries](/release/silo/20261216/#operations).
 
@@ -24,7 +24,7 @@ SILO implements the S3-compatible server contract, so Go applications can use th
 From an existing Go module:
 
 ```shell
-go get github.com/minio/minio-go/v7@v7.4.2-0.20261201125331-e5ff8843d678
+go get github.com/minio/minio-go/v7@v7.4.2-0.20261224194505-a625da073cc5
 ```
 
 ## Configure the connection {#configure}

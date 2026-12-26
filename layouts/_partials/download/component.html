@@ -43,11 +43,11 @@
           </div>
           <div class="method-grid">
             <div class="method-main">
-              <p>{{ if $console }}{{ if $zh }}使用独立容器运行控制台，通过 <code>CONSOLE_MINIO_SERVER</code> 指向现有 SILO 服务端。先拉取镜像并检查版本，再按配置文档启动服务。{{ else }}Run Console in its own container and point <code>CONSOLE_MINIO_SERVER</code> at an existing SILO server. Pull the image and check its version, then follow the configuration guide to start the service.{{ end }}{{ else }}{{ if $zh }}先拉取镜像并检查版本，再配置 TLS、应用身份、访问策略与持久密钥存储。SILO 连接 KES，KES 再连接 OpenBao。{{ else }}Pull the image and check its version, then configure TLS, application identities, access policies, and a persistent key store. SILO connects to KES; KES connects to OpenBao.{{ end }}{{ end }}</p>
+              <p>{{ if $console }}{{ if $zh }}使用独立容器运行控制台，将 <code>CONSOLE_MINIO_SERVER</code> 设为容器能访问的 SILO S3 地址。容器里的 <code>127.0.0.1</code> 指向容器自身。先拉取镜像并检查版本，再按配置文档启动服务。{{ else }}Run Console in its own container and set <code>CONSOLE_MINIO_SERVER</code> to an S3 endpoint reachable from that container. Its <code>127.0.0.1</code> points to the container itself. Pull the image and check its version, then follow the configuration guide to start the service.{{ end }}{{ else }}{{ if $zh }}先拉取镜像并检查版本，再配置 TLS、应用身份、访问策略与持久密钥存储。SILO 连接 KES，KES 再连接 OpenBao。{{ else }}Pull the image and check its version, then configure TLS, application identities, access policies, and a persistent key store. SILO connects to KES; KES connects to OpenBao.{{ end }}{{ end }}</p>
               <div class="download-code">
                 <div class="download-code-head"><span><i class="fab fa-docker" aria-hidden="true"></i> Docker</span><button type="button" data-copy-command aria-label="{{ if $zh }}复制 {{ .name }} 容器命令{{ else }}Copy {{ .name }} container commands{{ end }}"><i class="far fa-copy" aria-hidden="true"></i><b>{{ if $zh }}复制{{ else }}Copy{{ end }}</b></button></div>
                 <pre><code>docker pull docker.io/pgsty/{{ .repo }}:{{ .dockerTag }}
-docker run --rm docker.io/pgsty/{{ .repo }}:{{ .dockerTag }} --version</code></pre>
+docker run --rm docker.io/pgsty/{{ .repo }}:{{ .dockerTag }} {{ if $console }}version{{ else }}--version{{ end }}</code></pre>
               </div>
               {{ if ne .dockerTag .tag }}<p>{{ if $zh }}镜像尚未更新到上方归档与软件包的版本；此处使用已发布的镜像标签。{{ else }}The image is on an earlier version than the archives and packages above; these commands use the published image tag.{{ end }}</p>{{ end }}
               <div class="method-actions">

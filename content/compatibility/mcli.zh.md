@@ -138,7 +138,7 @@ JWX 更新修复输出 JSON 字段名的转义，pkg v3.14.0 的密码权限语�
 容器镜像以 root 运行时，别名保存在 `/root/.mc`。自 `20261109` 起，`pgsty/mc` 预先创建权限为 `1777` 的 `/.mc` 目录（[#77](https://github.com/pgsty/mc/pull/77)），因此在可写容器文件系统上，任意非 root UID（`--user`、Kubernetes `runAsNonRoot`）均可开箱即用。若使用只读根文件系统（`--read-only`，可配合可写 `/tmp` 设置 `-e MC_CONFIG_DIR=/tmp/.mc`）或需要让别名在容器退出后持久保留，请将 `MC_CONFIG_DIR` 指向 `emptyDir` 或挂载数据卷：
 
 ```bash
-docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.mcli:/config" pgsty/mc alias list
+docker run --rm --user "$(id -u):$(id -g)" -e MC_CONFIG_DIR=/config -v "$HOME/.mcli:/config" pgsty/mc:RELEASE.2026-12-26T00-00-00Z alias list
 ```
 
 ### 2. `mcli update` 恒定失败 —— 这是有意的 {#self-update}

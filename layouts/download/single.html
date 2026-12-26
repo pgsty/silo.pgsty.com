@@ -182,6 +182,7 @@
                 <div class="method-main">
                   <p>{{ if $zh }}适合本地评估、开发环境和已经以容器为交付边界的部署。标准镜像内嵌 Console <code>{{ $serverEmbeddedConsole }}</code>，并附带 <code>mcli {{ replace (substr $serverClientTag 8 10) "-" "" }}</code>、<code>curl</code> 与 shell。{{ else }}Use containers for local evaluation, development, or container-managed deployments. The standard image embeds Console <code>{{ $serverEmbeddedConsole }}</code> and bundles <code>mcli {{ replace (substr $serverClientTag 8 10) "-" "" }}</code>, <code>curl</code>, and a shell.{{ end }}</p>
                   <p>{{ if $zh }}Distroless 变体仅含 <code>silo</code> 二进制，与标准镜像共享相同的 UBI CA 根证书束，内置 <code>silo healthcheck</code> 探针并支持任意 <code>--user</code> 运行。{{ else }}The distroless variant ships the <code>silo</code> binary with the same UBI CA trust bundle as the standard image, built-in <code>silo healthcheck</code> probes, and support for any <code>--user</code>.{{ end }}</p>
+                  <p>{{ if $zh }}本地试用前，按<a href="{{ relLangURL "operations/deployments/baremetal-deploy-minio-as-a-container/#start-the-container" }}">容器指南</a>在当前终端设置并导出 <code>MINIO_ROOT_USER</code> 与 <code>MINIO_ROOT_PASSWORD</code>。示例只在本机开放端口。Docker 命令挂载宿主机目录 <code>/data/silo</code>，Compose 使用命名卷。切换方式前请核对实际数据路径，并确保运行用户有写权限。{{ else }}For a local trial, follow the <a href="{{ relLangURL "operations/deployments/baremetal-deploy-minio-as-a-container/#start-the-container" }}">container guide</a> to set and export <code>MINIO_ROOT_USER</code> and <code>MINIO_ROOT_PASSWORD</code> in your shell. Ports are published on loopback only. The Docker commands mount <code>/data/silo</code> on the host. Compose uses a named volume. Check the data path and write permissions before switching methods.{{ end }}</p>
                   <div class="download-subtabs" data-download-tabs>
                     <div class="download-tablist download-tablist--sub" role="tablist" aria-label="{{ if $zh }}镜像变体{{ else }}Image variant{{ end }}">
                       <button type="button" role="tab" id="tab-server-docker-standard" aria-controls="server-docker-standard" aria-selected="true" data-download-tab="server-docker-standard">Standard</button>
@@ -193,11 +194,13 @@
                       <div class="download-code">
                         <div class="download-code-head"><span><i class="fas fa-terminal" aria-hidden="true"></i> shell</span><button type="button" data-copy-command aria-label="{{ if $zh }}复制 Docker 命令{{ else }}Copy Docker command{{ end }}"><i class="far fa-copy" aria-hidden="true"></i><b>{{ if $zh }}复制{{ else }}Copy{{ end }}</b></button></div>
                         <pre><code><span class="k">docker</span> pull <span class="s">docker.io/pgsty/silo:{{ $serverTag }}</span>
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &amp;&amp;
 <span class="k">docker</span> run <span class="v">-d</span> <span class="v">--name</span> silo <span class="v">--restart</span> unless-stopped \
-  <span class="v">-p</span> 9000:9000 <span class="v">-p</span> 9001:9001 \
+  <span class="v">-p</span> 127.0.0.1:9000:9000 <span class="v">-p</span> 127.0.0.1:9001:9001 \
   <span class="v">-v</span> /data/silo:/data \
-  <span class="v">-e</span> MINIO_ROOT_USER=<span class="s">silo-admin</span> \
-  <span class="v">-e</span> MINIO_ROOT_PASSWORD=<span class="s">replace-with-a-strong-secret</span> \
+  <span class="v">-e</span> MINIO_ROOT_USER \
+  <span class="v">-e</span> MINIO_ROOT_PASSWORD \
   <span class="s">docker.io/pgsty/silo:{{ $serverTag }}</span> server /data <span class="v">--console-address</span> :9001</code></pre>
                       </div>
                     </section>
@@ -205,11 +208,13 @@
                       <div class="download-code">
                         <div class="download-code-head"><span><i class="fas fa-terminal" aria-hidden="true"></i> shell</span><button type="button" data-copy-command aria-label="{{ if $zh }}复制 Distroless Docker 命令{{ else }}Copy distroless Docker command{{ end }}"><i class="far fa-copy" aria-hidden="true"></i><b>{{ if $zh }}复制{{ else }}Copy{{ end }}</b></button></div>
                         <pre><code><span class="k">docker</span> pull <span class="s">docker.io/pgsty/silo:{{ $serverTag }}-distroless</span>
+export MINIO_ROOT_USER MINIO_ROOT_PASSWORD
+: "${MINIO_ROOT_USER:?}" "${MINIO_ROOT_PASSWORD:?}" &amp;&amp;
 <span class="k">docker</span> run <span class="v">-d</span> <span class="v">--name</span> silo <span class="v">--restart</span> unless-stopped \
-  <span class="v">-p</span> 9000:9000 <span class="v">-p</span> 9001:9001 \
+  <span class="v">-p</span> 127.0.0.1:9000:9000 <span class="v">-p</span> 127.0.0.1:9001:9001 \
   <span class="v">-v</span> /data/silo:/data \
-  <span class="v">-e</span> MINIO_ROOT_USER=<span class="s">silo-admin</span> \
-  <span class="v">-e</span> MINIO_ROOT_PASSWORD=<span class="s">replace-with-a-strong-secret</span> \
+  <span class="v">-e</span> MINIO_ROOT_USER \
+  <span class="v">-e</span> MINIO_ROOT_PASSWORD \
   <span class="s">docker.io/pgsty/silo:{{ $serverTag }}-distroless</span> server /data <span class="v">--console-address</span> :9001</code></pre>
                       </div>
                     </section>
@@ -223,10 +228,10 @@
     <span class="k">container_name</span>: <span class="s">silo</span>
     <span class="k">restart</span>: <span class="s">unless-stopped</span>
     <span class="k">command</span>: <span class="s">server /data --console-address ":9001"</span>
-    <span class="k">ports</span>: <span class="s">["9000:9000", "9001:9001"]</span>
+    <span class="k">ports</span>: <span class="s">["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]</span>
     <span class="k">environment</span>:
-      <span class="k">MINIO_ROOT_USER</span>: <span class="s">silo-admin</span>
-      <span class="k">MINIO_ROOT_PASSWORD</span>: <span class="s">replace-with-a-strong-secret</span>
+      <span class="k">MINIO_ROOT_USER</span>: <span class="s">"${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}"</span>
+      <span class="k">MINIO_ROOT_PASSWORD</span>: <span class="s">"${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}"</span>
     <span class="k">volumes</span>:
       - <span class="s">silo-data:/data</span>
     <span class="k">healthcheck</span>:
@@ -247,10 +252,10 @@
     <span class="k">container_name</span>: <span class="s">silo</span>
     <span class="k">restart</span>: <span class="s">unless-stopped</span>
     <span class="k">command</span>: <span class="s">server /data --console-address ":9001"</span>
-    <span class="k">ports</span>: <span class="s">["9000:9000", "9001:9001"]</span>
+    <span class="k">ports</span>: <span class="s">["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]</span>
     <span class="k">environment</span>:
-      <span class="k">MINIO_ROOT_USER</span>: <span class="s">silo-admin</span>
-      <span class="k">MINIO_ROOT_PASSWORD</span>: <span class="s">replace-with-a-strong-secret</span>
+      <span class="k">MINIO_ROOT_USER</span>: <span class="s">"${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}"</span>
+      <span class="k">MINIO_ROOT_PASSWORD</span>: <span class="s">"${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}"</span>
     <span class="k">volumes</span>:
       - <span class="s">silo-data:/data</span>
 <span class="k">volumes</span>:
@@ -263,7 +268,7 @@
                     <a class="btn btn-line" href="{{ relLangURL "compatibility/migration/" }}">{{ if $zh }}迁移指南{{ else }}Migration guide{{ end }} →</a>
                     <a class="btn btn-line" href="{{ relLangURL "operations/deployments/baremetal-deploy-minio-as-a-container/" }}">{{ if $zh }}容器部署文档{{ else }}Container guide{{ end }} →</a>
                   </div>
-                  <div class="security-note"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>{{ if $zh }}默认示例凭据仅用于本地测试；上线前启用 TLS、使用唯一强凭据并验证恢复流程。原地自更新在 SILO 中已被禁用；请通过替换固定标签的镜像升级。{{ else }}Example credentials are for local testing only. Enable TLS, use unique strong credentials, and test recovery before production. In-place self-update is disabled in SILO; upgrade by replacing the pinned image tag.{{ end }}</span></div>
+                  <div class="security-note"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>{{ if $zh }}能查看容器配置的人也能读取环境变量。生产环境请妥善保管凭据，启用 TLS 并验证恢复流程。SILO 禁用原地自更新，请按<a href="{{ $serverNotes }}#upgrade">升级清单</a>整组替换固定版本的镜像。{{ else }}Anyone who can inspect the container can read its environment. Protect credentials, enable TLS and test recovery before production. SILO disables in-place updates. Follow the <a href="{{ $serverNotes }}#upgrade">upgrade checklist</a> to replace pinned images across the entire cluster.{{ end }}</span></div>
                 </div>
               </div>
             </section>
@@ -289,6 +294,7 @@ helm show values ./silo-{{ $serverHelmChart }}.tgz &gt; silo-values.yaml
 # {{ if $zh }}先编辑 silo-values.yaml，核对副本数、存储、资源和凭据，再运行下方安装命令。{{ else }}Edit silo-values.yaml for replicas, storage, resources and credentials before running the install command.{{ end }}
 # helm install silo ./silo-{{ $serverHelmChart }}.tgz -n silo --create-namespace -f silo-values.yaml</code></pre>
                       </div>
+                      {{ if eq $serverHelmChart "7.3.6" }}<p>{{ if $zh }}7.3.6 包内 README 的命令仍指向 7.3.5。请使用本页的 7.3.6 命令，并核对<a href="{{ relLangURL "compatibility/versions/#helm-736" }}">摘要与镜像版本</a>。{{ else }}The README packaged with 7.3.6 still shows 7.3.5 commands. Use the 7.3.6 commands here and check the <a href="{{ relLangURL "compatibility/versions/#helm-736" }}">digests and image versions</a>.{{ end }}</p>{{ end }}
                       <p>{{ if $zh }}使用 Helm 3.8 或以上版本，在空目录中获取 <a href="https://github.com/pgsty/silo/tree/chart-{{ $serverHelmChart }}/helm/silo">Chart {{ $serverHelmChart }}</a>。默认配置为 16 个副本。请先<a href="{{ relLangURL "operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/" }}#silo-chart">检查配置并安装</a>，或查看<a href="{{ relLangURL "operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/" }}#standalone-chart">存量集群升级步骤</a>。{{ else }}Use Helm 3.8 or later in an empty directory for <a href="https://github.com/pgsty/silo/tree/chart-{{ $serverHelmChart }}/helm/silo">chart {{ $serverHelmChart }}</a>. The default configuration uses 16 replicas. Review the <a href="{{ relLangURL "operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/" }}#silo-chart">installation settings</a> or follow the <a href="{{ relLangURL "operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/" }}#standalone-chart">cluster upgrade steps</a>.{{ end }}</p>
                     </section>
                     <section role="tabpanel" id="server-k8s-tenant" aria-labelledby="tab-server-k8s-tenant" hidden>
@@ -544,8 +550,8 @@ make build
                 </article>
               </div>
               <div class="client-quick-command">
-                <span>{{ if $zh }}连接本地 SILO{{ else }}CONNECT TO LOCAL SILO{{ end }}</span>
-                <code>mcli alias set local http://127.0.0.1:9000 ACCESS_KEY SECRET_KEY</code>
+                <span>{{ if $zh }}连接本地 SILO，按提示输入凭据{{ else }}CONNECT TO LOCAL SILO · ENTER CREDENTIALS WHEN PROMPTED{{ end }}</span>
+                <code>mcli alias set local http://127.0.0.1:9000</code>
                 <button type="button" data-copy-inline aria-label="{{ if $zh }}复制连接命令{{ else }}Copy connection command{{ end }}"><i class="far fa-copy" aria-hidden="true"></i></button>
               </div>
               <div class="package-footer">
