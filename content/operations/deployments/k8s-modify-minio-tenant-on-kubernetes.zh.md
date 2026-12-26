@@ -32,7 +32,7 @@ kubectl apply -k ~/kustomization/TENANT-NAME/
 helm upgrade TENANT-NAME minio-operator/tenant -f values.yaml -n TENANT-NAMESPACE
 ```
 
-上述命令默认使用 MinIO Operator Chart 仓库（`v7.1.1`）。请确保 `tenant.image` 保持固定在已验证的 `docker.io/pgsty/silo` 版本，例如 `RELEASE.2026-12-26T00-00-00Z`（[SILO 20261226](/zh/release/silo/20261226/)）。如果你管理的是独立 [`helm/silo` Chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo) 部署（[SILO 20261226 Helm 说明](/zh/release/silo/20261226/#helm)）并使用 `helm upgrade --reuse-values`，请显式传入 `--set image.tag=RELEASE.2026-12-26T00-00-00Z`，避免 Helm 继续保留此前存储的标签。
+上述命令默认使用 MinIO Operator Chart 仓库（`v7.1.1`）。请确保 `tenant.image` 保持固定在已验证的 `docker.io/pgsty/silo` 版本，例如 `RELEASE.2026-12-26T00-00-00Z`（[SILO 20261226](/zh/release/silo/20261226/)）。如果你管理的是独立 [`helm/silo` Chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo) 部署（[SILO 20261226 Helm 说明](/zh/release/silo/20261226/#helm)）并使用 `helm upgrade --reuse-values`，请显式传入 `--set-string image.tag=RELEASE.2026-12-26T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`，再核对服务端与建桶任务的镜像，避免沿用旧标签。
 
 分别将 `TENANT-NAME` 和 `TENANT-NAMESPACE` 替换为租户的名称和命名空间。你可以使用 `helm list -n TENANT-NAMESPACE` 验证租户名称。
 {{< /tab >}}
