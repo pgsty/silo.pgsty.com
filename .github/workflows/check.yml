@@ -34,7 +34,7 @@ jobs:
 
       - uses: peaceiris/actions-hugo@v3
         with:
-          # OINK 1.9.1 reads FileInfo.Meta.Module, which Hugo 0.173.0 blocks.
+          # OINK 1.9.2 avoids FileInfo.Meta.Module template access and remains compatible with Hugo 0.172.1.
           hugo-version: "0.172.1"
 
       - name: Record build tool versions

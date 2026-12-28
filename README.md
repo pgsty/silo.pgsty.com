@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README_ZH.md)
 
-This repository contains the bilingual documentation for **Silo**, a community fork of MinIO. It uses [Hugo](https://gohugo.io/) and [OINK 1.9.1](https://github.com/pgsty/oink/tree/v1.9.1), pinned to the exact release in `go.mod`, with English at `/` and Simplified Chinese at `/zh/`.
+This repository contains the bilingual documentation for **Silo**, a community fork of MinIO. It uses [Hugo](https://gohugo.io/) and [OINK 1.9.2](https://github.com/pgsty/oink/tree/v1.9.2), pinned to the exact release in `go.mod`, with English at `/` and Simplified Chinese at `/zh/`.
 
 ## Release state and publication
 
@@ -64,9 +64,9 @@ its commit check and the live English/Chinese pages after publication.
 
 ## Local development
 
-Use Hugo Extended, Go 1.27.4 or a compatible patch release, Git, and Python 3.10 or newer with `venv` support. Hugo's built-in LibSass compiles the styles, and OINK vendors the browser and styling assets. No separate Sass compiler or Node.js toolchain is needed.
+Use Hugo, Go 1.27.5 or a compatible later patch release, Git, and Python 3.10 or newer with `venv` support. OINK bundles its CSS and browser assets. No separate Sass compiler or Node.js toolchain is needed.
 
-CI uses Go 1.27.4 and Hugo 0.172.1. Hugo 0.173.0 blocks access to `FileInfo.Meta.Module` in OINK 1.9.1 templates. Record both tool versions when reproducing a build. The 20261216 documentation was checked locally with Hugo 0.172.1 and Go 1.27.5. Keep build diagnostics visible and review them. The upstream LibSass deprecation warning is expected.
+CI uses Go 1.27.5 and Hugo 0.172.1. OINK 1.9.2 also supports Hugo 0.173.1, used for local verification of the 20261226 documentation. Record both tool versions when reproducing a build. Keep warnings visible and review them. The upstream LibSass deprecation warning is accepted.
 
 The Make targets use the published OINK version in `go.mod`, with local module replacements and workspaces disabled.
 
