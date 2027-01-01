@@ -14,7 +14,7 @@ url: "/blog/design/s3-response-values/"
 
 A browser finishes an upload and issues a conditional GET with the returned ETag. It gets 412 even though nobody changed the object. Three parts of the POST response can carry an ETag. Only one used the value visible to the client.
 
-These three decisions describe server main as of January 1, 2027. Each has a check that a second request can perform. Use the linked commits to identify which changes a deployment contains.
+Check the linked changes against the deployed build. Each decision below has a check that a second request can perform.
 
 ## One public ETag per upload {#post}
 
@@ -27,6 +27,14 @@ For [#515](https://github.com/pgsty/silo/issues/515), [#516](https://github.com/
 3. Use the value from the response body or redirect in `If-Match` on a GET. The request should succeed.
 
 Clients should treat ETags as opaque validators. Leave the `etag` query parameter free in the redirect destination to avoid duplicate values.
+
+## Reading an empty object conditionally {#conditions}
+
+For [#462](https://github.com/pgsty/silo/issues/462), a corrected `GetObjectAttributes` response includes `<ObjectSize>0</ObjectSize>` when requested for an empty object. If the caller asks only for the ETag, the size element stays absent.
+
+That ETag can be used on GET or HEAD. With the [#469](https://github.com/pgsty/silo/issues/469) fix, `If-Match` needs a strong match. A weak tag can satisfy `If-None-Match`. Repeated fields and comma-separated lists work alike. A comma inside a quoted tag belongs to that tag.
+
+For an empty object and `Range: bytes=-1`, a failed `If-Match` returns 412 even when `If-None-Match` contains the current tag. If the first condition passes, that cache hit returns 304. Only a request still needing the last byte gets 416. An unconditional full read returns 200.
 
 ## Which date survives COPY? {#expires}
 
@@ -50,8 +58,13 @@ Suppose an upload completes with parts 1, 3 and 7. Taking the third array entry 
 
 The [multipart tests](https://github.com/pgsty/silo/blob/42e944d6352a968527e473a1e0af0ab6dc8e5257/cmd/object-handlers_test.go#L4675-L4839) use distinct payloads across plain, compressed and SSE-C paths. Identical parts of equal length can mask a wrong read.
 
+## Resuming a ZIP listing {#zip}
+
+List a ZIP containing `dir/a`, `dir/b` and `z.txt` with delimiter `/` and one result per page. The first page returns `dir/`. Reuse its token unchanged and the second page should contain only `z.txt`. The [#474](https://github.com/pgsty/silo/issues/474) fix skips an already returned group before checking the page limit. A common prefix must include the entire delimiter. Keeping one byte would confuse `è` and `é`, which share their first UTF-8 byte.
+
 ## Regression tests {#tests}
 
 ```bash
-go test -tags kqueue,dev ./cmd -run '^Test(PostPolicyEncryptedUploadETag|APICopyObjectExpires|APIGetObjectPartNumberGaps|MissingPartChecksum|ListObjectPartsSparseMarker)$' -count=1
+go test -tags kqueue,dev ./cmd -run '^Test(PostPolicyEncryptedUploadETag|APIGetObjectAttributesEmptyObjectSize|APIEmptyObjectSuffixRange|CheckPreconditionsETagList|CheckPreconditionsOrder|APICopyObjectExpires|APIGetObjectPartNumberGaps|MissingPartChecksum|ListObjectPartsSparseMarker)$' -count=1
+go test -tags kqueue,dev ./cmd -run '^TestListObjectsV2InArchive(CommonPrefixPages|UTF8Delimiter)$' -count=1
 ```

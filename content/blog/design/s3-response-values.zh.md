@@ -14,7 +14,7 @@ url: "/zh/blog/design/s3-response-values/"
 
 浏览器上传成功，随后用响应里的 ETag 发起条件 GET，服务端却返回 412。即使两次请求之间没人改过对象，也可能出现这种结果。问题出在上传响应中有三个位置可以携带 ETag，其中只有一个使用了客户端可见的值。
 
-本文记录服务端主线截至 2027 年 1 月 1 日的三项决定。它们都可以用第二次请求验证。部署时按各节链接的提交确认版本。
+请核对所用构建是否包含下列变更。每一项都可以用后续请求验证。
 
 ## 一个上传结果只有一个对外 ETag {#post}
 
@@ -27,6 +27,14 @@ url: "/zh/blog/design/s3-response-values/"
 3. 把响应正文或重定向参数给出的值原样作为 `If-Match` 请求 GET，预期成功。
 
 客户端应把 ETag 当作不透明的条件值。重定向目标请预留 `etag` 参数名，避免与原有同名参数冲突。
+
+## 空对象的条件读取 {#conditions}
+
+在包含 [#462](https://github.com/pgsty/silo/issues/462) 修正的构建中，`GetObjectAttributes` 请求空对象的大小时，响应包含 `<ObjectSize>0</ObjectSize>`。如果只请求 ETag，响应省略大小字段。
+
+这个 ETag 可以用于 GET 和 HEAD。按 [#469](https://github.com/pgsty/silo/issues/469) 的修正，`If-Match` 要求强匹配，`If-None-Match` 可以弱匹配。重复字段与逗号分隔的列表效果相同，引号内的逗号属于标签本身。
+
+对空对象请求 `Range: bytes=-1` 时，若 `If-Match` 失败，即使 `If-None-Match` 含当前标签，也返回 412。前一项通过后，缓存命中返回 304。只有仍需读取最后一个字节时才返回 416。无条件完整读取返回 200。
 
 ## COPY 时谁决定缓存日期 {#expires}
 
@@ -50,8 +58,13 @@ SILO 把 HTTP `Expires` 解析到 `ObjectInfo.Expires` 并从普通元数据映�
 
 [分片测试](https://github.com/pgsty/silo/blob/42e944d6352a968527e473a1e0af0ab6dc8e5257/cmd/object-handlers_test.go#L4675-L4839)为各片准备不同的数据，在普通、压缩和 SSE-C 路径上核对结果。使用相同字节的等长分片会掩盖错读。
 
+## ZIP 续页从哪里开始 {#zip}
+
+ZIP 中有 `dir/a`、`dir/b` 和 `z.txt` 时，以 `/` 分组、每页取一项。第一页返回 `dir/`，把响应里的游标原样传回，第二页应只返回 `z.txt`。修正 [#474](https://github.com/pgsty/silo/issues/474) 时，先跳过已返回的分组，再判断本页是否已满。取公共前缀要包含完整分隔符。`è` 和 `é` 的 UTF-8 首字节相同，截取一个字节会把不同的键误归到同一组。
+
 ## 回归入口 {#tests}
 
 ```bash
-go test -tags kqueue,dev ./cmd -run '^Test(PostPolicyEncryptedUploadETag|APICopyObjectExpires|APIGetObjectPartNumberGaps|MissingPartChecksum|ListObjectPartsSparseMarker)$' -count=1
+go test -tags kqueue,dev ./cmd -run '^Test(PostPolicyEncryptedUploadETag|APIGetObjectAttributesEmptyObjectSize|APIEmptyObjectSuffixRange|CheckPreconditionsETagList|CheckPreconditionsOrder|APICopyObjectExpires|APIGetObjectPartNumberGaps|MissingPartChecksum|ListObjectPartsSparseMarker)$' -count=1
+go test -tags kqueue,dev ./cmd -run '^TestListObjectsV2InArchive(CommonPrefixPages|UTF8Delimiter)$' -count=1
 ```

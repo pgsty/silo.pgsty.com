@@ -41,14 +41,16 @@ url: "/zh/blog/design/bucket-metrics-v3/"
 2. 对已修复的采集源，取消查询中人为交换的收发方向，以及为扫描年龄额外除以 `1e9` 的表达式。原本按指标名和秒数配置的查询无需换算。
 3. 标注升级时间。历史样本仍保留旧含义。比较趋势时，分别选取升级前后的完整时间窗，避免跨越切换点求速率。
 
-## 仍需单独检查的健康指标 {#health}
+## 健康指标的零值和缺失 {#health}
 
-此修复只涉及上表三条序列。[#489](https://github.com/pgsty/silo/issues/489) 讨论故障指标的零值被省略，这是另一项问题。缺少样本时应保留“未知”状态，避免直接推断系统健康。
+采集器没有返回样本时，无法判断磁盘是否在线。包含 [#489](https://github.com/pgsty/silo/issues/489)、[#508](https://github.com/pgsty/silo/pull/508) 修正的构建会为离线盘或不健康的纠删集上报健康值 `0`，读写余量保留零值和负值。拿不到纠删集数据时仍然没有对应样本。使用 `absent()` 的告警应把采集缺失和已知故障分开处理。
 
-另一个边界是写入余量。[底层健康检查](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/cmd/erasure-server-pool.go#L3697-L3705)的在线数已包括正在修复的盘。若 4 盘中只有 2 盘在线，其中 1 盘正在修复，写入要求 3 盘，余量应为 `2 − 3 = −1`。[旧公式](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/cmd/metrics-v3-cluster-erasure-set.go#L107-L113)又计入 1 盘，得出 0。恢复零值导出时还要确认每块盘只计一次，且写健康状态与底层判断一致。
+另一个边界是写入余量。[底层健康检查](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/cmd/erasure-server-pool.go#L3697-L3705)的在线数已包括正在修复的盘。若 4 盘中只有 2 盘在线，其中 1 盘正在修复，写入要求 3 盘，余量应为 `2 − 3 = −1`。[旧公式](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/cmd/metrics-v3-cluster-erasure-set.go#L107-L113)又计入 1 盘，得出 0。修正后的采集器直接使用纠删集的写健康判定。若 3 盘在线，其中 1 盘正在修复，则恰好满足写仲裁，余量为 0。
 
-## 桶指标回归入口 {#tests}
+[纠删集采集器](https://github.com/pgsty/silo/blob/5ad681572269b65cf8e0263dda765ee4a7ef7fb4/cmd/metrics-v3-cache.go#L103-L117)会缓存一分钟的健康结果。磁盘重新上线后，集群健康接口可能已恢复正常，指标仍需等缓存刷新。
+
+## 指标回归入口 {#tests}
 
 ```bash
-go test -tags kqueue,dev ./cmd -run '^Test(BucketAPITrafficDirection|BucketUsageAgeSeconds)$' -count=1
+go test -tags kqueue,dev ./cmd -run '^Test(BucketAPITrafficDirection|BucketUsageAgeSeconds|ErasureSetHealthMetricsReportZero|DriveHealthMetricReportsOffline)$' -count=1
 ```

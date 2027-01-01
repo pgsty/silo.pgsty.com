@@ -41,14 +41,16 @@ The [age test](https://github.com/pgsty/silo/blob/1ac94e7d6788a36d1bb267180d354e
 2. For corrected sources, remove any manual direction swap and any extra division by `1e9` for scan age. Queries already using the documented directions and seconds need no conversion.
 3. Mark the upgrade time. Historical samples retain the old meaning. Compare complete windows on either side of the change so a rate calculation never spans the switch.
 
-## Health metrics still need separate checks {#health}
+## Distinguishing zero from missing health data {#health}
 
-The fix covers the three series above. [#489](https://github.com/pgsty/silo/issues/489) separately tracks omitted zero values in health metrics. Treat missing samples as unknown until the underlying state is established.
+A missing sample tells an operator little about a drive. With the [#489](https://github.com/pgsty/silo/issues/489) fix from [#508](https://github.com/pgsty/silo/pull/508), an offline drive or an unhealthy erasure set reports `0`. Read and write margins retain both zero and negative values. A collector with no set data still emits no set samples. Check alerts that use `absent()` and handle missing data separately from a reported failure.
 
-Write tolerance needs a separate check. The [underlying online count](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/cmd/erasure-server-pool.go#L3697-L3705) already includes healing drives. With two of four drives online, one of them healing, and a write quorum of three, the margin is `2 − 3 = −1`. The [old calculation](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/cmd/metrics-v3-cluster-erasure-set.go#L107-L113) counts one drive twice and gets zero. A change that exports zeros also needs to count each drive once and agree with the underlying write-health decision.
+Write tolerance needs a separate check. The [underlying online count](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/cmd/erasure-server-pool.go#L3697-L3705) already includes healing drives. With two of four drives online, one of them healing, and a write quorum of three, the margin is `2 − 3 = −1`. The [old calculation](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/cmd/metrics-v3-cluster-erasure-set.go#L107-L113) counts one drive twice and gets zero. The corrected collector uses the set’s write-health decision directly. With three drives online, including one healing drive, writes meet quorum with zero margin.
 
-## Bucket metric regression tests {#tests}
+The [erasure-set collector](https://github.com/pgsty/silo/blob/5ad681572269b65cf8e0263dda765ee4a7ef7fb4/cmd/metrics-v3-cache.go#L103-L117) caches health for one minute. After a drive returns, the cluster health endpoint can recover before the next fresh metric sample.
+
+## Metric regression tests {#tests}
 
 ```bash
-go test -tags kqueue,dev ./cmd -run '^Test(BucketAPITrafficDirection|BucketUsageAgeSeconds)$' -count=1
+go test -tags kqueue,dev ./cmd -run '^Test(BucketAPITrafficDirection|BucketUsageAgeSeconds|ErasureSetHealthMetricsReportZero|DriveHealthMetricReportsOffline)$' -count=1
 ```

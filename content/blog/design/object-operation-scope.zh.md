@@ -14,7 +14,7 @@ url: "/zh/blog/design/object-operation-scope/"
 
 一次批量操作可能对每个选中的键都执行成功，却选错了键。最有用的回归检查，是在目标旁边放一个只差一个条件的对象，操作完成后确认它仍在原处，或者从未出现在复制目标端。
 
-本文记录截至 2027 年 1 月 1 日已合入服务端主线的四项修复。部署时按下列 PR 核对。升级可以纠正后续判定，已经删除或复制的历史数据仍需单独检查。
+部署时请核对各项变更是否已包含在所用构建中。升级可以纠正后续判定，已经删除或复制的历史数据仍需单独检查。
 
 ## 目录边界必须包含斜杠 {#directory}
 
@@ -22,7 +22,7 @@ FTP 和 SFTP 在对象键上模拟目录。对 `photos` 做递归目录删除，
 
 [#467](https://github.com/pgsty/silo/issues/467)、[#477](https://github.com/pgsty/silo/pull/477) 让两个驱动共用的 [removeFTPDirectory](https://github.com/pgsty/silo/blob/ada7ee76c4aaed06187f18ea99a59aa60d86ee2c/cmd/ftp-server-driver.go#L481-L519) 用 `photos/` 列举。目录标记 `photos/` 本身也在范围内。同名独立对象 `photos` 要保留。只有同名普通对象时，应返回错误。列表中途失败也要让调用者知道，已经完成的删除不会自动回滚。
 
-这条规则仅约束目录删除。判断一个全新上传路径究竟是文件还是目录，另见 [#476](https://github.com/pgsty/silo/issues/476)。
+OpenSSH 上传也依赖这条边界。包含 [#476](https://github.com/pgsty/silo/issues/476) 修正的 SFTP `Stat` 先查精确键。只有键不存在时，才检查 `new.txt/` 下是否有目录标记或子对象。两者都没有时，`put a.txt new.txt` 写入 `new.txt`。列举错误会返回给客户端。新路径的尾斜杠可能被清理，若希望写入 `new.txt/a.txt`，请先创建目录。
 
 ## 条件属于批删中的每一项 {#etag}
 
@@ -61,7 +61,7 @@ FTP 和 SFTP 在对象键上模拟目录。对 `photos` 做递归目录删除，
 ## 回归入口 {#tests}
 
 ```bash
-go test -tags kqueue,dev ./cmd -run '^Test(FTPObjectsToRemove|BulkDeleteETagCondition.*)$' -count=1
+go test -tags kqueue,dev ./cmd -run '^Test(FTPObjectsToRemove|SFTPRequestServerObjectOperations|BulkDeleteETagCondition.*)$' -count=1
 go test ./internal/bucket/lifecycle -run '^Test(ExpectedExpiryTime|EvalLongDays)$' -count=1
 go test -race ./internal/bucket/replication -run '^TestReplicateTagFilters' -count=1
 ```

@@ -29,7 +29,7 @@ The second record omits `v`. The third sets it to `null`. A client needs both th
 | `SELECT SUM(COALESCE(s.v, 1))` | 42        | The query supplies a default of 1 for each of two rows. |
 {.wide .expand}
 
-This record describes server main on January 1, 2027. Check the linked PRs against the build you deploy.
+Check the deployed build against the linked changes and the regression cases below.
 
 ## When there is no next row {#empty}
 
@@ -47,24 +47,22 @@ On this input, `WHERE NOT (s.v > 15)` should select only row 1. If the compariso
 
 For [#498](https://github.com/pgsty/silo/issues/498), [#504](https://github.com/pgsty/silo/pull/504) carries an unknown ordering result through the boolean expression. `NOT unknown` stays unknown, `false AND unknown` is false and `true OR unknown` is true. Thus `WHERE s.v > 15 OR s.id = 2` selects rows 2 and 4. Either bound of `BETWEEN` can rule out a candidate. Otherwise an unknown bound leaves the result unknown. WHERE ultimately admits only true results.
 
-The [comparison code](https://github.com/pgsty/silo/blob/f13591ede046b2919f9f66fcba175146c9c5274f/internal/s3select/sql/value.go#L562-L572) preserves the previous semantics of `=`, `!=` and `IS`. Ordering rules do not generalize to equality. Incompatible concrete types still produce errors.
+The [ordering fix](https://github.com/pgsty/silo/blob/f13591ede046b2919f9f66fcba175146c9c5274f/internal/s3select/sql/value.go#L562-L572) leaves the existing `=`, `!=` and `IS` rules in place. With [#500](https://github.com/pgsty/silo/issues/500) fixed, `<>` uses the same comparison as `!=`. Arrays of different lengths are unequal even when the shorter one matches the start of the longer one. Check both `[1]` against `[1,2]` and the reverse order.
 
 ## Keeping an object in one CSV field {#csv}
 
 `SELECT *` can hand a nested object to the CSV writer. The writer serialized arrays but failed on `jstream.KVS`, the representation for object members. With [#473](https://github.com/pgsty/silo/issues/473) and [#482](https://github.com/pgsty/silo/pull/482), the writer serializes the object to JSON first and lets CSV handle quoting. For `{"id":1,"owner":{"name":"ann"}}` a CSV reader sees two fields. The second contains `{"name":"ann"}`. Selecting `s.id, s.owner` explicitly gives the same result.
 
-## A remaining integer precision limit {#precision}
+## Which numbers retain every digit? {#precision}
 
 Two adjacent JSON numbers reproduce [#499](https://github.com/pgsty/silo/issues/499). For `1234567890123456789` and `1234567890123456790`, the [floating-point decoder](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/internal/s3select/jstream/decoder.go#L437-L448) can make `SELECT *` print `1234567890123457000` for both IDs. The original object bytes stay intact.
 
-A precision fix needs separate checks for projection, literal comparisons, `IN` and extrema over mixed small and large integers. Use Parquet integer columns as a control. Output formatting cannot recover information already lost before comparison.
+Builds with the fix preserve signed 64-bit integers through JSON input, integer literals, projection, comparisons, `IN` and `MIN`/`MAX` over integers. Filtering for either ID must select exactly one row. For CSV text, use `CAST(field AS INT)`. Reformatting output alone cannot recover digits lost before a comparison.
 
-For identifiers that require every digit, producers can store JSON strings and readers can compare them with string literals. Check existing numeric fields against the original object.
+JSON arithmetic, decimal and exponent forms, `SUM` and `AVG` still use floating point. Dividing a JSON value of `5` by `2` gives `2.5`. The same operation on a Parquet integer gives `2`. Store larger identifiers or values with significant leading zeros as strings and compare them with string literals.
 
 ## Regression tests {#tests}
 
-These tests cover empty input, missing fields, boolean expressions, type errors and nested output.
-
 ```bash
-go test ./internal/s3select -run '^Test(SelectWithoutRows|SelectSkipsMissingValues|SelectComparesNullValues|SelectRejectsMismatchedComparisons|JSONNestedObjectCSVOutput)$' -count=1
+go test ./internal/s3select -run '^Test(SelectWithoutRows|SelectSkipsMissingValues|SelectComparesNullValues|SelectRejectsMismatchedComparisons|JSONNestedObjectCSVOutput|SelectNotEqualOperators|SelectInt64|SelectParquetIntegerArithmetic)$' -count=1
 ```

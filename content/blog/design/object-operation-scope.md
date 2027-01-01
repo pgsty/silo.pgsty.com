@@ -14,7 +14,7 @@ url: "/blog/design/object-operation-scope/"
 
 A batch can succeed on every selected key and still select the wrong keys. A useful regression test puts a second object beside the intended target, changes one condition, and then verifies that the second object survives or never appears at the replication destination.
 
-These four fixes reached server main by January 1, 2027. Check each linked PR against the deployed build. Upgrading corrects future decisions. Previously deleted objects and extra replicas still need separate review.
+Check each linked change against the deployed build. Upgrading corrects future decisions. Previously deleted objects and extra replicas still need separate review.
 
 ## The slash belongs to the directory boundary {#directory}
 
@@ -22,7 +22,7 @@ FTP and SFTP model directories over object keys. A recursive removal of `photos`
 
 For [#467](https://github.com/pgsty/silo/issues/467), [#477](https://github.com/pgsty/silo/pull/477) makes [removeFTPDirectory](https://github.com/pgsty/silo/blob/ada7ee76c4aaed06187f18ea99a59aa60d86ee2c/cmd/ftp-server-driver.go#L481-L519), shared by both drivers, list `photos/`. The directory marker `photos/` itself is in scope. An independent object named `photos` survives. If the ordinary object alone exists, the operation returns an error. A listing failure partway through must also reach the caller. Earlier deletions do not roll back automatically.
 
-This rule covers directory removal. How an upload classifies a new destination path is tracked separately in [#476](https://github.com/pgsty/silo/issues/476).
+OpenSSH checks the destination with SFTP before uploading. For [#476](https://github.com/pgsty/silo/issues/476), the corrected SFTP `Stat` checks the exact key first. Only a missing key triggers a lookup for a marker or a child under `new.txt/`. Without either, `put a.txt new.txt` writes `new.txt`. A listing error reaches the client. A trailing slash can be stripped from a new path, so create the directory first if you want `new.txt/a.txt`.
 
 ## Each batch entry owns its condition {#etag}
 
@@ -61,7 +61,7 @@ Write V1, create delete marker M, write V2, then remove the old M. V2 remains vi
 ## Regression tests {#tests}
 
 ```bash
-go test -tags kqueue,dev ./cmd -run '^Test(FTPObjectsToRemove|BulkDeleteETagCondition.*)$' -count=1
+go test -tags kqueue,dev ./cmd -run '^Test(FTPObjectsToRemove|SFTPRequestServerObjectOperations|BulkDeleteETagCondition.*)$' -count=1
 go test ./internal/bucket/lifecycle -run '^Test(ExpectedExpiryTime|EvalLongDays)$' -count=1
 go test -race ./internal/bucket/replication -run '^TestReplicateTagFilters' -count=1
 ```

@@ -29,7 +29,7 @@ url: "/zh/blog/design/select-record-semantics/"
 | `SELECT SUM(COALESCE(s.v, 1))` | 42       | 查询主动为两条记录各补了 1。   |
 {.wide .expand}
 
-本文记录 2027 年 1 月 1 日服务端主线的行为。部署版本是否包含相应变更，可以按下列 PR 核对。
+请结合下列变更和回归用例核对所用构建。
 
 ## 读不到下一行时 {#empty}
 
@@ -47,24 +47,22 @@ JSON 路径不存在时，求值器产生 `MISSING`。显式的 `null` 产生 `N
 
 [#498](https://github.com/pgsty/silo/issues/498)、[#504](https://github.com/pgsty/silo/pull/504) 让大小比较把未知结果保留到布尔表达式求值完毕。`NOT unknown` 仍未知，`false AND unknown` 为假，`true OR unknown` 为真。因此 `WHERE s.v > 15 OR s.id = 2` 选中 2、4。`BETWEEN` 的两个边界只要有一个明确排除候选值，结果就为假。其余情况下，任一未知边界使结果未知。最终 WHERE 只接纳真值。
 
-[比较器](https://github.com/pgsty/silo/blob/f13591ede046b2919f9f66fcba175146c9c5274f/internal/s3select/sql/value.go#L562-L572)保留 `=`、`!=`、`IS` 的原有语义，不能把上面的规则直接推广到等值比较。两个非空值类型不兼容时仍会报错。
+[大小比较修正](https://github.com/pgsty/silo/blob/f13591ede046b2919f9f66fcba175146c9c5274f/internal/s3select/sql/value.go#L562-L572)保留 `=`、`!=`、`IS` 的原有规则。包含 [#500](https://github.com/pgsty/silo/issues/500) 修正的构建让 `<>` 和 `!=` 使用同一个判断。数组长度不同即不相等，即使短数组与长数组的开头完全一致。回归时要把 `[1]` 和 `[1,2]` 交换位置再比一次。
 
 ## 保持一列的边界 {#csv}
 
 `SELECT *` 可以把嵌套对象交给 CSV 输出器。过去该分支只会序列化数组，遇到保存对象键值对的 `jstream.KVS` 时失败。[#473](https://github.com/pgsty/silo/issues/473)、[#482](https://github.com/pgsty/silo/pull/482) 让它先写成 JSON，再由 CSV 写入器处理引号。对于 `{"id":1,"owner":{"name":"ann"}}`，读者按 CSV 解析后得到两列，第二列的内容是 `{"name":"ann"}`。显式选择 `s.id, s.owner` 也得到相同结果。
 
-## 仍然存在的整数精度问题 {#precision}
+## 哪些数值可以保留全部数字 {#precision}
 
 [#499](https://github.com/pgsty/silo/issues/499) 可以用两个相邻的 JSON 数字复现。输入 `1234567890123456789` 和 `1234567890123456790`，在[使用浮点数的解码路径](https://github.com/pgsty/silo/blob/aa2418c1f894151e88a41a7a16dcfe139c992bf6/internal/s3select/jstream/decoder.go#L437-L448)上，`SELECT *` 会把两个 ID 都输出为 `1234567890123457000`。对象中的原始字节保持不变。
 
-验证精度修复需要分别检查投影、字面量比较、`IN` 和混合大小整数的极值，再用 Parquet 的整数列做对照。只改 JSON 输出格式无法恢复比较前已经丢失的信息。
+包含修正的构建在 JSON 输入、整数字面量、投影、比较、`IN` 和整数集合的 `MIN`、`MAX` 中保留有符号 64 位整数精度。用任一 ID 过滤时都只能命中一行。CSV 文本可显式使用 `CAST(field AS INT)`。比较前丢失的数字无法靠修改输出格式恢复。
 
-对于需要逐位匹配的标识符，新数据可以使用 JSON 字符串，并用字符串字面量比较。对既有数值字段，应从原对象核对。
+JSON 算术、小数、指数形式、`SUM` 和 `AVG` 仍使用浮点数。JSON 中的 `5` 除以 `2` 得到 `2.5`，Parquet 整数做同样的除法得到 `2`。超过范围或需要保留前导零的标识符宜存为字符串，并用字符串字面量比较。
 
 ## 回归入口 {#tests}
 
-以下测试覆盖空输入、缺字段、布尔组合、非法比较和嵌套输出。
-
 ```bash
-go test ./internal/s3select -run '^Test(SelectWithoutRows|SelectSkipsMissingValues|SelectComparesNullValues|SelectRejectsMismatchedComparisons|JSONNestedObjectCSVOutput)$' -count=1
+go test ./internal/s3select -run '^Test(SelectWithoutRows|SelectSkipsMissingValues|SelectComparesNullValues|SelectRejectsMismatchedComparisons|JSONNestedObjectCSVOutput|SelectNotEqualOperators|SelectInt64|SelectParquetIntegerArithmetic)$' -count=1
 ```
