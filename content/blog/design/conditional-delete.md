@@ -2,10 +2,10 @@
 title: "Conditional DELETE: One Condition, One Logical Object"
 linkTitle: "Conditional DELETE"
 date: 2026-08-26
-lastmod: 2026-09-16
+lastmod: 2027-01-01
 author: "Ruohang Feng"
 summary: >
-  Single-object If-Match DELETE evaluates the addressed version once under the outer multi-pool lock before mutating storage. Batch DeleteObjects ETags, extra GetObject checks, and recursive prefix guards remain outside this contract.
+  How Server 20260916 evaluates single-object If-Match DELETE under the outer multi-pool lock, and where later builds added per-entry ETags to batch deletion.
 tags: [S3 API, Multi-Pool]
 weight: 10
 draft: false
@@ -16,7 +16,9 @@ Single-object conditional deletion (`If-Match` on `DeleteObject`) landed in [PR 
 
 An earlier August proposal around [PR #12](https://github.com/pgsty/silo/pull/12) sketched a broader scope—including batch `DeleteObjects` rejection, an extra `s3:GetObject` authorization check, and a current-version-only rule—that was not adopted in the merged implementation. This note documents the shipped behavior in [`f99ed829b`](https://github.com/pgsty/silo/tree/f99ed829b5eba549160725f035156c9e020b6a07) and why precondition evaluation must sit above individual storage pools.
 
-## Implemented Contract {#tldr}
+**January 1, 2027 update.** The table describes 20260916. Server main gained [per-entry ETag checks for batch deletion](/blog/design/object-operation-scope/#etag) in [#510](https://github.com/pgsty/silo/pull/510). Check whether the deployed build contains that change before relying on batch conditions.
+
+## Contract in 20260916 {#tldr}
 
 | Request                                             | Shipped Behavior                                                                                                               |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -73,7 +75,7 @@ Supplying an explicit `versionId` selects that exact version for both ETag compa
 
 ### Fail-Closed and Unsupported Edges {#fail-closed-edges}
 
-An empty `If-Match` header installs no precondition. The internal recursive prefix-delete extension (`x-minio-force-delete`) bypasses object preconditions. Batch XML `<ETag>` elements in `DeleteObjects` are not parsed by `ObjectToDelete`, and there is no request-wide `NotImplemented` rejection guard. Callers requiring compare-and-delete semantics must use single-object `DeleteObject` with a non-empty `If-Match` header.
+An empty `If-Match` header installs no precondition. The internal recursive prefix-delete extension (`x-minio-force-delete`) bypasses object preconditions. In 20260916, `ObjectToDelete` ignores batch XML `<ETag>` elements in `DeleteObjects`, and there is no request-wide `NotImplemented` rejection guard. On that release, callers requiring compare-and-delete semantics must use single-object `DeleteObject` with a non-empty `If-Match` header.
 
 ## Rejected Alternatives and Scope {#rejected}
 
@@ -89,7 +91,7 @@ The implementation lives in [`cmd/object-handlers.go`](https://github.com/pgsty/
 
 ### Batch Conditions {#delete-objects}
 
-Supporting per-item `<ETag>` preconditions in `DeleteObjects` requires unmarshaling the XML field, evaluating each logical object under its outer lock, honoring `Quiet` mode, and reporting per-item precondition failures in the XML result. Until that path is implemented, batch `<ETag>` elements are ignored and must not be used as a concurrency guard.
+Server 20260916 ignores per-entry `<ETag>` elements. The implementation merged in [#510](https://github.com/pgsty/silo/pull/510) parses each condition, checks the logical object under its outer lock and reports failures per entry. An explicitly empty element differs from an omitted one.
 
 ### Policy Enforcement {#policy-key}
 
@@ -97,4 +99,4 @@ The IAM policy package does not yet define the `s3:if-match` condition key. Supp
 
 ## Design Trade-Off {#tradeoff}
 
-Single-object conditional `DELETE` reuses the existing multi-pool object-selection and locking boundary without inventing a new transaction layer. Full batch preconditions and IAM policy condition keys cross additional API and package boundaries and remain separate work. The core invariant is strict: a false single-object `If-Match` precondition is decided once against the selected logical representation before any pool deletes data.
+Single-object conditional `DELETE` reuses the existing multi-pool object-selection and locking boundary without inventing a new transaction layer. Batch preconditions extend this logic to individual entries. IAM policy keys remain a separate concern. A false single-object `If-Match` precondition must be decided once against the selected logical representation before any pool deletes data.

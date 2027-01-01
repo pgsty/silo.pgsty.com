@@ -2,10 +2,10 @@
 title: "条件 DELETE：一个条件对应一个逻辑对象"
 linkTitle: "条件 DELETE"
 date: 2026-08-26
-lastmod: 2026-09-16
+lastmod: 2027-01-01
 author: "冯若航"
 summary: >
-  单对象 If-Match DELETE 在外层跨池共享锁内针对选中的逻辑版本只执行一次条件判断。批量 DeleteObjects 的 ETag、额外 GetObject 授权与递归前缀条件保护不在本契约范围内。
+  记录 20260916 如何在外层跨池锁内判断单对象 If-Match DELETE 条件，以及后续版本如何将这一判断用于批量删除的每个条目。
 tags: [S3 API, 多存储池]
 weight: 10
 draft: false
@@ -16,7 +16,9 @@ url: "/zh/blog/design/conditional-delete/"
 
 八月围绕 [PR #12](https://github.com/pgsty/silo/pull/12) 的早期方案曾设想更宽的范围——包括批量 `DeleteObjects` 拒绝保护、额外的 `s3:GetObject` 读取授权检查，以及“仅比较当前版本”规则——但实际合入的实现并未采纳这些扩展。本文记录 [`f99ed829b`](https://github.com/pgsty/silo/tree/f99ed829b5eba549160725f035156c9e020b6a07) 中已交付的契约，并阐述为什么前置条件判断必须位于单池存储层之上。
 
-## 已实现的契约 {#tldr}
+**2027-01-01 更新。** 下表记录 20260916 的行为。服务端主线已通过 [#510](https://github.com/pgsty/silo/pull/510) 增加[批删的逐项 ETag 检查](/zh/blog/design/object-operation-scope/#etag)。判断部署版本时请先核对是否包含这项修复。
+
+## 20260916 的契约 {#tldr}
 
 | 请求                                         | 已交付行为                                                                                 |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -73,7 +75,7 @@ url: "/zh/blog/design/conditional-delete/"
 
 ### 尚未支持的边界 {#fail-closed-edges}
 
-空 `If-Match` 请求头不会安装条件。内部递归前缀删除扩展（`x-minio-force-delete`）会绕过单对象条件路径。`ObjectToDelete` 不会解析批量 `DeleteObjects` XML 中的 `<ETag>` 元素，也没有整请求级别的 `NotImplemented` 拒绝保护。需要“比较后删除”语义的调用方必须使用带非空 `If-Match` 请求头的单对象 `DeleteObject` 接口。
+空 `If-Match` 请求头不会安装条件。内部递归前缀删除扩展（`x-minio-force-delete`）会绕过单对象条件路径。在 20260916 中，`ObjectToDelete` 不会解析批量 `DeleteObjects` XML 中的 `<ETag>` 元素，也没有整请求级别的 `NotImplemented` 拒绝保护。在该版本上，需要“比较后删除”语义的调用方必须使用带非空 `If-Match` 请求头的单对象 `DeleteObject` 接口。
 
 ## 被拒绝的替代方案与范围边界 {#rejected}
 
@@ -89,7 +91,7 @@ url: "/zh/blog/design/conditional-delete/"
 
 ### 批量条件删除 {#delete-objects}
 
-在 `DeleteObjects` 中支持逐项 `<ETag>` 条件需要解析该 XML 字段、在对应外层锁内逐一判断每个逻辑对象、兼容 `Quiet` 模式，并在逐项响应结果中报告条件失败。在此之前，批量请求中的 `<ETag>` 会被忽略，切勿将其用作并发控制手段。
+20260916 会忽略批量请求中的 `<ETag>`。随 [#510](https://github.com/pgsty/silo/pull/510) 合入主线的实现会解析逐项条件，在对应的外层锁内检查逻辑对象，并逐项报告失败。显式空元素与省略这个元素的含义不同。
 
 ### 策略强制键 {#policy-key}
 
@@ -97,4 +99,4 @@ IAM 策略包目前尚未定义 `s3:if-match` 条件键。支持通过策略强�
 
 ## 设计权衡 {#tradeoff}
 
-单对象条件 `DELETE` 直接复用了既有的多池对象选择与外层命名空间锁边界，无需引入新的事务层。完整的批量条件删除与 IAM 策略条件键涉及更多 API 与外部包边界，仍作为独立特性管理。核心不变量非常明确：当受支持的单对象 `If-Match` 条件不成立时，必须在任何存储池删除数据之前，针对选中的逻辑表示一次性完成判定。
+单对象条件 `DELETE` 直接复用了既有的多池对象选择与外层命名空间锁边界，无需引入新的事务层。批量条件删除将这套逻辑用于单个条目，IAM 策略条件键仍是独立问题。当受支持的单对象 `If-Match` 条件不成立时，必须在任何存储池删除数据之前，针对选中的逻辑表示一次性完成判定。

@@ -12,6 +12,16 @@ cascade:
 
 设计归档记录 PGSTY SILO 的核心工程决策：缺陷根因、S3 与 IAM 协议不变量、备选方案取舍、运维边界与回归测试索引。
 
+## 2027-01-01 服务端行为与回归测试 {#january-2027}
+
+以下记录以服务端主线为准。各篇列出对应实现和仍然存在的限制，便于对照部署版本。
+
+- [S3 Select 怎样处理空输入、缺字段和 NULL](/zh/blog/design/select-record-semantics/)用四条记录解释聚合与条件判断，再看嵌套对象怎样写入 CSV 的一列。
+- [一次 S3 请求的结果，下一次请求能用吗？](/zh/blog/design/s3-response-values/)通过回读核对加密 POST 的 ETag、复制后的缓存日期和稀疏分片的字节范围。
+- [桶流量与扫描年龄](/zh/blog/design/bucket-metrics-v3/)说明 Metrics V3 修正了哪些方向和单位，以及旧仪表盘如何撤掉补偿。
+- [条件创建与并发列表](/zh/blog/design/conditional-create-and-list/)分别讨论创建同一个键所需的仲裁，以及顺序日志的读者何时可以推进检查点。
+- [删除或复制之前，怎样确定哪些对象符合条件？](/zh/blog/design/object-operation-scope/)讨论目录边界、逐项 ETag、超长过期时间和多标签过滤。
+
 ## 2026-12-12 删除复制的完成条件 {#delete-replication}
 
 - [重复 DELETE 与待复制的删除标记](/zh/blog/design/replication-reliability/#pending-delete-marker)解释了为什么缺少目标结果的任务不能写回源端进度（[#391](https://github.com/pgsty/silo/issues/391)）。

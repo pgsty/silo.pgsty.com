@@ -154,10 +154,12 @@ Metrics about requests served by the current node.
 
 #### `/bucket/api` {#bucket-api}
 
+The table uses the server's perspective. Builds before [#456](https://github.com/pgsty/silo/pull/456) swapped the two bucket traffic counters and reported bucket usage age in nanoseconds under a seconds name. Check [the dashboard migration notes](/blog/design/bucket-metrics-v3/#dashboards) before removing workarounds.
+
 | Name                                         | Description                                                                             | Labels                                                 |
 | -------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `minio_bucket_api_traffic_received_bytes`    | Total number of bytes sent for a bucket. <br><br>Type: counter                          | `bucket`, `type`, `server`, `pool_index`               |
-| `minio_bucket_api_traffic_sent_bytes`        | Total number of bytes received for a bucket. <br><br>Type: counter                      | `bucket`, `type`, `server`, `pool_index`               |
+| `minio_bucket_api_traffic_received_bytes`    | Total number of bytes received for a bucket. <br><br>Type: counter                      | `bucket`, `type`, `server`, `pool_index`               |
+| `minio_bucket_api_traffic_sent_bytes`        | Total number of bytes sent for a bucket. <br><br>Type: counter                          | `bucket`, `type`, `server`, `pool_index`               |
 | `minio_bucket_api_inflight_total`            | Total number of requests currently in flight for a bucket. <br><br>Type: gauge          | `bucket`, `name`, `type`, `server`, `pool_index`       |
 | `minio_bucket_api_total`                     | Total number of requests for a bucket. <br><br>Type: counter                            | `bucket`, `name`, `type`, `server`, `pool_index`       |
 | `minio_bucket_api_canceled_total`            | Total number of requests canceled by the client for a bucket. <br><br>Type: counter     | `bucket`, `name`, `type`, `server`, `pool_index`       |

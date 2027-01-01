@@ -12,6 +12,16 @@ cascade:
 
 Design records document the engineering decisions behind PGSTY SILO: root causes, S3 and IAM protocol invariants, trade-offs against rejected alternatives, operational limits, and regression coverage.
 
+## January 1, 2027 · Server behavior and regression tests {#january-2027}
+
+These records describe changes on server main. Each links to the implementation and identifies remaining limits so readers can check a deployed build.
+
+- [How S3 Select handles empty input, missing fields and NULL](/blog/design/select-record-semantics/) follows four rows through aggregates and predicates, then checks how a nested object fits in one CSV field.
+- [Can the next S3 request use the value it just received?](/blog/design/s3-response-values/) checks an encrypted POST against HEAD, a copied cache deadline against the metadata directive and each multipart range against its part number.
+- [Bucket traffic and scan age](/blog/design/bucket-metrics-v3/) explains the direction and unit corrections in Metrics V3 and how to retire dashboard workarounds.
+- [Conditional writes and concurrent LIST](/blog/design/conditional-create-and-list/) separates the evidence required to create a key once from the evidence needed to checkpoint a sequential log.
+- [Which objects qualify for deletion or replication?](/blog/design/object-operation-scope/) examines directory boundaries, per-entry ETags, long expiration intervals and multi-tag filters.
+
 ## December 12, 2026 · Delete replication completion {#delete-replication}
 
 - [Repeated DELETE and a pending marker](/blog/design/replication-reliability/#pending-delete-marker) explains why a task with zero results must leave source progress intact ([#391](https://github.com/pgsty/silo/issues/391)).
