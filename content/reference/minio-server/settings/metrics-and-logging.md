@@ -938,6 +938,8 @@ Specify the directory path to enable MinIO’s persistent event store for undeli
 
 MinIO stores undelivered events in the specified store while the Kafka service is offline and replays the stored events when connectivity resumes.
 
+In [SILO 20270101](/release/silo/20270101/#notifications), Kafka audit delivery resumes when a broker recovers after startup. Reload waits for active senders before closing the producer. If delivery fails at shutdown, remaining in-memory entries are counted as failed and discarded. Configure a persistent queue directory on each node if events must survive a restart.
+
 #### Queue Size {#id13}
 
 *Optional*

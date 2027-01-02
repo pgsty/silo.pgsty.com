@@ -11,6 +11,9 @@ upstream_modified: true
 <a id="minio-batch-framework"></a>
 <a id="id1" data-td-print-local></a>
 
+> [!IMPORTANT]
+> **升级到 [SILO 20270101](/zh/release/silo/20270101/#batch) 前，暂停受影响的批量过期和密钥轮换任务。** 请用原始 YAML 核对已保存的筛选条件。若缺少[大小限制](/zh/administration/batch-framework-job-expire/#size-20270101)或[源密钥筛选条件](/zh/administration/batch-framework-job-keyrotate/#filters-20270101)，请重建任务。服务端无法还原遗漏的值。
+
 > [!NOTE]
 > **版本范围：** [SILO 20261109](/zh/release/silo/20261109/) 与 [mcli 20261109](/zh/release/mc/20261109/) 实现了下述授权、Object Lock 与恢复规则。Server `20261026` 不包含这些服务端规则，单独升级 `mcli` 也不会更新服务端作业执行逻辑。
 

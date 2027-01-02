@@ -14,9 +14,9 @@ icon: fa-solid fa-shield-halved
 
 ## 当前发布边界 {#boundary}
 
-[SILO Server 20261226](/zh/release/silo/20261226/) 内嵌 Console **2.8.7** 和 mc **20261216**，使用 [silo-pkg v3.17.6](/zh/release/pkg/3.17.6/)。标准 Server 镜像随附的 mcli 和 Helm 7.3.6 建桶任务均使用 **20261216**。独立发布的组件包括 [Console 2.8.8](/zh/release/console/2.8.8/)、[mcli 20261226](/zh/release/mc/20261226/) 和可选的 [KES 20261226](/zh/release/kes/20261226/)。请核对[组件版本与镜像摘要](/zh/compatibility/versions/#server-20261226)，按[升级清单](/zh/release/silo/20261226/#upgrade)操作。
+[SILO Server 20270101](/zh/release/silo/20270101/) 内嵌 Console **2.8.7** 和 mc **20261216**，使用 [silo-pkg v3.17.6](/zh/release/pkg/3.17.6/)。标准 Server 镜像随附的 mcli 和 Helm 7.3.7 建桶任务均使用 **20261216**。独立发布的组件包括 [Console 2.8.8](/zh/release/console/2.8.8/)、[mcli 20261226](/zh/release/mc/20261226/) 和可选的 [KES 20261226](/zh/release/kes/20261226/)。请核对[组件版本与镜像摘要](/zh/compatibility/versions/#server-20270101)，按[升级清单](/zh/release/silo/20270101/#upgrade)操作。
 
-跨站点按版本 ID 精确清理删除标记的部署请**暂缓升级**。迟到的删除标记可能使各站点持续读到不同结果。请逐站核对当前读取、历史版本和复制状态。回退程序不保证消除分歧。参见[复制限制和核对步骤](/zh/release/silo/20261226/#replication)。
+跨站点按版本 ID 精确清理删除标记的部署请**暂缓升级**。迟到的删除标记可能使各站点持续读到不同结果。请逐站核对当前读取、历史版本和复制状态。回退程序不保证消除分歧。参见[复制限制和核对步骤](/zh/release/silo/20270101/#replication)。
 
 这些程序使用 Go 1.27.5 构建。下文分别列出各项修复首次交付的版本。
 

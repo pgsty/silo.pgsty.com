@@ -6,12 +6,13 @@ This repository contains the bilingual documentation for **Silo**, a community f
 
 ## Release state and publication
 
-**[SILO 20261226](https://silo.pgsty.com/release/silo/20261226/)** restores notification rules after startup failures and improves large-bucket listings. [Download](https://silo.pgsty.com/download/) or read the [upgrade checklist](https://silo.pgsty.com/release/silo/20261226/#upgrade). Defer upgrades for sites that purge delete markers by version across replicas.
+**[SILO 20270101](https://silo.pgsty.com/release/silo/20270101/)** fixes conditional writes, batch expiration and key rotation filters, notification replay and S3 Select. [Download](https://silo.pgsty.com/download/) or review the [upgrade checklist](https://silo.pgsty.com/release/silo/20270101/#upgrade). Defer upgrades if you purge delete markers by version ID across sites.
 
-[Server 20261226](https://silo.pgsty.com/release/silo/20261226/) embeds Console **2.8.7**, mc **20261216** and [silo-pkg 3.17.6](https://silo.pgsty.com/release/pkg/3.17.6/). The standard image and Helm 7.3.6 bucket jobs keep mcli 20261216. Install [Console 2.8.8](https://silo.pgsty.com/release/console/2.8.8/), [mcli 20261226](https://silo.pgsty.com/release/mc/20261226/) and optional [KES 20261226](https://silo.pgsty.com/release/kes/20261226/) separately. [Component versions and digests](https://silo.pgsty.com/compatibility/versions/#server-20261226).
+[Server 20270101](https://silo.pgsty.com/release/silo/20270101/) embeds Console **2.8.7**, mc **20261216** and [silo-pkg 3.17.6](https://silo.pgsty.com/release/pkg/3.17.6/). The standard image and Helm 7.3.7 bucket jobs keep mcli 20261216. Install [Console 2.8.8](https://silo.pgsty.com/release/console/2.8.8/), [mcli 20261226](https://silo.pgsty.com/release/mc/20261226/) and optional [KES 20261226](https://silo.pgsty.com/release/kes/20261226/) separately. [Component versions and digests](https://silo.pgsty.com/compatibility/versions/#server-20270101).
 
 | Release notes                        | English                                           | 简体中文                                        |
 | ------------------------------------ | ------------------------------------------------- | ----------------------------------------------- |
+| Server 20270101                      | [Release notes](content/release/silo/20270101.md) | [发布说明](content/release/silo/20270101.zh.md) |
 | Server 20261226                      | [Release notes](content/release/silo/20261226.md) | [发布说明](content/release/silo/20261226.zh.md) |
 | Console 2.8.8                        | [Release notes](content/release/console/2.8.8.md) | [发布说明](content/release/console/2.8.8.zh.md) |
 | mcli 20261226                        | [Release notes](content/release/mc/20261226.md)   | [发布说明](content/release/mc/20261226.zh.md)   |
@@ -40,7 +41,7 @@ This repository contains the bilingual documentation for **Silo**, a community f
 See the [component matrix](content/compatibility/versions.md) for exact sources,
 upgrade order and compatibility boundaries.
 
-Download Helm 7.3.6 with `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.6`. For distributed clusters, follow the [coordinated upgrade and rollback guide](https://silo.pgsty.com/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226).
+Download Helm 7.3.7 with `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.7`. For distributed clusters, follow the [coordinated upgrade and rollback guide](https://silo.pgsty.com/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20270101).
 
 `data/releases.yaml` drives the homepage and downloads. Set `published`
 separately for `server`, `client`, `console` and `kes`. Each component uses its
@@ -66,7 +67,7 @@ its commit check and the live English/Chinese pages after publication.
 
 Use Hugo, Go 1.27.5 or a compatible later patch release, Git, and Python 3.10 or newer with `venv` support. OINK bundles its CSS and browser assets. No separate Sass compiler or Node.js toolchain is needed.
 
-CI uses Go 1.27.5 and Hugo 0.172.1. OINK 1.9.2 also supports Hugo 0.173.1, used for local verification of the 20261226 documentation. Record both tool versions when reproducing a build. Keep warnings visible and review them. The upstream LibSass deprecation warning is accepted.
+CI uses Go 1.27.5 and Hugo 0.172.1. OINK 1.9.2 also supports Hugo 0.173.1, used for local verification of the 20270101 documentation. Record both tool versions when reproducing a build. Keep warnings visible and review them. The upstream LibSass deprecation warning is accepted.
 
 The Make targets use the published OINK version in `go.mod`, with local module replacements and workspaces disabled.
 

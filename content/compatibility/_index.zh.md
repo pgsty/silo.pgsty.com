@@ -23,10 +23,16 @@ sidebar_expanded: false
 {{< /card >}}
 {{< /cards >}}
 
-**当前版本为 [SILO 20261226](/zh/release/silo/20261226/)**。整组切换前请检查[组件版本与镜像摘要](/zh/compatibility/versions/#server-20261226)。
+**当前版本为 [SILO 20270101](/zh/release/silo/20270101/)**。整组切换前请检查[组件版本与镜像摘要](/zh/compatibility/versions/#server-20270101)。
 
 > [!TIP] 从 MinIO 最后正式版或旧版 SILO 升级？
 > [行为对照](/zh/compatibility/behavior-changes/)说明如何接管原数据卷、统一停机切换和评估回退条件。先读 [20261216 的变化](/zh/compatibility/behavior-changes/#release-20261216)，再按起点版本核对截至 20261207 的 12 类行为差异。
+
+## Server 20270101 升级检查 {#maintenance-20270101}
+
+[跨站点按版本清理删除标记](/zh/release/silo/20270101/#replication)的部署请暂缓升级。暂停受影响的批量过期与密钥轮换任务，按原始 YAML 复核已保存的筛选条件，[重建缺失条件的任务](/zh/release/silo/20270101/#batch)后再恢复执行。
+
+核对[队列目录与目标表结构](/zh/release/silo/20270101/#notifications)。批量删除返回 HTTP 200 后仍要检查逐项错误。整组重启后复核 [S3 Select 报表](/zh/release/silo/20270101/#select)、流量方向和[仲裁告警](/zh/release/silo/20270101/#monitoring)。
 
 ## Server 20261226 升级检查 {#maintenance-20261226}
 

@@ -23,6 +23,12 @@ upstream_modified: true
 
 ## 升级前准备 {#prerequisites}
 
+### 切换到 20270101 {#cutover-20270101}
+
+先看 [20270101 升级清单](/zh/release/silo/20270101/#before-upgrade)。跨站点按版本 ID 清理删除标记的部署请暂缓升级。暂停批量过期和密钥轮换，按原始 YAML 核对已保存的筛选条件，[重建受影响的任务](/zh/release/silo/20270101/#batch)后再恢复执行。保留旧安装包、配置、IAM、数据卷、通知队列和 KES 密钥历史。
+
+排空流量并停止所有节点，统一安装已核验的同一版本，再整组启动。检查就绪状态、仲裁、历史与加密对象读取、条件写入和通知回放。若验收失败，保持流量关闭，在所有节点恢复上一版已核验的程序和配置，再重复检查。详见[升级与回退](/zh/release/silo/20270101/#upgrade)。
+
 ### 切换到 20261226 {#cutover-20261226}
 
 请先阅读[服务端升级清单](/zh/release/silo/20261226/#upgrade)。保存旧安装包与配置、可恢复的备份、KES 后端和通知队列。跨站点按版本精确清理删除标记的部署请暂缓升级。停机前暂停镜像任务，排空流量，在所有节点准备同一份已核验的 Server 版本。
@@ -52,7 +58,7 @@ upstream_modified: true
 - 单池的各纠删集不全在同一组主机上时（自动布局通常为 18 台及以上），升级前必须排空流量并确认所有旧进程全部停止后，再启动新版本；不能让新旧进程在重启交错期同时服务，因为旧、新节点的删除和复制锁域不同。
 - 升级窗口内暂停新建 `POST ?restore` 恢复任务，直至全部节点完成切换并互通；只要还有旧版本或不可达节点，新节点对 `POST ?restore` 返回 `503`。多池生命周期与 S3 批量删除的完整保护也需要所有服务节点都运行修复版本。
 - 保持节点间的启动发现机制；Kubernetes 无头服务保留 `publishNotReadyAddresses: true`。`ready` 不等待存储和 IAM，`cluster` 成功也可能早于该节点挂载远端磁盘。恢复应用前，通过每个节点写小对象，再通过每个节点读取并核对全部已确认对象的字节和版本；设置整体截止时间及单次请求超时。详见[启动窗口与数据面检查](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)。
-- 若使用 `helm upgrade --reuse-values`，请同时显式设置 `image.tag=RELEASE.2026-12-26T00-00-00Z` 与 `mcImage.tag=RELEASE.2026-12-16T00-00-00Z`，再确认渲染结果。
+- 若使用 `helm upgrade --reuse-values`，请同时显式设置 `image.tag=RELEASE.2027-01-01T00-00-00Z` 与 `mcImage.tag=RELEASE.2026-12-16T00-00-00Z`，再确认渲染结果。
 
 **升级到 20261026：** 统一升级全部写入节点，并验证内置策略 Reset、LDAP 长 DN 登录、远端分层历史版本读取与分片复制。存储超时和取消保留既有行为；超时不证明底层 I/O 停止，也不保证写入未提交。读仲裁与自愈策略不变，升级不新增分布式 fencing、不修复存量不一致对象。见 [20261026 升级检查](/zh/compatibility/server/#maintenance-20261026)。
 

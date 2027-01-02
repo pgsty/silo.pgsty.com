@@ -13,6 +13,12 @@ icon: fa-solid fa-server
 > [!WARNING]
 > **替换 MinIO 部署前请先阅读本页。** 二进制、软件包、服务账号、systemd 单元、默认本地配置目录、容器路径、Helm 资源名、内嵌控制台、更新行为、若干授权判定及部分错误响应已经改变；数据盘和 `MINIO_*` 配置命名空间没有随产品改名。
 
+## Server 20270101 升级检查 {#maintenance-20270101}
+
+[跨站点按版本清理删除标记](/zh/release/silo/20270101/#replication)的部署请暂缓升级。暂停受影响的批量过期与密钥轮换任务，按原始 YAML 复核已保存的筛选条件，[重建缺失条件的任务](/zh/release/silo/20270101/#batch)后再恢复执行。
+
+核对[队列目录与目标表结构](/zh/release/silo/20270101/#notifications)。批量删除返回 HTTP 200 后仍要检查逐项错误。整组重启后复核 [S3 Select 报表](/zh/release/silo/20270101/#select)、流量方向和[仲裁告警](/zh/release/silo/20270101/#monitoring)。
+
 ## Server 20261226 升级检查 {#maintenance-20261226}
 
 跨站点按版本精确清理删除标记的部署应暂缓升级。迟到的标记可能导致当前读取持续分歧。请逐站核对，[回退不能保证修复](/zh/release/silo/20261226/#replication)。
@@ -281,7 +287,7 @@ Linux amd64/arm64 软件包名为 `silo`，关键载荷如下：
 
 大多数 values 刻意保留原名，包括 `minioAPIPort`、`minioConsolePort` 及所有 `MINIO_*` 环境设置。迁移时需要关注：
 
-- 服务端使用 `pgsty/silo`，建桶任务使用 `pgsty/mc`。使用 [Chart 7.3.6](/zh/compatibility/versions/#helm-736) 时，请按下方示例分别设置两个标签。
+- 服务端使用 `pgsty/silo`，建桶任务使用 `pgsty/mc`。使用 [Chart 7.3.7](/zh/compatibility/versions/#helm-737) 时，请按下方示例分别设置两个标签。
 - 生成的资源名和 label 跟随 Chart 名 `silo`；
 - 默认服务账号改为 `silo-sa`；
 - 证书/客户端挂载路径从 `/etc/minio/{certs,mc}` 改为 `/etc/silo/{certs,mc}`；
@@ -298,7 +304,7 @@ serviceAccount:
   name: minio-sa
 image:
   repository: pgsty/silo
-  tag: RELEASE.2026-12-26T00-00-00Z
+  tag: RELEASE.2027-01-01T00-00-00Z
 mcImage:
   repository: pgsty/mc
   tag: RELEASE.2026-12-16T00-00-00Z

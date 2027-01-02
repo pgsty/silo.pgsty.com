@@ -12,6 +12,12 @@ upstream_modified: true
 
 MinIO bucket notifications allow administrators to send notifications to supported external services on certain object or bucket events. MinIO supports bucket and object-level S3 events similar to the [Amazon S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html).
 
+## Queue replay in SILO 20270101 {#queue-20270101}
+
+Check the target ID, table schema and queue directory before upgrading. PostgreSQL, MySQL, Redis and Elasticsearch now recognize mixed-case formats. If you used `ACCESS`, [verify the existing schema](/release/silo/20270101/#notifications) before resuming writes.
+
+A damaged file moves to `quarantine/` inside the queue directory. Later entries can replay. Inspect the isolated file and reconcile missing events with application records. Keep receivers idempotent and monitor free space and backlog. A successful PUT alone does not confirm delivery.
+
 ## Supported notification targets {#supported-notification-targets}
 
 MinIO supports publishing event notifications to the following targets:

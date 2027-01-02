@@ -14,9 +14,9 @@ Entries with a public CVE use that identifier. Because upstream `minio/minio` is
 
 ## Current Release Boundary {#boundary}
 
-[SILO Server 20261226](/release/silo/20261226/) embeds Console **2.8.7** and mc **20261216**, and uses [silo-pkg v3.17.6](/release/pkg/3.17.6/). The standard Server image and Helm 7.3.6 bucket jobs use mcli **20261216**. Separate releases include [Console 2.8.8](/release/console/2.8.8/), [mcli 20261226](/release/mc/20261226/) and optional [KES 20261226](/release/kes/20261226/). Check the [component versions and digests](/compatibility/versions/#server-20261226) and follow the [upgrade checklist](/release/silo/20261226/#upgrade).
+[SILO Server 20270101](/release/silo/20270101/) embeds Console **2.8.7** and mc **20261216**, and uses [silo-pkg v3.17.6](/release/pkg/3.17.6/). The standard Server image and Helm 7.3.7 bucket jobs use mcli **20261216**. Separate releases include [Console 2.8.8](/release/console/2.8.8/), [mcli 20261226](/release/mc/20261226/) and optional [KES 20261226](/release/kes/20261226/). Check the [component versions and digests](/compatibility/versions/#server-20270101) and follow the [upgrade checklist](/release/silo/20270101/#upgrade).
 
-If your sites purge delete markers by exact version ID, **defer the upgrade**. A late marker can leave sites serving different current objects. Compare current reads, version histories and replication state at every site. Rolling back the binaries may leave the divergence in place. [Replication limits and recovery checks](/release/silo/20261226/#replication)
+If your sites purge delete markers by exact version ID, **defer the upgrade**. A late marker can leave sites serving different current objects. Compare current reads, version histories and replication state at every site. Rolling back the binaries may leave the divergence in place. [Replication limits and recovery checks](/release/silo/20270101/#replication)
 
 The binaries use Go 1.27.5. The entries below identify the first release containing each fix.
 

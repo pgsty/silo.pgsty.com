@@ -6,12 +6,12 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and example output use [SILO Server 20261226](/release/silo/20261226/) (`RELEASE.2026-12-26T00-00-00Z`). See [downloads](/download/), the [20261226 upgrade requirements](/release/silo/20261226/#upgrade), and `helm/silo` `7.3.6` notes in [SILO 20261226](/release/silo/20261226/#helm).
+**Version scope:** commands and example output use [SILO Server 20270101](/release/silo/20270101/) (`RELEASE.2027-01-01T00-00-00Z`). See [downloads](/download/), the [20270101 upgrade requirements](/release/silo/20270101/#upgrade), and `helm/silo` `7.3.7` notes in [SILO 20270101](/release/silo/20270101/#helm).
 
 <a id="upgrade-a-minio-tenant"></a>
 <a id="minio-k8s-upgrade-minio-tenant"></a>
 
-The following procedures upgrade a single Silo Tenant using either Kustomize or Helm, and also cover standalone [`helm/silo` chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo) upgrades ([SILO 20261226 Helm notes](/release/silo/20261226/#helm)). Test the exact server image, Operator/chart version, and rollback procedure in a non-production cluster first.
+The following procedures upgrade a single Silo Tenant using either Kustomize or Helm, and also cover standalone [`helm/silo` chart `7.3.7`](https://github.com/pgsty/silo/tree/chart-7.3.7/helm/silo) upgrades ([SILO 20270101 Helm notes](/release/silo/20270101/#helm)). Test the exact server image, Operator/chart version, and rollback procedure in a non-production cluster first.
 
 > [!CAUTION]
 > Keep the server image on `pgsty/silo` and use only a tag or digest published on the [Silo download page](/download/#server). The upstream Tenant defaults use a MinIO image. SILO disables in-place self-update; `MINIO_UPDATE=off` does not re-enable it. Upgrade by changing the Tenant or StatefulSet image version.
@@ -25,13 +25,17 @@ Review historical upstream migration requirements when upgrading very old deploy
 
 ## Before upgrading {#prerequisites}
 
+### Coordinated cutover to 20270101 {#cutover-20270101}
+
+Read the [20270101 checklist](/release/silo/20270101/#before-upgrade). Defer upgrades if you purge delete markers by version ID across sites. Pause batch expiration and key rotation jobs. Compare saved filters with the original YAML and [recreate affected jobs](/release/silo/20270101/#batch) before resuming. Preserve the previous packages, configuration, IAM, volumes, notification queues and KES key history.
+
+With [chart 7.3.7](#standalone-chart), pin the server to 20270101 and bucket jobs to mcli 20261216. Save the release history, values, image digests, pod identities, PVC UIDs, bound volumes and mount order. Verify both images in the rendered manifests. Plan a full stop for distributed clusters. Follow the [OnDelete steps](#standalone-chart) for upgrade and rollback.
+
 ### Coordinated cutover to 20261226 {#cutover-20261226}
 
 Read the [Server checklist](/release/silo/20261226/#upgrade). Defer deployments that purge delete markers by exact version across sites. Preserve recoverable backups, the KES backend, IAM and bucket settings, queues, chart values, release history and the previous image digests. Record every pod, PVC UID, bound volume and mount order. Test with representative objects and save their version IDs and checksums.
 
-With [chart 7.3.6](#standalone-chart), the Server moves to 20261226 and bucket jobs retain mcli 20261216. Check both image references after rendering, especially when reusing values. The following 20261216 checks still apply to older installations.
-
-The README in the signed `chart-7.3.6` source and OCI package still shows 7.3.5 commands. For 7.3.6 use [the installation guide](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) and the [coordinated upgrade procedure](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226). Verify Server 20261226 and the 20261216 bucket job image in your rendered manifests.
+With [chart 7.3.6](/compatibility/versions/#helm-736), the Server moves to 20261226 and bucket jobs retain mcli 20261216. Check both image references after rendering, especially when reusing values. The following 20261216 checks still apply to older installations.
 
 ### 20261216 cutover {#cutover-20261216}
 
@@ -58,7 +62,7 @@ Before upgrading a Kubernetes Tenant or the standalone `helm/silo` chart to [SIL
 
 ## Upgrade the SILO chart without the Operator {#standalone-chart}
 
-[Download chart 7.3.6](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) and compare the [published digests](/compatibility/versions/#helm-736). Keep the release name, namespace, credentials, resource names, storage topology and PVCs. Use the values from your existing installation, including its original Secret reference.
+[Download chart 7.3.7](/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart) and compare the [published digests](/compatibility/versions/#helm-737). Keep the release name, namespace, credentials, resource names, storage topology and PVCs. Use the values from your existing installation, including its original Secret reference.
 
 > [!WARNING]
 > The distributed chart defaults to `RollingUpdate`. A version change requires a maintenance window and coordinated replacement of the entire group. Applying a new pod template with `OnDelete` leaves old pods running until they are removed. Do not serve application traffic during replacement or let a controller start a rolling update.
@@ -69,9 +73,9 @@ The following example assumes an existing distributed release named `silo` in na
 helm history silo -n silo
 kubectl get sts,pods,pvc -n silo -o wide
 kubectl get pvc -n silo -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,PV:.spec.volumeName
-helm template silo ./silo-7.3.6.tgz -n silo -f reviewed-values.yaml \
+helm template silo ./silo-7.3.7.tgz -n silo -f reviewed-values.yaml \
   --set-string statefulSetUpdate.updateStrategy=OnDelete \
-  --set-string image.tag=RELEASE.2026-12-26T00-00-00Z \
+  --set-string image.tag=RELEASE.2027-01-01T00-00-00Z \
   --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z
 ```
 
@@ -82,7 +86,7 @@ Protect rendered manifests as sensitive. The isolated test started with a 7.3.5 
 3. Wait for the entire group to become Ready. Check that every pod has a new UID, the intended controller revision, the expected image digest and version. Compare PVC UIDs and bound volumes with the saved list. Verify reads through the Service and each endpoint, including by version ID. Write a second generation of test data and read it back.
 4. If a check fails, keep traffic drained. Restore the verified Helm revision with its original `OnDelete` strategy. In the initialized test deployment we used `helm rollback silo <revision> -n silo --no-hooks`. Replace the group together again and recheck PVCs and both generations of objects before resuming traffic.
 
-In an isolated four-pod cluster, the 7.3.5 → 7.3.6 → 7.3.5 exercise retained all four PVC identities. This does not establish zero downtime. The Operator Tenant procedures below use different resources and values.
+For 7.3.7, the standalone and four-replica distributed manifests from the published chart matched the tagged source in offline rendering tests. In an isolated four-pod cluster, the 7.3.5 → 7.3.6 → 7.3.5 exercise retained all four PVC identities. This does not establish zero downtime. The Operator Tenant procedures below use different resources and values.
 
 ## Upgrade a Tenant using Kustomize {#upgrade-a-tenant-using-kustomize}
 
@@ -154,7 +158,7 @@ metadata:
   namespace: my-tenant-ns
 
 spec:
-  image: docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z
+  image: docker.io/pgsty/silo:RELEASE.2027-01-01T00-00-00Z
   env:
     - name: MINIO_UPDATE
       value: "off"
@@ -231,7 +235,7 @@ If you deployed the Tenant using Kustomize, use the [Upgrade a Tenant using Kust
    helm get values CHART_NAME -n TENANT_NAMESPACE -o yaml > values.yaml
    ```
 
-   Set `tenant.image.repository` to `docker.io/pgsty/silo`, pin `tenant.image.tag` to `RELEASE.2026-12-26T00-00-00Z` (or another tested published Silo release), and ensure `tenant.env` includes `MINIO_UPDATE=off`. Never allow a chart upgrade to restore the upstream image default.
+   Set `tenant.image.repository` to `docker.io/pgsty/silo`, pin `tenant.image.tag` to `RELEASE.2027-01-01T00-00-00Z` (or another tested published Silo release), and ensure `tenant.env` includes `MINIO_UPDATE=off`. Never allow a chart upgrade to restore the upstream image default.
 
 4. Run the pinned `helm upgrade`
 

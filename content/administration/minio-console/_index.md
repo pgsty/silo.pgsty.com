@@ -7,7 +7,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-[Server 20261226](/release/silo/20261226/) embeds Console **2.8.7** with mc 20261216. [Standalone Console 2.8.8](/release/console/2.8.8/) uses the mcli 20261226 source. Both select silo-pkg v3.17.6.
+[Server 20270101](/release/silo/20270101/) embeds Console **2.8.7** with mc 20261216. [Standalone Console 2.8.8](/release/console/2.8.8/) uses the mcli 20261226 source. Both select silo-pkg v3.17.6.
 
 <a id="minio-console"></a>
 <a id="id1" data-td-print-local></a>
@@ -123,7 +123,7 @@ For deployments configured with multiple [identity managers](/administration/ide
 > docker run --rm -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 \
 >   -e MINIO_ROOT_USER \
 >   -e MINIO_ROOT_PASSWORD \
->   docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
+>   docker.io/pgsty/silo:RELEASE.2027-01-01T00-00-00Z \
 >   server /data --console-address ":9001"
 > ```
 >

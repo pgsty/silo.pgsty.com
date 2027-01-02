@@ -12,6 +12,12 @@ upstream_modified: true
 
 MinIO 存储桶通知允许管理员在特定对象或存储桶事件发生时，将通知发送到受支持的外部服务。 MinIO 支持与 [Amazon S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html) 类似的存储桶级和对象级 S3 事件。
 
+## SILO 20270101 的队列回放 {#queue-20270101}
+
+升级前请核对目标 ID、表结构和队列目录。PostgreSQL、MySQL、Redis 和 Elasticsearch 现在可以识别大小写混用的格式名。若曾使用 `ACCESS`，恢复写入前请[检查现有表结构](/zh/release/silo/20270101/#notifications)。
+
+损坏的文件会移入队列目录下的 `quarantine/`，后续条目可以继续回放。请检查隔离文件，按业务记录核对缺失的事件。接收端应支持幂等处理，并监控队列积压和剩余空间。PUT 成功不能证明通知已送达。
+
 ## 支持的通知目标 {#id3}
 
 MinIO 支持将事件通知发布到以下目标：

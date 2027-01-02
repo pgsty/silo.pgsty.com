@@ -8,15 +8,15 @@ type: docs
 icon: fa-solid fa-arrow-right-arrow-left
 ---
 
-**当前版本为 [SILO 20261226](/zh/release/silo/20261226/)**。整组切换前请检查[组件版本与镜像摘要](/zh/compatibility/versions/#server-20261226)。
+**当前版本为 [SILO 20270101](/zh/release/silo/20270101/)**。整组切换前请检查[组件版本与镜像摘要](/zh/compatibility/versions/#server-20270101)。
 
-跨站点按版本精确清理删除标记的部署应暂缓升级。迟到的标记可能导致当前读取持续分歧。请逐站核对，[回退不能保证修复](/zh/release/silo/20261226/#replication)。
+跨站点按版本精确清理删除标记的部署应暂缓升级。迟到的标记可能导致当前读取持续分歧。请逐站核对，[回退不能保证修复](/zh/release/silo/20270101/#replication)。
 
-[启动恢复](/zh/release/silo/20261226/#notifications)会重新加载通知规则。Webhook 仍需持久队列、容量告警、幂等接收与业务对账。切换前请复验[未完成分片列举与 Mint 限制](/zh/release/silo/20261226/#compatibility)、副本保留、历史读取和加密。保存旧程序、备份、配置与 KES 历史密钥，分布式集群整组停机切换。详见[升级清单](/zh/release/silo/20261226/#upgrade)。
+暂停受影响的批量过期与密钥轮换任务，按原始 YAML 复核已保存的筛选条件，[重建缺失条件的任务](/zh/release/silo/20270101/#batch)后再恢复执行。核对[通知队列与目标表结构](/zh/release/silo/20270101/#notifications)、历史副本、按版本读取和加密。保留旧程序、备份、配置与 KES 历史密钥，按[整组切换步骤](/zh/release/silo/20270101/#upgrade)执行。
 
 从 MinIO 迁移到 Silo 可直接复用现有对象数据卷，无需逐对象导出与重新导入。**普通 S3 应用无需修改代码，管理员只需核对部署配置、权限规则与状态兼容性。**
 
-[Server 20261226](/zh/release/silo/20261226/) 内嵌 Console **2.8.7** 与 mc 20261216。[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 mcli 20261226 源码。两者均采用 silo-pkg v3.17.6。 请核对[迁移条件](/zh/compatibility/#conditional)及[原生软件包迁移](/zh/compatibility/binary/)。
+[Server 20270101](/zh/release/silo/20270101/) 内嵌 Console **2.8.7** 与 mc 20261216。[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 mcli 20261226 源码。两者均采用 silo-pkg v3.17.6。 请核对[迁移条件](/zh/compatibility/#conditional)及[原生软件包迁移](/zh/compatibility/binary/)。
 
 跨版本升级时，请按起点版本一并执行 [20261207](/zh/release/silo/20261207/#upgrade)、[20261112](/zh/release/silo/20261112/#upgrade) 和 [20261109](/zh/release/silo/20261109/#upgrade) 引入的检查，涉及 KMS 与 IAM 策略范围、多池一致性、批处理、锁域、归档恢复与签名读写。曾启用 `strict` 分片列举的部署还要核对[十月的变化](/zh/compatibility/server/#october-2026)。
 
@@ -34,7 +34,7 @@ icon: fa-solid fa-arrow-right-arrow-left
 ## 哪些不变 {#unchanged}
 
 - **对象布局、纠删码格式和 `.minio.sys` 元数据目录完全保留**，可直接挂载兼容基线的数据盘（跨版本降级要求见[回滚边界](#rollback)）。
-- **既有桶、对象版本、用户、Access Key、IAM 策略、生命周期与加密配置继续生效**。授权判定、复制状态和新增元数据的行为收敛见 [O02](/zh/compatibility/#o02)、[O07](/zh/compatibility/#o07) 及目标版本的[发布说明](/zh/release/silo/20261226/)。
+- **既有桶、对象版本、用户、Access Key、IAM 策略、生命周期与加密配置继续生效**。授权判定、复制状态和新增元数据的行为收敛见 [O02](/zh/compatibility/#o02)、[O07](/zh/compatibility/#o07) 及目标版本的[发布说明](/zh/release/silo/20270101/)。
 - **常用 S3 API、SigV4 签名、SDK、`mc`/`mcli` 与预签名 URL 接入方式保持不变**；校验和、条件请求和错误码收敛见 [O04](/zh/compatibility/#o04)。
 - **网络与挂载**：端点主机名、API 端口 `9000`、Console 端口与卷挂载路径不变。
 - **运行参数**：`MINIO_*` 环境变量与既有服务端启动参数不变。
@@ -122,7 +122,7 @@ docker.io/pgsty/silo:<RELEASE-tag>
 ```yaml
 services:
   minio:                              # 服务名可保持为 "minio"
-    image: docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z
+    image: docker.io/pgsty/silo:RELEASE.2027-01-01T00-00-00Z
     command: server /data --console-address ":9001"
     environment:                      # 保留既有凭据来源
       MINIO_ROOT_USER: "${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}"
@@ -183,7 +183,7 @@ docker compose exec -T minio silo healthcheck ready
 
 ### Kubernetes {#kubernetes}
 
-Kubernetes 使用 Pod 规约中的探针，忽略镜像内置的 `HEALTHCHECK`。使用 [Chart 7.3.6](/zh/compatibility/server/#helm) 时，核对 `nameOverride` 和 `fullnameOverride`，保留发布名称及 PVC 绑定。复用参数时显式传入 `--set-string image.tag=RELEASE.2026-12-26T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`，在[整组切换](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226)前对比 `helm template` 的输出。
+Kubernetes 使用 Pod 规约中的探针，忽略镜像内置的 `HEALTHCHECK`。使用 [Chart 7.3.7](/zh/compatibility/server/#helm) 时，核对 `nameOverride` 和 `fullnameOverride`，保留发布名称及 PVC 绑定。复用参数时显式传入 `--set-string image.tag=RELEASE.2027-01-01T00-00-00Z --set-string mcImage.tag=RELEASE.2026-12-16T00-00-00Z`，在[整组切换](/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20270101)前对比 `helm template` 的输出。
 
 ### 回滚边界 {#rollback}
 
@@ -202,7 +202,7 @@ Kubernetes 使用 Pod 规约中的探针，忽略镜像内置的 `HEALTHCHECK`�
 | 条件删除             | 自 20260916 起，单对象 `DeleteObject` 严格执行非空 `If-Match`，ETag 不匹配时返回 `412 PreconditionFailed`（批量 `DeleteObjects` 不包含此语义）。见[条件 DELETE](/zh/blog/design/conditional-delete/)。                                                                                                      |
 | 分片上传列举         | 20260916 曾提供可选的 `MINIO_API_MULTIPART_LISTING=strict` 磁盘扫描模式；20261018 已将其撤回并恢复 legacy 内存缓存行为（省略 `max-uploads` 默认 1,000，但默认缓存路径不执行严格分页）。见 [20260916 说明](/zh/release/silo/20260916/#multipart)与 [20261018 升级要求](/zh/release/silo/20261018/#upgrade)。 |
 | 反向代理来源地址信任 | 未设置 `MINIO_API_TRUSTED_PROXIES` 时，S3 监听器保留对转发头的历史信任行为。直连部署建议设为 `none`；经过反向代理时，显式配置代理 IP/CIDR 并确保代理覆盖客户端伪造的转发头。Console 与 LDAP STS 遵循各自的信任规则。见[来源地址信任](/zh/compatibility/server/#trusted-proxies)。                           |
-| 身份与对象状态       | 若部署使用了 IAM 子用户密码策略、服务账号、STS、OIDC、KMS 策略、Object Lock、batch 作业或复制，请按[目标发行版说明](/zh/release/silo/20261226/#upgrade)、[密码权限迁移](/zh/compatibility/password-permissions/)和 [IAM 恢复流程](/zh/operations/replication/iam-upgrade/)逐项核对。                        |
+| 身份与对象状态       | 若部署使用了 IAM 子用户密码策略、服务账号、STS、OIDC、KMS 策略、Object Lock、batch 作业或复制，请按[目标发行版说明](/zh/release/silo/20270101/#upgrade)、[密码权限迁移](/zh/compatibility/password-permissions/)和 [IAM 恢复流程](/zh/operations/replication/iam-upgrade/)逐项核对。                        |
 {.wide .expand}
 
 ## 从 RELEASE.2026-08-06 升级 {#since-20260806}

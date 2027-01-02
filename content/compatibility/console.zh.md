@@ -9,7 +9,7 @@ icon: fa-solid fa-window-maximize
 ---
 
 > [!NOTE]
-> [Server 20261226](/zh/release/silo/20261226/) 内嵌 Console **2.8.7** 与 mc 20261216。[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 mcli 20261226 源码。两者均采用 silo-pkg v3.17.6。
+> [Server 20270101](/zh/release/silo/20270101/) 内嵌 Console **2.8.7** 与 mc 20261216。[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 mcli 20261226 源码。两者均采用 silo-pkg v3.17.6。
 
 SILO Console 是 PGSTY 维护的 MinIO Console 分支。本页对照界面和自动化调用的行为。建议先读[兼容性概览](/zh/compatibility/)，再按已安装的版本核对后续变化。
 
@@ -113,7 +113,7 @@ Console v2.4.2 保留桶版本控制操作中被包装的 S3 错误；当 Object
 
 ### 7. 面向开发者：模块图 {#source}
 
-[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 Go 1.27.5、`github.com/pgsty/silo-pkg/v3` v3.17.6 和上游 SDK `v7.4.2-0.20261224194505-a625da073cc5`。模块路径仍为 `github.com/minio/console`。独立版选用 mc `d0f8ffa4ded5`。Server 20261226 内嵌 Console 2.8.7 和 mc 20261216，在自己的 `go.mod` 中指定以下替换。
+[独立 Console 2.8.8](/zh/release/console/2.8.8/) 使用 Go 1.27.5、`github.com/pgsty/silo-pkg/v3` v3.17.6 和上游 SDK `v7.4.2-0.20261224194505-a625da073cc5`。模块路径仍为 `github.com/minio/console`。独立版选用 mc `d0f8ffa4ded5`。Server 20270101 内嵌 Console 2.8.7 和 mc 20261216，在自己的 `go.mod` 中指定以下替换。
 
 ```go
 replace github.com/minio/console => github.com/pgsty/silo-console v0.0.0-20261225165934-2ed884b48846
@@ -130,7 +130,7 @@ colorjson 带入的历史 minio/pkg 传递依赖与维护中的 silo-pkg 策略�
 
 ## 迁移 {#migration}
 
-在 Linux amd64 和 arm64 上使用 `docker.io/pgsty/silo-console:v2.8.8`。部署时请固定[多架构摘要](/zh/compatibility/versions/#images-20261226)，切换前阅读[升级与回退](/zh/release/console/2.8.8/#upgrade)。旧版镜像见 [2.8.5](/zh/compatibility/versions/#images-20261216) 和 [2.8.2](/zh/release/console/2.8.2/#verification)。
+在 Linux amd64 和 arm64 上使用 `docker.io/pgsty/silo-console:v2.8.8`。部署时请固定[多架构摘要](/zh/compatibility/versions/#images-20270101)，切换前阅读[升级与回退](/zh/release/console/2.8.8/#upgrade)。旧版镜像见 [2.8.5](/zh/compatibility/versions/#images-20261216) 和 [2.8.2](/zh/release/console/2.8.2/#verification)。
 
 镜像以 UID 1000 运行且没有主目录，默认证书目录因此是 `/.console/certs`：私有 CA 证书挂载到 `/.console/certs/CAs/`，或用 `--certs-dir` 指定其他路径。自 `v2.7.0` 起，scratch 容器镜像已内置系统 CA 证书库 `/etc/ssl/certs/ca-certificates.crt` 与权限为 `1777` 的 `/tmp` 目录，可直接访问公共 HTTPS 端点（`v2.6.0` 及更早镜像缺少上述两项，访问公共证书 HTTPS 端点时需将宿主机证书包只读挂载到 `/etc/ssl/certs/ca-certificates.crt`）。
 

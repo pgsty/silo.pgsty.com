@@ -11,9 +11,9 @@ upstream_modified: true
 body_class: landing-page
 ---
 
-**[SILO 20261226](/zh/release/silo/20261226/)** 修复启动时通知规则恢复，优化大桶列举。[下载与安装](/zh/download/)前请阅读[升级清单](/zh/release/silo/20261226/#upgrade)。跨站点按版本精确清理删除标记的场景请暂缓升级。
+**[SILO 20270101](/zh/release/silo/20270101/)** 修复条件写入、批量过期与密钥轮换筛选、通知回放和 S3 Select。[下载与安装](/zh/download/)前请阅读[升级清单](/zh/release/silo/20270101/#upgrade)。跨站点按版本 ID 清理删除标记的部署请暂缓升级。
 
-[Server 20261226](/zh/release/silo/20261226/) 内嵌 Console **2.8.7**、mc **20261216** 和 [silo-pkg 3.17.6](/zh/release/pkg/3.17.6/)。标准镜像与 Helm 7.3.6 建桶任务保留 mcli 20261216。独立 [Console 2.8.8](/zh/release/console/2.8.8/)、[mcli 20261226](/zh/release/mc/20261226/) 和可选 [KES 20261226](/zh/release/kes/20261226/) 单独安装。详见[组件版本与摘要](/zh/compatibility/versions/#server-20261226)。
+[Server 20270101](/zh/release/silo/20270101/) 内嵌 Console **2.8.7**、mc **20261216** 和 [silo-pkg 3.17.6](/zh/release/pkg/3.17.6/)。标准镜像与 Helm 7.3.7 建桶任务保留 mcli 20261216。独立 [Console 2.8.8](/zh/release/console/2.8.8/)、[mcli 20261226](/zh/release/mc/20261226/) 和可选 [KES 20261226](/zh/release/kes/20261226/) 单独安装。详见[组件版本与摘要](/zh/compatibility/versions/#server-20270101)。
 
 > [!WARNING]
 > **SILO 是由 Pigsty 社区维护的 MinIO 分支。** 本项目并非 MinIO, Inc. 的关联项目，也未获得其认可、赞助或背书。“MinIO” 是 MinIO, Inc. 的商标，此处仅用于标识上游项目。源码与许可信息详见[归属与署名](/zh/about/attribution/)。
@@ -26,7 +26,7 @@ SILO 在保留 S3 API、配置与磁盘存储契约的同时，为现有 MinIO �
 
 {{< tabs group="quickstart" >}}
 {{< tab label="Docker" value="docker" >}}
-使用 [Server 20261226 标准镜像](/zh/release/silo/20261226/#delivery)。本地试用前，在当前终端设置 `MINIO_ROOT_USER` 和 `MINIO_ROOT_PASSWORD`，使用独立的用户名和随机长密码，并妥善保存在密码管理器中。示例只在本机开放 API 和控制台。
+使用 [Server 20270101 标准镜像](/zh/release/silo/20270101/#delivery)。本地试用前，在当前终端设置 `MINIO_ROOT_USER` 和 `MINIO_ROOT_PASSWORD`，使用独立的用户名和随机长密码，并妥善保存在密码管理器中。示例只在本机开放 API 和控制台。
 
 使用 Bash 时，执行 `read -r MINIO_ROOT_USER` 后输入用户名并回车。再执行 `read -rs MINIO_ROOT_PASSWORD`，输入密码并回车，输入时不会回显。在同一终端执行 `export MINIO_ROOT_USER MINIO_ROOT_PASSWORD`。有权查看容器配置的人可以读取其中的环境变量。
 
@@ -42,7 +42,7 @@ docker run -d --name silo \
   -e MINIO_ROOT_USER \
   -e MINIO_ROOT_PASSWORD \
   -v silo-data:/data \
-  docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
+  docker.io/pgsty/silo:RELEASE.2027-01-01T00-00-00Z \
   server /data --console-address :9001
 ```
 
@@ -58,7 +58,7 @@ docker exec silo mcli cat local/demo/hello.txt
 
 在同一终端执行以上命令。若服务尚在启动，请等就绪检查通过后重试。最后一条命令应输出 `silo-ok`。示例使用新建的演示桶。
 
-SILO 20261226 的 `silo healthcheck ready` 会检查[启动状态与仲裁](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)。继续用 mcli 验证建桶和实际对象读写。
+SILO 20270101 的 `silo healthcheck ready` 会检查[启动状态与仲裁](/zh/operations/monitoring/healthcheck-probe/#startup-readiness-window)。继续用 mcli 验证建桶和实际对象读写。
 
 ### 打开管理控制台 {#quickstart-console}
 
@@ -74,20 +74,20 @@ SILO 20261226 的 `silo healthcheck ready` 会检查[启动状态与仲裁](/zh/
 原生软件包将服务端安装为 `/usr/bin/silo`，并沿用 `MINIO_*` 环境变量契约。替换现有 `minio` 软件包前，请阅读[二进制与软件包兼容说明](/zh/compatibility/binary/)。
 {{< /tab >}}
 {{< tab label="现有 MinIO" value="minio" >}}
-替换镜像或二进制前，请先阅读[迁移指南](/zh/compatibility/migration/)与 [20261226 升级检查](/zh/compatibility/server/#maintenance-20261226)。保留数据卷与配置，排空未完成的批处理任务，停止所有运行旧二进制的节点，再统一启动同一固定版本的 SILO。切勿对需要保留的数据卷执行 `docker compose down -v`。
+替换镜像或二进制前，请先阅读[迁移指南](/zh/compatibility/migration/)与 [20270101 升级检查](/zh/compatibility/server/#maintenance-20270101)。保留数据卷与配置，暂停批处理任务并按原始 YAML 核对筛选条件，停止所有运行旧二进制的节点，再统一启动同一固定版本的 SILO。切勿对需要保留的数据卷执行 `docker compose down -v`。
 {{< /tab >}}
 {{< tab label="Kubernetes" value="kubernetes" >}}
-使用 Helm 3.8 或更高版本，在空目录中下载 [SILO Chart 7.3.6](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart)。
+使用 Helm 3.8 或更高版本，在空目录中下载 [SILO Chart 7.3.7](/zh/operations/deployments/k8s-deploy-minio-tenant-helm-on-kubernetes/#silo-chart)。
 
 ```shell
-helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.6
-helm show values ./silo-7.3.6.tgz > silo-values.yaml
+helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.7
+helm show values ./silo-7.3.7.tgz > silo-values.yaml
 ```
 
 先按实际环境修改 `silo-values.yaml` 中的副本数（默认 16）、存储、资源和凭据。确认配置后，再执行以下命令创建新集群。
 
 ```shell
-helm install silo ./silo-7.3.6.tgz \
+helm install silo ./silo-7.3.7.tgz \
   --namespace silo --create-namespace --values silo-values.yaml
 kubectl -n silo get pods,pvc
 ```

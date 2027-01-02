@@ -34,6 +34,12 @@ To capture any new objects eligible for expiration, re-run the batch job.
 
 The batch expiration job only checks the latest or “current” version of each object against each batch expiration rule.
 
+### Size limits in SILO 20270101 {#size-20270101}
+
+Compare the size from HEAD with `expire.rules[].size`. This also applies to compressed objects and encrypted multipart uploads. The limits are strict. A rule with `greaterThan: 1MiB` and `lessThan: 10MiB` excludes objects of exactly 1 MiB or 10 MiB.
+
+Use positive values that fit in a signed 64-bit byte count. Omit unused bounds and omit the entire `size` block when neither bound is needed. A match on the current version can remove the entire history when `purge.retainVersions` is zero. Check the original YAML for a zero bound that may have disappeared when an older server saved the job. [Upgrade checks](/release/silo/20270101/#batch)
+
 ### SILO 20261109 Lifecycle, Permissions, and Object Lock {#silo-lifecycle}
 
 In [SILO 20261109](/release/silo/20261109/):

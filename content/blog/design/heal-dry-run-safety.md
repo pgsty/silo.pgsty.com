@@ -2,7 +2,7 @@
 title: "Heal Dry Run Must Not Delete Data"
 linkTitle: "Heal Dry Run Safety"
 date: 2026-11-04
-lastmod: 2026-11-10
+lastmod: 2027-01-01
 author: "PGSTY SILO Maintainers"
 summary: >
   Why an admin heal run as a dry run can still delete a dangling object version when its metadata has no read quorum, why a five-line early return is the right fix for SILO Server 20261109, and why the same fix must also carry the dry-run flag to remote nodes during bucket heal.
@@ -24,7 +24,7 @@ The object-heal fix is the five-line early return from PR #280. When metadata qu
 
 **Our audit found a second dry-run mutation, which PR #280 does not touch, and the fix covers it too.** In a multi-node deployment, bucket heal sends remote nodes only the bucket name and the remove flag. Without the dry-run flag, those nodes run a real bucket heal: they create the bucket directory on drives that lack it, or they remove empty bucket directories when the bucket is missing from every pool. No objects are deleted, but a dry run must not change anything. The fix adds the dry-run flag to the peer message and makes the remote handler honor it, so remote nodes take the same dry-run return as the local node. That is four functional lines, a small helper that builds the peer message, and a regression test.
 
-The PR's second dry-run change reports a drive as `unknown` instead of `ok` when its part verification did not succeed. That is a reporting change, not a safety fix. Applied to dry runs only, it would make a dry run and a real heal report the same drive differently. It can wait for a change that fixes both modes.
+The November release deferred the reporting change in [#280](https://github.com/pgsty/silo/pull/280). The [follow-up](#reporting-change) distinguishes a clean dry run from an inconclusive check.
 
 ## Classification {#assessment}
 
@@ -128,13 +128,11 @@ We carry the flag. Before the fix, every node already behaved as if the flag wer
 
 ### The reporting change {#reporting-change}
 
-In a dry-run deep scan, the PR reports a drive as `unknown` when its metadata was read but part verification did not succeed for a reason other than missing or corrupt parts. Such reasons include a drive that went offline during the check, a missing volume, a deadline, a cancellation, or denied access. On main, that drive is reported as `ok` in both modes, and repair decisions ignore these results.
+In `SILO Server 20261109`, a successful metadata read could leave a drive marked `ok` even if part verification timed out or returned an incomplete result. An audit could count a drive whose data it had never verified.
 
-The PR changes dry runs only. Its own test expects `unknown` from a dry run and `ok` from a real heal for the same state. `mc admin heal` counts only `ok` drives when it colors an object and when it groups objects by online drives. The same object would therefore look worse in a dry run than in the real heal that follows.
+Builds with the reporting fix from [#280](https://github.com/pgsty/silo/pull/280) report `unknown` for that drive in normal and deep dry runs. Known missing or corrupt parts keep their specific states. Delete markers and remote payloads require no local part check. The change leaves repair targets, deletion decisions and scan concurrency alone.
 
-Reporting an unverified drive as `ok` is a real accuracy problem: an integrity audit can claim a clean result for data it did not check. But the problem exists in both modes, and it neither deletes nor changes data. It should be fixed for both modes together, including the "quorum loss" detail that the heal sequence derives from the same drive states.
-
-**Recommendation:** for `SILO Server 20261109`, Option 1 for object heal, and carry the flag for bucket heal. Defer the reporting change.
+A real heal can still report `ok` for the same inconclusive check. The client counts only `ok` drives as online, so a higher count after a real heal alone cannot prove that the data was repaired. Repeat the check once the drive responds.
 
 ## Proposed fix {#fix}
 
@@ -210,7 +208,7 @@ res, err := healBucketLocal(context.Background(), bucket, madmin.HealOpts{
 
 - Split the dry-run hunk and those tests into their own commit and PR, separate from the parallel verification change. That change needs its own review, of I/O concurrency on slow drives and of cancellation, and its own CI.
 - Preserve the contributor's credit. The production hunk is unchanged from the contributor's signed-off commit, but the tests are an adapted subset, so the split is a maintainer commit that carries a `Co-authored-by` trailer for Jasper Bernhardt and references PR #280.
-- PR #280 then continues with the parallel verification and, if wanted, a reporting change that covers both modes.
+- Parallel verification remains separate from the [reporting change](#reporting-change).
 - The PR description states that the implementation and tests were AI-written and that the contributor could not establish their correctness independently. The dry-run hunk is small enough for maintainers to verify it independently, as described below, and this record is based on that verification, not on the PR's own claims.
 - Ship Part 2 in the same PR as a separate maintainer commit. It contains no contributor code, so the contributor credit stays on Part 1.
 
@@ -244,7 +242,7 @@ The heal paths themselves queue no MRF entries; only the bucket-metadata load ab
 - Remote bucket heal is the only other heal mutation that an admin dry run reaches. Without Part 2, every remote node of a multi-node deployment still heals bucket directories during a dry run.
 - The reporting change is not needed for safety.
 
-**Deliberately excluded:**
+**The November 2026 fix excluded three changes**
 
 - the parallel verification in `checkObjectWithAllParts`;
 - the `unknown` reporting change;
@@ -274,7 +272,7 @@ The heal paths themselves queue no MRF entries; only the bucket-metadata load ab
 - **A dry-run bucket heal reports no drive states.** `healBucketLocal` returns before it attaches the states it observed. With the fix, this is true on every node, not only on the local one, so a dry run gives a bucket summary with no per-drive detail. Filling in the observed states before the dry-run return belongs to the reporting follow-up.
 - **Past dry runs cannot be undone.** If dry-run heals were run against damaged objects before this fix, any versions they purged are gone. When audit logging is configured, they appear as `DeleteDanglingObject` entries whose caller tag points to the heal code.
 - **A dry run does not say "would purge".** After the fix, a dangling version shows up in the admin report either as a not-found error without drive states, when every pool answers not found and aggregation drops the set result, or as an insufficient-read-quorum error with drive states. In both cases the set result carries size zero and default parity counts. It is not flagged as something a real heal would delete. A "would purge" verdict is a candidate for the reporting follow-up.
-- **Unverified drives are still reported as `ok`**, in both modes, until the reporting follow-up.
+- **Check the scan mode.** Only dry runs with the [reporting fix](#reporting-change) distinguish inconclusive part checks from verified drives.
 - **The real-heal dangling policy is unchanged.** It counts "not found" answers from drives that may not be authoritative. Reviewing that policy is separate work.
 
 ## Verification {#verification}

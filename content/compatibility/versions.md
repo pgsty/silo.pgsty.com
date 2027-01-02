@@ -1,7 +1,7 @@
 ---
 title: "Component Versions"
 linkTitle: "Component Versions"
-description: "SILO 20261226 builds, embedded and standalone components, verified image digests, Helm 7.3.6 and upgrade guidance."
+description: "SILO 20270101 builds, embedded and standalone components, verified image digests, Helm 7.3.7 and upgrade guidance."
 url: "/compatibility/versions/"
 weight: 5
 type: docs
@@ -9,11 +9,58 @@ page_width: wide
 icon: fa-solid fa-code-branch
 ---
 
-**[SILO 20261226](/release/silo/20261226/)** is the current release. [Downloads](/download/) include Linux packages and archives for Linux, macOS and Windows. SILO Server, Console, mcli and silo-pkg form the supported stack. KES runs separately. Upstream MinIO and MC compatibility is best effort.
+**[SILO 20270101](/release/silo/20270101/)** is the current release. [Downloads](/download/) include Linux packages and archives for Linux, macOS and Windows. SILO Server, Console, mcli and silo-pkg form the supported stack. KES runs separately. Upstream MinIO and MC compatibility is best effort.
 
-## Server 20261226 {#server-20261226}
+## Server 20270101 {#server-20270101}
 
 <span id="published"></span>
+
+Server uses package version `20270101000000.0.0`. Standalone mcli and KES remain at `20261226000000.0.0`. All five components use Go 1.27.5.
+
+| Component                                     | GitHub Release                                                                                            | Signed commit target                                                                                                                |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [SILO Server](/release/silo/20270101/)        | [`RELEASE.2027-01-01T00-00-00Z`](https://github.com/pgsty/silo/releases/tag/RELEASE.2027-01-01T00-00-00Z) | [`7bb08e92798f5791f46b73438bec43c2e942e445`](https://github.com/pgsty/silo/commit/7bb08e92798f5791f46b73438bec43c2e942e445)         |
+| [mcli](/release/mc/20261226/)                 | [`RELEASE.2026-12-26T00-00-00Z`](https://github.com/pgsty/mc/releases/tag/RELEASE.2026-12-26T00-00-00Z)   | [`d0f8ffa4ded599b5fd24fd71214b788909e64df6`](https://github.com/pgsty/mc/commit/d0f8ffa4ded599b5fd24fd71214b788909e64df6)           |
+| [Standalone Console](/release/console/2.8.8/) | [`v2.8.8`](https://github.com/pgsty/silo-console/releases/tag/v2.8.8)                                     | [`f8b2b297e2cb193062a037c371ff9f21d9d602a8`](https://github.com/pgsty/silo-console/commit/f8b2b297e2cb193062a037c371ff9f21d9d602a8) |
+| [KES](/release/kes/20261226/)                 | [`RELEASE.2026-12-26T00-00-00Z`](https://github.com/pgsty/kes/releases/tag/RELEASE.2026-12-26T00-00-00Z)  | [`cd8a37a3d54bfb0033c76a1cf7c7af7789ff2d3d`](https://github.com/pgsty/kes/commit/cd8a37a3d54bfb0033c76a1cf7c7af7789ff2d3d)          |
+| [silo-pkg](/release/pkg/3.17.6/)              | [`v3.17.6`](https://github.com/pgsty/silo-pkg/releases/tag/v3.17.6)                                       | [`ee7ff87f1f34d4d9d07b2735caf4907c19711900`](https://github.com/pgsty/silo-pkg/commit/ee7ff87f1f34d4d9d07b2735caf4907c19711900)     |
+{.wide .expand}
+
+**Embedded and standalone versions differ.** Server embeds [Console 2.8.7](https://github.com/pgsty/silo-console/tree/v2.8.7), mc 20261216 and silo-pkg v3.17.6. Its standard image includes the mcli 20261216 executable. The distroless image runs the Server directly. Standalone Console 2.8.8 uses mc `d0f8ffa4ded5`, the mcli 20261226 source.
+
+Check the Server module versions with `go version -m`.
+
+```text
+github.com/pgsty/silo-console v0.0.0-20261225165934-2ed884b48846
+github.com/pgsty/mc v0.0.0-20261215195441-7b509c194670
+github.com/pgsty/silo-pkg/v3 v3.17.6
+github.com/minio/minio-go/v7 v7.4.2-0.20261224194505-a625da073cc5
+```
+
+**Before upgrading**, read the [Server checklist](/release/silo/20270101/#upgrade). Defer deployments that purge delete markers by exact version across sites. [Verify every replica](/release/silo/20270101/#replication), size persistent Webhook queues and keep the KES backend and previous packages. Pause affected batch expiration and key rotation jobs. Compare saved filters with the original YAML and [recreate jobs with missing conditions](/release/silo/20270101/#batch) before resuming.
+
+### Container images {#images-20270101}
+
+Each image supports Linux amd64 and arm64. The two Server tags were verified against their floating tags on January 2, 2027. Other rows retain their component release digests. Pin the index digest for reproducible deployments.
+
+| Docker Hub                                                               | Version tag                               | Floating tag | Index digest                                                              |
+| ------------------------------------------------------------------------ | ----------------------------------------- | ------------ | ------------------------------------------------------------------------- |
+| [`pgsty/kes`](https://hub.docker.com/r/pgsty/kes/tags)                   | `RELEASE.2026-12-26T00-00-00Z`            | `latest`     | `sha256:070324a15e00b454061f9e3c845614ba88e94d8e1e6a9b267f9bf57a01608797` |
+| [`pgsty/mc`](https://hub.docker.com/r/pgsty/mc/tags)                     | `RELEASE.2026-12-26T00-00-00Z`            | `latest`     | `sha256:20164e69395ae07edfb81e9a5160cda33e36e86cdfabba6f11b7c3b8e5b5c8af` |
+| [`pgsty/silo-console`](https://hub.docker.com/r/pgsty/silo-console/tags) | `v2.8.8`                                  | `latest`     | `sha256:5c54b5074489138d01d9d28e425caf0f7253ea04dfecaf9dce1fff4a9fb9a128` |
+| [`pgsty/silo`](https://hub.docker.com/r/pgsty/silo/tags)                 | `RELEASE.2027-01-01T00-00-00Z`            | `latest`     | `sha256:8e9482e9d4f6164cfeff8c6a7d4cc220445ffd22c33befdd5f9f7688d356b0dd` |
+| [`pgsty/silo`](https://hub.docker.com/r/pgsty/silo/tags)                 | `RELEASE.2027-01-01T00-00-00Z-distroless` | `distroless` | `sha256:e480a3b7bdbf3dff4a105016bb584dfe654c425cef6d431f323cb1b3f872e75c` |
+{.wide .expand}
+
+### Helm Chart 7.3.7 {#helm-737}
+
+Pull `oci://ghcr.io/pgsty/charts/silo` with `--version 7.3.7`. The chart pins Server to 20270101 and `mcImage` to 20261216. Use the [coordinated OnDelete procedure](/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20270101) for distributed upgrades and rollback.
+
+[`chart-7.3.7`](https://github.com/pgsty/silo/tree/chart-7.3.7/helm/silo) · OCI `sha256:f5142a66fae82f58281630a0c388c16c84dc8b9d49a5eaeb2c6f1eb5174f0c2c`
+
+`silo-7.3.7.tgz` SHA-256 `230a73e97b09bef30e3e157f942d4672e7b4c8c0e9557a5a4669ff6e597be3ed`
+
+## Server 20261226 {#server-20261226}
 
 Server, mcli and KES use package version `20261226000000.0.0`. Each component uses Go 1.27.5.
 

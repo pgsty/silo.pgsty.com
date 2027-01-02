@@ -2,35 +2,35 @@
 # Keep published_* at the last public release when preparing a new version.
 server:
   published: true
-  date: '2026-12-26'
+  date: '2027-01-01'
   go_version: 1.27.5
-  source: a5b4d63c3efe730caec33d0293b0bcc2d9197385
-  notes: release/silo/20261226/
+  source: 7bb08e92798f5791f46b73438bec43c2e942e445
+  notes: release/silo/20270101/
   embedded_console: v2.8.7
   embedded_mcli: RELEASE.2026-12-16T00-00-00Z
-  helm_chart: 7.3.6
+  helm_chart: 7.3.7
   console_module: v0.0.0-20261225165934-2ed884b48846
   client_module: v0.0.0-20261215195441-7b509c194670
   shared_pkg: v3.17.6
-  helm_server: RELEASE.2026-12-26T00-00-00Z
-  tag: RELEASE.2026-12-26T00-00-00Z
-  build: 20261226000000.0.0
+  helm_server: RELEASE.2027-01-01T00-00-00Z
+  tag: RELEASE.2027-01-01T00-00-00Z
+  build: 20270101000000.0.0
   windows_archive_format: zip
 published_server:
   published: true
-  date: '2026-12-26'
+  date: '2027-01-01'
   go_version: 1.27.5
-  source: a5b4d63c3efe730caec33d0293b0bcc2d9197385
-  notes: release/silo/20261226/
+  source: 7bb08e92798f5791f46b73438bec43c2e942e445
+  notes: release/silo/20270101/
   embedded_console: v2.8.7
   embedded_mcli: RELEASE.2026-12-16T00-00-00Z
-  helm_chart: 7.3.6
+  helm_chart: 7.3.7
   console_module: v0.0.0-20261225165934-2ed884b48846
   client_module: v0.0.0-20261215195441-7b509c194670
   shared_pkg: v3.17.6
-  helm_server: RELEASE.2026-12-26T00-00-00Z
-  tag: RELEASE.2026-12-26T00-00-00Z
-  build: 20261226000000.0.0
+  helm_server: RELEASE.2027-01-01T00-00-00Z
+  tag: RELEASE.2027-01-01T00-00-00Z
+  build: 20270101000000.0.0
   windows_archive_format: zip
 
 client:

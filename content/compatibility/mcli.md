@@ -21,7 +21,7 @@ icon: fa-solid fa-terminal
 
 ## mcli 20261226 {#release-20261226}
 
-Copies retain standard headers and identically named user fields. Across aliases use `cp -a` and check tags before removing the original. Ordinary copies or moves can omit tags. Review [copy and mirror checks](/release/mc/20261226/#metadata). The standard Server image and Helm 7.3.6 bucket jobs keep mcli 20261216.
+Copies retain standard headers and identically named user fields. Across aliases use `cp -a` and check tags before removing the original. Ordinary copies or moves can omit tags. Review [copy and mirror checks](/release/mc/20261226/#metadata). The standard Server image and Helm 7.3.7 bucket jobs keep mcli 20261216.
 
 ## Changes in mcli 20261216 {#release-20261216}
 

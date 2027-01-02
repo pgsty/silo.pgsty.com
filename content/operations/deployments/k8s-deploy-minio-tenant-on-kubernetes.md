@@ -6,13 +6,13 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-**Version scope:** commands and example output use [SILO Server 20261226](/release/silo/20261226/) (`RELEASE.2026-12-26T00-00-00Z`). See [downloads](/download/), the [20261226 upgrade requirements](/release/silo/20261226/#upgrade), and `helm/silo` `7.3.6` notes in [SILO 20261226](/release/silo/20261226/#helm).
+**Version scope:** commands and example output use [SILO Server 20270101](/release/silo/20270101/) (`RELEASE.2027-01-01T00-00-00Z`). See [downloads](/download/), the [20270101 upgrade requirements](/release/silo/20270101/#upgrade), and `helm/silo` `7.3.7` notes in [SILO 20270101](/release/silo/20270101/#helm).
 
 <a id="deploy-a-minio-tenant"></a>
 <a id="deploy-minio-tenant-redhat-openshift"></a>
 <a id="minio-k8s-deploy-minio-tenant"></a>
 
-This procedure deploys a Silo server image as a Tenant managed by MinIO Operator v7.1.1. The upstream Operator repository was archived and made read-only on 2026-03-20, so this is a frozen compatibility baseline rather than an actively maintained Operator path. `MinIO Operator`, `Tenant`, the `minio.min.io` API group, and the CRD field names are upstream Kubernetes contracts and therefore retain their original names. For standalone Kubernetes deployments without the MinIO Operator, SILO provides the maintained [`helm/silo` chart `7.3.6`](https://github.com/pgsty/silo/tree/chart-7.3.6/helm/silo), which deploys SILO and `mcli` `RELEASE.2026-12-26T00-00-00Z` by default and includes optional probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20261226 Helm notes](/release/silo/20261226/#helm)).
+This procedure deploys a Silo server image as a Tenant managed by MinIO Operator v7.1.1. The upstream Operator repository was archived and made read-only on 2026-03-20, so this is a frozen compatibility baseline rather than an actively maintained Operator path. `MinIO Operator`, `Tenant`, the `minio.min.io` API group, and the CRD field names are upstream Kubernetes contracts and therefore retain their original names. For standalone Kubernetes deployments without the MinIO Operator, SILO provides the maintained [`helm/silo` chart `7.3.7`](https://github.com/pgsty/silo/tree/chart-7.3.7/helm/silo), which deploys SILO and `mcli` `RELEASE.2027-01-01T00-00-00Z` by default and includes optional probes, `commonLabels`, `tplRootCredentials`, and OIDC ConfigMap support ([SILO 20270101 Helm notes](/release/silo/20270101/#helm)).
 
 The verified baseline below creates a four-server Tenant. A single-node topology is useful for local testing, but its production failure model and storage layout are outside the scope of this procedure.
 
@@ -48,7 +48,7 @@ This procedure is not exhaustive of all possible configuration options available
 
    ```yaml
    spec:
-     image: docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z
+     image: docker.io/pgsty/silo:RELEASE.2027-01-01T00-00-00Z
      env:
        - name: MINIO_UPDATE
          value: "off"
