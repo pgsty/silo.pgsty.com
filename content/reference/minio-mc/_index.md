@@ -22,7 +22,7 @@ The Silo project cannot guarantee behavior against every other S3-compatible ser
 
 Current packages and images are published for [mcli 20261226](/release/mc/20261226/) (`RELEASE.2026-12-26T00-00-00Z`, package `20261226000000.0.0`), built with Go 1.27.5, `silo-pkg` [v3.17.6](/release/pkg/3.17.6/), and upstream SDK `v7.4.2-0.20261224194505-a625da073cc5`. See the [compatibility notes](/compatibility/mcli/#current-release) for behavior changes and the [component matrix](/compatibility/versions/) for Server/Console release boundaries.
 
-This is the standalone client. Server 20261226 still embeds mc 20261216. Its standard image and Helm 7.3.6 bucket jobs also use 20261216. Review [copy metadata and tags](/release/mc/20261226/#metadata) before moving objects.
+This is the standalone client. Server 20270101 still embeds mc 20261216. Its standard image and Helm 7.3.7 bucket jobs also use 20261216. Review [copy metadata and tags](/release/mc/20261226/#metadata) before moving objects.
 
 [`mc`](#command-mc) has the following syntax:
 

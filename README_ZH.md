@@ -6,12 +6,13 @@
 
 ## 当前版本
 
-**[SILO 20261226](https://silo.pgsty.com/zh/release/silo/20261226/)** 修复启动时通知规则恢复，优化大桶列举。[下载与安装](https://silo.pgsty.com/zh/download/)前请阅读[升级清单](https://silo.pgsty.com/zh/release/silo/20261226/#upgrade)。跨站点按版本精确清理删除标记的场景请暂缓升级。
+**[SILO 20270101](https://silo.pgsty.com/zh/release/silo/20270101/)** 修复条件写入、批量过期与密钥轮换筛选、通知回放和 S3 Select。[下载与安装](https://silo.pgsty.com/zh/download/)前请阅读[升级清单](https://silo.pgsty.com/zh/release/silo/20270101/#upgrade)。跨站点按版本 ID 清理删除标记的部署请暂缓升级。
 
-[Server 20261226](https://silo.pgsty.com/zh/release/silo/20261226/) 内嵌 Console **2.8.7**、mc **20261216** 和 [silo-pkg 3.17.6](https://silo.pgsty.com/zh/release/pkg/3.17.6/)。标准镜像与 Helm 7.3.6 建桶任务保留 mcli 20261216。独立 [Console 2.8.8](https://silo.pgsty.com/zh/release/console/2.8.8/)、[mcli 20261226](https://silo.pgsty.com/zh/release/mc/20261226/) 和可选 [KES 20261226](https://silo.pgsty.com/zh/release/kes/20261226/) 单独安装。详见[组件版本与摘要](https://silo.pgsty.com/zh/compatibility/versions/#server-20261226)。
+[Server 20270101](https://silo.pgsty.com/zh/release/silo/20270101/) 内嵌 Console **2.8.7**、mc **20261216** 和 [silo-pkg 3.17.6](https://silo.pgsty.com/zh/release/pkg/3.17.6/)。标准镜像与 Helm 7.3.7 建桶任务保留 mcli 20261216。独立 [Console 2.8.8](https://silo.pgsty.com/zh/release/console/2.8.8/)、[mcli 20261226](https://silo.pgsty.com/zh/release/mc/20261226/) 和可选 [KES 20261226](https://silo.pgsty.com/zh/release/kes/20261226/) 单独安装。详见[组件版本与摘要](https://silo.pgsty.com/zh/compatibility/versions/#server-20270101)。
 
 | 发布说明                      | English                                           | 简体中文                                        |
 | ----------------------------- | ------------------------------------------------- | ----------------------------------------------- |
+| Server 20270101               | [Release notes](content/release/silo/20270101.md) | [发布说明](content/release/silo/20270101.zh.md) |
 | Server 20261226               | [Release notes](content/release/silo/20261226.md) | [发布说明](content/release/silo/20261226.zh.md) |
 | Console 2.8.8                 | [Release notes](content/release/console/2.8.8.md) | [发布说明](content/release/console/2.8.8.zh.md) |
 | mcli 20261226                 | [Release notes](content/release/mc/20261226.md)   | [发布说明](content/release/mc/20261226.zh.md)   |
@@ -39,7 +40,7 @@
 
 精确源码版本、升级顺序与兼容性边界见[组件矩阵](content/compatibility/versions.zh.md)。
 
-用 `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.6` 获取 Helm 7.3.6。分布式集群请按[升级与回退指南](https://silo.pgsty.com/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20261226)整组切换。
+用 `helm pull oci://ghcr.io/pgsty/charts/silo --version 7.3.7` 获取 Helm 7.3.7。分布式集群请按[升级与回退指南](https://silo.pgsty.com/zh/operations/deployments/k8s-upgrade-minio-tenant-on-kubernetes/#cutover-20270101)整组切换。
 
 `data/releases.yaml` 驱动首页与下载页。`server`、`client`、`console`、`kes` 分别设置 `published`。每个组件在公开归档、校验文件及相应镜像标签核实完毕后再将此项设为 `true`。此前继续使用对应的 `published_*` 记录。准备下一版前先更新这些记录。`windows_archive_format` 跟随实际制品。当前 Windows 归档为 ZIP，Linux 与 macOS 为 tar.gz。历史下载链接保留原格式，生产部署另行验收。
 
@@ -47,7 +48,7 @@
 
 使用 Hugo、Go 1.27.5 或兼容的后续补丁版本、Git 与支持 `venv` 的 Python 3.10+。OINK 自带 CSS 和浏览器端资源，无需另装 Sass 编译器或 Node.js。
 
-CI 使用 Go 1.27.5 和 Hugo 0.172.1。OINK 1.9.2 也支持 Hugo 0.173.1，20261226 文档在本地使用该版本校验。复现构建时请记录 Go 与 Hugo 版本。保留并检查构建警告，接受上游 LibSass 弃用警告，不启用 `--panicOnWarning`。
+CI 使用 Go 1.27.5 和 Hugo 0.172.1。OINK 1.9.2 也支持 Hugo 0.173.1，20270101 文档在本地使用该版本校验。复现构建时请记录 Go 与 Hugo 版本。保留并检查构建警告，接受上游 LibSass 弃用警告，不启用 `--panicOnWarning`。
 
 ```bash
 make dev     # 内存预览

@@ -10,6 +10,9 @@ upstream_modified: true
 <a id="batch-framework"></a>
 <a id="minio-batch-framework"></a>
 
+> [!IMPORTANT]
+> **Before upgrading to [SILO 20270101](/release/silo/20270101/#batch), pause affected expiration and rotation jobs.** Compare saved filters with the original YAML. Recreate jobs that lost a [size limit](/administration/batch-framework-job-expire/#size-20270101) or a [source key filter](/administration/batch-framework-job-keyrotate/#filters-20270101). The server cannot reconstruct omitted values.
+
 > [!NOTE]
 > **Version scope:** [SILO 20261109](/release/silo/20261109/) and [mcli 20261109](/release/mc/20261109/) implement the authorization, Object Lock, and recovery rules below. Server `20261026` does not implement these server-side rules, and updating `mcli` alone does not update server-side job execution.
 

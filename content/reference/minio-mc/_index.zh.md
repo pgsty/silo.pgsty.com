@@ -22,7 +22,7 @@ Silo 项目无法保证它与每一种其他 S3 兼容服务的行为，因为�
 
 当前可下载 [mcli 20261226](/zh/release/mc/20261226/)（`RELEASE.2026-12-26T00-00-00Z`，软件包版本 `20261226000000.0.0`）的安装包与容器镜像，基于 Go 1.27.5、`silo-pkg` [v3.17.6](/zh/release/pkg/3.17.6/) 与上游 SDK `v7.4.2-0.20261224194505-a625da073cc5` 构建。完整行为变化见[兼容性注记](/zh/compatibility/mcli/#current-release)，Server/Console 版本边界见[组件矩阵](/zh/compatibility/versions/)。
 
-这里列出的是独立客户端。Server 20261226 内嵌的 mc、标准镜像随附的 mcli 和 Helm 7.3.6 建桶任务仍使用 20261216。移动对象前请检查[复制元数据与标签的差异](/zh/release/mc/20261226/#metadata)。
+这里列出的是独立客户端。Server 20270101 内嵌的 mc、标准镜像随附的 mcli 和 Helm 7.3.7 建桶任务仍使用 20261216。移动对象前请检查[复制元数据与标签的差异](/zh/release/mc/20261226/#metadata)。
 
 [`mc`](#command-mc) 的语法如下：
 

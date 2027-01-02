@@ -14,6 +14,12 @@ icon: fa-solid fa-server
 > [!WARNING]
 > **Read this before replacing a MinIO deployment.** The binary, package, service account, systemd unit, default local configuration directory, container path, Helm resource names, embedded Console, update behavior, several authorization decisions, and some error responses changed. Data disks and the `MINIO_*` configuration namespace did not receive a matching rename.
 
+## Server 20270101 upgrade checks {#maintenance-20270101}
+
+Defer upgrades for [version-specific delete marker purges across sites](/release/silo/20270101/#replication). Pause affected batch expiration and key rotation jobs. Compare saved filters with the original YAML and [recreate jobs with missing conditions](/release/silo/20270101/#batch) before resuming.
+
+Review the [queue directory and target schemas](/release/silo/20270101/#notifications). Check per-object errors on bulk deletes even after HTTP 200. Recheck [S3 Select reports](/release/silo/20270101/#select), traffic direction and [quorum alerts](/release/silo/20270101/#monitoring) after the coordinated restart.
+
 ## Server 20261226 upgrade checks {#maintenance-20261226}
 
 Defer the upgrade if you purge delete markers by exact version across sites. A late marker can cause persistent disagreement on current reads. Check each site separately. [Rollback is not a repair for this problem](/release/silo/20261226/#replication).
@@ -282,7 +288,7 @@ The inherited `helm/minio` chart, `helm-releases`, root chart index, and reindex
 
 Most values deliberately keep their established names, including `minioAPIPort`, `minioConsolePort`, and all `MINIO_*` environment settings. The changes that matter during migration are:
 
-- the server uses `pgsty/silo` and bucket jobs use `pgsty/mc`. For [Chart 7.3.6](/compatibility/versions/#helm-736), pin the two tags separately as shown below.
+- the server uses `pgsty/silo` and bucket jobs use `pgsty/mc`. For [Chart 7.3.7](/compatibility/versions/#helm-737), pin the two tags separately as shown below.
 - generated resource names and labels follow chart name `silo`;
 - default service account becomes `silo-sa`;
 - certificate/client mount paths move from `/etc/minio/{certs,mc}` to `/etc/silo/{certs,mc}`;
@@ -299,7 +305,7 @@ serviceAccount:
   name: minio-sa
 image:
   repository: pgsty/silo
-  tag: RELEASE.2026-12-26T00-00-00Z
+  tag: RELEASE.2027-01-01T00-00-00Z
 mcImage:
   repository: pgsty/mc
   tag: RELEASE.2026-12-16T00-00-00Z

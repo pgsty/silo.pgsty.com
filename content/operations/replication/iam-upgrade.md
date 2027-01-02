@@ -7,7 +7,7 @@ icon: fa-solid fa-user-shield
 ---
 
 > [!WARNING]
-> [#217](https://github.com/pgsty/silo/issues/217) · If your sites purge delete markers by exact version ID, **defer the upgrade**. A late marker can leave sites serving different current objects. Compare current reads, version histories and replication state at every site. Rolling back the binaries may leave the divergence in place. [Replication limits and recovery checks](/release/silo/20261226/#replication)
+> [#217](https://github.com/pgsty/silo/issues/217) · If your sites purge delete markers by exact version ID, **defer the upgrade**. A late marker can leave sites serving different current objects. Compare current reads, version histories and replication state at every site. Rolling back the binaries may leave the divergence in place. [Replication limits and recovery checks](/release/silo/20270101/#replication)
 
 **Upgrading to [Server 20261216](/release/silo/20261216/#operations).** Before adding a site, compare built-in policy definitions, local overrides and reset history across sites. Conflicts can block the join. Retain the original state while reconciling differences. Recheck ordinary user access after the coordinated cutover. The requirements for older baselines below still apply.
 

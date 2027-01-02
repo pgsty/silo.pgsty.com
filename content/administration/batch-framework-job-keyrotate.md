@@ -23,6 +23,12 @@ The YAML configuration supports filters to restrict key rotation to a specific s
 > [!NOTE]
 > **[SILO 20261109](/release/silo/20261109/) lifecycle and multi-pool safety:** Batch `keyrotate` enforces the authenticated submitter's local data permissions throughout execution and preserves Object Lock retention and legal holds ([#310](https://github.com/pgsty/silo/issues/310), [#311](https://github.com/pgsty/silo/issues/311)), scopes pool updates so object copies on other server pools remain readable ([#312](https://github.com/pgsty/silo/issues/312)), pauses and retries on temporary IAM or authorization outages, incomplete bucket listings, or pool rebalance and decommission conflicts ([#313](https://github.com/pgsty/silo/issues/313)), and reports skipped or refused work (`versionsSkippedLocked`, `keysRefused`, `complete-with-skips`) separately from clean completions. See [SILO batch job lifecycle](/administration/batch-framework/#silo-lifecycle).
 
+## Source key and time filters in SILO 20270101 {#filters-20270101}
+
+For SSE-KMS, `keyrotate.flags.filter.kmskey` selects objects encrypted with the specified **source** key. The legacy name `kmskeyid` is still accepted. Omit the field to skip key filtering. Empty or conflicting key IDs are rejected. If the saved job lost its filter, [recreate it from the original YAML](/release/silo/20270101/#batch) before resuming.
+
+Both creation-time filters exclude equality. With both set, an object must be newer than `createdAfter` and older than `createdBefore`. Check objects at both boundaries and an object under a different source key.
+
 ## SILO 20261112 KMS Context Repair {#candidate-context}
 
 In [SILO 20261112](/release/silo/20261112/) (`RELEASE.2026-11-12T00-00-00Z`) and later, `encryption.context` is decoded from the saved job configuration for execution, retry and restart. It accepts a base64-encoded JSON object of string keys and string values, such as the encoding of `{"tenant":"acme"}`. An omitted value or the base64 encoding of `{}` or JSON `null` means an empty context. A null member value inside the object decodes to an empty string; use explicit string values to avoid ambiguity. Malformed base64, invalid UTF-8, invalid JSON and values that cannot decode as strings (such as numbers or arrays) are rejected.

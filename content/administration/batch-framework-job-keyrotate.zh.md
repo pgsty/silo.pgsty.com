@@ -26,6 +26,12 @@ YAML 配置支持按创建日期、标签、元数据或 kms key 进行过滤，
 
 <a id="id3" data-td-print-local></a>
 
+## SILO 20270101 的源密钥与时间筛选 {#filters-20270101}
+
+对于 SSE-KMS，`keyrotate.flags.filter.kmskey` 匹配使用指定**源密钥**加密的对象。旧字段名 `kmskeyid` 仍然有效。不按密钥筛选时请省略该字段。空值和相互冲突的密钥 ID 会被拒绝。若已保存的任务丢失了筛选条件，恢复前请[按原始 YAML 重建](/zh/release/silo/20270101/#batch)。
+
+两个时间条件都不包含边界。若同时设置，创建时间必须晚于 `createdAfter` 且早于 `createdBefore`。请抽查边界时间的对象，以及使用另一把源密钥的对象。
+
 ## SILO 20261112 KMS 上下文修复 {#candidate-context}
 
 [SILO 20261112](/zh/release/silo/20261112/)（`RELEASE.2026-11-12T00-00-00Z`）及更高版本在执行、重试及重启恢复时，都会从保存的作业配置解码 `encryption.context`。该字段接受键和值均为字符串的 JSON 对象的 base64 编码，例如 `{"tenant":"acme"}` 的编码。省略该字段，或编码内容为 `{}`、JSON `null`，均表示空上下文。对象内成员值为 null 时会解码为空字符串，建议显式使用字符串值以避免歧义。非法 base64、非法 UTF-8、无效 JSON，以及无法解码为字符串的值（例如数字或数组）会被拒绝。

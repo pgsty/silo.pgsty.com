@@ -9,7 +9,7 @@ icon: fa-solid fa-window-maximize
 ---
 
 > [!NOTE]
-> [Server 20261226](/release/silo/20261226/) embeds Console **2.8.7** with mc 20261216. [Standalone Console 2.8.8](/release/console/2.8.8/) uses the mcli 20261226 source. Both select silo-pkg v3.17.6.
+> [Server 20270101](/release/silo/20270101/) embeds Console **2.8.7** with mc 20261216. [Standalone Console 2.8.8](/release/console/2.8.8/) uses the mcli 20261226 source. Both select silo-pkg v3.17.6.
 
 SILO Console is PGSTY’s build of the MinIO Console. This page compares UI and automation behavior. Start with the [compatibility overview](/compatibility/) and review the changes since your installed version.
 
@@ -116,7 +116,7 @@ Console v2.4.2 preserves wrapped S3 errors from bucket-versioning operations and
 
 ### 7. For developers: the module graph {#source}
 
-[Standalone Console 2.8.8](/release/console/2.8.8/) uses Go 1.27.5, `github.com/pgsty/silo-pkg/v3` v3.17.6 and the upstream SDK `v7.4.2-0.20261224194505-a625da073cc5`. The module path remains `github.com/minio/console`. It selects mc `d0f8ffa4ded5`. Server 20261226 embeds Console 2.8.7 and mc 20261216 with the following replacements in its own `go.mod`.
+[Standalone Console 2.8.8](/release/console/2.8.8/) uses Go 1.27.5, `github.com/pgsty/silo-pkg/v3` v3.17.6 and the upstream SDK `v7.4.2-0.20261224194505-a625da073cc5`. The module path remains `github.com/minio/console`. It selects mc `d0f8ffa4ded5`. Server 20270101 embeds Console 2.8.7 and mc 20261216 with the following replacements in its own `go.mod`.
 
 ```go
 replace github.com/minio/console => github.com/pgsty/silo-console v0.0.0-20261225165934-2ed884b48846
@@ -137,7 +137,7 @@ require pkg downgrades or duplicate APIs.
 
 ## Migration {#migration}
 
-Use `docker.io/pgsty/silo-console:v2.8.8` on Linux amd64 and arm64. Pin the [verified multi-platform digest](/compatibility/versions/#images-20261226) for a reproducible deployment. Check [upgrade and rollback](/release/console/2.8.8/#upgrade) before switching. For earlier images, see [2.8.5](/compatibility/versions/#images-20261216) and [2.8.2](/release/console/2.8.2/#verification).
+Use `docker.io/pgsty/silo-console:v2.8.8` on Linux amd64 and arm64. Pin the [verified multi-platform digest](/compatibility/versions/#images-20270101) for a reproducible deployment. Check [upgrade and rollback](/release/console/2.8.8/#upgrade) before switching. For earlier images, see [2.8.5](/compatibility/versions/#images-20261216) and [2.8.2](/release/console/2.8.2/#verification).
 
 The image runs as UID 1000 with no home directory, so its default certificate directory is `/.console/certs`: mount private CA certificates into `/.console/certs/CAs/`, or choose another path with `--certs-dir`. Starting in `v2.7.0`, the scratch container image includes the system CA bundle at `/etc/ssl/certs/ca-certificates.crt` and a writable `/tmp` (`1777`) out of the box (images on `v2.6.0` and earlier omitted both, requiring a read-only host CA mount at `/etc/ssl/certs/ca-certificates.crt` to reach public HTTPS endpoints).
 

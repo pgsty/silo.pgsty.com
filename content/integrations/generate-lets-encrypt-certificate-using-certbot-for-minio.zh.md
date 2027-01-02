@@ -6,7 +6,7 @@ upstream_link: https://github.com/minio/docs/blob/35f2bb81280a3573c64947e8bd979e
 upstream_modified: true
 ---
 
-本页介绍如何把 Certbot 签发的证书用于 [SILO Server 20261226](/zh/release/silo/20261226/)。示例使用单机和独立的数据目录。现有部署请先阅读[升级清单](/zh/release/silo/20261226/#upgrade)，保留原有用户、挂载点和配置。
+本页介绍如何把 Certbot 签发的证书用于 [SILO Server 20270101](/zh/release/silo/20270101/)。示例使用单机和独立的数据目录。现有部署请先阅读[升级清单](/zh/release/silo/20270101/#upgrade)，保留原有用户、挂载点和配置。
 
 <a id="certbot-minio-let-s-encrypt"></a>
 
@@ -78,7 +78,7 @@ docker run -d --name silo -p 443:9000 \
   --user "$(id -u):$(id -g)" \
   -e MINIO_ROOT_USER -e MINIO_ROOT_PASSWORD \
   -v "$certs:/certs:ro" -v "$HOME/data:/data" \
-  docker.io/pgsty/silo:RELEASE.2026-12-26T00-00-00Z \
+  docker.io/pgsty/silo:RELEASE.2027-01-01T00-00-00Z \
   server --certs-dir /certs --address ":9000" /data
 ```
 

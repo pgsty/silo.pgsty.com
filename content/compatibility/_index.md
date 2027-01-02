@@ -23,10 +23,16 @@ When a condition applies, verify or adjust deployment, policies, tools or upgrad
 {{< /card >}}
 {{< /cards >}}
 
-**[SILO 20261226](/release/silo/20261226/)** is the current release. Check the [versions and image digests](/compatibility/versions/#server-20261226) before a coordinated cutover.
+**[SILO 20270101](/release/silo/20270101/)** is the current release. Check the [versions and image digests](/compatibility/versions/#server-20270101) before a coordinated cutover.
 
 > [!TIP] Upgrading from the last MinIO release or an earlier SILO?
 > The [behavior comparison](/compatibility/behavior-changes/) covers data volume handoff, full-cluster restart and rollback. Read [what changes in 20261216](/compatibility/behavior-changes/#release-20261216) alongside the 12 topic tables through 20261207.
+
+## Server 20270101 upgrade checks {#maintenance-20270101}
+
+Defer upgrades for [version-specific delete marker purges across sites](/release/silo/20270101/#replication). Pause affected batch expiration and key rotation jobs. Compare saved filters with the original YAML and [recreate jobs with missing conditions](/release/silo/20270101/#batch) before resuming.
+
+Review the [queue directory and target schemas](/release/silo/20270101/#notifications). Check per-object errors on bulk deletes even after HTTP 200. Recheck [S3 Select reports](/release/silo/20270101/#select), traffic direction and [quorum alerts](/release/silo/20270101/#monitoring) after the coordinated restart.
 
 ## Server 20261226 upgrade checks {#maintenance-20261226}
 

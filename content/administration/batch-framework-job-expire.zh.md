@@ -43,6 +43,12 @@ MinIO 批处理框架允许你使用 YAML 格式的作业定义文件（“batch
 
 批量过期作业只会使用每个对象的最新版本或“current”版本来匹配各条批量过期规则。
 
+### SILO 20270101 的大小限制 {#size-20270101}
+
+用 HEAD 返回的大小核对 `expire.rules[].size`，压缩对象和加密分片对象也遵循此规则。两个边界都不包含等号。例如，同时设置 `greaterThan: 1MiB` 和 `lessThan: 10MiB` 时，大小恰好为 1 MiB 或 10 MiB 的对象均不匹配。
+
+取值必须为正，换算成字节后应在有符号 64 位整数范围内。省略不用的边界，两个边界都不需要时省略整个 `size` 块。若 `purge.retainVersions` 为零，当前版本匹配时可能删除全部历史版本。旧版保存任务时可能遗漏显式为零的边界，请用原始 YAML 复核。参见[升级检查](/zh/release/silo/20270101/#batch)。
+
 ### SILO 20261109 生命周期、权限与 Object Lock {#silo-lifecycle}
 
 在 [SILO 20261109](/zh/release/silo/20261109/) 中：
